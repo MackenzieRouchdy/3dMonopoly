@@ -1,0 +1,11 @@
+stages:
+  - check
+
+check:
+  stage: check
+  image: alpine:3.19
+  script:
+    - echo "CI enabled ✅"
+    - echo "Project files:"
+    - ls -la
+    - echo "Done."
