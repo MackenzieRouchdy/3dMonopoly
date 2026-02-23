@@ -1,0 +1,207 @@
+@startuml
+
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+' ==========================================
+' CLIENT
+' ==========================================
+package "Client" {
+  class NetworkClient {
+    + connect()
+    + sendPacket(p : JSON)
+  }
+}
+
+' ==========================================
+' SERVER
+' ==========================================
+package "Server" {
+
+  ' --- Point d'entrée et Tampon ---
+  class Main {
+    + main() : void
+  }
+
+  class ThreadSafeQueue <<Singleton>> {
+    - queue : std::queue<Packet>
+    - mutex : std::mutex
+    - cv : std::condition_variable
+    + push(p : JSON) : void
+    + pop() : JSON
+  }
+
+  ' --- Sous-modules ---
+  package "Network Layer (producer)" {
+    interface IObserver {
+      + update(data : JSON, recipients : List<int>)
+    }
+
+    class NetworkServer implements IObserver {
+      - port : int
+      + listen() : void
+      + run() : void 
+      + sendToClient(p : Packet) : void
+      + update(data : JSON, recipients : List<int>)
+    }
+  }
+
+  package "Logic Layer (Consumer)" {
+    
+    class LogicDispatcher {
+      + run() : void 
+      - dispatch(p : JSON) : void
+    }
+
+    interface IController {
+      + handle(p : JSON) : void
+    }
+
+    class AuthController implements IController {
+      + handle(p : JSON) : void
+      - queryDB()
+    }
+
+    class GameController implements IController {
+      + handle(p : JSON) : void
+      + executeCommand(cmd : ICommand)
+    }
+    
+    interface ICommand {
+      + execute(match : Match)
+    }
+    
+    package "Commands (Example)" {
+      class CmdEndTurn {
+        + execute(match : Match)
+      }
+      class CmdRollDice {
+        + execute(match : Match)
+      }
+      CmdEndTurn ..|> ICommand
+      CmdRollDice ..|> ICommand
+    }
+
+    ' --- GAME MODELS (Données de la partie) ---
+    package "Game Models (Data)" {
+      class Player {
+        + id : int
+        + playerName : string
+        + token : string
+        + playerClass : string
+        + money : int
+        + position : int
+        + inJail : bool
+        + jailTurns : int
+        + getOutOfJailCards : int
+        + doublesStreak : int
+        + isEliminated : bool
+        + properties : List<int>
+        
+        + toJSON() : JSON
+      }
+
+      class Property {
+        + index : int
+        + ownerId : int
+        + houses : int
+        + hasHotel : bool
+        
+        + toJSON() : JSON
+      }
+
+      class GameState {
+        + currentPlayerID : int
+        + players : List<Player>
+        + board : List<Property>
+        
+        + toJSON() : JSON
+      }
+      
+      GameState "1" *-- "*" Player : "Contient"
+      GameState "1" *-- "40" Property : "Plateau"
+    }
+
+    class Match {
+      + id : int
+      - stateRules : IMatchState
+      - stateData : GameState
+      - observers : List<IObserver>
+      
+      + getFullState() : JSON
+      + notifyObservers() 
+    }
+
+    interface IMatchState {
+      + canExecute(cmd : ICommand) : bool
+    }
+
+    class StateWaiting implements IMatchState {
+      + canExecute()
+    }
+
+    class StatePlaying implements IMatchState {
+      + canExecute()
+    }
+    
+    class StateFinished implements IMatchState {
+      + canExecute()
+    }
+
+    class MatchManager <<Singleton>> {
+      - {static} instance : MatchManager
+      - matches : List<Match>
+      
+      + {static} getInstance()
+      + createMatch()
+      + getMatchByPlayer(userId)
+    }
+  }
+}
+
+' ==========================================
+' DATA
+' ==========================================
+package "Data" {
+  class DatabaseManager <<Singleton>> {
+    - {static} instance : DatabaseManager
+    - DatabaseManager()
+    + {static} getInstance()
+    + connection()
+  }
+}
+
+' ==========================================
+' RELATIONS
+' ==========================================
+
+' 1. Network
+NetworkClient --> NetworkServer : "TCP"
+
+' 2. Main
+Main --> NetworkServer : "Thread1"
+Main --> LogicDispatcher : "Thread2"
+Main --> ThreadSafeQueue : "Instances"
+
+' 3. Producer-Consumer 
+NetworkServer --> ThreadSafeQueue : "push(Packet)"
+LogicDispatcher --> ThreadSafeQueue : "pop() Packet"
+
+' 4. Dispatching
+LogicDispatcher --> IController : "handle()"
+
+' 5. Status
+AuthController --> DatabaseManager : "Check Login"
+GameController --> MatchManager : "Find the part"
+GameController ..> ICommand : "Create an action"
+ICommand --> Match : "Modify status"
+
+' 6. Rule & data
+Match o-- IMatchState : "Rules"
+Match *-- GameState : "Data (Money, position, ...)"
+
+' 7. Back to Network
+Match --> IObserver : "Notifies players"
+
+@enduml
+
