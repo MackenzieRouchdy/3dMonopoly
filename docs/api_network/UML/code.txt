@@ -33,11 +33,7 @@ package "Server" {
 
   ' --- Sous-modules ---
   package "Network Layer (producer)" {
-    interface IObserver {
-      + update(data : JSON, recipients : List<int>)
-    }
-
-    class NetworkServer implements IObserver {
+    class NetworkServer {
       - port : int
       + listen() : void
       + run() : void 
@@ -47,6 +43,11 @@ package "Server" {
   }
 
   package "Logic Layer (Consumer)" {
+  
+  
+    interface IObserver {
+      + update(data : JSON, recipients : List<int>)
+    }
     
     class LogicDispatcher {
       + run() : void 
@@ -202,6 +203,7 @@ Match *-- GameState : "Data (Money, position, ...)"
 
 ' 7. Back to Network
 Match --> IObserver : "Notifies players"
+NetworkServer ..|> IObserver : "Implement"
 
 @enduml
 
