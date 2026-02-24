@@ -1,6 +1,6 @@
 #space.gd
 extends Resource
-class_name space
+class_name Space
 
 #enum des types de cases
 enum Type {

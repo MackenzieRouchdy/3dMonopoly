@@ -20,6 +20,18 @@ var is_eliminated: bool = false
 var get_out_of_jail_cards: int = 0
 var doubles_streak: int = 0
 
+#fonction pour bouger
+func move(steps: int) -> bool:
+	position = (position + steps) % Constants.TOTAL_SPACES
+	return position < steps
+
+#fonction pour aller en prison
+func go_to_jail() -> void:
+	position=10
+	in_jail=true
+	jail_turns=0
+	doubles_streak=0
+
 #fonction pour envoyer de l'argent
 func pay(amount: int) -> void:
 	money-= amount
@@ -27,6 +39,10 @@ func pay(amount: int) -> void:
 #fonction pour recevoir de l'argent
 func receive(amount: int) -> void:
 	money+= amount
+	
+#fonction pour détecter si le joueur remplis la condition bankrupt
+func is_bankrupt() -> bool:
+	return money<=0
 
 #fonction d'initialisation du player, il faudra certainement ajouter des trucs comme le token et la classe plus tard
 func _init(p_id: int, p_username: String) -> void:
