@@ -35,32 +35,32 @@ func _init(p_id: int, p_username: String) -> void:
 
 #to dict pour json pour réseau
 func to_dict() -> Dictionary:
-    return {
-        "id": id,
-        "player_name": player_name,
-        "token": token,
-        "player_class": player_class,
-        "money": money,
-        "position": position,
-        "in_jail": in_jail,
-        "jail_turns": jail_turns,
-        "get_out_of_jail_cards": get_out_of_jail_cards,
-        "doubles_streak": doubles_streak,
-        "is_eliminated": is_eliminated,
-        "properties": properties
-    }
+	return {
+		"id": id,
+		"player_name": player_name,
+		"token": token,
+		"player_class": player_class,
+		"money": money,
+		"position": position,
+		"in_jail": in_jail,
+		"jail_turns": jail_turns,
+		"get_out_of_jail_cards": get_out_of_jail_cards,
+		"doubles_streak": doubles_streak,
+		"is_eliminated": is_eliminated,
+		"properties": properties
+	}
 
 #from dict pour récupérer d'une snapshot
 func from_dict(data: Dictionary) -> void:
-    id = data["id"]
-    player_name = data["player_name"]
-    token = data["token"]
-    player_class = data["player_class"]
-    money = data["money"]
-    position = data["position"]
-    in_jail = data["in_jail"]
-    jail_turns = data["jail_turns"]
-    get_out_of_jail_cards = data["get_out_of_jail_cards"]
-    doubles_streak = data["doubles_streak"]
-    is_eliminated = data["is_eliminated"]
-    properties = data["properties"]
+	id = data["id"]
+	player_name = data["player_name"]
+	token = data["token"]
+	player_class = data["player_class"]
+	money = data["money"]
+	position = data["position"]
+	in_jail = data["in_jail"]
+	jail_turns = data["jail_turns"]
+	get_out_of_jail_cards = data["get_out_of_jail_cards"]
+	doubles_streak = data["doubles_streak"]
+	is_eliminated = data["is_eliminated"]
+	properties = data["properties"]
