@@ -1,0 +1,2 @@
+# player.gd
+extends Node
