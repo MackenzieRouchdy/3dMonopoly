@@ -42,7 +42,7 @@ func receive(amount: int) -> void:
 	
 #fonction pour détecter si le joueur remplis la condition bankrupt
 func is_bankrupt() -> bool:
-	return money<=0
+	return money<0
 
 #fonction d'initialisation du player, il faudra certainement ajouter des trucs comme le token et la classe plus tard
 func _init(p_id: int, p_username: String) -> void:
