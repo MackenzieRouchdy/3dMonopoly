@@ -25,6 +25,11 @@ func move(steps: int) -> bool:
 	position = (position + steps) % Constants.TOTAL_SPACES
 	return position < steps
 
+func go_to(space: int) -> bool:
+	var temp = position
+	position = space
+	return temp>position
+
 #fonction pour aller en prison
 func go_to_jail() -> void:
 	position=10

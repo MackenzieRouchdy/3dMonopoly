@@ -31,6 +31,6 @@ func buy_hotel() -> bool:
 			return true
 	return false
 		
-func return_hotels() -> void:
+func return_hotel() -> void:
 	total_hotels +=1
 	total_hotels = min(Constants.MAX_HOTELS,total_hotels) #failsafe pour être sur qu'on dépasse pas le max

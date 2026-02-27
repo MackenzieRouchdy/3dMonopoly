@@ -28,3 +28,5 @@ const MAX_PLAYERS: int = 8
 const MAX_HOUSES: int = 32
 const MAX_HOTELS: int = 12
 const TOTAL_SPACES: int = 40
+const TAX_PRICE: int = 200
+const PRISON_ESCAPE_PRICE: int = 50
