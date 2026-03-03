@@ -7,7 +7,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Threads REQUIRED)
 
-file(GLOB_RECURSE SOURCES "main.cpp" "core/*.cpp" "logic/*.cpp" "models/*.cpp" "network/*.cpp" "protocol/*.cpp")
+file(GLOB_RECURSE SOURCES
+    "main.cpp"
+    "core/*.cpp"
+    "logic/*.cpp"
+    "models/*.cpp"
+    "network/*.cpp"
+    "protocol/*.cpp"
+)
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
@@ -19,8 +26,32 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
 
-# COMPILATION DES TESTS (Décommenter plus tard)
-# file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
-# add_executable(MonopolyTests ${TEST_SOURCES})
-# target_include_directories(MonopolyTests PRIVATE ${CMAKE_SOURCE_DIR}/libs/asio/include ${CMAKE_SOURCE_DIR}/libs/websocketpp ${CMAKE_SOURCE_DIR}/libs/nlohmann)
-# target_link_libraries(MonopolyTests PRIVATE Threads::Threads)
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
+
+include(FetchContent)
+FetchContent_Declare(
+    unittest-cpp
+    GIT_REPOSITORY https://github.com/unittest-cpp/unittest-cpp.git
+    GIT_TAG        v2.0.0
+)
+FetchContent_MakeAvailable(unittest-cpp)
+
+file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
+
+file(GLOB_RECURSE GAME_SOURCES 
+    "models/*.cpp" 
+    "logic/*.cpp" 
+    "protocol/*.cpp" 
+    "core/*.cpp"
+)
+
+add_executable(MonopolyTests ${TEST_SOURCES} ${GAME_SOURCES})
+
+target_include_directories(MonopolyTests PRIVATE 
+    ${CMAKE_SOURCE_DIR}/libs/asio
+    ${CMAKE_SOURCE_DIR}/libs/websocket
+    ${CMAKE_SOURCE_DIR}/libs/json
+    ${unittest-cpp_SOURCE_DIR}/UnitTest++
+)
+
+target_link_libraries(MonopolyTests PRIVATE Threads::Threads UnitTest++)
