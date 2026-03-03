@@ -130,7 +130,7 @@ CREATE TABLE result (
 
     rank INT,
     final_amount INT NOT NULL,
-    result VARCHAR(10) NOT NULL,
+    result_status VARCHAR(10) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
 
     CONSTRAINT res_game_fk
@@ -144,11 +144,12 @@ CREATE TABLE result (
         ON DELETE CASCADE,
 
     CONSTRAINT res_result_chk
-        CHECK (result IN ('WIN', 'LOSE', 'BANKRUPT'))
+        CHECK (result_status IN ('WIN', 'LOSE', 'BANKRUPT')),
+
+    CONSTRAINT res_rank_chk
+        CHECK (rank >= 1),
+
+    CONSTRAINT res_final_amount_chk
+        CHECK (final_amount >= 0)
 );
-
--- un seul résultat par joueur et par partie
-CREATE UNIQUE INDEX uq_result_game_user
-    ON result(game_id, user_id);
-
 COMMIT;
