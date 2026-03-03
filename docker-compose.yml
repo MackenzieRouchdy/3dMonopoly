@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    container_name: monopoly-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - monopoly_pgdata:/var/lib/postgresql/data
+      - ./database/00_schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+      - ./database/01_indexes.sql:/docker-entrypoint-initdb.d/01_indexes.sql:ro
+      - ./database/02_donnees_test.sql:/docker-entrypoint-initdb.d/02_donnees_test.sql:ro
+
+volumes:
+  monopoly_pgdata:
