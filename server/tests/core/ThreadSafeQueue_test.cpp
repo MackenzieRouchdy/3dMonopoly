@@ -1,29 +1,70 @@
 #include <UnitTest++.h>
 
-// 2. Inclure le fichier (.hpp) de la classe que l'on veut tester
-// Exemple : #include "../../src/models/Player.hpp"
+#include "../../core/ThreadSafeQueue.hpp"
+#include "../../protocol/Message.hpp"
+#include "../../libs/json/json.hpp"
+#include <thread>
 
-// 3. Définir une SUITE (C'est comme un "dossier" de tests pour bien ranger les résultats)
-SUITE(NomDeLaClasseTest) {
+using json = nlohmann::json;
 
-    // 4. Écrire les tests (Un TEST = Une vérification précise)
-    TEST(NomDuTest_CeQuiDoitSePasser) {
-        
-        // --- ÉTAPE 1 : PRÉPARATION (Arrange) ---
-        // Exemple : Player p(1, "Anmol");
-        int resultatAttendu = 5;
+TEST (ThreadSafeQueue1) {
+    ThreadSafeQueue q;
 
-        // --- ÉTAPE 2 : ACTION (Act) ---
-        // Exemple : p.addMoney(100);
-        int resultatReel = 2 + 3;
+    json j;
+    j["id"] = 0;
+    j["data"] = false;
+    Message m(0, "TEST", j);
 
-        // --- ÉTAPE 3 : VÉRIFICATION (Assert) ---
-        // On demande à UnitTest++ de vérifier si c'est correct
-        CHECK_EQUAL(resultatAttendu, resultatReel); 
-        
-        // Autres vérifications possibles :
-        // CHECK(unBooleen == true);
-        // CHECK_CLOSE(3.14, valeurFloat, 0.01); // Pour les nombres à virgule
+    q.push(m);
+    Message m1 = q.pop();
+
+    CHECK_EQUAL(m1.clientID, 0);
+    CHECK_EQUAL(m1.action, "TEST");
+    CHECK_EQUAL(m1.j["id"], 0);
+    CHECK_EQUAL(m1.j["data"], false);
+
+    delete m1;
+}
+
+void test(int id, ThreadSafeQueue* q) {
+    Message* m;
+    for (int i = id; i < 100; i += id) {
+        json j;
+        j["id"] = i;
+        j["data"] = false;
+        m = new Message(i, "TEST", j);
+
+        q.push(m);
+    }
+}
+
+TEST (ThreadSafeQueue2) {
+    ThreadSafeQueue q = new ThreadSafeQueue();
+
+    std::thread t1(test, 1, &q);
+    std::thread t2(test, 2, &q);
+    t1.join();
+    t2.join();
+
+    Message m;
+    int id_t1 = 1, id_t2 = 2;
+
+    for (int i = 0; i < 200; i++) {
+        m = q.pop();
+
+        if (m.clientID == id_t1) {
+            CHECK_EQUAL(m.action, "TEST");
+            CHECK_EQUAL(m.j["id"], id_t1);
+            CHECK_EQUAL(m.j["data"], false);
+            id_t1++;
+        } else if (m.clientID == id_t2) {
+            CHECK_EQUAL(m.action, "TEST");
+            CHECK_EQUAL(m.j["id"], id_t2);
+            CHECK_EQUAL(m.j["data"], false);
+            id_t2 += 2;
+        }
     }
 
+    CHECK_EQUAL(id_t1, 100);
+    CHECK_EQUAL(id_t2, 100);
 }
