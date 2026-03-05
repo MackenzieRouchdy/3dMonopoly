@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.10)
 
 project(MonopolyServer)
 
+option(BUILD_TESTS "Build Unit Tests" OFF)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -19,8 +21,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
 
-# COMPILATION DES TESTS (Décommenter plus tard)
-# file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
-# add_executable(MonopolyTests ${TEST_SOURCES})
-# target_include_directories(MonopolyTests PRIVATE ${CMAKE_SOURCE_DIR}/libs/asio/include ${CMAKE_SOURCE_DIR}/libs/websocketpp ${CMAKE_SOURCE_DIR}/libs/nlohmann)
-# target_link_libraries(MonopolyTests PRIVATE Threads::Threads)
+if(BUILD_TESTS)
+    file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
+    add_executable(MonopolyTests ${TEST_SOURCES})
+    target_include_directories(MonopolyTests PRIVATE 
+        ${CMAKE_SOURCE_DIR}/libs/asio
+        ${CMAKE_SOURCE_DIR}/libs/websocket 
+        ${CMAKE_SOURCE_DIR}/libs/json
+    )
+    target_link_libraries(MonopolyTests PRIVATE Threads::Threads)
+endif()
