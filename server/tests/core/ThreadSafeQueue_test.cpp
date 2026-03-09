@@ -1,9 +1,10 @@
 #include <UnitTest++.h>
-
 #include "../../core/ThreadSafeQueue.hpp"
 #include "../../protocol/Message.hpp"
 #include "../../libs/json/json.hpp"
 #include <thread>
+
+#define NB_ITERATION 100
 
 using json = nlohmann::json;
 
@@ -21,50 +22,62 @@ TEST (ThreadSafeQueue1) {
     CHECK_EQUAL(m1.clientID, 0);
     CHECK_EQUAL(m1.action, "TEST");
     CHECK_EQUAL(m1.j["id"], 0);
-    CHECK_EQUAL(m1.j["data"], false);
-
-    delete m1;
+    CHECK_EQUAL(m1.j["data"]), false;
 }
 
-void test(int id, ThreadSafeQueue* q) {
-    Message* m;
-    for (int i = id; i < 100; i += id) {
+void testProducer(int id, ThreadSafeQueue& q) {
+    for (int i = 0; i < NB_ITERATION; i++) {
         json j;
         j["id"] = i;
         j["data"] = false;
-        m = new Message(i, "TEST", j);
+        
+        Message m(id, "TEST", j);
 
-        q.push(m);
+        q.push(std::move(m)); 
     }
 }
 
-TEST (ThreadSafeQueue2) {
-    ThreadSafeQueue q = new ThreadSafeQueue();
+void test(int id, ThreadSafeQueue& q) {
+    Message m;
+    for (int i = id; i <= 2 * NB_ITERATION + 1; i = i + 2) {
+        json j;
+        j["id"] = i;
+        j["data"] = false;
+        m = Message(i, "TEST", j);
 
-    std::thread t1(test, 1, &q);
-    std::thread t2(test, 2, &q);
+        q->push(&m);
+    }
+}
+
+TEST(ThreadSafeQueue2) {
+    ThreadSafeQueue q;
+    
+    std::thread t1(testProducer, 1, std::ref(q));
+    std::thread t2(testProducer, 2, std::ref(q));
+    
     t1.join();
     t2.join();
 
-    Message m;
-    int id_t1 = 1, id_t2 = 2;
+    int expected_id_t1 = 0;
+    int expected_id_t2 = 0;
+    
+    for (int i = 0; i < NB_ITERATION * 2; i++) {
+        Message m = q.pop();
 
-    for (int i = 0; i < 200; i++) {
-        m = q.pop();
-
-        if (m.clientID == id_t1) {
+        if (m.clientID == 1) {
             CHECK_EQUAL(m.action, "TEST");
-            CHECK_EQUAL(m.j["id"], id_t1);
+            CHECK_EQUAL(m.j["id"], expected_id_t1);
             CHECK_EQUAL(m.j["data"], false);
-            id_t1++;
-        } else if (m.clientID == id_t2) {
+            expected_id_t1++;
+            
+        } else if (m.clientID == 2) {
             CHECK_EQUAL(m.action, "TEST");
-            CHECK_EQUAL(m.j["id"], id_t2);
+            CHECK_EQUAL(m.j["id"], expected_id_t2);
             CHECK_EQUAL(m.j["data"], false);
-            id_t2 += 2;
+            expected_id_t2++;
         }
     }
-
-    CHECK_EQUAL(id_t1, 100);
-    CHECK_EQUAL(id_t2, 100);
+    
+    CHECK_EQUAL(expected_id_t1, 100);
+    CHECK_EQUAL(expected_id_t2, 100);
 }
