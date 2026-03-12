@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
+
+[ext_resource type="Texture2D" uid="uid://bjpdf5i1m7cot" path="res://ressource/panel-border-031.png" id="1_wplbs"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
+[ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="3_np7ol"]
+[ext_resource type="Texture2D" uid="uid://c8ywp4tmep2rd" path="res://ressource/panel-001.png" id="4_1eh3c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7xvqn"]
+texture = ExtResource("1_wplbs")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pajja"]
+texture = ExtResource("3_np7ol")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwvec"]
+texture = ExtResource("4_1eh3c")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="Control" type="Control" unique_id=949147591]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="." unique_id=1386691945]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -210.0
+offset_right = 300.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7xvqn")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2124448744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1803259303]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1391039597]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g270c")
+text = "CONNEXION"
+
+[node name="LineEdit" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer" unique_id=176969213]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pajja")
+placeholder_text = "PSEUDO1"
+
+[node name="LineEdit3" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer" unique_id=2029881823]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pajja")
+placeholder_text = "MOT DE PASSE"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1326451874]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1649812613]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
+text = "SE CONNECTER"
+
+[node name="Button2" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1989892319]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
+text = "CREATION COMPTE"

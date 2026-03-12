@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cfnq8cveggesy"]
+
+[ext_resource type="PackedScene" uid="uid://2d8vo7ppnuds" path="res://scenes/board/sandbox_board.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node3D" unique_id=531096083]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 50, 0)
+
+[node name="SandboxBoard" parent="." unique_id=1237468327 instance=ExtResource("1_o5qli")]
