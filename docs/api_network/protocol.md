@@ -1,95 +1,105 @@
-# Protocole JSON
+## 1. Global Message Structure
 
-## 1. Structure globale des messages
+### 1.1 Request (Client ➔ Server)
 
-### 1.1 Requête (Client ➔ Serveur)
-
-Chaque action initiée par le client doit respecter la structure suivante :
+Every action initiated by the client must follow this structure:
 
 ```json
 {
-  "mainID": 0,
-  "subID": 0,
-  "clientID": 0,
-  "data": {}
-}
-```
-
-### 1.2 Réponse (Serveur ➔ Client)
-
-- **En cas de succès (`erreur: false`) :** Le serveur répondra toujours avec l'ajout du champ booléen `erreur`.
-
-```json
-{
-  "mainID": 0,
-  "subID": 0,
-  "erreur": false,
+  "mainID": <int>,
+  "subID": <int>,
   "data": {
-    // Payload spécifique à l'action
+    // Payload ...
   }
 }
+
 ```
 
-- **En cas d'échec (`erreur: true`) :** Le format de la donnée d'erreur est standardisé pour toutes les requêtes.
+### 1.2 Response (Server ➔ Client)
+
+* **On success (`erreur: false`):** The server will always respond by adding the boolean field `erreur`.
 
 ```json
 {
-  "mainID": 0,
-  "subID": 0,
-  "erreur": true,
+  "mainID": <int>,
+  "subID": <int>,
+  "erreur": <bool>,
   "data": {
-    "codeErreur": "CODE_SPECIFIQUE",
-    "messageErreur": "Message lisible décrivant le problème"
+    // Payload ...
   }
 }
+
+```
+
+* **On failure (`erreur: true`):** The error data format is standardized for all requests.
+
+```json
+{
+  "mainID": <int>,
+  "subID": <int>,
+  "erreur": <bool>,
+  "data": {
+    "codeErreur": <int>,
+    "messageErreur": "messageErreur"
+  }
+}
+
 ```
 
 ---
 
-### 1.3 API des Actions (Requêtes & Réponses)
+### 1.3 Action API (Requests & Responses)
 
-> **Note :** Les tableaux ci-dessous décrivent le contenu de l'objet `"data"` pour les requêtes du client et les réponses de succès du serveur. En cas d'erreur, le serveur renverra toujours le format d'erreur standard décrit au point 1.2.
+> **Note:** The tables below describe the content of the `"data"` object for client requests and successful server responses. In case of an error, the server will always return the standard error format described in section 1.2.
 
-- ### mainID = 1 : Authentification
+* ### mainID = 1: Authentication
 
-Gestion de la connexion et de l'inscription des joueurs.
 
-| SubID | Action | Payload Envoyé (`data` Client) | Payload Reçu (`data` Serveur) |
+
+Management of player login and registration.
+
+| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
 | --- | --- | --- | --- |
-| **1** | `LOGIN` | `{ "username": "...", "password": "..." }` | `{ "clientID": int }` |
-| **2** | `LOGOUT` | `{}` | `{}` |
-| **3** | `REGISTER` | `{ "username": "...", "password": "..." }` | `{ "clientID": int }` |
+| **1** | `LOGIN` | `{ "username": <string>, "password": <string> }` | `{ "clientID": <int> }` |
+| **2** | `LOGOUT` | `X` | `X` |
+| **3** | `REGISTER` | `{ "username": <string>, "password": <string> }` | `{ "clientID": <int> }` |
 
-- ### mainID = 2 : Lobby
+* ### mainID = 2: Lobby
 
-Gestion des salons d'attente avant le lancement d'une partie.
 
-| SubID | Action | Payload Envoyé (`data` Client) | Payload Reçu (`data` Serveur) |
+
+Management of waiting rooms (lobbies) before starting a game.
+
+| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
 | --- | --- | --- | --- |
-| **1** | `CREATE_LOBBY` | `{ "lobbyName": "...", "mapID": int, "maxPlayers": int }` | `{ "lobbyID": int }` |
-| **2** | `JOIN_LOBBY` | `{ "lobbyID": int, "username": "..." }` | `{ "players": [ { "clientID": int, "username": "..." } ] }` |
-| **3** | `LEAVE_LOBBY` | `{}` | `{}` |
-| **4** | `START_GAME` | `{}` | `{}` |
+| **1** | `CREATE_LOBBY` | `{ "clientID": <int>, "lobbyName": <string>, "maxPlayers": <int> }` | `{ "MatchID": <int> }` |
+| **2** | `JOIN_LOBBY` | `{ "clientID": <int>, "MatchID": <int>, "username": <string> }` | `{ "players": [ { "clientID": <int>, "username": <string> }, ... ] }` and `Server Push` |
+| **3** | `LEAVE_LOBBY` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
+| **4** | `START_GAME` | `{ "clientID": <int>, "MatchID": <int> }` | `{ "numberTurn" : <int>, "mapID": <int>, "moneyStart" : <int>, "currentClientID": <int> }` and `Server Push` |
 
-- ### mainID = 3 : Game (Jeu)
+* ### mainID = 3: Game
 
-Actions réalisables par un joueur durant son tour de jeu.
 
-| SubID | Action | Payload Envoyé (`data` Client) | Payload Reçu (`data` Serveur) |
+
+Actions a player can perform during their turn.
+
+| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
 | --- | --- | --- | --- |
-| **1** | `ROLL_DICE` | `{}` | `{}` |
-| **2** | `BUY_PROPERTY` | `{ "propertyID": int }` | `{}` |
-| **3** | `END_TURN` | `{}` | `{}` |
+| **1** | `ROLL_DICE` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
+| **2** | `BUY_PROPERTY` | `{ "clientID": <int>, "MatchID": <int>, "propertyID": <int> }` | `Server Push` |
+| **3** | `END_TURN` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
 
 ---
 
-## 2. Server Push / Événements (MainID = 4)
+## 2. Server Push / Events (MainID = 4)
 
-Les messages `SERVER_PUSH` sont envoyés par le serveur de sa propre initiative (sans requête préalable du client), généralement pour mettre à jour l'état du jeu ou notifier les joueurs d'une action.
+`SERVER_PUSH` messages are sent by the server on its own initiative (without a prior client request), usually to update the game state or notify players of an action.
 
-- ### subID = 1 : SNAPSHOT
+* ### subID = 1: SNAPSHOT
 
-Une "photo complète" de l'état du jeu (utilisée lors du démarrage de la partie, d'une reconnexion, ou d'une resynchronisation globale).
+
+
+A "full picture" of the game state (used when starting the game, reconnecting, or for a global resync).
 
 ```json
 {
@@ -97,17 +107,19 @@ Une "photo complète" de l'état du jeu (utilisée lors du démarrage de la part
   "subID": 1,
   "erreur": false,
   "data": {
-    "lobbyID": 99,
     "state": { 
-      // Etat du jeu complet
+      // Full game state
     }
   }
 }
+
 ```
 
-- ### subID = 2 : EVENT
+* ### subID = 2: EVENT
 
-Un message court diffusé (broadcast) décrivant un changement d'état précis en temps réel.
+
+
+A short broadcast message describing a specific state change in real-time.
 
 ```json
 {
@@ -115,66 +127,65 @@ Un message court diffusé (broadcast) décrivant un changement d'état précis e
   "subID": 2,
   "erreur": false,
   "data": {
-    "lobbyID": 99,
-    "eventType": "PLAYER_JOINED",
+    "eventType": "<eventType>",
     "payload": {
-      // Nouveau évèvenement du jeu
+      // New game event
     }
   }
 }
+
 ```
 
-- **Liste des `eventType` (subID = 2)**
+* **List of `eventType` (subID = 2)**
 
-| ID Numérique | Event Type (`eventType`) | Description (Contexte et déclencheur) | Payload suggéré côté Client |
+| Category | Event Type (`eventType`) | Trigger / Context | Expected JSON Payload (`payload`) |
 | --- | --- | --- | --- |
-| **Système & Partie** |  |  |  |
-| **0** | `PLAYER_JOINED` | Un nouveau joueur a rejoint le lobby. | `{ "clientID": int, "username": string }` |
-| **1** | `PLAYER_LEFT` | Un joueur a quitté (lobby ou abandon en jeu). | `{ "clientID": int }` |
-| **2** | `GAME_STARTED` | La partie commence (le plateau s'affiche). | `{}` |
-| **3** | `GAME_ENDED` | La partie est terminée (un seul survivant). | `{ "winnerID": int }` |
-| **Tour & Déplacement** |  |  |  |
-| **4** | `TURN_CHANGED` | C'est au tour d'un nouveau joueur. | `{ "currentClientID": int }` |
-| **5** | `DICE_ROLLED` | Les dés ont été lancés. | `{ "clientID": int, "dice1": int, "dice2": int}` |
-| **6** | `PLAYER_MOVED` | Un pion s'est déplacé sur le plateau. | `{ "clientID": int, "newPosition": int }` |
-| **7** | `PASSED_GO` | Un joueur est passé par la case Départ. | `{ "clientID": int, "amountReceived": 200 }` |
-| **Propriétés (Sans enchères/hypothèques)** |  |  |  |
-| **8** | `PROPERTY_BOUGHT` | Une propriété a été acquise par un joueur. | `{ "clientID": int, "propertyID": int, "price": int }` |
-| **9** | `HOUSE_BUILT` | Une maison a été construite. | `{ "propertyID": int, "totalHouses": int }` |
-| **10** | `HOTEL_BUILT` | Un hôtel a été construit (remplace les maisons). | `{ "propertyID": int }` |
-| **Argent & Transactions** |  |  |  |
-| **11** | `RENT_PAID` | Un joueur a payé un loyer à un propriétaire. | `{ "fromClientID": int, "toClientID": int, "amount": int }` |
-| **12** | `TAX_PAID` | Un joueur a payé une taxe (Luxe / Impôts). | `{ "clientID": int, "amount": int }` |
-| **Cartes & Prison** |  |  |  |
-| **13** | `CARD_DRAWN` | Une carte Chance / Caisse de comm. a été tirée. | `{ "clientID": int, "cardType": string, "description": string }` |
-| **14** | `WENT_TO_JAIL` | Un joueur est envoyé en prison (directement). | `{ "clientID": int }` |
-| **15** | `GOT_OUT_OF_JAIL` | Un joueur sort de prison (double, carte ou paie). | `{ "clientID": int, "method": string }` |
-| **Fin de vie** |  |  |  |
-| **16** | `PLAYER_BANKRUPT` | Un joueur n'a plus d'argent et est éliminé. | `{ "clientID": int, "bankruptedBy": int }` |
+| **Lobby (MainID = 2)** |  |  |  |
+|  | `LOBBY_PLAYER_JOINED` | A player joined the lobby. | `{ "clientID": <int>, "username": <string> }` |
+|  | `LOBBY_PLAYER_LEFT` | Following the `LEAVE_LOBBY` client action. | `{ "clientID": <int> }` |
+|  | `GAME_STARTED` | Following the `START_GAME` client action by the host. | `{ "nombre_tour" : <int>, "mapID": <int>, "moneyStart" : <int>, "currentClientID": <int> }` |
+| **Game Turn (MainID = 3)** |  |  |  |
+|  | `TURN_CHANGED` | Following the `END_TURN` action or at game start. Indicates whose turn it is. | `{ "currentClientID": <int> }` |
+| **Movement & Dice** |  |  |  |
+|  | `DICE_ROLLED` | Following the `ROLL_DICE` client action. | `{ "clientID": <int>, "dice1": <int>, "dice2": <int>, ("card" : <int>) }` |
+| **Properties & Purchase** |  |  |  |
+|  | `PROPERTY_BOUGHT` | Following the `BUY_PROPERTY` client action. | `{ "clientID": <int>, "propertyID": <int> }` |
+|  | `HOUSE_BUILT` | A player built a house. | `{ "clientID": <int>, "propertyID": <int>, "totalHouses": <int> }` |
+|  | `HOTEL_BUILT` | A player built a hotel. | `{ "clientID": <int>, "propertyID": <int> }` |
+| **Cards & Jail** |  |  |  |
+|  | `GOT_OUT_OF_JAIL` | The player paid $50 or used a card. | `{ "clientID": <int> }` |
+| **End of Game & Victory** |  |  |  |
+|  | `PLAYER_BANKRUPT` | A player has no more money to pay rent/taxes. Their properties are freed. | `{ "clientID": <int> }` |
+|  | `GAME_ENDED` | Only one player remains in the game. | `{ "winnerID": <int> }` |
+
+**Deterministic Synchronization Mechanism**
+
+The protocol is based on a deterministic model where the server calculates the game state but only broadcasts the initial random events (such as the dice result or the drawn card ID). Upon receiving a `Server Push`, each client locally simulates all the consequences (moving the token, paying rent, going to jail, etc.) by strictly applying the game rules. This approach significantly reduces the amount of packets sent over the network and avoids concurrency issues. Thus, the server and the clients autonomously reach the exact same final state in perfect synchronization.
 
 ---
 
-## 3. Annexe : Dictionnaire des Codes d'Erreur
+## 3. Appendix: Error Codes Dictionary
 
-Codes pouvant être renvoyés dans le champ `"codeErreur"` en cas d'échec d'une requête (`erreur: true`).
+Codes that can be returned in the `"codeErreur"` field if a request fails (`erreur: true`).
 
-| Catégorie | Code d'erreur | Explication |
+| Category | Error Code | Explanation |
 | --- | --- | --- |
-| **Général** | `BAD_JSON` | Le format JSON envoyé est invalide ou corrompu. |
-|  | `VALIDATION_ERROR` | Les données envoyées sont incomplètes ou mal typées. |
-|  | `UNKNOWN_MESSAGE` | Le MainID ou SubID n'est pas reconnu par le serveur. |
-|  | `INTERNAL_ERROR` | Erreur critique inattendue côté serveur. |
-| **Authentification** | `AUTH_INVALID` | Identifiant ou mot de passe incorrect. |
-|  | `AUTH_REQUIRED` | Action refusée : l'utilisateur n'est pas connecté. |
-|  | `USERNAME_TAKEN` | Inscription refusée : ce nom d'utilisateur existe déjà. |
-| **Lobby** | `LOBBY_NOT_FOUND` | Le salon demandé n'existe pas ou plus. |
-|  | `LOBBY_FULL` | Impossible de rejoindre : le salon a atteint sa limite de joueurs. |
-|  | `ALREADY_IN_LOBBY` | Le joueur est déjà présent dans un salon. |
-|  | `NOT_LOBBY_OWNER` | Action refusée : seul le créateur du salon a les droits. |
-|  | `NOT_ENOUGH_PLAYERS` | Lancement impossible : pas assez de joueurs dans le salon. |
-| **Game (Jeu)** | `NOT_IN_GAME` | Le joueur n'est associé à aucune partie active. |
-|  | `NOT_YOUR_TURN` | Action refusée : ce n'est pas le tour de ce joueur. |
-|  | `INVALID_ACTION` | L'action demandée n'est pas permise dans ce contexte. |
-|  | `INSUFFICIENT_FUNDS` | Le joueur n'a pas assez d'argent pour cette transaction. |
-|  | `PROPERTY_NOT_FOR_SALE` | Cette propriété est déjà possédée ou ne peut pas être achetée. |
-
+| **General** | `BAD_JSON` | The sent JSON format is invalid or corrupted. |
+|  | `VALIDATION_ERROR` | The sent data is incomplete or has the wrong type. |
+|  | `UNKNOWN_MESSAGE` | The MainID or SubID is not recognized by the server. |
+|  | `INTERNAL_ERROR` | Unexpected critical error on the server side. |
+| **Authentication** | `AUTH_INVALID` | Incorrect username or password. |
+|  | `AUTH_REQUIRED` | Action denied: user is not logged in. |
+|  | `USERNAME_TAKEN` | Registration denied: username already exists. |
+| **Lobby** | `LOBBY_NOT_FOUND` | The requested lobby does not exist (or no longer exists). |
+|  | `LOBBY_FULL` | Cannot join: the lobby has reached its player limit. |
+|  | `ALREADY_IN_LOBBY` | The player is already in a lobby. |
+|  | `NOT_LOBBY_OWNER` | Action denied: only the lobby creator has this right. |
+|  | `NOT_ENOUGH_PLAYERS` | Cannot start: not enough players in the lobby. |
+| **Game** | `NOT_IN_GAME` | The player is not associated with any active game. |
+|  | `NOT_YOUR_TURN` | Action denied: it is not this player's turn. |
+|  | `INVALID_ACTION` | The requested action is not allowed in this context. |
+|  | `INSUFFICIENT_FUNDS` | The player does not have enough money for this transaction. |
+|  | `PROPERTY_NOT_FOR_SALE` | This property is already owned or cannot be bought. |
+|  | `HOUSE_NOT_FOR_SALE` | Cannot buy another house. |
+|  | `HOTEL_NOT_FOR_SALE` | Cannot buy a hotel. |
