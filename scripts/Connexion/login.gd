@@ -6,6 +6,8 @@ extends Control
 func _ready():
 	Reseau.login_reussi.connect(_on_login_confirme)
 
+
+
 func _on_join_button_pressed():
 	var username = username_input.text.strip_edges()
 	var password = password_input.text 
@@ -29,7 +31,16 @@ func _on_join_button_pressed():
 	print("JSON prêt à l'envoi : ", JSON.stringify(request_data))
 	# 3. Envoi via le Singleton Reseau
 	Reseau.send_data(request_data)
+	
+	
+	
 
 func _on_login_confirme():
 	print("Mon ID : ", Global.my_client_id)
 	
+
+
+
+
+func _on_btn_create_account_pressed() -> void:
+	pass # Replace with function body.

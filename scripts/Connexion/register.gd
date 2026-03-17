@@ -6,7 +6,7 @@ extends Control
 func _ready():
 	Reseau.register_reussi.connect(_on_register_confirme)
 
-func _on_join_button_pressed():
+func _on_btn_create_account_pressed():
 	var username = username_input.text.strip_edges()
 	var password = password_input.text 
 
