@@ -1,0 +1,34 @@
+extends Control
+
+@onready var username_input = %PseudoEdit
+@onready var password_input = %PasswordEdit
+
+func _ready():
+	Reseau.register_reussi.connect(_on_register_confirme)
+
+func _on_join_button_pressed():
+	var username = username_input.text.strip_edges()
+	var password = password_input.text 
+
+	if username == "":
+		print("Erreur locale : Le pseudo est vide !")
+		# if error_label: error_label.text = "Le pseudo est obligatoire"
+		return
+		
+	# 2. Construction du JSON selon le protocole #NET-01 (MainID 1, SubID 3)
+	var request_data = {
+		"mainID": 1,
+		"subID": 3	,
+		"data": {
+			"username": username,
+			"password": password
+		}
+	}
+	
+	#test de debug
+	print("JSON prêt à l'envoi : ", JSON.stringify(request_data))
+	# 3. Envoi via le Singleton Reseau
+	Reseau.send_data(request_data)
+
+func _on_register_confirme():
+	print("Le serveur a validé le register")

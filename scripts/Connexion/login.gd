@@ -31,5 +31,5 @@ func _on_join_button_pressed():
 	Reseau.send_data(request_data)
 
 func _on_login_confirme():
-	print("Le serveur a validé le login")
-	get_tree().change_scene_to_file("res://scenes/Lobby.tscn")
+	print("Mon ID : ", Global.my_client_id)
+	
