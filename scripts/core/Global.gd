@@ -1,0 +1,14 @@
+extends Node
+
+# --- Infos Joueur ---
+# Id donné par le server après le login
+var my_client_id : int = -1
+
+# Pseudo du joueur
+var my_username : String = ""
+
+# --- Infos Session ---
+# L'ID de la partie actuelle reçu après create lobby ou join lobby
+var current_match_id : int = -1
+
+var is_host : bool = false
