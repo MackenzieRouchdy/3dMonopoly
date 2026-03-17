@@ -1,8 +1,14 @@
 #pragma once
+#include "../libs/json/json.hpp"
+#include <string>
 
-class MessageParcer {
-private:
+using json = nlohmann::json;
 
-public:
-
+class MessageParser {
+    public:
+        json handleMessage(const std::string message);
+        void assignValues(const json parsedMSG);
+        int mainID;
+        int subID; 
+        json payload;
 };
