@@ -77,9 +77,10 @@ package "Server" {
     }
 
     class Message {
+      + mainID : int
+      + subId : int
       + clientID : int
-      + action : string
-      + payload : JSON
+      + data : JSON
     }
 
     MessageParser ..> Message : "Create"
@@ -89,8 +90,14 @@ package "Server" {
   package "Logic Layer (Consumer)" {
     
     class LogicDispatcher {
-      + run(queue : ThreadSafeQueue&, networkObserver : IObserver&) : void 
-      - dispatch(msg : Message, networkObserver : IObserver&) : void
+      + queue : ThreadSafeQueue
+      + networkObserver : IObserver
+      + game : GameController
+      + lobby : LobbyController
+      + auth : AuthController
+    
+      + run() : void 
+      - dispatch(msg : Message) : void
     }
 
     interface IObserver {
@@ -98,23 +105,24 @@ package "Server" {
     }
 
     interface IController {
-      + handle(msg : Message, observer : IObserver&) : void
+      + observer : IObserver
+      + handle(msg : Message) : void
     }
 
     class AuthController {
-      + handle(msg : Message, observer : IObserver&) : void
+      + handle(msg : Message) : void
       - queryDB()
     }
 
     class LobbyController {
-      + handle(msg : Message, observer : IObserver&) : void
+      + handle(msg : Message) : void
       + createMatch()
       + joinMatch()
       + startMatch()
     }
 
     class GameController {
-      + handle(msg : Message, observer : IObserver&) : void
+      + handle(msg : Message) : void
       + executeCommand(cmd : ICommand*, match : Match&) : void
     }
     
