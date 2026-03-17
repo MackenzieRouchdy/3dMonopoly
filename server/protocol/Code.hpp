@@ -10,3 +10,8 @@
 #define BAD_JSON 1
 
 #define UNKNOWN_MESSAGE 3
+
+// mainID = 1, subId :
+#define LOGIN 1
+#define LOGOUT 2
+#define REGISTER 3
