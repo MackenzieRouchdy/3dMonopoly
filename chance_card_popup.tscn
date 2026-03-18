@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bg71mr2wb61d6"]
+
+[ext_resource type="Script" uid="uid://wwx6n1hwtble" path="res://chance_card_popup.gd" id="1_p6vkl"]
+[ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="2_ifonl"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_segbw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yvhvw"]
+texture = ExtResource("2_ifonl")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8c2j"]
+texture = ExtResource("2_ifonl")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="ChanceCardPopup" type="Control" unique_id=1622542625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p6vkl")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1344529269]
+custom_minimum_size = Vector2(520, 380)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="CardPivot" type="Control" parent="." unique_id=762172302]
+custom_minimum_size = Vector2(280, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(140, 200)
+
+[node name="CardBack" type="Panel" parent="CardPivot" unique_id=1942997037]
+custom_minimum_size = Vector2(280, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_yvhvw")
+
+[node name="BackPattern" type="ColorRect" parent="CardPivot/CardBack" unique_id=626301551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CardPivot/CardBack" unique_id=217163153]
+custom_minimum_size = Vector2(280, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_font_sizes/font_size = 150
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardFront" type="Panel" parent="CardPivot" unique_id=82060505]
+custom_minimum_size = Vector2(280, 400)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_r8c2j")
+
+[node name="FrontBorder" type="Panel" parent="CardPivot/CardFront" unique_id=791616003]
+custom_minimum_size = Vector2(260, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -190.0
+offset_right = 130.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CardPivot/CardFront/FrontBorder" unique_id=1494856014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardPivot/CardFront/FrontBorder/MarginContainer" unique_id=294613045]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=2116197777]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_font_sizes/font_size = 36
+text = "CHANCE "
+horizontal_alignment = 1
+
+[node name="IconContainer" type="HBoxContainer" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=304557986]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/IconContainer" unique_id=1514435257]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_font_sizes/font_size = 100
+text = "?"
+
+[node name="MessageLabel" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=497666137]
+custom_minimum_size = Vector2(220, 160)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
