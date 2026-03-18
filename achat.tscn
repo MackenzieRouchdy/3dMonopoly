@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://fp37hdy1ncnm" path="res://ressource/panel-border-001.png" id="1_sywbj"]
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="2_82hvg"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_nsqvn"]
+[ext_resource type="Script" uid="uid://bkbx4qhonbvcu" path="res://achat.gd" id="2_nvoje"]
+[ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="4_nvoje"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nsqvn"]
 texture = ExtResource("1_sywbj")
@@ -18,6 +21,22 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scgas"]
+texture = ExtResource("4_nvoje")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.15294118, 0.68235296, 0.3764706, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fxk7x"]
+texture = ExtResource("4_nvoje")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.7529412, 0.22352941, 0.16862746, 1)
+
 [node name="Pannel" type="Panel" unique_id=717188841]
 custom_minimum_size = Vector2(520, 380)
 anchors_preset = 8
@@ -32,6 +51,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_nsqvn")
+script = ExtResource("2_nvoje")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=1651370261]
 custom_minimum_size = Vector2(520, 380)
@@ -40,7 +60,7 @@ offset_right = 520.0
 offset_bottom = 380.0
 color = Color(0, 0, 0, 0.627451)
 
-[node name="Banderole" type="ColorRect" parent="." unique_id=86701763]
+[node name="Banderole_color" type="ColorRect" parent="." unique_id=86701763]
 custom_minimum_size = Vector2(520, 28)
 layout_mode = 0
 offset_right = 40.0
@@ -77,9 +97,10 @@ theme_override_constants/margin_bottom = 24
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BuyPropertyPopup/MarginContainer" unique_id=1483175317]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="Control" type="Control" parent="BuyPropertyPopup/MarginContainer/VBoxContainer" unique_id=1023004024]
+custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 
 [node name="Header" type="HBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer" unique_id=1181739171]
@@ -88,8 +109,10 @@ layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="PropertyName" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/Header" unique_id=612596154]
+[node name="Nom" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/Header" unique_id=612596154]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nsqvn")
 theme_override_font_sizes/font_size = 32
 text = "BOULEVARD DE BELLEVILLE"
 horizontal_alignment = 1
@@ -97,11 +120,13 @@ horizontal_alignment = 1
 [node name="PriceBlock" type="HBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer" unique_id=1059381246]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 4
 alignment = 1
 
-[node name="PriceLabel" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/PriceBlock" unique_id=236863768]
+[node name="BuyPrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/PriceBlock" unique_id=236863768]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("2_nsqvn")
 theme_override_font_sizes/font_size = 24
 text = "PRIX : 60 M"
 horizontal_alignment = 1
@@ -120,63 +145,113 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
+theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_bottom = 25
 
-[node name="GridContainer" type="GridContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer" unique_id=1171754992]
+[node name="Hbox" type="HBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer" unique_id=917607719]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=1227939162]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="Label" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=787360442]
+[node name="Label" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=500522291]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "Loyer de base"
 
-[node name="Label2" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=1704872239]
+[node name="Price1" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1344513197]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10M"
 
-[node name="Label3" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=1504142316]
+[node name="Label3" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1945922108]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "1 Maison"
 
-[node name="Label4" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=217035625]
+[node name="Price2" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=189620752]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10 M"
 
-[node name="Label5" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=557937532]
+[node name="Label5" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=375085829]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "2 Maisons"
 
-[node name="Label6" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=845403303]
+[node name="Price3" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1570673675]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10 M"
 
-[node name="Label7" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=776349408]
+[node name="Label7" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1848744761]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "3 Maisons"
 
-[node name="Label8" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=1161049736]
+[node name="Price4" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=676279631]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10 M"
 
-[node name="Label9" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=1757169594]
+[node name="Label9" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=626000365]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "4 Maisons "
 
-[node name="Label10" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=803140712]
+[node name="Price5" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1124486072]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10 M"
 
-[node name="Label11" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=1174050473]
+[node name="Label11" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1900258419]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "Hôtel"
 
-[node name="Label12" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/GridContainer" unique_id=2019728231]
+[node name="Price6" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=241528633]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_font_sizes/font_size = 17
 text = "10 M"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=214867134]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow" unique_id=1838710147]
+layout_mode = 2
+alignment = 2
+
+[node name="Acheter" type="Button" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=795808380]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_scgas")
+text = "ACHETER"
+
+[node name="Button" type="Button" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=1058306948]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxk7x")
+text = "VENDRE
+"
 
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyPropertyPopup/MarginContainer/VBoxContainer" unique_id=951594325]
 layout_mode = 2
@@ -184,8 +259,10 @@ theme_override_constants/separation = 32
 
 [node name="HousePrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/HouseHotelPrice" unique_id=1245693328]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
 text = "Maison : 50 M"
 
 [node name="HotelPrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/HouseHotelPrice" unique_id=1062339803]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nsqvn")
 text = "Hôtel : 50 M"
