@@ -122,11 +122,10 @@ text = "PSEUDO"
 layout_mode = 2
 text = "LEVEL"
 
-[node name="InventoryIcon" type="TextureRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1702718541]
-custom_minimum_size = Vector2(96, 96)
+[node name="Button" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1442109021]
 layout_mode = 2
-texture = ExtResource("5_yisah")
-stretch_mode = 5
+size_flags_horizontal = 4
+icon = ExtResource("5_yisah")
 
 [node name="Label" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=2096837260]
 layout_mode = 2
