@@ -1,8 +1,16 @@
 #pragma once
+#include <nlohmann/json.hpp>
 
-class Message {
-private:
+using json = nlohmann::json;
 
-public:
-
+struct Message {
+    int clientID;
+    int mainID;
+    int subID;
+    json payload;
+    
+    Message() : clientID(-1), mainID(0), subID(0), payload(json::object()) {}
+    
+    Message(int cID, int mID, int sID, json p) 
+        : clientID(cID), mainID(mID), subID(sID), payload(p) {}
 };

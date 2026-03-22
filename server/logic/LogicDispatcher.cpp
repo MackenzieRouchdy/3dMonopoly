@@ -11,30 +11,26 @@ LogicDispatcher::LogicDispatcher
     : queue(q), networkObserver(obs),
     game(obs), lobby(obs), auth(obs) {}
 
-LogicDispatcher::run() {
-    Message& msg, msgError;
-    json data;
-    json response;
+void LogicDispatcher::run() {
     while (true) {
         Message msg = queue.pop();
 
-        if (!MessageValidator::validate(msg)) { // Error
-            json datat;
-            data["codeErreur"] = BAD_JSON
-            data["messageErreur"] = "The sent JSON format is invalid or corrupted."
+        if (!MessageValidator::validate(msg)) {
+            json data;
+            data["codeErreur"] = BAD_JSON;
+            data["messageErreur"] = "The sent JSON format is invalid or corrupted.";
             
-            json response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, datat);
+            json response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, data);
             
-            std::vector<int> recipient = { clientID };
+            std::vector<int> recipients = { msg.clientID };
 
-            networkObserver.update(response, recipient);
-        } else {
+            networkObserver.update(response, recipients);
+        } else
             dispatch(msg);
-        }
     }
 }
 
-LogicDispatcher::dispatch(msg : Message) {
+void LogicDispatcher::dispatch(Message msg) {
     json data;
     json response;
     std::vector<int> recipients;
@@ -52,14 +48,14 @@ LogicDispatcher::dispatch(msg : Message) {
         game.handler(msg);
         break;
 
-    default: // Error
-        data["codeErreur"] = UNKNOWN_MESSAGE
-        data["messageErreur"] = "The MainID is not recognized by the server."
+    default:
+        data["codeErreur"] = UNKNOWN_MESSAGE;
+        data["messageErreur"] = "The MainID is not recognized by the server.";
+        
+        response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, data);
+        
+        recipients = { msg.clientID };
 
-        response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, datat);
-            
-        std::vector<int> recipient = { clientID };
-
-        networkObserver.update(response, recipient);
+        networkObserver.update(response, recipients);
     }
 }
