@@ -6,5 +6,5 @@ class LobbyController : public IController {
 private:
 
 public:
-
+    void handler(Message msg);
 };

@@ -4,17 +4,9 @@
 
 class AuthController : public IController {
 private:
+    void login(Message msg);
+    void registerUser(Message msg);
 
 public:
-    void handler(Message msg) {
-        switch (msg.subID) {
-        case LOGIN:
-            break;
-        case LOGOUT:
-            break;
-        case REGISTER:
-            break;
-        default:
-        }
-    }
+    void handler(Message msg);
 };

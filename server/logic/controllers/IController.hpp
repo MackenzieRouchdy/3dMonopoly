@@ -1,4 +1,5 @@
 #pragma once
+
 #include "IObserver.hpp"
 #include "Message.hpp"
 
@@ -7,5 +8,8 @@ private:
     IObserver obs;
 
 public:
-    void handler(Message msg) = 0;
+    IController(IObserver& observer) : obs(observer) {}
+    virtual ~IController() = default;
+    
+    virtual void handler(const Message& msg) = 0;
 };
