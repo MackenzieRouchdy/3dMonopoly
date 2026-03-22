@@ -3,7 +3,7 @@
 #include "MessageValidator.hpp"
 #include "Code.hpp"
 #include "json.hpp"
-#include "ResponseBuilder.hpp"
+#include "MessageBuilder.hpp"
 #include <vector>
 
 LogicDispatcher::LogicDispatcher
@@ -20,7 +20,7 @@ void LogicDispatcher::run() {
             data["codeErreur"] = BAD_JSON;
             data["messageErreur"] = "The sent JSON format is invalid or corrupted.";
             
-            json response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, data);
+            json response = MessageBuild::buildResponse(msg.mainID, msg.subID, true, data);
             
             std::vector<int> recipients = { msg.clientID };
 
@@ -52,7 +52,7 @@ void LogicDispatcher::dispatch(Message msg) {
         data["codeErreur"] = UNKNOWN_MESSAGE;
         data["messageErreur"] = "The MainID is not recognized by the server.";
         
-        response = ResponseBuilder::buildResponse(msg.mainID, msg.subID, true, data);
+        response = MessageBuild::buildResponse(msg.mainID, msg.subID, true, data);
         
         recipients = { msg.clientID };
 

@@ -1,7 +1,10 @@
 #include "AuthController.hpp"
-#include "ResponseBuilder.hpp"
-#include "DatabaseManager.hpp"
+#include "MessageBuilder.hpp"
+#include "Code.hpp"
+// #include "DatabaseManager.hpp"
 #include <vector>
+
+AuthController::AuthController(IObserver& obs) : IController(obs) {}
 
 void AuthController::handler(const Message& msg) {
     switch (msg.subID) {

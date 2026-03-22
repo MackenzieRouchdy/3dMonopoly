@@ -5,7 +5,7 @@
 
 class IController {
 private:
-    IObserver obs;
+    IObserver& obs;
 
 public:
     IController(IObserver& observer) : obs(observer) {}

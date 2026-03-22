@@ -11,10 +11,23 @@ file(GLOB_RECURSE SOURCES "main.cpp" "core/*.cpp" "logic/*.cpp" "models/*.cpp" "
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE 
+target_include_directories(${PROJECT_NAME} PRIVATE
+# Librairies externes
     ${CMAKE_SOURCE_DIR}/libs/asio
     ${CMAKE_SOURCE_DIR}/libs/websocket
     ${CMAKE_SOURCE_DIR}/libs/json
+    
+    # Tes dossiers principaux
+    ${CMAKE_SOURCE_DIR}/core
+    ${CMAKE_SOURCE_DIR}/models
+    ${CMAKE_SOURCE_DIR}/network
+    ${CMAKE_SOURCE_DIR}/protocol
+    
+    # Tes dossiers logiques (Il faut tous les lister !)
+    ${CMAKE_SOURCE_DIR}/logic
+    ${CMAKE_SOURCE_DIR}/logic/commands
+    ${CMAKE_SOURCE_DIR}/logic/controllers
+    ${CMAKE_SOURCE_DIR}/logic/match
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)

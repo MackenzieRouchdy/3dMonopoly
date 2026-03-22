@@ -4,9 +4,11 @@
 
 class AuthController : public IController {
 private:
-    void login(Message msg);
-    void registerUser(Message msg);
+    void login(const Message& msg);
+    void registerUser(const Message& msg);
 
 public:
-    void handler(Message msg);
+    AuthController(IObserver& obs);
+
+    void handler(const Message& msg) override;
 };
