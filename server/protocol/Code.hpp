@@ -11,6 +11,10 @@
 
 #define UNKNOWN_MESSAGE 3
 
+#define AUTH_INVALID 5
+
+#define USERNAME_TAKEN 7
+
 // AuthController, mainID = 1, subId :
 #define LOGIN 1
 #define LOGOUT 2
