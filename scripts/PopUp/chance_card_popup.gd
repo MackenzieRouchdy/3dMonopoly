@@ -1,24 +1,39 @@
+# ChanceCardPopup.gd
+# À attacher sur le nœud racine : ChanceCardPopup (Control)
+
 extends Control
 
 @onready var card_pivot: Control = $CardPivot
 @onready var card_back: Panel = $CardPivot/CardBack
 @onready var card_front: Panel = $CardPivot/CardFront
-@onready var message_label: Label = $CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/MessageLabel
 @onready var title_label: Label = $CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/TitleLabel
+@onready var message_label: Label = $CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/MessageLabel
 
-func _ready() -> void:
+# ────────────────────────────────────────
+# Fonction principale : on passe uniquement l'ID de la carte
+func show_card(card_id: int) -> void:
+	var card = GameData.CHANCE_CARDS.get(card_id)
+	
+	if card == null:
+		push_error("ChanceCardPopup: Carte " + str(card_id) + " non trouvée")
+		queue_free()
+		return
+	
+	# Mise à jour du texte
+	title_label.text = "CHANCE"
+	message_label.text = card.text
+	
+	# Optionnel : changer la couleur du titre selon le type
+	if card.type == "positive":
+		title_label.modulate = Color(1.0, 0.9, 0.2)  # jaune doré
+	elif card.type == "negative":
+		title_label.modulate = Color(0.9, 0.2, 0.2)  # rouge
+	
+	# Animation d'apparition
 	modulate.a = 0.0
 	scale = Vector2(0.1, 0.1)
 	card_back.visible = true
 	card_front.visible = false
-	
-	# Pour tester
-	show_card("CHANCE", "Avancez jusqu'à la case Départ (collectez 200 M)")
-
-# Fonction publique
-func show_card(title: String, message: String) -> void:
-	title_label.text = title.to_upper()
-	message_label.text = message
 	
 	var tween = create_tween()
 	tween.set_parallel(true)
@@ -28,22 +43,32 @@ func show_card(title: String, message: String) -> void:
 	await tween.finished
 	await get_tree().create_timer(0.4).timeout
 	
-	# Flip
+	# Flip (retournement de la carte)
 	var flip = create_tween()
 	flip.tween_property(card_pivot, "scale:x", -1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	
 	flip.tween_callback(func():
 		card_back.visible = false
 		card_front.visible = true
 	)
+	
 	flip.tween_property(card_pivot, "scale:x", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
 	
 	await flip.finished
 	
-	await get_tree().create_timer(4.0).timeout  # temps de lecture
+	# Temps de lecture
+	await get_tree().create_timer(4.0).timeout
 	
+	# Disparition
 	var fade_out = create_tween()
 	fade_out.tween_property(self, "modulate:a", 0.0, 0.4)
 	fade_out.tween_property(self, "scale", Vector2(0.8, 0.8), 0.4)
 	
 	await fade_out.finished
 	queue_free()
+
+
+# ────────────────────────────────────────
+# Test automatique (à supprimer en production)
+func _ready() -> void:
+	show_card(101)   # Test avec la première carte Chance

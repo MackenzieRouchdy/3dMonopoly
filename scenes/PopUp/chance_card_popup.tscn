@@ -120,21 +120,16 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=2116197777]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_wkkcw")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 24
 text = "CHANCE "
 horizontal_alignment = 1
 
 [node name="IconContainer" type="HBoxContainer" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=304557986]
 layout_mode = 2
 alignment = 1
-
-[node name="Label" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/IconContainer" unique_id=1514435257]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_wkkcw")
-theme_override_font_sizes/font_size = 100
-text = "?"
 
 [node name="MessageLabel" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=497666137]
 custom_minimum_size = Vector2(220, 160)
