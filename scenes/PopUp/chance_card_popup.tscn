@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://bg71mr2wb61d6"]
 
-[ext_resource type="Script" uid="uid://wwx6n1hwtble" path="res://chance_card_popup.gd" id="1_p6vkl"]
-[ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="2_ifonl"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_segbw"]
+[ext_resource type="Script" uid="uid://wwx6n1hwtble" path="res://scripts/PopUp/chance_card_popup.gd" id="1_b4qxa"]
+[ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="2_vogjp"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_wkkcw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yvhvw"]
-texture = ExtResource("2_ifonl")
+texture = ExtResource("2_vogjp")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8c2j"]
-texture = ExtResource("2_ifonl")
+texture = ExtResource("2_vogjp")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
@@ -25,7 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_p6vkl")
+script = ExtResource("1_b4qxa")
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=1344529269]
 custom_minimum_size = Vector2(520, 380)
@@ -74,7 +74,7 @@ custom_minimum_size = Vector2(280, 400)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_fonts/font = ExtResource("3_wkkcw")
 theme_override_font_sizes/font_size = 150
 text = "?"
 horizontal_alignment = 1
@@ -121,7 +121,7 @@ alignment = 1
 
 [node name="TitleLabel" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer" unique_id=2116197777]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_fonts/font = ExtResource("3_wkkcw")
 theme_override_font_sizes/font_size = 36
 text = "CHANCE "
 horizontal_alignment = 1
@@ -132,7 +132,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/IconContainer" unique_id=1514435257]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_segbw")
+theme_override_fonts/font = ExtResource("3_wkkcw")
 theme_override_font_sizes/font_size = 100
 text = "?"
 

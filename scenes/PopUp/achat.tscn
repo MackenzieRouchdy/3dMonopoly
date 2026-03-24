@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://11y5av0brdb1"]
 
-[ext_resource type="Texture2D" uid="uid://fp37hdy1ncnm" path="res://ressource/panel-border-001.png" id="1_sywbj"]
-[ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="2_82hvg"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_nsqvn"]
-[ext_resource type="Script" uid="uid://bkbx4qhonbvcu" path="res://achat.gd" id="2_nvoje"]
-[ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="4_nvoje"]
+[ext_resource type="Texture2D" uid="uid://fp37hdy1ncnm" path="res://ressource/panel-border-001.png" id="1_7mi8k"]
+[ext_resource type="Script" uid="uid://bkbx4qhonbvcu" path="res://scripts/PopUp/achat.gd" id="2_pbboa"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_48iiv"]
+[ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="4_b0xyq"]
+[ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="5_ychxe"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nsqvn"]
-texture = ExtResource("1_sywbj")
+texture = ExtResource("1_7mi8k")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
@@ -15,14 +15,14 @@ texture_margin_bottom = 20.0
 modulate_color = Color(1, 0.84313726, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nvoje"]
-texture = ExtResource("2_82hvg")
+texture = ExtResource("4_b0xyq")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scgas"]
-texture = ExtResource("4_nvoje")
+texture = ExtResource("5_ychxe")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
@@ -30,7 +30,7 @@ texture_margin_bottom = 20.0
 modulate_color = Color(0.15294118, 0.68235296, 0.3764706, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fxk7x"]
-texture = ExtResource("4_nvoje")
+texture = ExtResource("5_ychxe")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
@@ -51,7 +51,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_nsqvn")
-script = ExtResource("2_nvoje")
+script = ExtResource("2_pbboa")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=1651370261]
 custom_minimum_size = Vector2(520, 380)
@@ -112,7 +112,7 @@ alignment = 1
 [node name="Nom" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/Header" unique_id=612596154]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 32
 text = "BOULEVARD DE BELLEVILLE"
 horizontal_alignment = 1
@@ -126,7 +126,7 @@ alignment = 1
 [node name="BuyPrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/PriceBlock" unique_id=236863768]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
 text = "PRIX : 60 M"
 horizontal_alignment = 1
@@ -162,73 +162,73 @@ columns = 2
 
 [node name="Label" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=500522291]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "Loyer de base"
 
 [node name="Price1" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1344513197]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10M"
 
 [node name="Label3" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1945922108]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "1 Maison"
 
 [node name="Price2" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=189620752]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10 M"
 
 [node name="Label5" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=375085829]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "2 Maisons"
 
 [node name="Price3" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1570673675]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10 M"
 
 [node name="Label7" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1848744761]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "3 Maisons"
 
 [node name="Price4" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=676279631]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10 M"
 
 [node name="Label9" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=626000365]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "4 Maisons "
 
 [node name="Price5" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1124486072]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10 M"
 
 [node name="Label11" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1900258419]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "Hôtel"
 
 [node name="Price6" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=241528633]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 17
 text = "10 M"
 
@@ -259,10 +259,10 @@ theme_override_constants/separation = 32
 
 [node name="HousePrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/HouseHotelPrice" unique_id=1245693328]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 text = "Maison : 50 M"
 
 [node name="HotelPrice" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/HouseHotelPrice" unique_id=1062339803]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_nsqvn")
+theme_override_fonts/font = ExtResource("3_48iiv")
 text = "Hôtel : 50 M"
