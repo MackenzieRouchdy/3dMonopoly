@@ -1,12 +1,21 @@
 #pragma once
-#include "json.hpp"
+#include "../libs/json/json.hpp"
 
 using json = nlohmann::json;
 
-class MessageBuild {
+class MessageBuilder {
 public:
-    // Toutes les méthodes sont statiques pour être appelées sans instancier la classe
-    static json buildResponse(int mainID, int subID, bool erreur, const json& data);
-    static json buildSnapshot(int mainID, int subID, bool erreur, const json& data);
-    static json buildEvent(int mainID, int subID, bool erreur, const json& data);
+    // Construit une réponse directe à un client
+    json buildResponse(int mainID, int subID, 
+                       bool erreur, const json& data);
+
+    // Construit un snapshot (état complet du jeu)
+    json buildSnapshot(bool erreur, const json& data);
+
+    // Construit un événement de jeu
+    json buildEvent(bool erreur, const json& data);
+
+    // Construit une réponse d'erreur standard
+    json buildError(int mainID, int subID,
+                    int codeErreur, const std::string& messageErreur);
 };
