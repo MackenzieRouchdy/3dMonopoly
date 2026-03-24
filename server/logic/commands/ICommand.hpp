@@ -1,8 +1,9 @@
 #pragma once
 
+#include "Match.hpp"
+
 class ICommand {
-private:
-
 public:
-
+    virtual void execute(Match& match) = 0;
+    virtual ~ICommand() = default;
 };

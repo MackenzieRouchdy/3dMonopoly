@@ -1,8 +1,8 @@
 #pragma once
 
+#include "Message.hpp"
+
 class MessageValidator {
-private:
-
 public:
-
+    static bool validate(const Message& msg);
 };

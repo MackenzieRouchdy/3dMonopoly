@@ -3,8 +3,8 @@
 #include "IController.hpp"
 
 class GameController : public IController {
-private:
-
 public:
+    GameController(IObserver& obs);
 
+    void handler(const Message& msg) override;
 };

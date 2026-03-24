@@ -19,9 +19,19 @@ file(GLOB_RECURSE SOURCES
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_SOURCE_DIR}/server
-    ${CMAKE_SOURCE_DIR}/server/libs/websocketpp
-    ${CMAKE_SOURCE_DIR}/server/libs/asio/asio/include
+    ${CMAKE_SOURCE_DIR}/libs/asio
+    ${CMAKE_SOURCE_DIR}/libs/websocket
+    ${CMAKE_SOURCE_DIR}/libs/json
+    
+    ${CMAKE_SOURCE_DIR}/core
+    ${CMAKE_SOURCE_DIR}/models
+    ${CMAKE_SOURCE_DIR}/network
+    ${CMAKE_SOURCE_DIR}/protocol
+    
+    ${CMAKE_SOURCE_DIR}/logic
+    ${CMAKE_SOURCE_DIR}/logic/commands
+    ${CMAKE_SOURCE_DIR}/logic/controllers
+    ${CMAKE_SOURCE_DIR}/logic/match
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
