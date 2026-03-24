@@ -2,7 +2,7 @@ extends Node
 
 # --- Config ---
 var socket := WebSocketPeer.new()
-var url = "ws://127.0.0.1:8080" # Schéma complet requis par WebSocketPeer
+var url = "ws://185.155.93.105:19000" # Schéma complet requis par WebSocketPeer
 var _was_connected := false
 
 # --- Signaux Authentification ---

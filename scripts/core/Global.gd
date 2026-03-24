@@ -12,3 +12,6 @@ var my_username : String = ""
 var current_match_id : int = -1
 
 var is_host : bool = false
+
+var positions_joueurs := {}  # { client_id: position }
+# À initialiser au SNAPSHOT ou au GAME_STARTED
