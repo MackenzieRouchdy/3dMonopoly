@@ -2,3 +2,8 @@ build/
 *.o
 *.out
 *.exe
+.env
+.DS_Store
+.DS_Store
+.DS_Store
+server/build/
