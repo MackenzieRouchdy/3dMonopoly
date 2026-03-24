@@ -16,7 +16,7 @@ services:
   server:
     build:
       context: .
-      dockerfile: server/Dockerfile
+      dockerfile: database/Dockerfile
     container_name: monopoly-server
     restart: unless-stopped
     depends_on:

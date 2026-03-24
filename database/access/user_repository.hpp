@@ -53,6 +53,9 @@ public:
      * Recherche un utilisateur par son identifiant.
      */
     static std::optional<User> findById(int id);
+    
+    static std::optional<User> login(const std::string& username,
+                                     const std::string& passwordHash);
 
     /*
      * Recherche un utilisateur par son pseudo.

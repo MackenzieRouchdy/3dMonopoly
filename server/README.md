@@ -13,7 +13,7 @@ From the root of the project, run the following commands to generate the executa
 
 ```bash
 mkdir build && cd build
-cmake ../server
+cmake ..
 make
 ```
 
