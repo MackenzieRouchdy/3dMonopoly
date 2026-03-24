@@ -9,7 +9,7 @@ class Match {
 private:
     int id;
     IMatchState* statesRules;
-    GameState& gameState;
+    GameState gameState;
     std::vector<IObserver*> observers;
 
 public:

@@ -4,7 +4,7 @@
 #include "Message.hpp"
 
 class IController {
-private:
+protected:
     IObserver& obs;
 
 public:

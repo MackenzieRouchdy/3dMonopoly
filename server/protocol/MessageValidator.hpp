@@ -14,7 +14,7 @@ public:
 
 private:
     // Vérifie les champs spécifiques selon mainID et subID
-    bool validateAuth(const json& msg);    // mainID = 1
-    bool validateLobby(const json& msg);   // mainID = 2
-    bool validateGame(const json& msg);    // mainID = 3
+    static bool validateAuth(const json& msg);    // mainID = 1
+    static bool validateLobby(const json& msg);   // mainID = 2
+    static bool validateGame(const json& msg);    // mainID = 3
 };

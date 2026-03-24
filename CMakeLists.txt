@@ -13,16 +13,12 @@ file(GLOB_RECURSE LIB_SOURCES
     "server/models/*.cpp"
     "server/network/*.cpp"
     "server/protocol/*.cpp"
-    "database/*.cpp"   # <-- MODIFIÉ : Chemin à la racine
+    "database/*.cpp"
 )
 
 add_library(monopoly_lib STATIC ${LIB_SOURCES})
 
 target_include_directories(monopoly_lib PUBLIC
-    ${CMAKE_SOURCE_DIR}/server/libs/asio
-    ${CMAKE_SOURCE_DIR}/server/libs/websocket
-    ${CMAKE_SOURCE_DIR}/server/libs/json
-    
     ${CMAKE_SOURCE_DIR}/server/core
     ${CMAKE_SOURCE_DIR}/server/models
     ${CMAKE_SOURCE_DIR}/server/network
@@ -35,7 +31,13 @@ target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_SOURCE_DIR}/server/logic/match
 )
 
-target_link_libraries(monopoly_lib PUBLIC Threads::Threads)
+target_include_directories(monopoly_lib SYSTEM PUBLIC
+    ${CMAKE_SOURCE_DIR}/server/libs/asio/asio/include   # <-- Le fameux double asio
+    ${CMAKE_SOURCE_DIR}/server/libs/websocketpp         # <-- Le double websocketpp
+    ${CMAKE_SOURCE_DIR}/server/libs/json
+)
+
+target_link_libraries(monopoly_lib PUBLIC Threads::Threads pqxx pq)
 
 # 2) Exécutable serveur
 add_executable(MonopolyServer server/main.cpp)
