@@ -31,13 +31,14 @@ void NetworkServer::configureOnMessage() {
 }
 
 void NetworkServer::listen() {
-        server.listen(PORT);
+    server.listen(port);
 }
+
 void NetworkServer::sendToClient() {
     ;
 }
 
-void NetworkServer::update() {
+void NetworkServer::update(json data, std::vector<int> recipients) {
     ;
 }
 
@@ -45,12 +46,13 @@ void NetworkServer::run() {
     server.init_asio();
 
     configureOnClientConnected();
-    configureOnClientDisconnected();    
+    configureOnClientDisconnected();   
+    configureOnMessage(); 
 
     listen();    
     
     server.start_accept();
-    std::cout << "listening sur port: " << PORT << "\n";
+    std::cout << "listening sur port: " << port << "\n";
 
     server.run();
 }

@@ -8,14 +8,18 @@
 #include "websocketpp/server.hpp"
 #include "json.hpp"
 #include "MessageParser.hpp"
+#include "ThreadSafeQueue.hpp"
+#include "IObserver.hpp"
 
 using json = nlohmann::json;
+using Server = websocketpp::server<websocketpp::config::asio>;
 
-class NetworkServer {
+class NetworkServer : IObserver {
 private:
-    using Server = websocketpp::server<websocketpp::config::asio>;
     Server server;
     MessageParser parser;
+    ThreadSafeQueue& queueRef;
+    uint16_t port;
 
     void listen();
     void sendToClient();
@@ -25,6 +29,8 @@ private:
     void configureOnMessage();
 
 public:
+    NetworkServer(ThreadSafeQueue& queue, uint16_t serverPort) 
+        : queueRef(queue), port(port) {}
     void run();
-    const int PORT = 10000;
+    void update(json data, std::vector<int> recipients) override;
 };
