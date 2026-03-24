@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bwu7s2k6wgdmt"]
+
+[ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
+[ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
+[ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
+
+[node name="Control" type="Control" unique_id=678458745]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_2u6q4")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1614435278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ddald")
+
+[node name="TopBar" type="Control" parent="." unique_id=455492709]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+
+[node name="TopRightContainer" type="HBoxContainer" parent="TopBar" unique_id=2052398020]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_constants/separation = 15
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1636485945]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="TextureButton2" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=20458933]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="TextureButton3" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1099076050]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
+custom_minimum_size = Vector2(320, 1080)
+layout_mode = 1
+offset_right = 320.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2u6q4")
+
+[node name="MarginContainer" type="MarginContainer" parent="LeftPanel" unique_id=474694310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="PlayersContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer" unique_id=423600215]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Player 1" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=1247793721]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1" unique_id=1186717819]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_74h0g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1" unique_id=1296303680]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1/VBoxContainer" unique_id=96027892]
+layout_mode = 2
+text = "Player 1"
+
+[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1/VBoxContainer" unique_id=690859571]
+layout_mode = 2
+text = "$1500"
+
+[node name="Player 2" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=652296938]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2" unique_id=1846058304]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_74h0g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2" unique_id=285389514]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2/VBoxContainer" unique_id=2036615082]
+layout_mode = 2
+text = "Player 2"
+
+[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2/VBoxContainer" unique_id=1328557901]
+layout_mode = 2
+text = "$1000"
+
+[node name="Player 3" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=581490421]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3" unique_id=2089636960]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_74h0g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3" unique_id=1780389700]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3/VBoxContainer" unique_id=847489731]
+layout_mode = 2
+text = "Player 3"
+
+[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3/VBoxContainer" unique_id=1356702860]
+layout_mode = 2
+text = "$1500"
+
+[node name="Player 4" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=1247362710]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4" unique_id=879050614]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_74h0g")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4" unique_id=1331926552]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4/VBoxContainer" unique_id=793960435]
+layout_mode = 2
+text = "Player 4"
+
+[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4/VBoxContainer" unique_id=1869441976]
+layout_mode = 2
+text = "$1500"
