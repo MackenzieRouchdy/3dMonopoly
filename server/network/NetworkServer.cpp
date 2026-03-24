@@ -1,0 +1,56 @@
+#include "NetworkServer.hpp"
+
+
+
+void NetworkServer::configureOnClientConnected() {
+    server.set_open_handler([](websocketpp::connection_hdl handler) {
+        std::cout << "Client connecté\n";
+    });
+}
+
+void NetworkServer::configureOnClientDisconnected() {
+    server.set_close_handler([](websocketpp::connection_hdl handler) {
+        std::cout << "Client deconnecté\n";
+    });
+}
+
+void NetworkServer::configureOnMessage() {
+    server.set_message_handler([this](websocketpp::connection_hdl hdl, Server::message_ptr msg) {
+        
+        std::cout << "Reçu: " << msg->get_payload() << '\n';
+
+        std::string payload = msg->get_payload();
+
+        websocketpp::lib::error_code ec;
+        server.send(hdl, msg->get_payload(), msg->get_opcode(), ec);
+
+        if (ec) {
+            std::cout << "send a échoué" << ec.message() << '\n';
+        }
+    });
+}
+
+void NetworkServer::listen() {
+        server.listen(PORT);
+}
+void NetworkServer::sendToClient() {
+    ;
+}
+
+void NetworkServer::update() {
+    ;
+}
+
+void NetworkServer::run() {
+    server.init_asio();
+
+    configureOnClientConnected();
+    configureOnClientDisconnected();    
+
+    listen();    
+    
+    server.start_accept();
+    std::cout << "listening sur port: " << PORT << "\n";
+
+    server.run();
+}
