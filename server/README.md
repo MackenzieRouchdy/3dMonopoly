@@ -21,13 +21,19 @@ make
 
 Once the build is complete, launch the server using:
 
-```
+```bash
 ./MonopolyServer
+```
+
+### Tests
+
+```bash
+make MonopolyTests
 ```
 
 ### Clean
 
-```
+```bash
 cd ..
 rm -rf build
 ```
