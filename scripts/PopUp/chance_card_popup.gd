@@ -1,5 +1,5 @@
-# ChanceCardPopup.gd
-# À attacher sur le nœud racine : ChanceCardPopup (Control)
+# CommunityCardPopup.gd
+# À attacher sur le nœud racine : CommunityCardPopup (Control)
 
 extends Control
 
@@ -10,25 +10,27 @@ extends Control
 @onready var message_label: Label = $CardPivot/CardFront/FrontBorder/MarginContainer/VBoxContainer/MessageLabel
 
 # ────────────────────────────────────────
-# Fonction principale : on passe uniquement l'ID de la carte
+# Fonction principale : on passe uniquement l'ID de la carte Communauté
 func show_card(card_id: int) -> void:
-	var card = GameData.CHANCE_CARDS.get(card_id)
+	var card = GameData.COMMUNITY_CHEST_CARDS.get(card_id)
 	
 	if card == null:
-		push_error("ChanceCardPopup: Carte " + str(card_id) + " non trouvée")
+		push_error("CommunityCardPopup: Carte " + str(card_id) + " non trouvée")
 		queue_free()
 		return
 	
 	# Mise à jour du texte
-	title_label.text = "CHANCE"
+	title_label.text = "CAISSE DE COMMUNAUTÉ"
 	message_label.text = card.text
 	
 	# Optionnel : changer la couleur du titre selon le type
 	if card.type == "positive":
-		title_label.modulate = Color(1.0, 0.9, 0.2)  # jaune doré
+		title_label.modulate = Color(1.0, 0.9, 0.2)   # jaune doré
 	elif card.type == "negative":
-		title_label.modulate = Color(0.9, 0.2, 0.2)  # rouge
-	
+		title_label.modulate = Color(0.9, 0.2, 0.2)   # rouge
+	else:
+		title_label.modulate = Color(1.0, 1.0, 1.0)   # blanc par défaut
+
 	# Animation d'apparition
 	modulate.a = 0.0
 	scale = Vector2(0.1, 0.1)
@@ -69,6 +71,6 @@ func show_card(card_id: int) -> void:
 
 
 # ────────────────────────────────────────
-# Test automatique (à supprimer en production)
+# Test automatique (à supprimer ou commenter en production)
 func _ready() -> void:
-	show_card(101)   # Test avec la première carte Chance
+	show_card(200)   # Test avec la première carte Caisse de Communauté
