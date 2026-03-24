@@ -26,3 +26,9 @@ light_energy = 5.74
 
 [node name="plateau_gen" parent="." index="1" unique_id=306472077 instance=ExtResource("2_yvngc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52939165, 3.5100427, 0.49241114)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="2" unique_id=1728144468]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." index="3" unique_id=430311337]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 12.413795, 13.727779)
