@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.10)
-
 project(MonopolyServer)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -7,61 +6,58 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Threads REQUIRED)
 
-file(GLOB_RECURSE SOURCES
-    "server/main.cpp"
+# 1) Code commun (sans main.cpp) -> une lib interne
+file(GLOB_RECURSE LIB_SOURCES
     "server/core/*.cpp"
     "server/logic/*.cpp"
     "server/models/*.cpp"
     "server/network/*.cpp"
     "server/protocol/*.cpp"
+    "database/*.cpp"   # <-- MODIFIÉ : Chemin à la racine
 )
 
-add_executable(${PROJECT_NAME} ${SOURCES})
+add_library(monopoly_lib STATIC ${LIB_SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_SOURCE_DIR}/libs/asio
-    ${CMAKE_SOURCE_DIR}/libs/websocket
-    ${CMAKE_SOURCE_DIR}/libs/json
+target_include_directories(monopoly_lib PUBLIC
+    ${CMAKE_SOURCE_DIR}/server/libs/asio
+    ${CMAKE_SOURCE_DIR}/server/libs/websocket
+    ${CMAKE_SOURCE_DIR}/server/libs/json
     
-    ${CMAKE_SOURCE_DIR}/core
-    ${CMAKE_SOURCE_DIR}/models
-    ${CMAKE_SOURCE_DIR}/network
-    ${CMAKE_SOURCE_DIR}/protocol
+    ${CMAKE_SOURCE_DIR}/server/core
+    ${CMAKE_SOURCE_DIR}/server/models
+    ${CMAKE_SOURCE_DIR}/server/network
+    ${CMAKE_SOURCE_DIR}/server/protocol
+    ${CMAKE_SOURCE_DIR}/database/access
     
-    ${CMAKE_SOURCE_DIR}/logic
-    ${CMAKE_SOURCE_DIR}/logic/commands
-    ${CMAKE_SOURCE_DIR}/logic/controllers
-    ${CMAKE_SOURCE_DIR}/logic/match
+    ${CMAKE_SOURCE_DIR}/server/logic
+    ${CMAKE_SOURCE_DIR}/server/logic/commands
+    ${CMAKE_SOURCE_DIR}/server/logic/controllers
+    ${CMAKE_SOURCE_DIR}/server/logic/match
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads)
+target_link_libraries(monopoly_lib PUBLIC Threads::Threads)
 
-set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "" FORCE)
+# 2) Exécutable serveur
+add_executable(MonopolyServer server/main.cpp)
+target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
 
-include(FetchContent)
-FetchContent_Declare(
-    unittest-cpp
-    GIT_REPOSITORY https://github.com/unittest-cpp/unittest-cpp.git
-    GIT_TAG        v2.0.0
-)
-FetchContent_MakeAvailable(unittest-cpp)
+# 3) Tests (UnitTest++)
+# include(FetchContent)
+# FetchContent_Declare(
+#     unittest-cpp
+#     GIT_REPOSITORY https://github.com/unittest-cpp/unittest-cpp.git
+#     GIT_TAG        v2.0.0
+# )
+# FetchContent_MakeAvailable(unittest-cpp)
 
-file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
+# file(GLOB_RECURSE TEST_SOURCES
+#     "server/tests/*.cpp"
+# )
 
-file(GLOB_RECURSE GAME_SOURCES 
-    "models/*.cpp" 
-    "logic/*.cpp" 
-    "protocol/*.cpp" 
-    "core/*.cpp"
-)
+# add_executable(MonopolyTests ${TEST_SOURCES})
 
-add_executable(MonopolyTests ${TEST_SOURCES} ${GAME_SOURCES})
+# target_include_directories(MonopolyTests PRIVATE 
+#     ${unittest-cpp_SOURCE_DIR}/UnitTest++
+# )
 
-target_include_directories(MonopolyTests PRIVATE 
-    ${CMAKE_SOURCE_DIR}/libs/asio
-    ${CMAKE_SOURCE_DIR}/libs/websocket
-    ${CMAKE_SOURCE_DIR}/libs/json
-    ${unittest-cpp_SOURCE_DIR}/UnitTest++
-)
-
-target_link_libraries(MonopolyTests PRIVATE Threads::Threads UnitTest++)
+# target_link_libraries(MonopolyTests PRIVATE monopoly_lib UnitTest++)

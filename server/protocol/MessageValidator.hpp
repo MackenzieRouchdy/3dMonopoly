@@ -10,7 +10,7 @@ class MessageValidator {
 public:
     // Valide la structure générale du message
     // Retourne true si valide, false sinon
-    bool validate(const json& msg);
+    static bool validate(const json& msg);
 
 private:
     // Vérifie les champs spécifiques selon mainID et subID

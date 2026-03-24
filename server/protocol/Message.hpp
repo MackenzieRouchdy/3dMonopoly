@@ -7,10 +7,10 @@ struct Message {
     int clientID;
     int mainID;
     int subID;
-    json payload;
+    json data;
     
-    Message() : clientID(-1), mainID(0), subID(0), payload(json::object()) {}
+    Message() : clientID(-1), mainID(0), subID(0), data(json::object()) {}
     
     Message(int cID, int mID, int sID, json p) 
-        : clientID(cID), mainID(mID), subID(sID), payload(p) {}
+        : clientID(cID), mainID(mID), subID(sID), data(p) {}
 };
