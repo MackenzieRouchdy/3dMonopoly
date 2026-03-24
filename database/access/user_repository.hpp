@@ -19,24 +19,8 @@
 
 #include <optional>
 #include <string>
+#include "User.hpp"
 
-/*
- * =========================================================
- * Structure : User
- * Description :
- *  Représente un utilisateur provenant de la base.
- *
- *  Cette structure correspond aux colonnes principales
- *  de la table app_user.
- * =========================================================
- */
-struct User {
-    int id;                                 // Identifiant unique
-    std::string user_name;                  // Pseudo
-    std::string password_hash;              // Mot de passe hashé
-    std::string created_at;                 // Date de création
-    std::optional<std::string> last_login;  // Dernière connexion (nullable)
-};
 
 /*
  * =========================================================
@@ -54,6 +38,14 @@ public:
      */
     static std::optional<User> findById(int id);
     
+    static std::optional<User> login(const std::string& username,
+                                     const std::string& passwordHash);
+
+    /*
+     * Vérifie les identifiants de connexion d'un utilisateur.
+     * Retourne l'utilisateur si le pseudo et le mot de passe
+     * hashé correspondent, sinon retourne std::nullopt.
+     */
     static std::optional<User> login(const std::string& username,
                                      const std::string& passwordHash);
 
