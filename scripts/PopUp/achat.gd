@@ -4,8 +4,7 @@
 extends Panel
 
 # ────────────────────────────────────────
-# Références aux nœuds (chemins exacts basés sur ta capture)
-
+# Références aux nœuds (chemins corrigés)
 @onready var banderole_color: ColorRect = $Banderole_color
 
 @onready var nom_label: Label = $BuyPropertyPopup/MarginContainer/VBoxContainer/Header/Nom
@@ -23,59 +22,38 @@ extends Panel
 
 
 # ────────────────────────────────────────
-# Fonction principale à appeler depuis l'extérieur
-# Exemple d'appel :
-# popup.update_property(Color(0.55,0.18,0.18), "Boulevard de Belleville", 60, 2, 10, 30, 90, 160, 250, 50, 50)
-
-func update_property(
-	banderole_color_val: Color,
-	nom: String,
-	buy_price: int,
-	price1: int,   # Loyer de base
-	price2: int,   # 1 maison
-	price3: int,   # 2 maisons
-	price4: int,   # 3 maisons
-	price5: int,   # 4 maisons
-	price6: int,   # Hôtel
-	house_price: int,
-	hotel_price: int
-) -> void:
+# Fonction principale : on passe uniquement l'ID de la case
+func show_property(case_id: int) -> void:
+	var property = GameData.PROPERTIES.get(case_id)
 	
-	# Bande de couleur du quartier
-	banderole_color.modulate = banderole_color_val
+	if property == null or property.type != "property":
+		push_error("BuyPropertyPopup: Case " + str(case_id) + " n'est pas une propriété valide")
+		queue_free()
+		return
+	
+	# Mise à jour de la bande de couleur
+	banderole_color.modulate = property.color
 	
 	# Nom de la propriété
-	nom_label.text = nom.to_upper()
+	nom_label.text = property.name.to_upper()
 	
 	# Prix d'achat
-	buy_price_label.text = "PRIX : " + str(buy_price) + " M"
+	buy_price_label.text = "PRIX : " + str(property.price) + " M"
 	
-	# Loyers (les valeurs à droite dans la grille)
-	price1_label.text = str(price1) + " M"
-	price2_label.text = str(price2) + " M"
-	price3_label.text = str(price3) + " M"
-	price4_label.text = str(price4) + " M"
-	price5_label.text = str(price5) + " M"
-	price6_label.text = str(price6) + " M"
+	# Loyers
+	price1_label.text = str(property.rent_base) + " M"
+	price2_label.text = str(property.rent_1h) + " M"
+	price3_label.text = str(property.rent_2h) + " M"
+	price4_label.text = str(property.rent_3h) + " M"
+	price5_label.text = str(property.rent_4h) + " M"
+	price6_label.text = str(property.rent_hotel) + " M"
 	
-	# Prix maison et hôtel
-	house_price_label.text = "Maison : " + str(house_price) + " M"
-	hotel_price_label.text = "Hôtel : " + str(hotel_price) + " M"
+	# Prix de construction
+	house_price_label.text = "Maison : " + str(property.house_cost) + " M"
+	hotel_price_label.text = "Hôtel : " + str(property.hotel_cost) + " M"
 
 
 # ────────────────────────────────────────
-# Test automatique au démarrage (supprime ou commente en production)
+# Test (à commenter en production)
 func _ready() -> void:
-	update_property(
-		Color(0.35, 0.18, 0.18),           # exemple couleur marron-rougeâtre
-		"Boulevard de Belleville",
-		60,
-		2,   # base
-		10,  # 1 maison
-		30,  # 2
-		90,  # 3
-		160, # 4
-		250, # hôtel
-		50,
-		50
-	)
+	show_property(39)   # Test avec Rue de la Paix
