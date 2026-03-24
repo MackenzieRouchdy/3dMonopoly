@@ -13,7 +13,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN cmake -S server -B build
+RUN cmake -S server -B build -DBUILD_TESTS=ON
 RUN cmake --build build
 
 CMD ["./build/MonopolyServer"]

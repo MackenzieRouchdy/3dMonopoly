@@ -23,6 +23,8 @@ file(GLOB_RECURSE SOURCES
     "../database/repositories/*.cpp"
 )
 
+list(FILTER SOURCES EXCLUDE REGEX ".*/tests/.*\\.cpp$")
+
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE 
