@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://2yd8wjn2ny51"
 Reseau="*uid://b43pmbimkoj7h"
+GameData="*uid://dl3i3cdibam0w"
 
 [display]
 
