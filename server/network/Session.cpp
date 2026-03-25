@@ -3,11 +3,6 @@
 
 Session::Session(ConnectionHandle hdl) : hdl(hdl) {}
 
-void Session::enqueueMessage(ThreadSafeQueue& queue, const json& rawData) {
-    Message m(rawData["mainID"], rawData["subID"], rawData["data"]);
-    queue.push(m);
-}
-
 void Session::send(Server& server, json data) {
     // Convert the JSON object into a string
     std::string payload = data.dump();

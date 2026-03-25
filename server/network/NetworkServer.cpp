@@ -1,5 +1,9 @@
 #include "NetworkServer.hpp"
 
+#include "MessageBuilder.hpp"
+#include "MessageParser.hpp"
+#include "Message.hpp"
+
 void NetworkServer::configureOnClientConnected() {
     server.set_open_handler([this](websocketpp::connection_hdl handler) {
         std::cout << "Client connecté\n";
@@ -8,14 +12,7 @@ void NetworkServer::configureOnClientConnected() {
         int clientID = sessionManager.addNewSession(handler);
 
         // Json data
-        const json data = {
-            {"mainID", 1},
-            {"subID", 2},
-            {"data", {
-                    {"clientID", clientID}
-                }
-            }
-        };
+        json data = MessageBuilder::buildResponse(1, 2, false, {"clientID", clientID});
 
         // Send the ID to Client
         Session* clientSession = sessionManager.getSession(clientID);
@@ -35,30 +32,22 @@ void NetworkServer::configureOnClientDisconnected() {
 
 void NetworkServer::configureOnMessage() {
     server.set_message_handler([this](websocketpp::connection_hdl hdl, Server::message_ptr msg) {
-        
-        std::cout << "Reçu: " << msg->get_payload() << '\n';
 
-        std::string payload = msg->get_payload();
+        // rawdata
+        std::string rawdata = msg->get_payload();
 
-        websocketpp::lib::error_code ec;
-        server.send(hdl, msg->get_payload(), msg->get_opcode(), ec);
+        // Conversion into the class Message
+        Message m = MessageParser::parse(rawdata);
 
-        if (ec) {
-            std::cout << "send a échoué" << ec.message() << '\n';
-        }
+        // Push the message in the queue
+        queue.push(m);
     });
 }
 
+void NetworkServer::update(json data, std::vector<int> recipients) {}
+
 void NetworkServer::listen() {
     server.listen(port);
-}
-
-void NetworkServer::sendToClient() {
-    ;
-}
-
-void NetworkServer::update(json data, std::vector<int> recipients) {
-    ;
 }
 
 void NetworkServer::run() {

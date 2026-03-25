@@ -20,6 +20,5 @@ public:
     Session(ConnectionHandle hdl);
     ~Session() = default;
 
-    void enqueueMessage(ThreadSafeQueue& queue, const json& data);
     void send(Server& server, json data);
 };

@@ -7,7 +7,6 @@
 #include "websocketpp/config/asio_no_tls.hpp"
 #include "websocketpp/server.hpp"
 #include "json.hpp"
-#include "MessageParser.hpp"
 #include "ThreadSafeQueue.hpp"
 #include "IObserver.hpp"
 #include "SessionManager.hpp"
@@ -18,16 +17,14 @@ using Server = websocketpp::server<websocketpp::config::asio>;
 class NetworkServer : public IObserver {
 private:
     Server server;
-    MessageParser parser;
     ThreadSafeQueue& queue;
     uint16_t port;
     SessionManager sessionManager;
 
-    void listen();
-    void sendToClient();
     void configureOnClientConnected();
     void configureOnClientDisconnected();
     void configureOnMessage();
+    void listen();
 
 public:
     NetworkServer(ThreadSafeQueue& queue, uint16_t serverPort) 
