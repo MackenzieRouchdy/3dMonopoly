@@ -25,7 +25,7 @@ void AuthController::handler(const Message& msg) {
 }
 
 void AuthController::login(const Message& msg) {
-std::string username = msg.data["username"];
+    std::string username = msg.data["username"];
     std::string password = msg.data["password"];
     
     std::optional<User> loggedInUser = UserRepository::login(username, password);

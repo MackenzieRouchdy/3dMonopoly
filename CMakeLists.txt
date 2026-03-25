@@ -13,7 +13,7 @@ file(GLOB_RECURSE LIB_SOURCES
     "server/models/*.cpp"
     "server/network/*.cpp"
     "server/protocol/*.cpp"
-    "database/*.cpp"
+    "database/access/*.cpp"
 )
 
 add_library(monopoly_lib STATIC ${LIB_SOURCES})

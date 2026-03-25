@@ -7,25 +7,24 @@
 #include "NetworkServer.hpp"
 #include "LogicDispatcher.hpp"
 
-#define PORT 10000
-
 int main() {
     // 1. Database Connection Check
-    try {
-        pqxx::connection& conn = Database::getConnection();
-        if (conn.is_open()) {
-            std::cout << "[DB] Successfully connected to database: " << conn.dbname() << std::endl;
-        }
-    } catch (const std::exception& e) {
-        std::cerr << "[DB] Critical error: " << e.what() << std::endl;
-        return 1;
-    }
+    // try {
+    //     pqxx::connection& conn = Database::getConnection();
+    //     if (conn.is_open()) {
+    //         std::cout << "[DB] Successfully connected to database: " << conn.dbname() << std::endl;
+    //     }
+    // } catch (const std::exception& e) {
+    //     std::cerr << "[DB] Critical error: " << e.what() << std::endl;
+    //     return 1;
+    // }
 
     // 2. Create the shared thread-safe queue
     ThreadSafeQueue messageQueue;
 
     // 3. Create the Network Server
-    NetworkServer networkServer(messageQueue, PORT);
+    uint16_t port = 10000;
+    NetworkServer networkServer(messageQueue, port);
 
     // 4. Create the Logic Dispatcher
     LogicDispatcher logicDispatcher(messageQueue, networkServer);
