@@ -22,7 +22,7 @@ void LogicDispatcher::run() {
             
             json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, true, data);
             
-            std::vector<int> recipients = { msg.clientID };
+            std::vector<int> recipients = { msg.data["clientID"] };
 
             networkObserver.update(response, recipients);
         } else
@@ -54,7 +54,7 @@ void LogicDispatcher::dispatch(Message msg) {
         
         response = MessageBuilder::buildResponse(msg.mainID, msg.subID, true, data);
         
-        recipients = { msg.clientID };
+        recipients = { msg.data["clientID"] };
 
         networkObserver.update(response, recipients);
     }

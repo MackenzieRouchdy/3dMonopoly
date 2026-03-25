@@ -7,6 +7,8 @@
 #include "NetworkServer.hpp"
 #include "LogicDispatcher.hpp"
 
+#define PORT 10000
+
 int main() {
     // 1. Database Connection Check
     // try {
@@ -23,8 +25,7 @@ int main() {
     ThreadSafeQueue messageQueue;
 
     // 3. Create the Network Server
-    uint16_t port = 10000;
-    NetworkServer networkServer(messageQueue, port);
+    NetworkServer networkServer(messageQueue, PORT);
 
     // 4. Create the Logic Dispatcher
     LogicDispatcher logicDispatcher(messageQueue, networkServer);

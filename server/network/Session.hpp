@@ -6,7 +6,9 @@
 #include "websocketpp/server.hpp"
 #include "json.hpp"
 #include "Session.hpp"
+#include "ThreadSafeQueue.hpp"
 
+using Server = websocketpp::server<websocketpp::config::asio>;
 using json = nlohmann::json;
 using ConnectionHandle = websocketpp::connection_hdl;
 
@@ -15,5 +17,9 @@ private:
     ConnectionHandle hdl;
 
 public:
-    void send(json data);
+    Session(ConnectionHandle hdl);
+    ~Session() = default;
+
+    void enqueueMessage(ThreadSafeQueue& queue, const json& data);
+    void send(Server& server, json data);
 };

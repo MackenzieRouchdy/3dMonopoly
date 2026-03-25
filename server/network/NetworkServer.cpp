@@ -1,16 +1,31 @@
 #include "NetworkServer.hpp"
 
 void NetworkServer::configureOnClientConnected() {
-    server.set_open_handler([](websocketpp::connection_hdl handler) {
+    server.set_open_handler([this](websocketpp::connection_hdl handler) {
         std::cout << "Client connecté\n";
 
         // Create a new Session
-        sessionManager.addNewSession(handler);
+        int clientID = sessionManager.addNewSession(handler);
+
+        // Json data
+        const json data = {
+            {"mainID", 1},
+            {"subID", 2},
+            {"data", {
+                    {"clientID", clientID}
+                }
+            }
+        };
+
+        // Send the ID to Client
+        Session* clientSession = sessionManager.getSession(clientID);
+        if (clientSession)
+            clientSession->send(server, data);
     });
 }
 
 void NetworkServer::configureOnClientDisconnected() {
-    server.set_close_handler([](websocketpp::connection_hdl handler) {
+    server.set_close_handler([this](websocketpp::connection_hdl handler) {
         std::cout << "Client deconnecté\n";
 
         // Delete the session

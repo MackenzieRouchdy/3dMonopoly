@@ -3,13 +3,13 @@
 int SessionManager::addNewSession(ConnectionHandle hdl) {
     int newID = nextSession++;
 
-    sessions.emplace({newID, Session()});
+    sessions.emplace(newID, Session(hdl));
     handleToIdMap[hdl] = newID;
 
     return newID;
 }
 
-void SessionManager::removeSessionByHandle(ConnectionHandle hdl); {
+void SessionManager::removeSessionByHandle(ConnectionHandle hdl) {
     auto it = handleToIdMap.find(hdl);
 
     // Check if the connection exists
@@ -22,4 +22,13 @@ void SessionManager::removeSessionByHandle(ConnectionHandle hdl); {
         sessions.erase(clientID);
         handleToIdMap.erase(it);
     }
+}
+
+Session* SessionManager::getSession(int clientID) {
+    auto it = sessions.find(clientID);
+
+    if (it != sessions.end())
+        return &(it->second);
+    
+    return nullptr;
 }
