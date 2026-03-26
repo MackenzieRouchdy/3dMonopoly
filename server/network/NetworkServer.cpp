@@ -33,18 +33,41 @@ void NetworkServer::configureOnClientDisconnected() {
 void NetworkServer::configureOnMessage() {
     server.set_message_handler([this](websocketpp::connection_hdl hdl, Server::message_ptr msg) {
 
-        // rawdata
-        std::string rawdata = msg->get_payload();
+        try {
+            // rawdata
+            std::string rawdata = msg->get_payload();
 
-        // Conversion into the class Message
-        Message m = MessageParser::parse(rawdata);
+            // Conversion into the class Message
+            Message m = MessageParser::parse(rawdata);
 
-        // Push the message in the queue
-        queue.push(m);
+            // Push the message in the queue
+            queue.push(m);
+        } catch (const std::exception& e ) {
+            std::cerr << "Message rejeté: " << e.what() << "\n";
+        }
+
+        
     });
 }
 
-void NetworkServer::update(json data, std::vector<int> recipients) {}
+void NetworkServer::update(const json data, std::vector<int> recipients) {
+    for (int clientID : recipients) {
+        Session* session = sessionManager.getSession(clientID);
+
+        if (!session) {
+            std::cerr << "Session pas trouvé pour: " << clientID << "\n";
+            continue;
+        }
+
+        try {
+            session->send(server, data);
+        } catch (const std::exception& e) {
+            std::cerr << "Erreur d'envoi au client " << clientID
+                      << " : " << e.what() << "\n";
+        }
+    }
+
+}
 
 void NetworkServer::listen() {
     server.listen(port);
