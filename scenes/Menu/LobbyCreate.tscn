@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bu7umf4sk3cl"]
 
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
+[ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scenes/Menu/lobby_create.gd" id="1_p63lh"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="3_oumfr"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
+[ext_resource type="Texture2D" uid="uid://djpfq5tjka0jt" path="res://design_raw/textures_sources/tile_0706.png" id="5_usf0x"]
+[ext_resource type="Texture2D" uid="uid://dfbs27bm120hd" path="res://design_raw/textures_sources/tile_0707.png" id="6_sh7ib"]
+[ext_resource type="Texture2D" uid="uid://bjpdf5i1m7cot" path="res://ressource/panel-border-031.png" id="7_sh7ib"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdqq7"]
 texture = ExtResource("1_8qns7")
@@ -12,6 +16,114 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8t3k"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8gpns"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.7330054, 0.73300546, 0.733005, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t4wfq"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uh2cd"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kdq6n"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwu2f"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o2i1p"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p63lh"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i4l36"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.73333335, 0.73333335, 0.73333335, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y55yl"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3wi6f"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kt053"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16ws5"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mpq5w"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8kl3o"]
+texture = ExtResource("7_sh7ib")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.73333335, 0.73333335, 0.73333335, 1)
+
 [node name="CreateLobbyMenu" type="Control" unique_id=509163845]
 layout_mode = 3
 anchors_preset = 15
@@ -19,6 +131,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_p63lh")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2040698046]
 layout_mode = 1
@@ -30,7 +143,7 @@ grow_vertical = 2
 color = Color(0.05882353, 0.05882353, 0.101960786, 0.5882353)
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1588017525]
-custom_minimum_size = Vector2(800, 620)
+custom_minimum_size = Vector2(800, 1000)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -56,7 +169,7 @@ theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="MainPanel/TitleBar" unique_id=1138345694]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 42
 text = "Créer une partie"
@@ -92,6 +205,7 @@ theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 28
 text = "Carte du plateau"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MapContainer" type="Control" parent="MainPanel/Content/MapSection" unique_id=1420822469]
 custom_minimum_size = Vector2(520, 300)
@@ -111,61 +225,176 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="LeftArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=612765996]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.36666667
+anchor_right = 0.115384616
+anchor_bottom = 0.6333333
+grow_vertical = 2
+texture_normal = ExtResource("5_usf0x")
 
 [node name="RightArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=1777138788]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("6_sh7ib")
 
-[node name="ToursSection" type="HBoxContainer" parent="MainPanel/Content" unique_id=1480440904]
+[node name="ToursSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=803418957]
 layout_mode = 2
+theme_override_constants/separation = 16
 
 [node name="ToursLabel" type="Label" parent="MainPanel/Content/ToursSection" unique_id=1199821967]
 layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "Nombre de tours"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ToursContainer" type="HBoxContainer" parent="MainPanel/Content/ToursSection" unique_id=1739008269]
 layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
 
 [node name="IllimiteBtn" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=871019074]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_n8t3k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8gpns")
+text = "Illimité"
 
 [node name="Tours20" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1086604331]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_t4wfq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8gpns")
+text = "20 tours"
 
 [node name="Tours30" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1281824803]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_kdq6n")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8gpns")
+text = "30 tours"
 
 [node name="Tours40" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=542404142]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_wwu2f")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8gpns")
+text = "40 tours"
 
 [node name="Tours50" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=230726897]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1p")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8gpns")
+text = "50 tours"
 
-[node name="ArgentSection" type="HBoxContainer" parent="MainPanel/Content" unique_id=2049184832]
+[node name="ArgentSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=858567840]
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="ArgentLabel" type="Label" parent="MainPanel/Content/ArgentSection" unique_id=358208166]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "Argent de départ"
+horizontal_alignment = 1
 
 [node name="ArgentContainer" type="HBoxContainer" parent="MainPanel/Content/ArgentSection" unique_id=546563048]
 layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
 
 [node name="Argent1000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=1486380291]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_p63lh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
+text = "1000 M"
 
 [node name="Argent1500" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=738558160]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_y55yl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
+text = "1500 M"
 
 [node name="Argent2000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=1610127370]
+custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_3wi6f")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
+text = "2000 M"
 
 [node name="Argent3000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=621561399]
+custom_minimum_size = Vector2(110, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_kt053")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
+text = "3000 M"
+
+[node name="Control" type="Control" parent="MainPanel/Content" unique_id=1674032314]
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
-[node name="CreateButton" type="Button" parent="MainPanel" unique_id=1157883638]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="CreateButton" type="Button" parent="MainPanel/Content" unique_id=1601339214]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_16ws5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mpq5w")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8kl3o")
+text = "Créer le lobby"
+
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/IllimiteBtn" to="." method="_on_tours_button_pressed" binds= ["Illimité"]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/Tours20" to="." method="_on_tours_button_pressed" binds= ["20 tours"]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/Tours30" to="." method="_on_tours_button_pressed" binds= ["30 tours"]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/Tours40" to="." method="_on_tours_button_pressed" binds= ["40 tours"]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/Tours50" to="." method="_on_tours_button_pressed" binds= ["50 tours"]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/Argent1000" to="." method="_on_money_button_pressed" binds= [1000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/Argent1500" to="." method="_on_money_button_pressed" binds= [1500]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/Argent2000" to="." method="_on_money_button_pressed" binds= [2000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/Argent3000" to="." method="_on_money_button_pressed" binds= [3000]]
+[connection signal="pressed" from="MainPanel/Content/CreateButton" to="." method="_on_create_lobby_pressed"]
