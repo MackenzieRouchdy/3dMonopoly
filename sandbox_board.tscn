@@ -7,6 +7,7 @@
 script = ExtResource("1_mp65r")
 
 [node name="Pannel" parent="." unique_id=717188841 instance=ExtResource("2_orb53")]
+visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=642415676]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 30, 30)

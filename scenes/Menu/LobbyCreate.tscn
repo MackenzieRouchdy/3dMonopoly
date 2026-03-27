@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bu7umf4sk3cl"]
+
+[ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
+[ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="3_oumfr"]
+[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdqq7"]
+texture = ExtResource("1_8qns7")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[node name="CreateLobbyMenu" type="Control" unique_id=509163845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=2040698046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.05882353, 0.101960786, 0.5882353)
+
+[node name="MainPanel" type="Panel" parent="." unique_id=1588017525]
+custom_minimum_size = Vector2(800, 620)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wdqq7")
+
+[node name="TitleBar" type="HBoxContainer" parent="MainPanel" unique_id=1700559486]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MainPanel/TitleBar" unique_id=1138345694]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 42
+text = "Créer une partie"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="MainPanel/TitleBar" unique_id=1460199861]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("3_oumfr")
+
+[node name="Content" type="VBoxContainer" parent="MainPanel" unique_id=981618232]
+custom_minimum_size = Vector2(760, 480)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="MapSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=207290948]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MapLabel" type="Label" parent="MainPanel/Content/MapSection" unique_id=307188720]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 28
+text = "Carte du plateau"
+horizontal_alignment = 1
+
+[node name="MapContainer" type="Control" parent="MainPanel/Content/MapSection" unique_id=1420822469]
+custom_minimum_size = Vector2(520, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/MapContainer" unique_id=1247763081]
+custom_minimum_size = Vector2(480, 280)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_oumfr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=612765996]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RightArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=1777138788]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ToursSection" type="HBoxContainer" parent="MainPanel/Content" unique_id=1480440904]
+layout_mode = 2
+
+[node name="ToursLabel" type="Label" parent="MainPanel/Content/ToursSection" unique_id=1199821967]
+layout_mode = 2
+
+[node name="ToursContainer" type="HBoxContainer" parent="MainPanel/Content/ToursSection" unique_id=1739008269]
+layout_mode = 2
+
+[node name="IllimiteBtn" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=871019074]
+layout_mode = 2
+
+[node name="Tours20" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1086604331]
+layout_mode = 2
+
+[node name="Tours30" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1281824803]
+layout_mode = 2
+
+[node name="Tours40" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=542404142]
+layout_mode = 2
+
+[node name="Tours50" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=230726897]
+layout_mode = 2
+
+[node name="ArgentSection" type="HBoxContainer" parent="MainPanel/Content" unique_id=2049184832]
+layout_mode = 2
+
+[node name="ArgentLabel" type="Label" parent="MainPanel/Content/ArgentSection" unique_id=358208166]
+layout_mode = 2
+
+[node name="ArgentContainer" type="HBoxContainer" parent="MainPanel/Content/ArgentSection" unique_id=546563048]
+layout_mode = 2
+
+[node name="Argent1000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=1486380291]
+layout_mode = 2
+
+[node name="Argent1500" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=738558160]
+layout_mode = 2
+
+[node name="Argent2000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=1610127370]
+layout_mode = 2
+
+[node name="Argent3000" type="Button" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=621561399]
+layout_mode = 2
+
+[node name="CreateButton" type="Button" parent="MainPanel" unique_id=1157883638]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
