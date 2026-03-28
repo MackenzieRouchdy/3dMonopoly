@@ -31,6 +31,8 @@ func _ready():
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.joueur_en_faillite.connect(_on_joueur_en_faillite)
 	Reseau.jeu_termine.connect(_on_jeu_termine)
+	Reseau.jeu_demarre.connect(_on_jeu_demarre)
+	Reseau.partie_demarree.connect(_on_jeu_demarre)
 	
 	#fcts de test
 	
@@ -59,10 +61,10 @@ func _ready():
 	btn_achat.focus_mode = Control.FOCUS_NONE
 	btn_achat.pressed.connect(func():
 		my_turn = true  # forcer mon tour
-		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0}
+		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 200}
 		# changer deuxième chiffre pour simuler une autre case, si c'est une carte c'est pas pris en compte dans cette version du test
 		#pas pris en charge pour les gares non plus 
-		_appliquer_effet_case(1, 39, fake_data)
+		_appliquer_effet_case(1, 2, fake_data)
 	)
 	$CanvasLayer/Control.add_child(btn_achat)
 	
@@ -77,6 +79,13 @@ func _ready():
 		_appliquer_carte(1, 102)
 	)
 	$CanvasLayer/Control.add_child(btn_carte)
+	
+func _on_jeu_demarre(data: Dictionary):
+	match_id = data.get("MatchID", -1)
+	Global.positions_joueurs.clear()
+	for client_id in Global.joueurs:
+		Global.positions_joueurs[client_id] = 0
+	print("Partie démarrée ! MatchID : ", match_id)
 	
 func _on_tour_change(new_current_client_id: int):
 	current_player_id = new_current_client_id
