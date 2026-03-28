@@ -56,4 +56,5 @@ func show_property(case_id: int) -> void:
 # ────────────────────────────────────────
 # Test (à commenter en production)
 func _ready() -> void:
-	show_property(39)   # Test avec Rue de la Paix
+	hide()
+	#show_property(39)   # Test avec Rue de la Paix

@@ -15,3 +15,5 @@ var is_host : bool = false
 
 var positions_joueurs := {}  # { client_id: position }
 # À initialiser au SNAPSHOT ou au GAME_STARTED
+
+var proprietes_joueurs: Dictionary = {}  # { property_id: client_id }

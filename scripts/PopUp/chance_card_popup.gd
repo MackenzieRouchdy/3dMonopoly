@@ -12,15 +12,15 @@ extends Control
 # ────────────────────────────────────────
 # Fonction principale : on passe uniquement l'ID de la carte Communauté
 func show_card(card_id: int) -> void:
-	var card = GameData.COMMUNITY_CHEST_CARDS.get(card_id)
+	var card = GameData.CHANCE_CARDS.get(card_id)
 	
 	if card == null:
-		push_error("CommunityCardPopup: Carte " + str(card_id) + " non trouvée")
-		queue_free()
+		push_error("ChanceCardPopUp: Carte " + str(card_id) + " non trouvée")
+		hide()
 		return
 	
 	# Mise à jour du texte
-	title_label.text = "CAISSE DE COMMUNAUTÉ"
+	title_label.text = "CARTE CHANCE"
 	message_label.text = card.text
 	
 	# Optionnel : changer la couleur du titre selon le type
@@ -67,10 +67,11 @@ func show_card(card_id: int) -> void:
 	fade_out.tween_property(self, "scale", Vector2(0.8, 0.8), 0.4)
 	
 	await fade_out.finished
-	queue_free()
+	hide()
 
 
 # ────────────────────────────────────────
 # Test automatique (à supprimer ou commenter en production)
 func _ready() -> void:
-	show_card(200)   # Test avec la première carte Caisse de Communauté
+	hide()
+	#show_card(200)   # Test avec la première carte Caisse de Communauté

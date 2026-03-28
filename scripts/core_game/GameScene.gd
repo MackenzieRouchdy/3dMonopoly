@@ -14,6 +14,10 @@ var des_deja_lances : bool = false
 # @onready var label_tour    = $%LabelTour
 # @onready var label_des     = $%LabelDes
 @onready var des_ui = $CanvasLayer/Control/DiceManager
+@onready var popup_achat = $CanvasLayer/Control/BuyPropertyPopup
+@onready var popup_chance = $CanvasLayer/Control/ChanceCardPopup
+@onready var popup_community = $CanvasLayer/Control/CommunityCardPopup
+
 
 func _ready():
 	
@@ -29,6 +33,8 @@ func _ready():
 	Reseau.jeu_termine.connect(_on_jeu_termine)
 	
 	#fcts de test
+	
+	#Dés
 	var btn = Button.new()
 	btn.text = "Test Dés"
 	btn.position = Vector2(50, 50)
@@ -45,8 +51,32 @@ func _ready():
 	btn.focus_mode = Control.FOCUS_NONE
 	$CanvasLayer/Control.add_child(btn)
 	
+	#Achat propriété
+	var btn_achat = Button.new()
+	btn_achat.text = "Test Achat"
+	btn_achat.position = Vector2(50, 120)
+	btn_achat.size = Vector2(150, 50)
+	btn_achat.focus_mode = Control.FOCUS_NONE
+	btn_achat.pressed.connect(func():
+		my_turn = true  # forcer mon tour
+		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0}
+		# changer deuxième chiffre pour simuler une autre case, si c'est une carte c'est pas pris en compte dans cette version du test
+		#pas pris en charge pour les gares non plus 
+		_appliquer_effet_case(1, 39, fake_data)
+	)
+	$CanvasLayer/Control.add_child(btn_achat)
 	
-
+	#carte chance / commu
+	var btn_carte = Button.new()
+	btn_carte.text = "Test Carte"
+	btn_carte.position = Vector2(50, 190)
+	btn_carte.size = Vector2(150, 50)
+	btn_carte.focus_mode = Control.FOCUS_NONE
+	btn_carte.pressed.connect(func():
+		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 100}
+		_appliquer_carte(1, 102)
+	)
+	$CanvasLayer/Control.add_child(btn_carte)
 	
 func _on_tour_change(new_current_client_id: int):
 	current_player_id = new_current_client_id
@@ -106,7 +136,7 @@ func action_fin_tour():
 func _on_des_lances(data: Dictionary):
 	des_deja_lances = true
 	
-	var client_id: int = data.get("clientId", -1)
+	var client_id: int = data.get("clientID", -1)
 	var d1: int = data.get("dice1", 0)
 	var d2: int = data.get("dice2", 0)
 	var total := d1 + d2
@@ -124,11 +154,91 @@ func _on_des_lances(data: Dictionary):
 	_update_ui()
 	
 func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
-	#A implémenter quand on sera vraiment sur de la structure des cases coté client
-	pass
+	var case_data = GameData.PROPERTIES.get(position, null)
+	if case_data == null:
+		return
+	
+	match case_data.get("type",""): #on fetch le type de la case pour le match
+		"property", "station" , "utility":
+			if my_turn:
+				var proprietaire = Global.proprietes_joueurs.get(position,-1)
+				if proprietaire == -1: 
+					#personne ne possède la propriété, on met le popup
+					_afficher_popup_achat(position, case_data)
+				else:
+					#la propriété est déjà achetée on affiche pas le popup
+					#[UI] Maybe afficher un popup pour le loyer 
+					pass
+			else:
+				pass #pas mon tour, pas de popup 
+		"tax":
+			_afficher_popup_tax(client_id)
+		"card_chance","card_community":
+			var card_id = data.get("card",-1)
+			_appliquer_carte(client_id, card_id)
+		"special":
+			_appliquer_effet_special(client_id, case_data)
+
+func _afficher_popup_achat(position : int, case_data: Dictionary):
+	popup_achat.show_property(position)
+	popup_achat.show()
+	
+	
+func _afficher_popup_tax(client_id: int):
+	#set popup ui later
+	print("joueur %d paie une taxe" % client_id)
+	
+func _appliquer_carte(client_id: int, card_id:int):
+	var card : Dictionary
+	if card_id >= 100 and card_id < 200:
+		card = GameData.CHANCE_CARDS.get(card_id,{})
+		popup_chance.show()
+		popup_chance.show_card(card_id)
+	else:
+		card = GameData.COMMUNITY_CHEST_CARDS.get(card_id,{})
+		popup_community.show()
+		popup_community.show_card(card_id)
+		
+	if card.is_empty():
+		print("carte inconnue id: " ,card_id)
+		return
+		
+	# Appliquer l'effet
+	match card.get("effect", ""):
+		"receive_money":        
+			# Serveur gère le virement, on affiche juste
+			print("Joueur %d reçoit %d" % [client_id, card["amount"]])
+			
+		"pay_money":
+			print("Joueur %d paie %d" % [client_id, abs(card["amount"])])
+			
+		"move_to_start":
+			Global.positions_joueurs[client_id] = 0
+			# Animer le déplacement
+			
+		"go_to_jail":
+			Global.positions_joueurs[client_id] = 10
+			print("Joueur %d envoyé en prison !" % client_id)
+			
+		"get_out_jail_free":
+			# Stocker que le joueur a la carte
+			print("Joueur %d a une carte sortie de prison" % client_id)
+	
+func _appliquer_effet_special(client_id: int, case_data: Dictionary):
+	match case_data.get("effect", ""):
+		"collect_start":
+			pass  # serveur gère le +200
+		"visit_jail":
+			pass  # rien
+		"free_parking":
+			pass  # rien
+		"go_to_jail":
+			Global.positions_joueurs[client_id] = 10
+			print("Joueur %d envoyé en prison !" % client_id)
 
 func _on_propriete_achetee(client_id: int, property_id: int):
 	print("Joueur %d a acheté la propriété %d" % [client_id, property_id])
+	Global.proprietes_joueurs[property_id] = client_id
 	# [UI] Mettre à jour la couleur de la case sur le plateau
 	
 func _on_maison_construite(data: Dictionary):

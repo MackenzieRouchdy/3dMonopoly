@@ -9,7 +9,6 @@ var is_animating : bool = false
 func _ready():
 	result_label.text = "Lancement..."
 	hide()
-
 		
 
 func run_dice_animation(val1: int, val2: int):

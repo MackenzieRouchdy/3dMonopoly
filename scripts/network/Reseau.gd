@@ -38,6 +38,9 @@ func _ready():
 	var err = socket.connect_to_url(url)
 	if err != OK:
 		print("Impossible d'initier la connexion : ", err)
+	else:
+		print("Connexion initiée")
+		
 
 
 func _process(_delta):
@@ -46,7 +49,9 @@ func _process(_delta):
 	var state = socket.get_ready_state()
 
 	match state:
-		WebSocketPeer.STATE_OPEN:
+		WebSocketPeer.STATE_OPEN: 
+			if not _was_connected:  # ← seulement la première fois
+				print("Connecté au serveur !")
 			_was_connected = true
 			while socket.get_available_packet_count() > 0:
 				var packet = socket.get_packet()
