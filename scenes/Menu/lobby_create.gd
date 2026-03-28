@@ -64,7 +64,6 @@ func _on_create_lobby_pressed() -> void:
 			"mapID": selected_map_id,
 			"numberTurn": number_turn,
 			"moneyStart": selected_money,
-			# "maps": ... → si tu veux envoyer plusieurs cartes possibles plus tard
 		}
 	}
 	

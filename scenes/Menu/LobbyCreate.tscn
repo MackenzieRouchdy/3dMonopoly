@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
 [ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scenes/Menu/lobby_create.gd" id="1_p63lh"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
-[ext_resource type="Texture2D" uid="uid://ccfn2lkg2woxj" path="res://ressource/panel-border-000.png" id="3_oumfr"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
 [ext_resource type="Texture2D" uid="uid://djpfq5tjka0jt" path="res://design_raw/textures_sources/tile_0706.png" id="5_usf0x"]
 [ext_resource type="Texture2D" uid="uid://dfbs27bm120hd" path="res://design_raw/textures_sources/tile_0707.png" id="6_sh7ib"]
@@ -108,6 +107,7 @@ texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
+modulate_color = Color(1, 0.84313726, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mpq5w"]
 texture = ExtResource("7_sh7ib")
@@ -143,7 +143,7 @@ grow_vertical = 2
 color = Color(0.05882353, 0.05882353, 0.101960786, 0.5882353)
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1588017525]
-custom_minimum_size = Vector2(800, 1000)
+custom_minimum_size = Vector2(800, 950)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -176,13 +176,6 @@ text = "Créer une partie"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CloseButton" type="TextureButton" parent="MainPanel/TitleBar" unique_id=1460199861]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-texture_normal = ExtResource("3_oumfr")
-
 [node name="Content" type="VBoxContainer" parent="MainPanel" unique_id=981618232]
 custom_minimum_size = Vector2(760, 480)
 layout_mode = 1
@@ -195,29 +188,39 @@ theme_override_constants/separation = 40
 alignment = 1
 
 [node name="MapSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=207290948]
-custom_minimum_size = Vector2(0, 320)
+custom_minimum_size = Vector2(560, 320)
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="Control" type="Control" parent="MainPanel/Content/MapSection" unique_id=112404127]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
 
 [node name="MapLabel" type="Label" parent="MainPanel/Content/MapSection" unique_id=307188720]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 32
 text = "Carte du plateau"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MapContainer" type="Control" parent="MainPanel/Content/MapSection" unique_id=1420822469]
-custom_minimum_size = Vector2(520, 300)
+custom_minimum_size = Vector2(560, 340)
 layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/MapContainer" unique_id=1247763081]
 custom_minimum_size = Vector2(480, 280)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -140.0
+offset_right = 240.0
+offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_oumfr")
@@ -225,29 +228,35 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="LeftArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=612765996]
-custom_minimum_size = Vector2(60, 80)
+custom_minimum_size = Vector2(60, 100)
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.36666667
-anchor_right = 0.115384616
-anchor_bottom = 0.6333333
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -50.0
+offset_right = -10.0
+offset_bottom = 50.0
 grow_vertical = 2
 texture_normal = ExtResource("5_usf0x")
+stretch_mode = 5
 
 [node name="RightArrow" type="TextureButton" parent="MainPanel/Content/MapSection/MapContainer" unique_id=1777138788]
-custom_minimum_size = Vector2(60, 80)
+custom_minimum_size = Vector2(60, 100)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -20.0
-offset_bottom = 20.0
+offset_left = 10.0
+offset_top = -50.0
+offset_right = 70.0
+offset_bottom = 50.0
 grow_horizontal = 0
 grow_vertical = 2
 texture_normal = ExtResource("6_sh7ib")
+stretch_mode = 5
 
 [node name="ToursSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=803418957]
 layout_mode = 2
@@ -373,14 +382,11 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_uh2cd")
 theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
 text = "3000 M"
 
-[node name="Control" type="Control" parent="MainPanel/Content" unique_id=1674032314]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-
 [node name="CreateButton" type="Button" parent="MainPanel/Content" unique_id=1601339214]
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_16ws5")
