@@ -18,7 +18,7 @@ func _ready() -> void:
 		$Camera3D.look_at(Vector3(0, 0, 0), Vector3(0, 0, -1))
 
 func load_board_model() -> void:
-	var generic_board_scene = load("res://assets/models/board/plateau_gen.glb")
+	var generic_board_scene = load("res://assets/models/board/Map1.tscn")
 	if generic_board_scene:
 		var generic_board = generic_board_scene.instantiate()
 		generic_board.position = Vector3(0, 0, 0)
@@ -29,7 +29,7 @@ func load_board_model() -> void:
 	
 	add_board_plane()
 	
-	var map_scene = load("res://assets/models/board/classic_map.glb")
+	var map_scene = load("res://assets/models/board/Map1.tscn")
 	if map_scene:
 		board_model = map_scene.instantiate()
 		add_child(board_model)
