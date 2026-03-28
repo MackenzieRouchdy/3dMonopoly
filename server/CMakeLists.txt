@@ -24,14 +24,15 @@ file(GLOB_RECURSE SOURCES
 
 list(FILTER SOURCES EXCLUDE REGEX ".*/tests/.*\\.cpp$")
 
-add_library(monopoly_lib STATIC ${LIB_SOURCES})
+add_executable(${PROJECT_NAME} ${SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE 
+target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}
     ${CMAKE_SOURCE_DIR}/..
-    ${CMAKE_SOURCE_DIR}/libs/asio
-    ${CMAKE_SOURCE_DIR}/libs/websocket
-    ${CMAKE_SOURCE_DIR}/libs/json
+    ${CMAKE_SOURCE_DIR}/../server
+    ${CMAKE_SOURCE_DIR}/../libs/asio
+    ${CMAKE_SOURCE_DIR}/../libs/websocket
+    ${CMAKE_SOURCE_DIR}/../libs/json
     ${PQXX_INCLUDE_DIRS}
 )
 
@@ -43,19 +44,27 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 if(BUILD_TESTS)
     file(GLOB_RECURSE TEST_SOURCES
         "tests/*.cpp"
+        "core/*.cpp"
+        "logic/*.cpp"
+        "models/*.cpp"
+        "network/*.cpp"
+        "protocol/*.cpp"
         "../database/*.cpp"
         "../database/access/*.cpp"
         "../database/repositories/*.cpp"
     )
 
+    list(FILTER TEST_SOURCES EXCLUDE REGEX ".*/main\\.cpp$")
+
     add_executable(MonopolyTests ${TEST_SOURCES})
 
-    target_include_directories(MonopolyTests PRIVATE 
+    target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}
         ${CMAKE_SOURCE_DIR}/..
-        ${CMAKE_SOURCE_DIR}/libs/asio
-        ${CMAKE_SOURCE_DIR}/libs/websocket 
-        ${CMAKE_SOURCE_DIR}/libs/json
+        ${CMAKE_SOURCE_DIR}/../server
+        ${CMAKE_SOURCE_DIR}/../libs/asio
+        ${CMAKE_SOURCE_DIR}/../libs/websocket
+        ${CMAKE_SOURCE_DIR}/../libs/json
         ${PQXX_INCLUDE_DIRS}
     )
 

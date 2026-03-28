@@ -25,6 +25,7 @@ services:
       - .env
     ports:
       - "4242:4242"
+    command: bash -c "cd /app/build && cmake ../server && make -j && ./MonopolyServer"
 
 volumes:
   monopoly_pgdata:
