@@ -13,6 +13,9 @@ var current_match_id : int = -1
 
 var joueurs: Array = [] #Liste des client ID à récup dans le lobby
 
+#nom de la map à load
+var current_map_name: String = "Map1" # Valeur par défaut pour éviter les crashs
+
 var is_host : bool = false
 
 var positions_joueurs := {}  # { client_id: position }
