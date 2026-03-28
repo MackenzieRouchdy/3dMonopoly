@@ -1,103 +1,109 @@
-## 1. Global Message Structure
+# Server & Client Communication Protocol
 
-### 1.1 Request (Client ➔ Server)
+## Network Philosophy
 
-Every action initiated by the client must follow this structure:
+The game uses a **deterministic model**. This means the client does not ask the server "Where is my token?". The server only announces key actions (e.g., "Player 1 rolled a 6"). **It is up to the client to calculate the animation, movement, and consequences (paying rent, etc.) using its own scripts.**
+
+-----
+
+## 1\. Global Structure
+
+All exchanged messages are in JSON format and use a standardized "envelope".
+
+### 📤 Client Request (Sent by Client)
+
+The client must always provide a `mainID` (category), a `subID` (specific action), and a `data` object containing parameters.
 
 ```json
 {
   "mainID": <int>,
   "subID": <int>,
   "data": {
-    // Payload ...
+    // ...
   }
 }
+````
 
-```
+### 📥 Server Response (Direct Response)
 
-### 1.2 Response (Server ➔ Client)
+When the client makes a request, the server **always** responds with the same envelope, but adds an `erreur` (boolean) field.
 
-* **On success (`erreur: false`):** The server will always respond by adding the boolean field `erreur`.
+**✅ On Success (`erreur: false`) :**
 
 ```json
 {
   "mainID": <int>,
   "subID": <int>,
-  "erreur": <bool>,
+  "erreur": false,
   "data": {
-    // Payload ...
+    // ..
   }
 }
-
 ```
 
-* **On failure (`erreur: true`):** The error data format is standardized for all requests.
+**❌ On Error (`erreur: true`) :**
 
 ```json
 {
   "mainID": <int>,
   "subID": <int>,
-  "erreur": <bool>,
+  "erreur": true,
   "data": {
     "codeErreur": <int>,
-    "messageErreur": "messageErreur"
+    "messageErreur": "<string>"
   }
 }
-
 ```
 
----
+-----
 
-### 1.3 Action API (Requests & Responses)
+## 2\. Client Actions (Requests & Responses)
 
-> **Note:** The tables below describe the content of the `"data"` object for client requests and successful server responses. In case of an error, the server will always return the standard error format described in section 1.2.
+> ⚠️ **Note:** The responses illustrated below assume the action was successful (`"erreur": false`). In case of failure, the server will always return `"erreur": true` along with the standard error format (see Section 1).
 
-* ### mainID = 1: Authentication
+### 🟢 MAIN ID 1 : Authentication
 
+| Action | SubID | Sent by Client (Full Request) | Server Response (Full Response) |
+| :--- | :---: | :--- | :--- |
+| **Login** | `1` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "data": {<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {<br>    "clientID": int<br>  }<br>}</code></pre> |
+| **Logout** | `2` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "data": {}<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
+| **Register** | `3` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "data": {<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "erreur": false,<br>  "data": {<br>    "clientID": int<br>  }<br>}</code></pre> |
 
+-----
 
-Management of player login and registration.
+### 🔵 MAIN ID 2 : Lobby (Waiting Rooms)
 
-| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
-| --- | --- | --- | --- |
-| **1** | `LOGIN` | `{ "username": <string>, "password": <string> }` | `{ "clientID": <int> }` |
-| **2** | `LOGOUT` | `X` | `X` |
-| **3** | `REGISTER` | `{ "username": <string>, "password": <string> }` | `{ "clientID": <int> }` |
+> 🟨 **BROADCAST EXPLANATION ( YELLOW BOXES ) :** If a server response is enclosed in a **yellow box**, it means this response is a **Broadcast**. The server does not just reply to the player who sent the request, but sends this exact JSON payload to **all players** currently in the lobby or game.
 
-* ### mainID = 2: Lobby
+| Action | SubID | Sent by Client (Full Request) | Server Response to asker | Server Response to other players |
+| :--- | :---: | :--- | :--- | :--- |
+| **Create Lobby** | `1` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 1,<br>  "data": {<br>    "clientID": int,<br>    "mapID": int,<br>    "numberTurn": int, // -1 for infinite turns <br>    "moneyStart": int<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 2,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {<br>    "matchID": int<br>  }<br>}</code></pre> | <pre><code>X</code></pre> |
+| **Leave Lobby** | `3` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 3,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre><code>X</code></pre> | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_LEFT",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| **Join Lobby** | `2` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 2,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "username": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 2,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "mapID": int,<br>    "numberTurn": int, // -1, pour tour infini<br>    "moneyStart": int,  <br>    "players": [<br>      { "clientID": int, "username": "string" }<br>    ]<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_JOINED",<br>    "payload": {<br>      "clientID": int,<br>      "username": "string"<br>    }<br>  }<br>}</code></pre> |
+| **Start Game** | `4` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 4,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {}<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {}<br>  }<br>}</code></pre> |
+| **Ready** | `5` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 5,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
 
+-----
 
+### 🔴 MAIN ID 3 : In-Game Actions
 
-Management of waiting rooms (lobbies) before starting a game.
+> 🟨 **BROADCAST EXPLANATION ( YELLOW BOXES ) :** If a server response is enclosed in a **yellow box**, it means this response is a **Broadcast**. The server does not just reply to the player who sent the request, but sends this exact JSON payload to **all players** currently in the lobby or game.
 
-| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
-| --- | --- | --- | --- |
-| **1** | `CREATE_LOBBY` | `{ "clientID": <int>, "lobbyName": <string>, "maxPlayers": <int> }` | `{ "MatchID": <int> }` |
-| **2** | `JOIN_LOBBY` | `{ "clientID": <int>, "MatchID": <int>, "username": <string> }` | `{ "players": [ { "clientID": <int>, "username": <string> }, ... ] }` and `Server Push` |
-| **3** | `LEAVE_LOBBY` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
-| **4** | `START_GAME` | `{ "clientID": <int>, "MatchID": <int> }` | `{ "numberTurn" : <int>, "mapID": <int>, "moneyStart" : <int>, "currentClientID": <int> }` and `Server Push` |
+| Action | SubID | Sent by Client (Full Request) | Server Response (Full Response) |
+| :--- | :---: | :--- | :--- |
+| **Roll Dice** | `1` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 1,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "DICE\_ROLLED",<br>    "payload": {<br>      "clientID": int,<br>      "dice1": int,<br>      "dice2": int,<br>      "card": int<br>    }<br>  }<br>}</code></pre> |
+| **Get out of jail**<br> **(Pay fee to exit)** | `2` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 2,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GOT\_OUT\_OF\_JAIL",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| **Use a Card**<br> **(Player uses a card**<br>**from their inventory)** | `3` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 3,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "cardID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "USE\_CARD",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| **Buy Property** | `4` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 4,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "propertyID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "PROPERTY\_BOUGHT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int<br>    }<br>  }<br>}</code></pre> |
+| **Build a House** | `5` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 5,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "propertyID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "HOUSE\_BUILT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int,<br>      "totalHouses": int<br>    }<br>  }<br>}</code></pre>|
+| **End Turn** | `6` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 6,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "END\_TURN",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| **Ready for next turn** | `7` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 7,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
 
-* ### mainID = 3: Game
+-----
 
+## 3\. Events (Server Push) - MAIN ID 4
 
-
-Actions a player can perform during their turn.
-
-| SubID | Action | Sent Payload (Client `data`) | Received Payload (Server `data`) |
-| --- | --- | --- | --- |
-| **1** | `ROLL_DICE` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
-| **2** | `BUY_PROPERTY` | `{ "clientID": <int>, "MatchID": <int>, "propertyID": <int> }` | `Server Push` |
-| **3** | `END_TURN` | `{ "clientID": <int>, "MatchID": <int> }` | `Server Push` |
-
----
-
-## 2. Server Push / Events (MainID = 4)
-
-`SERVER_PUSH` messages are sent by the server on its own initiative (without a prior client request), usually to update the game state or notify players of an action.
-
-* ### subID = 1: SNAPSHOT
-
-
+### ⚡ SubID 1 : SNAPSHOT (Reconnection)
 
 A "full picture" of the game state (used when starting the game, reconnecting, or for a global resync).
 
@@ -112,59 +118,27 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
     }
   }
 }
-
 ```
 
-* ### subID = 2: EVENT
-
-
-
-A short broadcast message describing a specific state change in real-time.
-
-```json
-{
-  "mainID": 4,
-  "subID": 2,
-  "erreur": false,
-  "data": {
-    "eventType": "<eventType>",
-    "payload": {
-      // New game event
-    }
-  }
-}
-
-```
-
-* **List of `eventType` (subID = 2)**
+### ⚡ SubID 2 : List of `eventType`
 
 | Category | Event Type (`eventType`) | Trigger / Context | Expected JSON Payload (`payload`) |
-| --- | --- | --- | --- |
-| **Lobby (MainID = 2)** |  |  |  |
-|  | `LOBBY_PLAYER_JOINED` | A player joined the lobby. | `{ "clientID": <int>, "username": <string> }` |
-|  | `LOBBY_PLAYER_LEFT` | Following the `LEAVE_LOBBY` client action. | `{ "clientID": <int> }` |
-|  | `GAME_STARTED` | Following the `START_GAME` client action by the host. | `{ "nombre_tour" : <int>, "mapID": <int>, "moneyStart" : <int>, "currentClientID": <int> }` |
-| **Game Turn (MainID = 3)** |  |  |  |
-|  | `TURN_CHANGED` | Following the `END_TURN` action or at game start. Indicates whose turn it is. | `{ "currentClientID": <int> }` |
-| **Movement & Dice** |  |  |  |
-|  | `DICE_ROLLED` | Following the `ROLL_DICE` client action. | `{ "clientID": <int>, "dice1": <int>, "dice2": <int>, ("card" : <int>) }` |
-| **Properties & Purchase** |  |  |  |
-|  | `PROPERTY_BOUGHT` | Following the `BUY_PROPERTY` client action. | `{ "clientID": <int>, "propertyID": <int> }` |
-|  | `HOUSE_BUILT` | A player built a house. | `{ "clientID": <int>, "propertyID": <int>, "totalHouses": <int> }` |
-|  | `HOTEL_BUILT` | A player built a hotel. | `{ "clientID": <int>, "propertyID": <int> }` |
-| **Cards & Jail** |  |  |  |
-|  | `GOT_OUT_OF_JAIL` | The player paid $50 or used a card. | `{ "clientID": <int> }` |
-| **End of Game & Victory** |  |  |  |
-|  | `PLAYER_BANKRUPT` | A player has no more money to pay rent/taxes. Their properties are freed. | `{ "clientID": <int> }` |
-|  | `GAME_ENDED` | Only one player remains in the game. | `{ "winnerID": <int> }` |
+| :--- | :--- | :--- | :--- |
+| **Lobby (MainID = 2)** | `LOBBY_PLAYER_JOINED` | A player joined the lobby. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_JOINED",<br>    "payload": {<br>      "clientID": int,<br>      "username": "string"<br>    }<br>  }<br>}</code></pre> |
+| | `LOBBY_PLAYER_LEFT` | Following the `LEAVE_LOBBY` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_LEFT",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| | `GAME_STARTED` | Following the `START_GAME` client action by the host. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {<br>      "nombre\_tour": int,<br>      "mapID": int,<br>      "moneyStart": int,<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
+| **Game Turn (MainID = 3)** | `TURN_CHANGED` | Following the `END_TURN` action or at game start. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
+| | `DICE_ROLLED` | Following the `ROLL_DICE` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "DICE\_ROLLED",<br>    "payload": {<br>      "clientID": int,<br>      "dice1": int,<br>      "dice2": int,<br>      "card": int<br>    }<br>  }<br>}</code></pre> |
+| | `PROPERTY_BOUGHT` | Following the `BUY_PROPERTY` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "PROPERTY\_BOUGHT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int<br>    }<br>  }<br>}</code></pre> |
+| | `HOUSE_BUILT` | A player built a house. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "HOUSE\_BUILT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int,<br>      "totalHouses": int<br>    }<br>  }<br>}</code></pre> |
+| | `GOT_OUT_OF_JAIL` | The player paid $50, used a card, or rolled a double. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GOT\_OUT\_OF\_JAIL",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| | `USE_CARD` | The player uses a card from their inventory. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "USE\_CARD",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| | `END_TURN` | The end of a player's turn. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "END\_TURN",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
+| **End of Game & Victory** | `GAME_ENDED` | If the number of turns is reached or a player has no more money. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_ENDED",<br>    "payload": {<br>      "winnerID": int<br>    }<br>  }<br>}</code></pre> |
 
-**Deterministic Synchronization Mechanism**
+-----
 
-The protocol is based on a deterministic model where the server calculates the game state but only broadcasts the initial random events (such as the dice result or the drawn card ID). Upon receiving a `Server Push`, each client locally simulates all the consequences (moving the token, paying rent, going to jail, etc.) by strictly applying the game rules. This approach significantly reduces the amount of packets sent over the network and avoids concurrency issues. Thus, the server and the clients autonomously reach the exact same final state in perfect synchronization.
-
----
-
-## 3. Appendix: Error Codes Dictionary
+## 4\. Error Codes (Dictionary)
 
 Codes that can be returned in the `"codeErreur"` field if a request fails (`erreur: true`).
 
