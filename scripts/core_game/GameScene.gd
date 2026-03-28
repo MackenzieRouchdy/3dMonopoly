@@ -1,4 +1,4 @@
-extends Control
+extends Node3D
 
 #GameScene.gd
 
@@ -13,6 +13,7 @@ var des_deja_lances : bool = false
 # @onready var btn_fin_tour  = $%BtnFinTour
 # @onready var label_tour    = $%LabelTour
 # @onready var label_des     = $%LabelDes
+@onready var des_ui = $CanvasLayer/Control/DiceManager
 
 func _ready():
 	
@@ -27,6 +28,25 @@ func _ready():
 	Reseau.joueur_en_faillite.connect(_on_joueur_en_faillite)
 	Reseau.jeu_termine.connect(_on_jeu_termine)
 	
+	#fcts de test
+	var btn = Button.new()
+	btn.text = "Test Dés"
+	btn.position = Vector2(50, 50)
+	btn.size = Vector2(150, 50)     
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.pressed.connect(func():
+		var fake_data = {
+			"clientId": 1,
+			"dice1": randi_range(1, 6),
+			"dice2": randi_range(1, 6)
+		}
+		_on_des_lances(fake_data)
+		)
+	btn.focus_mode = Control.FOCUS_NONE
+	$CanvasLayer/Control.add_child(btn)
+	
+	
+
 	
 func _on_tour_change(new_current_client_id: int):
 	current_player_id = new_current_client_id
@@ -79,6 +99,10 @@ func action_fin_tour():
 		
 #Handlers
 	
+
+
+
+
 func _on_des_lances(data: Dictionary):
 	des_deja_lances = true
 	
@@ -87,10 +111,11 @@ func _on_des_lances(data: Dictionary):
 	var d2: int = data.get("dice2", 0)
 	var total := d1 + d2
 	
-	#enlever le commentaire quand l'animation de lancer de dés sera implémentée
-	# _jouer_anim_des(d1,d2)
+	#animation des dés, popup 
+	des_ui.show()
+	await des_ui.run_dice_animation(d1, d2)
 
-	var ancienne_pos : int = Global.position_joueurs.get(client_id, 0)
+	var ancienne_pos : int = Global.positions_joueurs.get(client_id, 0)
 	var nouvelle_pos : int = (ancienne_pos+total) % 40
 	Global.positions_joueurs[client_id] = nouvelle_pos
 	

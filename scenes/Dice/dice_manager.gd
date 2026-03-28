@@ -4,20 +4,18 @@ extends Control
 @onready var die2 = $MenuFond/MarginContainer/VBoxContainer/DiceContainer/SlotDe2/Die2
 @onready var result_label = $MenuFond/MarginContainer/VBoxContainer/ResultLabel
 
+var is_animating : bool = false
+
 func _ready():
 	result_label.text = "Lancement..."
+	hide()
 
-
-	# Supprimer quand on aura la fonction qui vient du serveur
-func _input(event):
-	if event.is_action_pressed("ui_accept"): 
-		show()
-		var val1 = randi_range(1, 6)
-		var val2 = randi_range(1, 6)
-		run_dice_animation(val1, val2)
 		
 
 func run_dice_animation(val1: int, val2: int):
+	if is_animating:
+		return
+	is_animating = true
 	result_label.text = "Les dés roulent..."
 	
 	# Lancement des animations de chute et roll
@@ -37,6 +35,9 @@ func run_dice_animation(val1: int, val2: int):
 	
 	# Optionnel : Faire briller le texte du résultat
 	_animate_result_text()
+	await get_tree().create_timer(2.0).timeout  # laisse le résultat visible 2s
+	hide()
+	is_animating = false
 
 func _animate_result_text():
 	var tween = create_tween()
