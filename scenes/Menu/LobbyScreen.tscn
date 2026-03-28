@@ -70,7 +70,7 @@ grow_vertical = 2
 color = Color(0.039215688, 0.039215688, 0.078431375, 0.5882353)
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1828222804]
-custom_minimum_size = Vector2(1100, 800)
+custom_minimum_size = Vector2(1400, 800)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -85,52 +85,45 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_ckx8f")
 
-[node name="TitleBar" type="HBoxContainer" parent="MainPanel" unique_id=725074073]
-custom_minimum_size = Vector2(1100, 70)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 40.0
-grow_horizontal = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="Title" type="Label" parent="MainPanel/TitleBar" unique_id=1797902428]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_pa41s")
-theme_override_font_sizes/font_size = 38
-text = "LOBBY"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CloseButton" type="TextureButton" parent="MainPanel/TitleBar" unique_id=1679323404]
-visible = false
-layout_mode = 2
-
-[node name="Content" type="HBoxContainer" parent="MainPanel" unique_id=842013649]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=1084298325]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 40
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
 
-[node name="PlayersPanel" type="VBoxContainer" parent="MainPanel/Content" unique_id=885065595]
-custom_minimum_size = Vector2(380, 0)
+[node name="TitleBar" type="HBoxContainer" parent="MainPanel/MarginContainer" unique_id=413769370]
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="Panel" type="Panel" parent="MainPanel/Content/PlayersPanel" unique_id=836964893]
+[node name="CloseButton" type="TextureButton" parent="MainPanel/MarginContainer/TitleBar" unique_id=1394028678]
+visible = false
+layout_mode = 2
+
+[node name="Content" type="HBoxContainer" parent="MainPanel/MarginContainer" unique_id=535826902]
+layout_mode = 2
+theme_override_constants/separation = 250
+
+[node name="PlayersPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=1492998419]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+alignment = 1
+
+[node name="Panel" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel" unique_id=364685535]
 custom_minimum_size = Vector2(380, 680)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_b2mx7")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/Content/PlayersPanel/Panel" unique_id=242754629]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel" unique_id=1085337158]
 custom_minimum_size = Vector2(380, 680)
 layout_mode = 0
 offset_right = 40.0
@@ -140,7 +133,7 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PlayersTitle" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer" unique_id=2086605268]
+[node name="PlayersTitle" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer" unique_id=1618297617]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -148,194 +141,202 @@ theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 28
 text = "Joueurs"
 
-[node name="PlayersContainer" type="VBoxContainer" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer" unique_id=1620221330]
+[node name="PlayersContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer" unique_id=1170776432]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="PlayerSlot1" type="Panel" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=1022440147]
+[node name="PlayerSlot1" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=531244400]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxTexture_7tjav")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1" unique_id=787965310]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1" unique_id=1718634969]
 layout_mode = 0
 offset_right = 231.0
 offset_bottom = 80.0
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=1921358311]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=1763558735]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("5_p1u3x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Pseudo" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=1935783757]
+[node name="Pseudo" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=1065319179]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "PSEUDO"
 vertical_alignment = 1
 
-[node name="Statut" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=2100504678]
+[node name="Statut" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot1/HBoxContainer" unique_id=968586179]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "Pret"
 vertical_alignment = 1
 
-[node name="PlayerSlot2" type="Panel" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=20329118]
+[node name="PlayerSlot2" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=721869585]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2" unique_id=1361186968]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2" unique_id=1385486362]
 layout_mode = 0
 offset_right = 231.0
 offset_bottom = 80.0
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=1219649287]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=1923262763]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("5_p1u3x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Pseudo" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=960852234]
+[node name="Pseudo" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=1466681000]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "PSEUDO"
 vertical_alignment = 1
 
-[node name="Statut" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=919774325]
+[node name="Statut" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot2/HBoxContainer" unique_id=1774819307]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "Pret"
 vertical_alignment = 1
 
-[node name="PlayerSlot3" type="Panel" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=1512076809]
+[node name="PlayerSlot3" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=1832922321]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3" unique_id=541008857]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3" unique_id=53662815]
 layout_mode = 0
 offset_right = 231.0
 offset_bottom = 80.0
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=713891312]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=504150035]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("5_p1u3x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Pseudo" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=731859595]
+[node name="Pseudo" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=2051080108]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "PSEUDO"
 vertical_alignment = 1
 
-[node name="Statut" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=1577851902]
+[node name="Statut" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot3/HBoxContainer" unique_id=154161913]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "Pret"
 vertical_alignment = 1
 
-[node name="PlayerSlot4" type="Panel" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=2063507788]
+[node name="PlayerSlot4" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer" unique_id=906156337]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4" unique_id=188760350]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4" unique_id=330214250]
 layout_mode = 0
 offset_right = 231.0
 offset_bottom = 80.0
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=1761642534]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=962860049]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("5_p1u3x")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Pseudo" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=2019434516]
+[node name="Pseudo" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=1800676609]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "PSEUDO"
 vertical_alignment = 1
 
-[node name="Statut" type="Label" parent="MainPanel/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=1153234341]
+[node name="Statut" type="Label" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/PlayerSlot4/HBoxContainer" unique_id=1532942471]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 20
 text = "Pret"
 vertical_alignment = 1
 
-[node name="InfoPanel" type="VBoxContainer" parent="MainPanel/Content" unique_id=1666637181]
+[node name="InfoPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=297113632]
 custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 8
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="MapPreview" type="TextureRect" parent="MainPanel/Content/InfoPanel" unique_id=1926755511]
+[node name="Title" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=1876425747]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 38
+text = "LOBBY"
+
+[node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=242053603]
 custom_minimum_size = Vector2(520, 300)
 layout_mode = 2
 texture = ExtResource("6_i3eaa")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
 
-[node name="GameSettings" type="VBoxContainer" parent="MainPanel/Content/InfoPanel" unique_id=1314000258]
+[node name="GameSettings" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=966907356]
 layout_mode = 2
 
-[node name="TurnsLabel" type="Label" parent="MainPanel/Content/InfoPanel/GameSettings" unique_id=477847781]
+[node name="TurnsLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameSettings" unique_id=934514431]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "Nombre de tours : 30 tours"
 
-[node name="MoneyLabel" type="Label" parent="MainPanel/Content/InfoPanel/GameSettings" unique_id=526125166]
+[node name="MoneyLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameSettings" unique_id=1416979816]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "Argent de départ : 1500 M"
 
-[node name="GameCodeSection" type="HBoxContainer" parent="MainPanel/Content/InfoPanel" unique_id=340428391]
+[node name="GameCodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=1074112259]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="CodeLabel" type="Label" parent="MainPanel/Content/InfoPanel/GameCodeSection" unique_id=1907489205]
+[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=55066449]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 36
 text = "Code de la partie : "
 
-[node name="CodeValue" type="Label" parent="MainPanel/Content/InfoPanel/GameCodeSection" unique_id=1211486498]
+[node name="CodeValue" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=969790990]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 36
 text = "1234-5678"
 
-[node name="CopyButton" type="Button" parent="MainPanel/Content/InfoPanel/GameCodeSection" unique_id=1802866273]
+[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=813024632]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
@@ -344,13 +345,17 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_m1dqt")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ytyf3")
 text = "Copier"
 
-[node name="TimerLabel" type="Label" parent="MainPanel/Content/InfoPanel" unique_id=1590691006]
+[node name="TimerLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=228004481]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 26
 text = "Temps restant : 30 s"
 
-[node name="ReadyButton" type="Button" parent="MainPanel/Content/InfoPanel" unique_id=653930833]
-custom_minimum_size = Vector2(420, 80)
+[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=2063569749]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_ng80a")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m1dqt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ytyf3")
 text = "Je suis prêt"
