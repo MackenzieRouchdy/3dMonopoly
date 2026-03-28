@@ -3,8 +3,13 @@
 [ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
 [ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
+[ext_resource type="Texture2D" uid="uid://duh8orpegg4rb" path="res://ressource/logo/test button.png" id="4_xaq45"]
+[ext_resource type="Texture2D" uid="uid://dfno5irt3tv4f" path="res://ressource/logo/test button hover or clicked.png" id="5_j6dun"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="6_8qvjb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6dun"]
 
 [node name="Control" type="Control" unique_id=678458745]
 layout_mode = 3
@@ -61,7 +66,7 @@ layout_mode = 1
 offset_right = 320.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2u6q4")
 
-[node name="MarginContainer" type="MarginContainer" parent="LeftPanel" unique_id=474694310]
+[node name="Margin" type="MarginContainer" parent="LeftPanel" unique_id=474694310]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,98 +78,212 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="PlayersContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer" unique_id=423600215]
+[node name="PlayersContainer" type="VBoxContainer" parent="LeftPanel/Margin" unique_id=423600215]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Player 1" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=1247793721]
+[node name="TextureRect" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=2046668409]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+texture = ExtResource("4_xaq45")
+
+[node name="Player 1" type="HBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect" unique_id=1247793721]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 272.0
+offset_bottom = 48.0
+grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1" unique_id=1186717819]
+[node name="Avatar" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1" unique_id=1186717819]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("2_74h0g")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1" unique_id=1296303680]
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1" unique_id=1296303680]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1/VBoxContainer" unique_id=96027892]
+[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1/VBoxContainer" unique_id=96027892]
 layout_mode = 2
 text = "Player 1"
 
-[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 1/VBoxContainer" unique_id=690859571]
+[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1/VBoxContainer" unique_id=690859571]
 layout_mode = 2
 text = "$1500"
 
-[node name="Player 2" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=652296938]
+[node name="TextureRect2" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=1147442944]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+texture = ExtResource("4_xaq45")
+
+[node name="Player 2" type="HBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect2" unique_id=652296938]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 272.0
+offset_bottom = 48.0
+grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2" unique_id=1846058304]
+[node name="Avatar" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/TextureRect2/Player 2" unique_id=1846058304]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("2_74h0g")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2" unique_id=285389514]
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect2/Player 2" unique_id=285389514]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2/VBoxContainer" unique_id=2036615082]
+[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect2/Player 2/VBoxContainer" unique_id=2036615082]
 layout_mode = 2
 text = "Player 2"
 
-[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 2/VBoxContainer" unique_id=1328557901]
+[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect2/Player 2/VBoxContainer" unique_id=1328557901]
 layout_mode = 2
 text = "$1000"
 
-[node name="Player 3" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=581490421]
+[node name="TextureRect3" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=67607410]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+texture = ExtResource("4_xaq45")
+
+[node name="Player 3" type="HBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect3" unique_id=581490421]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 272.0
+offset_bottom = 48.0
+grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3" unique_id=2089636960]
+[node name="Avatar" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/TextureRect3/Player 3" unique_id=2089636960]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("2_74h0g")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3" unique_id=1780389700]
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect3/Player 3" unique_id=1780389700]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3/VBoxContainer" unique_id=847489731]
+[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect3/Player 3/VBoxContainer" unique_id=847489731]
 layout_mode = 2
 text = "Player 3"
 
-[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 3/VBoxContainer" unique_id=1356702860]
+[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect3/Player 3/VBoxContainer" unique_id=1356702860]
 layout_mode = 2
 text = "$1500"
 
-[node name="Player 4" type="HBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer" unique_id=1247362710]
+[node name="TextureRect4" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=283654591]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+texture = ExtResource("4_xaq45")
+
+[node name="Player 4" type="HBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect4" unique_id=1247362710]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -48.0
+offset_right = 272.0
+offset_bottom = 48.0
+grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Avatar" type="TextureRect" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4" unique_id=879050614]
+[node name="Avatar" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/TextureRect4/Player 4" unique_id=879050614]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("2_74h0g")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4" unique_id=1331926552]
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel/Margin/PlayersContainer/TextureRect4/Player 4" unique_id=1331926552]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4/VBoxContainer" unique_id=793960435]
+[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect4/Player 4/VBoxContainer" unique_id=793960435]
 layout_mode = 2
 text = "Player 4"
 
-[node name="money" type="Label" parent="LeftPanel/MarginContainer/PlayersContainer/Player 4/VBoxContainer" unique_id=1869441976]
+[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect4/Player 4/VBoxContainer" unique_id=1869441976]
 layout_mode = 2
 text = "$1500"
+
+[node name="BottomPanel" type="Panel" parent="." unique_id=2680471]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_j6dun")
+
+[node name="Margin" type="MarginContainer" parent="BottomPanel" unique_id=337416833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="BoutonsBasEcran" type="HBoxContainer" parent="BottomPanel/Margin" unique_id=804813141]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="ROLLDICE" type="Control" parent="BottomPanel/Margin/BoutonsBasEcran" unique_id=2042562868]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="BottomPanel/Margin/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_xaq45")
+texture_pressed = ExtResource("5_j6dun")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="BottomPanel/Margin/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -14.0
+offset_right = 20.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ROLL DICE"
+
+[node name="Button" type="Button" parent="BottomPanel/Margin/BoutonsBasEcran" unique_id=1039923256]
+visible = false
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_8qvjb")
+theme_override_font_sizes/font_size = 28
+text = "ROLL DICE"
