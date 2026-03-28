@@ -3,9 +3,13 @@
 [ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
 [ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
+[ext_resource type="Texture2D" uid="uid://eb0evnkoqe7t" path="res://ressource/logo/exit.png" id="3_vrjdj"]
+[ext_resource type="Texture2D" uid="uid://c1o1v60dd5roy" path="res://ressource/logo/info.png" id="4_dnoju"]
+[ext_resource type="Texture2D" uid="uid://p2u076g70it3" path="res://ressource/logo/settings.png" id="4_dv4tb"]
 [ext_resource type="Texture2D" uid="uid://duh8orpegg4rb" path="res://ressource/logo/test button.png" id="4_xaq45"]
 [ext_resource type="Texture2D" uid="uid://dfno5irt3tv4f" path="res://ressource/logo/test button hover or clicked.png" id="5_j6dun"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="6_8qvjb"]
+[ext_resource type="Texture2D" uid="uid://nrcl1xuo35dm" path="res://ressource/logo/camera.png" id="10_dnoju"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
 
@@ -48,17 +52,20 @@ grow_horizontal = 0
 theme_override_constants/separation = 15
 alignment = 2
 
-[node name="TextureButton" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1636485945]
-custom_minimum_size = Vector2(80, 80)
-layout_mode = 2
-
 [node name="TextureButton2" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=20458933]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+texture_normal = ExtResource("3_vrjdj")
+
+[node name="TextureButton" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1636485945]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("4_dnoju")
 
 [node name="TextureButton3" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1099076050]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+texture_normal = ExtResource("4_dv4tb")
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
 custom_minimum_size = Vector2(320, 1080)
@@ -287,3 +294,12 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_8qvjb")
 theme_override_font_sizes/font_size = 28
 text = "ROLL DICE"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BottomPanel/Margin" unique_id=1093675399]
+layout_mode = 2
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="BottomPanel/Margin/VBoxContainer" unique_id=465280147]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("10_dnoju")
