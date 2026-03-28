@@ -29,6 +29,13 @@ texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pa41s"]
+texture = ExtResource("3_m1dqt")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ng80a"]
 texture = ExtResource("7_pa41s")
 texture_margin_left = 20.0
@@ -281,14 +288,30 @@ theme_override_font_sizes/font_size = 20
 text = "Pret"
 vertical_alignment = 1
 
-[node name="InfoPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=297113632]
-custom_minimum_size = Vector2(620, 0)
+[node name="Info" type="Panel" parent="MainPanel/MarginContainer/Content" unique_id=759606636]
+custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_pa41s")
+
+[node name="InfoPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/Info" unique_id=1036585164]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -332.0
+offset_top = -355.0
+offset_right = 332.0
+offset_bottom = 355.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="Title" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=1876425747]
+[node name="Title" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=216146887]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -296,47 +319,47 @@ theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 38
 text = "LOBBY"
 
-[node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=242053603]
+[node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=66578522]
 custom_minimum_size = Vector2(520, 300)
 layout_mode = 2
 texture = ExtResource("6_i3eaa")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="GameSettings" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=966907356]
+[node name="GameSettings" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1657796385]
 layout_mode = 2
 
-[node name="TurnsLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameSettings" unique_id=934514431]
+[node name="TurnsLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=843684349]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "Nombre de tours : 30 tours"
 
-[node name="MoneyLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameSettings" unique_id=1416979816]
+[node name="MoneyLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=1438566969]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "Argent de départ : 1500 M"
 
-[node name="GameCodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=1074112259]
+[node name="GameCodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1315487327]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=55066449]
+[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection" unique_id=985249409]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 36
 text = "Code de la partie : "
 
-[node name="CodeValue" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=969790990]
+[node name="CodeValue" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection" unique_id=1933047781]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 36
 text = "1234-5678"
 
-[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/InfoPanel/GameCodeSection" unique_id=813024632]
+[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection" unique_id=410431115]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
@@ -345,13 +368,13 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_m1dqt")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ytyf3")
 text = "Copier"
 
-[node name="TimerLabel" type="Label" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=228004481]
+[node name="TimerLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1676339355]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 26
 text = "Temps restant : 30 s"
 
-[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/InfoPanel" unique_id=2063569749]
+[node name="CopyButton" type="Button" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=329187515]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 36
