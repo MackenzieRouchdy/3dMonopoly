@@ -1,18 +1,14 @@
 [gd_scene format=3 uid="uid://2d8vo7ppnuds"]
 
 [ext_resource type="Script" uid="uid://cj8th0lkx3hsa" path="res://scripts/board/sandbox_board.gd" id="1_wvp6g"]
-[ext_resource type="Script" uid="uid://by1le7y4n0sqc" path="res://scripts/board/board_camera_final.gd" id="2_abhwx"]
-[ext_resource type="Script" uid="uid://p83m7l52of8k" path="res://scripts/board/pawn_camera.gd" id="3_wavt0"]
+[ext_resource type="Script" path="res://scripts/board/camera_controller.gd" id="2_abhwx"]
 
 [node name="SandboxBoard" type="Node3D" unique_id=1237468327]
 script = ExtResource("1_wvp6g")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=642415676]
-transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 35, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
 script = ExtResource("2_abhwx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1773741831]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
-
-[node name="Pawn_Camera" type="Camera3D" parent="." unique_id=1832916324]
-script = ExtResource("3_wavt0")
