@@ -16,7 +16,7 @@ services:
   server:
     build:
       context: .
-      dockerfile: database/Dockerfile
+      dockerfile: server/Dockerfile
     container_name: monopoly-server
     restart: unless-stopped
     depends_on:
@@ -24,7 +24,7 @@ services:
     env_file:
       - .env
     ports:
-      - "4242:4242"
+      - "10000:10000"
 
 volumes:
   monopoly_pgdata:

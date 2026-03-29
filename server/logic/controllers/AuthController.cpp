@@ -25,16 +25,16 @@ void AuthController::handler(const Message& msg) {
 }
 
 void AuthController::login(const Message& msg) {
-std::string username = msg.data["username"];
+    std::string username = msg.data["username"];
     std::string password = msg.data["password"];
     
     std::optional<User> loggedInUser = UserRepository::login(username, password);
     
     json data;
-    std::vector<int> recipients = { msg.clientID };
+    std::vector<int> recipients = { msg.data["clientID"] };
 
     if (loggedInUser.has_value()) {
-        data["clientID"] = msg.clientID;
+        data["clientID"] = msg.data["clientID"];
         
         json response = MessageBuilder::buildResponse(1, 1, false, data);
         obs.update(response, recipients);
@@ -53,10 +53,10 @@ void AuthController::registerUser(const Message& msg) {
     bool success = UserRepository::createUser(username, password);
 
     json data;
-    std::vector<int> recipients = { msg.clientID };
+    std::vector<int> recipients = { msg.data["clientID"] };
 
     if (success) {
-        data["clientID"] = msg.clientID;
+        data["clientID"] = msg.data["clientID"];
 
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, false, data);
         obs.update(response, recipients);

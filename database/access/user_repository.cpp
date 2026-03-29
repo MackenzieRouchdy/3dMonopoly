@@ -15,6 +15,12 @@
 #include <pqxx/pqxx>
 #include <iostream>
 
+    
+std::optional<User> UserRepository::login(const std::string& username,
+                                    const std::string& passwordHash) {
+    return std::nullopt;
+}
+
 /*
  * =========================================================
  * Méthode : findById
