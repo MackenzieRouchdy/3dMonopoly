@@ -31,6 +31,7 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_spawn_pion()
+	_spawn_square_labels()
 	_build_debug_ui()
 
 
@@ -107,6 +108,55 @@ func _spawn_pion() -> void:
 
 	print("✅ Pion spawné à la case 0 : ", square_positions[0])
 
+
+func _spawn_square_labels() -> void:
+	for sq in range(40):
+		var data = GameData.PROPERTIES.get(sq, null)
+		if data == null:
+			continue
+
+		var label := Label3D.new()
+		label.text                 = data["name"]
+		label.font_size            = 24
+		label.modulate             = Color(0.05, 0.05, 0.05)
+		label.outline_size         = 0
+		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
+		label.pixel_size           = 0.005
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.autowrap_mode        = TextServer.AUTOWRAP_WORD
+		label.width                = 100
+		label.position             = square_positions[sq] + Vector3(0, 3.6, 0)
+
+		var side = get_square_side(sq)
+		match side:
+			0: label.rotation_degrees = Vector3(-90, 180,   0)  # Bas   → lisible depuis sud
+			1: label.rotation_degrees = Vector3(-90,  -90,   0)  # Gauche→ lisible depuis ouest
+			2: label.rotation_degrees = Vector3(-90,   0,   0)  # Haut  → lisible depuis nord
+			3: label.rotation_degrees = Vector3(-90, 90,   0)  # Droite→ lisible depuis est
+			
+			0: label.rotation_degrees = Vector3(-90, 180,   0)
+			1: label.rotation_degrees = Vector3(-90,  -90,  0)
+			2: label.rotation_degrees = Vector3(-90,   0,   0)
+			3: label.rotation_degrees = Vector3(-90,  90,   0)
+
+		# Coins — inclinaison 45° entre les deux côtés
+		if sq == 0:
+			label.rotation_degrees = Vector3(-90, 135, 0)
+			label.position += Vector3(-0.3, 0, 0.3)
+		if sq == 10:
+			label.rotation_degrees = Vector3(-90, -135, 0)
+			label.position += Vector3(0.3, 0, 0.3)
+		if sq == 20:
+			label.rotation_degrees = Vector3(-90, -45, 0)
+			label.position += Vector3(0.3, 0, -0.3)
+		if sq == 30:
+			label.rotation_degrees = Vector3(-90, 45, 0)
+			label.position += Vector3(-0.3, 0, -0.3)
+
+		add_child(label)
+			
+
+		
 
 # ════════════════════════════ API publique ═════════════════════════════════
 
