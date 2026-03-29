@@ -9,7 +9,7 @@
 extends Node3D
 
 # ── Références scene ────────────────────────────────────────────────────────
-@onready var _camera : Camera3D = $Camera3D
+@onready var _camera = $Camera3D
 # ── Ressources ──────────────────────────────────────────────────────────────
 const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
@@ -18,7 +18,7 @@ const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.g
 var square_positions : Array[Vector3] = []
 
 # ── Pion ────────────────────────────────────────────────────────────────────
-var _pawn : PawnController = null
+var _pawn = null
 
 # ── UI interne ─────────────────────────────────────────────────────────────
 var _spin_from : SpinBox = null
@@ -148,11 +148,11 @@ func _build_debug_ui() -> void:
 	canvas.add_child(root)
 
 	# --- Bouton Vue Globale ---
-	_add_btn(root, "🌍 Vue globale", Vector2(10, 10), func(): camera_vue_globale())
+	_add_btn(root, "🌍 Vue globale", Vector2(-180, 10), func(): camera_vue_globale())
 
 	# --- Panel Déplacement Pion ---
 	var panel := PanelContainer.new()
-	panel.position = Vector2(10, 60)
+	panel.position = Vector2(1750, 60)
 	root.add_child(panel)
 
 	var vbox := VBoxContainer.new()
@@ -189,14 +189,14 @@ func _build_debug_ui() -> void:
 
 func _add_btn(parent: Control, text: String, pos: Vector2, cb: Callable) -> void:
 	var btn := Button.new()
-	btn.text     = text
-	btn.position = pos
-	btn.size     = Vector2(170, 40)
-	btn.focus_mode = Control.FOCUS_NONE
+	btn.text         = text
+	btn.position     = pos
+	btn.size         = Vector2(170, 40)
+	btn.anchor_left  = 1.0
+	btn.anchor_right = 1.0
+	btn.focus_mode   = Control.FOCUS_NONE
 	btn.pressed.connect(cb)
 	parent.add_child(btn)
-
-
 # ════════════════════════════ Utilitaires ═════════════════════════════════
 
 func _case_name(sq: int) -> String:
