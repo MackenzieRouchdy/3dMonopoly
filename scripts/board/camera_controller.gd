@@ -1,13 +1,3 @@
-# camera_controller.gd
-# Caméra du plateau Monopoly 3D — deux modes :
-#   • GLOBAL  : vue dessus (bird's eye), voit tout le plateau
-#   • FOLLOW  : suit le pion case par case, positionnée à l'extérieur du plateau côté "side"
-#
-# Usage depuis sandbox_board.gd :
-#   _camera.set_global_view()
-#   _camera.focus_on_square(square_pos, side)   ← appelé à chaque step du pion
-
-class_name BoardCamera
 extends Camera3D
 
 # ── Paramètres exportés (modifiables dans l'inspecteur) ────────────────────
