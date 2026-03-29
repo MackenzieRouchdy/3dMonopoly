@@ -31,12 +31,19 @@ extends Panel
 @onready var price3_label_gare: Label = $BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer/Price3
 @onready var price4_label_gare: Label = $BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer/Price4
 
+
+#Compagnies: 
+@onready var panel_elec: Panel = $BuyCompagnieElecPopup
+@onready var panel_eau: Panel = $BuyCompagnieEauPopup
+
+
+
 func _ready() -> void:
 	hide()                    # On cache au démarrage
 	
 	# === TEST AUTOMATIQUE - Décommente celui que tu veux tester ===
-	show_property(39)     # Propriété classique (Rue de la Paix)
-	#show_property(5)        # Gare Montparnasse (pour tester les gares)
+	#show_property(39)     # Propriété classique (Rue de la Paix)
+	show_property(12)        # Gare Montparnasse (pour tester les gares)
 
 
 func show_property(case_id: int) -> void:
@@ -51,7 +58,14 @@ func show_property(case_id: int) -> void:
 		panel_prop.visible = false
 	if panel_gare:
 		panel_gare.visible = false
-	
+	if panel_elec:
+		panel_elec.visible = false
+	if panel_eau:
+		panel_eau.visible = false
+		
+
+
+		
 	if property.type == "property":
 		panel_prop.visible = true
 		
@@ -68,7 +82,7 @@ func show_property(case_id: int) -> void:
 		
 		house_price_label_prop.text = "Maison : " + str(property.house_cost) + " M"
 		hotel_price_label_prop.text = "Hôtel : " + str(property.hotel_cost) + " M"
-		
+
 	elif property.type == "station":
 		panel_gare.visible = true
 		
@@ -87,6 +101,10 @@ func show_property(case_id: int) -> void:
 		if grid and grid.has_node("Price6"):
 			grid.get_node("Price6").visible = false
 			
+	elif case_id == 12:
+		panel_eau.visible = true
+	elif case_id == 28:
+		panel_elec.visible = true		
 	else:
 		push_error("BuyPropertyPopup: Type non supporté : " + property.type)
 		return

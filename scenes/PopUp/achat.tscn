@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="4_b0xyq"]
 [ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="5_ychxe"]
 [ext_resource type="Texture2D" uid="uid://7gakf8rtfwu8" path="res://design_raw/textures_sources/output-onlinepngtools.png" id="6_pbboa"]
+[ext_resource type="Texture2D" uid="uid://kh814h2oo3s4" path="res://design_raw/textures_sources/output-onlinepngtools (1).png" id="7_48iiv"]
+[ext_resource type="Texture2D" uid="uid://b3xc1ri34a1rp" path="res://design_raw/textures_sources/output-onlinepngtools (3).png" id="8_b0xyq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nsqvn"]
 texture = ExtResource("1_7mi8k")
@@ -69,6 +71,7 @@ offset_bottom = 40.0
 color = Color(1, 0, 0, 1)
 
 [node name="BuyPropertyPopup" type="Panel" parent="." unique_id=1980393509]
+visible = false
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 1
 anchors_preset = 8
@@ -273,6 +276,7 @@ theme_override_fonts/font = ExtResource("3_48iiv")
 text = "Hôtel : 50 M"
 
 [node name="BuyGarePopup" type="Panel" parent="." unique_id=86316808]
+visible = false
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 1
 anchors_preset = 8
@@ -446,5 +450,313 @@ text = "PASSER
 "
 
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyGarePopup/MarginContainer/VBoxContainer" unique_id=622523509]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="BuyCompagnieEauPopup" type="Panel" parent="." unique_id=1112858641]
+visible = false
+custom_minimum_size = Vector2(520, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nsqvn")
+
+[node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieEauPopup" unique_id=939789258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="TextureRect" type="TextureRect" parent="BuyCompagnieEauPopup/MarginContainer" unique_id=2006496440]
+layout_mode = 2
+texture = ExtResource("7_48iiv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer" unique_id=1573172861]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Control" type="Control" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=75255727]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=167708015]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Nom" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/Header" unique_id=1231710002]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 32
+text = "Compagnie de distribution d'eau"
+horizontal_alignment = 1
+
+[node name="PriceBlock" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=900769206]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BuyPrice" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/PriceBlock" unique_id=1589175693]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 24
+text = "PRIX : 150 M"
+horizontal_alignment = 1
+
+[node name="RentTable" type="Panel" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=1524285186]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_nvoje")
+
+[node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable" unique_id=1202080085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 25
+
+[node name="Hbox" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer" unique_id=1636870154]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=673278737]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Label" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=443385245]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "1 service"
+
+[node name="Price1" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=601790524]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "4 × dés"
+
+[node name="Label3" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=2034949770]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "2 services"
+
+[node name="Price2" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=652193377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "10 × dés"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=1970761382]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow" unique_id=31192779]
+layout_mode = 2
+alignment = 2
+
+[node name="Acheter" type="Button" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=1658873386]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_scgas")
+text = "ACHETER"
+
+[node name="Button" type="Button" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=1229808036]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxk7x")
+text = "PASSER
+"
+
+[node name="HouseHotelPrice" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=1476884441]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="BuyCompagnieElecPopup" type="Panel" parent="." unique_id=1936976957]
+custom_minimum_size = Vector2(520, 380)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nsqvn")
+
+[node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieElecPopup" unique_id=819184394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="TextureRect" type="TextureRect" parent="BuyCompagnieElecPopup/MarginContainer" unique_id=1763942143]
+layout_mode = 2
+texture = ExtResource("8_b0xyq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer" unique_id=197473148]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Control" type="Control" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=1051436133]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=923250505]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Nom" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/Header" unique_id=1617752378]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 32
+text = "Compagnie de distribution
+ de l'électricité"
+horizontal_alignment = 1
+
+[node name="PriceBlock" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=2038116054]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BuyPrice" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/PriceBlock" unique_id=699546873]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 24
+text = "PRIX : 150 M"
+horizontal_alignment = 1
+
+[node name="RentTable" type="Panel" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=2032358070]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_nvoje")
+
+[node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable" unique_id=1394355778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 25
+
+[node name="Hbox" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer" unique_id=1485053023]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=1179468034]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Label" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=568305368]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "1 service"
+
+[node name="Price1" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1931119568]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "4 × dés"
+
+[node name="Label3" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=1222392810]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "2 services"
+
+[node name="Price2" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/GridContainer" unique_id=493572229]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_font_sizes/font_size = 17
+text = "10 × dés"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox" unique_id=1697558315]
+layout_mode = 2
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow" unique_id=2131202874]
+layout_mode = 2
+alignment = 2
+
+[node name="Acheter" type="Button" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=1283009566]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_scgas")
+text = "ACHETER"
+
+[node name="Button" type="Button" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=819082839]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_48iiv")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fxk7x")
+text = "PASSER
+"
+
+[node name="HouseHotelPrice" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=1913999261]
 layout_mode = 2
 theme_override_constants/separation = 32
