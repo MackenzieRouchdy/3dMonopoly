@@ -50,6 +50,14 @@ public:
                                      const std::string& passwordHash);
 
     /*
+     * Vérifie les identifiants de connexion d'un utilisateur.
+     * Retourne l'utilisateur si le pseudo et le mot de passe
+     * hashé correspondent, sinon retourne std::nullopt.
+     */
+    static std::optional<User> login(const std::string& username,
+                                     const std::string& passwordHash);
+
+    /*
      * Recherche un utilisateur par son pseudo.
      */
     static std::optional<User> findByUsername(const std::string& username);

@@ -1,4 +1,4 @@
-#include "db_connection.hpp"
+#include "Database.hpp"
 #include <stdexcept>
 
 pqxx::connection& Database::getConnection() {

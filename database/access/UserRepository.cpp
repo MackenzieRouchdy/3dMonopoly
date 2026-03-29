@@ -9,8 +9,8 @@
  * =========================================================
  */
 
-#include "user_repository.hpp"
-#include "db_connection.hpp"
+#include "UserRepository.hpp"
+#include "Database.hpp"
 
 #include <pqxx/pqxx>
 #include <iostream>
