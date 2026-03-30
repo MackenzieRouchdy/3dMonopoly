@@ -64,7 +64,7 @@ func _ready():
 		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 200}
 		# changer deuxième chiffre pour simuler une autre case, si c'est une carte c'est pas pris en compte dans cette version du test
 		#pas pris en charge pour les gares non plus 
-		_appliquer_effet_case(1, 2, fake_data)
+		_appliquer_effet_case(1, 4, fake_data)
 	)
 	$CanvasLayer/Control.add_child(btn_achat)
 	

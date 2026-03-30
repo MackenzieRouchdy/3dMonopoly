@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	# === TEST AUTOMATIQUE - Décommente celui que tu veux tester ===
 	#show_property(39)     # Propriété classique (Rue de la Paix)
-	show_property(12)        # Gare Montparnasse (pour tester les gares)
+	#show_property(12)        # Gare Montparnasse (pour tester les gares)
 
 
 func show_property(case_id: int) -> void:
