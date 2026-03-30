@@ -16,8 +16,9 @@ The client must always provide a `mainID` (category), a `subID` (specific action
 
 ```json
 {
-  "mainID": <int>,
-  "subID": <int>,
+  "mainID": int,
+  "subID": int,
+  "clientID" : int,
   "data": {
     // ...
   }
@@ -32,8 +33,8 @@ When the client makes a request, the server **always** responds with the same en
 
 ```json
 {
-  "mainID": <int>,
-  "subID": <int>,
+  "mainID": int,
+  "subID": int,
   "erreur": false,
   "data": {
     // ..
@@ -63,41 +64,500 @@ When the client makes a request, the server **always** responds with the same en
 
 ### 🟢 MAIN ID 1 : Authentication
 
-| Action | SubID | Sent by Client (Full Request) | Server Response (Full Response) |
-| :--- | :---: | :--- | :--- |
-| **Login** | `1` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "data": {<br>    "clientID" : int,<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
-| **Logout** | `2` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "data": {}<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
-| **Register** | `3` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "data": {<br>    "clientID" : int,<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>SubID</th>
+      <th>Sent by Client (Full Request)</th>
+      <th>Server Response (Full Response)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Login</strong></td>
+      <td><code>1</code></td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 1,
+  "clientID": int,
+  "data": {
+    "username": "string",
+    "password": "string"
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 1,
+  "erreur": false,
+  "data": {}
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Logout</strong></td>
+      <td><code>2</code></td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 2,
+  "clientID": int,
+  "data": {}
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 2,
+  "erreur": false,
+  "data": {}
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Register</strong></td>
+      <td><code>3</code></td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 3,
+  "clientID": int,
+  "data": {
+    "username": "string",
+    "password": "string"
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 1,
+  "subID": 3,
+  "erreur": false,
+  "data": {}
+}</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 -----
 
 ### 🔵 MAIN ID 2 : Lobby (Waiting Rooms)
 
 > 🟨 **BROADCAST EXPLANATION ( YELLOW BOXES ) :** If a server response is enclosed in a **yellow box**, it means this response is a **Broadcast**. The server does not just reply to the player who sent the request, but sends this exact JSON payload to **all players** currently in the lobby or game.
-
-| Action | SubID | Sent by Client (Full Request) | Server Response to asker | Server Response to other players |
-| :--- | :---: | :--- | :--- | :--- |
-| **Create Lobby** | `1` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 1,<br>  "data": {<br>    "clientID": int,<br>    "mapID": int,<br>    "numberTurn": int, // -1 for infinite turns <br>    "moneyStart": int<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 2,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {<br>    "matchID": int<br>  }<br>}</code></pre> | <pre><code>X</code></pre> |
-| **Leave Lobby** | `3` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 3,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre><code>X</code></pre> | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_LEFT",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| **Join Lobby** | `2` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 2,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "username": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 2,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "mapID": int,<br>    "numberTurn": int, // -1, pour tour infini<br>    "moneyStart": int,  <br>    "players": [<br>      { "clientID": int, "username": "string" }<br>    ]<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_JOINED",<br>    "payload": {<br>      "clientID": int,<br>      "username": "string"<br>    }<br>  }<br>}</code></pre> |
-| **Start Game** | `4` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 4,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {}<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {}<br>  }<br>}</code></pre> |
-| **Ready** | `5` | <pre><code>{<br>  "mainID": 2,<br>  "subID": 5,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
-
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>SubID</th>
+      <th>Sent by Client (Full Request)</th>
+      <th>Server Response to asker</th>
+      <th>Server Response to other players</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Create Lobby</strong></td>
+      <td><code>1</code></td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 1,
+  "clientID": int,
+  "data": {
+    "mapID": int,
+    "numberTurn": int, // -1 for infinite turns 
+    "moneyStart": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 1,
+  "erreur": false,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>X</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Leave Lobby</strong></td>
+      <td><code>2</code></td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 2,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>X</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LOBBY_PLAYER_LEFT,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Join Lobby</strong></td>
+      <td><code>3</code></td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 3,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+    "username": string
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 3,
+  "erreur": false,
+  "data": {
+    "mapID": int,
+    "numberTurn": int, -1 for infinite turns
+    "moneyStart": int,  
+    "players": [
+      { "clientID": int, "username": string }
+    ]
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LOBBY_PLAYER_JOINED,
+    "payload": {
+      "clientID": int,
+      "username": string
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Start Game</strong></td>
+      <td><code>4</code></td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 4,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GAME_STARTED,
+    "payload": {}
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GAME_STARTED,
+    "payload": {}
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Ready</strong></td>
+      <td><code>5</code></td>
+      <td>
+<pre><code>{
+  "mainID": 2,
+  "subID": 5,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": TURN_CHANGED,
+    "payload": {
+      "currentClientID": int
+    }
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": TURN_CHANGED,
+    "payload": {
+      "currentClientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
 -----
 
 ### 🔴 MAIN ID 3 : In-Game Actions
 
 > 🟨 **BROADCAST EXPLANATION ( YELLOW BOXES ) :** If a server response is enclosed in a **yellow box**, it means this response is a **Broadcast**. The server does not just reply to the player who sent the request, but sends this exact JSON payload to **all players** currently in the lobby or game.
 
-| Action | SubID | Sent by Client (Full Request) | Server Response (Full Response) |
-| :--- | :---: | :--- | :--- |
-| **Roll Dice** | `1` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 1,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "DICE\_ROLLED",<br>    "payload": {<br>      "clientID": int,<br>      "dice1": int,<br>      "dice2": int,<br>      "card": int<br>    }<br>  }<br>}</code></pre> |
-| **Get out of jail**<br> **(Pay fee to exit)** | `2` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 2,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GOT\_OUT\_OF\_JAIL",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| **Use a Card**<br> **(Player uses a card**<br>**from their inventory)** | `3` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 3,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "cardID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "USE\_CARD",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| **Buy Property** | `4` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 4,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "propertyID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "PROPERTY\_BOUGHT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int<br>    }<br>  }<br>}</code></pre> |
-| **Build a House** | `5` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 5,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int,<br>    "propertyID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "HOUSE\_BUILT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int,<br>      "totalHouses": int<br>    }<br>  }<br>}</code></pre>|
-| **End Turn** | `6` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 6,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "END\_TURN",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| **Ready for next turn** | `7` | <pre><code>{<br>  "mainID": 3,<br>  "subID": 7,<br>  "data": {<br>    "clientID": int,<br>    "matchID": int<br>  }<br>}</code></pre> | <pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>SubID</th>
+      <th>Sent by Client (Full Request)</th>
+      <th>Server Response (Full Response)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Roll Dice</strong></td>
+      <td><code>1</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 1,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": DICE_ROLLED,
+    "payload": {
+      "clientID": int,
+      "dice1": int,
+      "dice2": int,
+      "card": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Get out of jail<br>( Pay fee to exit )</strong></td>
+      <td><code>2</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 2,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GOT_OUT_OF_JAIL,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Use a Card<br>( Player uses a card<br>from their inventory )</strong></td>
+      <td><code>3</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 3,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+    "cardID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": USE_CARD,
+    "payload": {
+      "clientID": int
+      "cardID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Buy Property</strong></td>
+      <td><code>4</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 4,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+    "propertyID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PROPERTY_BOUGHT,
+    "payload": {
+      "clientID": int,
+      "propertyID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Build a House</strong></td>
+      <td><code>5</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 5,
+  "clientID": int,
+  "data": {
+      "clientID": int,
+      "propertyID": int,
+      "totalHouses": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": HOUSE_BUILT,
+    "payload": {
+      "clientID": int,
+      "propertyID": int,
+      "totalHouses": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>End Turn</strong></td>
+      <td><code>6</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 6,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": END_TURN,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Ready for next turn</strong></td>
+      <td><code>7</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 7,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": TURN_CHANGED,
+    "payload": {
+      "currentClientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 -----
 
@@ -122,19 +582,226 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
 
 ### ⚡ SubID 2 : List of `eventType`
 
-| Category | Event Type (`eventType`) | Trigger / Context | Expected JSON Payload (`payload`) |
-| :--- | :--- | :--- | :--- |
-| **Lobby (MainID = 2)** | `LOBBY_PLAYER_JOINED` | A player joined the lobby. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_JOINED",<br>    "payload": {<br>      "clientID": int,<br>      "username": "string"<br>    }<br>  }<br>}</code></pre> |
-| | `LOBBY_PLAYER_LEFT` | Following the `LEAVE_LOBBY` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "LOBBY\_PLAYER\_LEFT",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| | `GAME_STARTED` | Following the `START_GAME` client action by the host. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_STARTED",<br>    "payload": {<br>      "nombre\_tour": int,<br>      "mapID": int,<br>      "moneyStart": int,<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
-| **Game Turn (MainID = 3)** | `TURN_CHANGED` | Following the `END_TURN` action or at game start. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "TURN\_CHANGED",<br>    "payload": {<br>      "currentClientID": int<br>    }<br>  }<br>}</code></pre> |
-| | `DICE_ROLLED` | Following the `ROLL_DICE` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "DICE\_ROLLED",<br>    "payload": {<br>      "clientID": int,<br>      "dice1": int,<br>      "dice2": int,<br>      "card": int<br>    }<br>  }<br>}</code></pre> |
-| | `PROPERTY_BOUGHT` | Following the `BUY_PROPERTY` client action. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "PROPERTY\_BOUGHT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int<br>    }<br>  }<br>}</code></pre> |
-| | `HOUSE_BUILT` | A player built a house. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "HOUSE\_BUILT",<br>    "payload": {<br>      "clientID": int,<br>      "propertyID": int,<br>      "totalHouses": int<br>    }<br>  }<br>}</code></pre> |
-| | `GOT_OUT_OF_JAIL` | The player paid $50, used a card, or rolled a double. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GOT\_OUT\_OF\_JAIL",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| | `USE_CARD` | The player uses a card from their inventory. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "USE\_CARD",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| | `END_TURN` | The end of a player's turn. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "END\_TURN",<br>    "payload": {<br>      "clientID": int<br>    }<br>  }<br>}</code></pre> |
-| **End of Game & Victory** | `GAME_ENDED` | If the number of turns is reached or a player has no more money. | <pre><code>{<br>  "mainID": 4,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {<br>    "eventType": "GAME\_ENDED",<br>    "payload": {<br>      "winnerID": int<br>    }<br>  }<br>}</code></pre> |
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Event Type ( eventType )</th>
+      <th>Trigger / Context</th>
+      <th>Expected JSON Payload ( payload )</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Lobby (MainID = 2)</strong></td>
+      <td><code>LOBBY_PLAYER_JOINED</code></td>
+      <td>A player joined the lobby.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LOBBY_PLAYER_JOINED,
+    "payload": {
+      "clientID": int,
+      "username": "string"
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>LOBBY_PLAYER_LEFT</code></td>
+      <td>Following the <code>LEAVE_LOBBY</code> client action.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LOBBY_PLAYER_LEFT,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>GAME_STARTED</code></td>
+      <td>Following the <code>START_GAME</code> client action by the host.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GAME_STARTED,
+    "payload": {
+      "nombre_tour": int,
+      "mapID": int,
+      "moneyStart": int,
+      "currentClientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Game Turn ( MainID = 3 )</strong></td>
+      <td><code>TURN_CHANGED</code></td>
+      <td>Following the <code>END_TURN</code> action or at game start.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": TURN_CHANGED,
+    "payload": {
+      "currentClientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>DICE_ROLLED</code></td>
+      <td>Following the <code>ROLL_DICE</code> client action.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": DICE_ROLLED,
+    "payload": {
+      "clientID": int,
+      "dice1": int,
+      "dice2": int,
+      "card": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>PROPERTY_BOUGHT</code></td>
+      <td>Following the <code>BUY_PROPERTY</code> client action.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PROPERTY_BOUGHT,
+    "payload": {
+      "clientID": int,
+      "propertyID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>HOUSE_BUILT</code></td>
+      <td>A player built a house.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": HOUSE_BUILT,
+    "payload": {
+      "clientID": int,
+      "propertyID": int,
+      "totalHouses": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>GOT_OUT_OF_JAIL</code></td>
+      <td>The player paid $50, used a card, or rolled a double.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GOT_OUT_OF_JAIL,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>USE_CARD</code></td>
+      <td>The player uses a card from their inventory.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": USE_CARD,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>END_TURN</code></td>
+      <td>The end of a player's turn.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": END_TURN,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>End of Game & Victory</strong></td>
+      <td><code>GAME_ENDED</code></td>
+      <td>If the number of turns is reached or a player has no more money.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": GAME_ENDED,
+    "payload": {
+      "winnerID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 -----
 
