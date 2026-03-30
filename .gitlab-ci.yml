@@ -1,11 +1,32 @@
 stages:
-  - check
+  - build
+  - test
 
-check:
-  stage: check
-  image: alpine:3.19
+build:
+  stage: build
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y cmake g++ git libssl-dev pkg-config libpqxx-dev
   script:
-    - echo "CI enabled ✅"
-    - echo "Project files:"
-    - ls -la
-    - echo "Done."
+    - cd server
+    - mkdir -p build && cd build
+    - cmake .. && cmake --build .
+  artifacts:
+    paths:
+      - server/build/MonopolyTests
+      - server/build/libmonopoly_lib.a
+    expire_in: 1 hour
+
+test:
+  stage: test
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y lcov
+  script:
+    - cd server/build
+    - ./MonopolyTests
+  coverage: '/Success: (\d+) tests passed/'
+  dependencies:
+    - build
