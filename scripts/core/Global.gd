@@ -11,7 +11,14 @@ var my_username : String = ""
 # L'ID de la partie actuelle reçu après create lobby ou join lobby
 var current_match_id : int = -1
 
+var joueurs: Array = [] #Liste des client ID à récup dans le lobby
+
+#nom de la map à load
+var current_map_name: String = "Map1" # Valeur par défaut pour éviter les crashs
+
 var is_host : bool = false
 
 var positions_joueurs := {}  # { client_id: position }
 # À initialiser au SNAPSHOT ou au GAME_STARTED
+
+var proprietes_joueurs: Dictionary = {}  # { property_id: client_id }

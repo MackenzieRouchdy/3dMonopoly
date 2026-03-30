@@ -419,9 +419,9 @@ const PROPERTIES = {
 
 	# 27
 
-		# 28 - Compagnie Distrubution
+		# 28 - Compagnie de distribution de l'électricité
 	28: {
-		"name": "Compagnie de  distribution des eaux",
+		"name": "Compagnie de distribution de l'électricité",
 		"type": "utility",
 		"group": "utility",
 		"color": Color(0.0, 0.5, 0.8),

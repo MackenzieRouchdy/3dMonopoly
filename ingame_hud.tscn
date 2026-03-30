@@ -128,7 +128,7 @@ text = "Player 1"
 
 [node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1/VBoxContainer" unique_id=690859571]
 layout_mode = 2
-text = "$1500"
+text = "1500"
 
 [node name="TextureRect2" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=1147442944]
 custom_minimum_size = Vector2(0, 128)
