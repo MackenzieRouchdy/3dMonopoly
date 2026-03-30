@@ -15,7 +15,7 @@ void LogicDispatcher::run() {
     while (true) {
         Message msg = queue.pop();
 
-        if (!MessageValidator::validate(msg.data)) {
+        if (!MessageValidator::validate(msg)) {
             json response = MessageBuilder::buildError(msg.mainID, msg.subID, BAD_JSON, "The sent JSON format is invalid or corrupted.");
             
             std::vector<int> recipients = { msg.clientID };
