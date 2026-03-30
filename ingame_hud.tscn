@@ -43,35 +43,42 @@ anchor_right = 1.0
 offset_bottom = 100.0
 grow_horizontal = 2
 
-[node name="3Buttons" type="HBoxContainer" parent="TopBar" unique_id=2052398020]
+[node name="MarginContainer" type="MarginContainer" parent="TopBar" unique_id=1674968818]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 100.0
-grow_horizontal = 0
-theme_override_constants/separation = 15
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="3Buttons" type="HBoxContainer" parent="TopBar/MarginContainer" unique_id=2052398020]
+layout_mode = 2
+theme_override_constants/separation = 24
 alignment = 2
 
-[node name="Exit" type="TextureButton" parent="TopBar/3Buttons" unique_id=20458933]
-custom_minimum_size = Vector2(80, 80)
+[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=20458933]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("3_j6qxb")
 texture_pressed = ExtResource("4_wmuuj")
+stretch_mode = 0
 
-[node name="Info" type="TextureButton" parent="TopBar/3Buttons" unique_id=1636485945]
-custom_minimum_size = Vector2(80, 80)
+[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1636485945]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("5_wxyp2")
 texture_pressed = ExtResource("6_7dkb5")
+stretch_mode = 0
 
-[node name="Settings" type="TextureButton" parent="TopBar/3Buttons" unique_id=1099076050]
-custom_minimum_size = Vector2(80, 80)
+[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1099076050]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("7_6cqqc")
 texture_pressed = ExtResource("8_qfqqa")
+stretch_mode = 0
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
 custom_minimum_size = Vector2(320, 1080)
@@ -87,7 +94,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
@@ -128,7 +135,7 @@ text = "Player 1"
 
 [node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/TextureRect/Player 1/VBoxContainer" unique_id=690859571]
 layout_mode = 2
-text = "1500"
+text = "$1500"
 
 [node name="TextureRect2" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer" unique_id=1147442944]
 custom_minimum_size = Vector2(0, 128)
@@ -246,28 +253,25 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_j6dun")
 
-[node name="Margin" type="MarginContainer" parent="BottomPanel" unique_id=337416833]
+[node name="Marge" type="MarginContainer" parent="BottomPanel" unique_id=337416833]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 32
 
-[node name="BoutonsBasEcran" type="HBoxContainer" parent="BottomPanel/Margin" unique_id=804813141]
+[node name="BoutonsBasEcran" type="HBoxContainer" parent="BottomPanel/Marge" unique_id=804813141]
 layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="ROLLDICE" type="Control" parent="BottomPanel/Margin/BoutonsBasEcran" unique_id=2042562868]
+[node name="ROLLDICE" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=2042562868]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="BottomPanel/Margin/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
+[node name="BoutonRollDce" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -278,7 +282,7 @@ texture_normal = ExtResource("4_xaq45")
 texture_pressed = ExtResource("5_j6dun")
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="BottomPanel/Margin/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
+[node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -293,7 +297,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "ROLL DICE"
 
-[node name="MarginContainer" type="MarginContainer" parent="BottomPanel" unique_id=280883704]
+[node name="MargeBasDroite" type="MarginContainer" parent="BottomPanel" unique_id=280883704]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -307,10 +311,11 @@ grow_vertical = 0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 32
 
-[node name="Camera" type="TextureButton" parent="BottomPanel/MarginContainer" unique_id=1857796979]
-custom_minimum_size = Vector2(80, 80)
+[node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite" unique_id=1857796979]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("12_yhlje")
 texture_pressed = ExtResource("13_wmuuj")
+stretch_mode = 0
