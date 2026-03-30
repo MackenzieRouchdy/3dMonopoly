@@ -63,16 +63,16 @@ func setup_square_positions() -> void:
 
 	# Bas (0–10) : bas-droite → bas-gauche
 	for i in range(11):
-		square_positions.append(Vector3(offset - i * square_spacing + ox, 0.0, offset + oz))
+		square_positions.append(Vector3(offset - i * square_spacing + ox, 3.6, offset + oz))
 	# Gauche (11–19) : bas-gauche → haut-gauche
 	for i in range(1, 10):
-		square_positions.append(Vector3(-offset + ox, 0.0, offset - i * square_spacing + oz))
+		square_positions.append(Vector3(-offset + ox, 3.6, offset - i * square_spacing + oz))
 	# Haut (20–30) : haut-gauche → haut-droite
 	for i in range(11):
-		square_positions.append(Vector3(-offset + i * square_spacing + ox, 0.0, -offset + oz))
+		square_positions.append(Vector3(-offset + i * square_spacing + ox, 3.6, -offset + oz))
 	# Droite (31–39) : haut-droite → bas-droite
 	for i in range(1, 10):
-		square_positions.append(Vector3(offset + ox, 0.0, -offset + i * square_spacing + oz))
+		square_positions.append(Vector3(offset + ox, 3.6, -offset + i * square_spacing + oz))
 
 ## Retourne la position 3D d'une case.
 func get_square_position(square_id: int) -> Vector3:
@@ -128,7 +128,7 @@ func _spawn_square_labels() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode        = TextServer.AUTOWRAP_WORD
 		label.width                = 100
-		label.position             = square_positions[sq] + Vector3(0, 4.0, 0)
+		label.position             = square_positions[sq] + Vector3(0, 0.5, 0)
 
 		var side = get_square_side(sq)
 		match side:

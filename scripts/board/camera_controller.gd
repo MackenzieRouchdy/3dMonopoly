@@ -1,9 +1,9 @@
 extends Camera3D
 
 # ── Paramètres exportés (modifiables dans l'inspecteur) ────────────────────
-@export var global_height : float = 15.0   ## Hauteur en vue globale
-@export var follow_height : float = 10.0   ## Hauteur en mode suivi
-@export var follow_dist   : float = 2.0    ## Distance extérieure au plateau
+@export var global_height : float = 20.0   ## Hauteur en vue globale
+@export var follow_height : float = 2.5   ## Hauteur en mode suivi
+@export var follow_dist   : float = 4.0    ## Distance extérieure au plateau
 @export var lerp_speed    : float = 6.0    ## Vitesse de transition
 
 # ── État interne ────────────────────────────────────────────────────────────

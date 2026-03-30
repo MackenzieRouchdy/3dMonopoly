@@ -5,13 +5,13 @@ extends Camera3D
 @onready var board = get_parent()
 
 # Paramètres de la caméra
-var camera_height: float = 8.0   # Hauteur au-dessus du pion
+var camera_height: float = 5.0   # Hauteur au-dessus du pion
 var camera_distance: float = 5.0  # Distance derrière le pion
-var camera_tilt: float = -45.0   # Angle d'inclinaison
+var camera_tilt: float = -30.0   # Angle d'inclinaison
 
 # Suivi
 var current_square: int = 0
-var current_angle: float = 0.0  # Angle actuel de la caméra (0, 90, 180, -90)
+var current_angle: float = -90.0  # Angle actuel de la caméra (0, 90, 180, -90)
 var is_following: bool = true
 var follow_speed: float = 3.0
 
