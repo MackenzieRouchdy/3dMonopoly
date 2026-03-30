@@ -12,7 +12,7 @@ void NetworkServer::configureOnClientConnected() {
         int clientID = sessionManager.addNewSession(handler);
 
         // Json data
-        json data = MessageBuilder::buildResponse(1, 2, false, {"clientID", clientID});
+        json data = MessageBuilder::buildResponse(1, 2, {"clientID", clientID});
 
         // Send the ID to Client
         Session* clientSession = sessionManager.getSession(clientID);
@@ -37,12 +37,8 @@ void NetworkServer::configureOnMessage() {
             // rawdata
             std::string rawdata = msg->get_payload();
 
-            // Client id
-            int clientID = sessionManager.getClientID(hdl);
-            if (clientID == -1) return;
-
             // Conversion into the class Message
-            Message m = MessageParser::parse(rawdata, clientID);
+            Message m = MessageParser::parse(rawdata);
 
             // Push the message in the queue
             queue.push(m);

@@ -32,13 +32,3 @@ Session* SessionManager::getSession(int clientID) {
     
     return nullptr;
 }
-
-int SessionManager::getClientID(ConnectionHandle hdl) {
-    auto it = handleToIDMap.find(hdl);
-
-    // Check if the connection exists
-    if (it != handleToIDMap.end())
-        return it->second;
-
-    return -1;
-}

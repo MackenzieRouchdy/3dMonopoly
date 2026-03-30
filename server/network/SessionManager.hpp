@@ -33,7 +33,4 @@ public:
 
     // Return a session
     Session* getSession(int clientID);
-
-    // Return the clientID of a connexion
-    int getClientID(ConnectionHandle hdl);
 };

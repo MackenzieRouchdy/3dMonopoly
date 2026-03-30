@@ -16,13 +16,9 @@ void LogicDispatcher::run() {
         Message msg = queue.pop();
 
         if (!MessageValidator::validate(msg.data)) {
-            json data;
-            data["codeErreur"] = BAD_JSON;
-            data["messageErreur"] = "The sent JSON format is invalid or corrupted.";
+            json response = MessageBuilder::buildError(msg.mainID, msg.subID, BAD_JSON, "The sent JSON format is invalid or corrupted.");
             
-            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, true, data);
-            
-            std::vector<int> recipients = { msg.data["clientID"] };
+            std::vector<int> recipients = { msg.clientID };
 
             networkObserver.update(response, recipients);
         } else
@@ -49,12 +45,9 @@ void LogicDispatcher::dispatch(Message msg) {
         break;
 
     default:
-        data["codeErreur"] = UNKNOWN_MESSAGE;
-        data["messageErreur"] = "The MainID is not recognized by the server.";
+        json response = MessageBuilder::buildError(msg.mainID, msg.subID, BAD_JSON, "The sent JSON format is invalid or corrupted.");
         
-        response = MessageBuilder::buildResponse(msg.mainID, msg.subID, true, data);
-        
-        recipients = { msg.data["clientID"] };
+        std::vector<int> recipients = { msg.clientID };
 
         networkObserver.update(response, recipients);
     }
