@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://c2u43jdbj1s8i"]
+
+[ext_resource type="Texture2D" uid="uid://fp37hdy1ncnm" path="res://ressource/panel-border-001.png" id="1_53tr0"]
+[ext_resource type="Texture2D" uid="uid://e0fmwgtjstuo" path="res://design_raw/textures_sources/output-onlinepngtools (4).png" id="2_lq4ce"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_545u7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m72ob"]
+texture = ExtResource("1_53tr0")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(1, 0.84313726, 0, 1)
+
+[node name="TaxeLuxe" type="Panel" unique_id=996045386]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Taxe" type="Panel" parent="." unique_id=2086984540]
+custom_minimum_size = Vector2(520, 380)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_m72ob")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=953409366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1325121422]
+layout_mode = 2
+texture = ExtResource("2_lq4ce")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1660324112]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1385445636]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1877924142]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Nom" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=1061377198]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_545u7")
+theme_override_font_sizes/font_size = 64
+text = "Taxe de Luxe"
+horizontal_alignment = 1
+
+[node name="PriceBlock" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2133315945]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BuyPrice" type="Label" parent="MarginContainer/VBoxContainer/PriceBlock" unique_id=1544112033]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("3_545u7")
+theme_override_font_sizes/font_size = 36
+text = "Vous devez payer: 
+200 M "
+horizontal_alignment = 1
+
+[node name="HouseHotelPrice" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=888964469]
+layout_mode = 2
+theme_override_constants/separation = 32
