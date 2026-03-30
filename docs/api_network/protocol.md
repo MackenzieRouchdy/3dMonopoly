@@ -65,9 +65,9 @@ When the client makes a request, the server **always** responds with the same en
 
 | Action | SubID | Sent by Client (Full Request) | Server Response (Full Response) |
 | :--- | :---: | :--- | :--- |
-| **Login** | `1` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "data": {<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {<br>    "clientID": int<br>  }<br>}</code></pre> |
+| **Login** | `1` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "data": {<br>    "clientID" : int,<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 1,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
 | **Logout** | `2` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "data": {}<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 2,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
-| **Register** | `3` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "data": {<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "erreur": false,<br>  "data": {<br>    "clientID": int<br>  }<br>}</code></pre> |
+| **Register** | `3` | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "data": {<br>    "clientID" : int,<br>    "username": "string",<br>    "password": "string"<br>  }<br>}</code></pre> | <pre><code>{<br>  "mainID": 1,<br>  "subID": 3,<br>  "erreur": false,<br>  "data": {}<br>}</code></pre> |
 
 -----
 
