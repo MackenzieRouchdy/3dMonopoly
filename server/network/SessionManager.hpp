@@ -19,7 +19,7 @@ private:
     std::map<int, Session> sessions;
     int nextSession = 1;
 
-    std::map<ConnectionHandle, int, std::owner_less<ConnectionHandle>> handleToIdMap;
+    std::map<ConnectionHandle, int, std::owner_less<ConnectionHandle>> handleToIDMap;
 
 public:
     SessionManager() = default;
@@ -33,4 +33,7 @@ public:
 
     // Return a session
     Session* getSession(int clientID);
+
+    // Return the clientID of a connexion
+    int getClientID(ConnectionHandle hdl);
 };

@@ -1,7 +1,7 @@
 #include "MessageParser.hpp"
 #include <iostream>
 
-Message MessageParser::parse(const std::string& message) {
+Message MessageParser::parse(const std::string& message, int clientID) {
     try {
         // 1. Parse the raw string into a temporary JSON object
         json j = json::parse(message);
@@ -10,6 +10,7 @@ Message MessageParser::parse(const std::string& message) {
         return Message(
             j.at("mainID").get<int>(),
             j.at("subID").get<int>(),
+            clientID,
             j.at("data")
         );
 

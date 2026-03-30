@@ -31,10 +31,10 @@ void AuthController::login(const Message& msg) {
     std::optional<User> loggedInUser = DatabaseManager::login(username, password);
     
     json data;
-    std::vector<int> recipients = { msg.data["clientID"] };
+    std::vector<int> recipients = { msg.clientID };
 
     if (loggedInUser.has_value()) {
-        data["clientID"] = msg.data["clientID"];
+        data["clientID"] = msg.clientID;
         
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, false, data);
         obs.update(response, recipients);
@@ -53,10 +53,10 @@ void AuthController::registerUser(const Message& msg) {
     bool success = DatabaseManager::createUser(username, password);
 
     json data;
-    std::vector<int> recipients = { msg.data["clientID"] };
+    std::vector<int> recipients = { msg.clientID };
 
     if (success) {
-        data["clientID"] = msg.data["clientID"];
+        data["clientID"] = msg.clientID;
 
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, false, data);
         obs.update(response, recipients);

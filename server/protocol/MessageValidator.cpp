@@ -27,7 +27,7 @@ bool MessageValidator::validate(const json& msg) {
     if (mainID == 2) return validateLobby(msg);
     if (mainID == 3) return validateGame(msg);
 
-    return false;
+    return true;
 }
 
 bool MessageValidator::validateAuth(const json& msg) {

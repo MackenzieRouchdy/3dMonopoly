@@ -4,23 +4,23 @@ int SessionManager::addNewSession(ConnectionHandle hdl) {
     int newID = nextSession++;
 
     sessions.emplace(newID, Session(hdl));
-    handleToIdMap[hdl] = newID;
+    handleToIDMap[hdl] = newID;
 
     return newID;
 }
 
 void SessionManager::removeSessionByHandle(ConnectionHandle hdl) {
-    auto it = handleToIdMap.find(hdl);
+    auto it = handleToIDMap.find(hdl);
 
     // Check if the connection exists
-    if (it != handleToIdMap.end()) {
+    if (it != handleToIDMap.end()) {
         
         // Extract the clientID from the map iterator
         int clientID = it->second; 
 
         // 3. Erase the data from both maps
         sessions.erase(clientID);
-        handleToIdMap.erase(it);
+        handleToIDMap.erase(it);
     }
 }
 
@@ -31,4 +31,14 @@ Session* SessionManager::getSession(int clientID) {
         return &(it->second);
     
     return nullptr;
+}
+
+int SessionManager::getClientID(ConnectionHandle hdl) {
+    auto it = handleToIDMap.find(hdl);
+
+    // Check if the connection exists
+    if (it != handleToIDMap.end())
+        return it->second;
+
+    return -1;
 }

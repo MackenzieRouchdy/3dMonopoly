@@ -37,15 +37,18 @@ void NetworkServer::configureOnMessage() {
             // rawdata
             std::string rawdata = msg->get_payload();
 
+            // Client id
+            int clientID = sessionManager.getClientID(hdl);
+            if (clientID == -1) return;
+
             // Conversion into the class Message
-            Message m = MessageParser::parse(rawdata);
+            Message m = MessageParser::parse(rawdata, clientID);
 
             // Push the message in the queue
             queue.push(m);
         } catch (const std::exception& e ) {
             std::cerr << "Message rejeté: " << e.what() << "\n";
         }
-
         
     });
 }
