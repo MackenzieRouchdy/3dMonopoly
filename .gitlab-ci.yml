@@ -2,15 +2,12 @@ stages:
   - build
   - test
 
-variables:
-  BUILD_DIR: server/build
-
 build:
   stage: build
   image: ubuntu:22.04
   before_script:
     - apt-get update -qq
-    - apt-get install -y cmake g++ git libssl-dev
+    - apt-get install -y cmake g++ git libssl-dev pkg-config libpqxx-dev
   script:
     - cd server
     - mkdir -p build && cd build
