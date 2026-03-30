@@ -86,8 +86,8 @@ if(BUILD_TESTS)
         ${CMAKE_SOURCE_DIR}/models
         ${CMAKE_SOURCE_DIR}/network
         ${CMAKE_SOURCE_DIR}/protocol
-        ${CMAKE_SOURCE_DIR}/libs/asio
-        ${CMAKE_SOURCE_DIR}/libs/websocket
+        ${CMAKE_SOURCE_DIR}/libs/asio/asio/include
+        ${CMAKE_SOURCE_DIR}/libs/websocketpp
         ${CMAKE_SOURCE_DIR}/libs/json
         ${CMAKE_SOURCE_DIR}/../database
         ${CMAKE_SOURCE_DIR}/../database/access
