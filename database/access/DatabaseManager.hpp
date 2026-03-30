@@ -3,7 +3,7 @@
 #include <pqxx/pqxx>
 #include <optional>
 #include <string>
-#include "models/User.hpp"
+#include "User.hpp"
 
 /*
  * =========================================================
