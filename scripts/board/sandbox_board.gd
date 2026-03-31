@@ -117,44 +117,62 @@ func _spawn_square_labels() -> void:
 		if data == null:
 			continue
 
+		# Cases coins — pas de label
+		if sq == 0 or sq == 10 or sq == 20 or sq == 30:
+			continue
+
+		var type : String = data.get("type", "")
+
+		# Cases spéciales sans prix — juste le nom
+		var label_text := ""
+		match type:
+			"card_chance":
+				label_text = "?"
+			"card_community":
+				label_text = "📦"
+			"tax":
+				label_text = data["name"] + "\n-%d€" % data.get("price", 0)
+			"special":
+				label_text = data["name"]
+			"station", "utility":
+				label_text = data["name"] + "\n%d€" % data.get("price", 0)
+			"property":
+				label_text = data["name"] + "\n%d€" % data.get("price", 0)
+			_:
+				label_text = data["name"]
+
 		var label := Label3D.new()
+		label.text                 = label_text
 		label.font                 = load("res://ressource/fonts/Minecraft 2.ttf")
-		var price_str := ""
-		if data.has("price"):
-			price_str = "\n%d€" % data["price"]
-		label.text                 = data["name"] + price_str
-		label.font_size            = 30
+		label.font_size            = 32
 		label.modulate             = Color(0.05, 0.05, 0.05)
 		label.outline_size         = 0
 		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
-		label.pixel_size           = 0.005
+		label.pixel_size           = 0.006
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode        = TextServer.AUTOWRAP_WORD
-		label.width                = 100
-		label.position             = square_positions[sq] + Vector3(0, 0, 0)
+		label.width                = 90
 
-		var side = get_square_side(sq)
+		# Position de base sur la case + léger offset vers le centre du plateau
+		# pour être sous la bande couleur (qui est au bord extérieur)
+		var pos := square_positions[sq]
+		var side := get_square_side(sq)
+
 		match side:
-			0: label.rotation_degrees = Vector3(-90, 180,   0)  # Bas
-			1: label.rotation_degrees = Vector3(-90,  -90,  0)  # Gauche
-			2: label.rotation_degrees = Vector3(-90,   0,   0)  # Haut
-			3: label.rotation_degrees = Vector3(-90,   90,  0)  # Droite
-
-		if sq == 0:
-			label.rotation_degrees = Vector3(-90, 45, 0)
-			label.position += Vector3(-0.3, 0, -0.3)
-		if sq == 10:
-			label.rotation_degrees = Vector3(-90, 135, 0)
-			label.position += Vector3(0.3, 0, -0.3)
-		if sq == 20:
-			label.rotation_degrees = Vector3(-90, -135, 0)
-			label.position += Vector3(0.3, 0, 0.3)
-		if sq == 30:
-			label.rotation_degrees = Vector3(-90, -45, 0)
-			label.position += Vector3(-0.3, 0, 0.3)
+			0:  # Bas — correct
+				label.position         = pos + Vector3(0, 0.05, -0.25)
+				label.rotation_degrees = Vector3(-90, 0, 0)
+			1:  # Gauche — était 90, maintenant -90
+				label.position         = pos + Vector3(0.25, 0.05, 0)
+				label.rotation_degrees = Vector3(-90, -90, 0)
+			2:  # Haut — était 180, maintenant 0
+				label.position         = pos + Vector3(0, 0.05, 0.25)
+				label.rotation_degrees = Vector3(-90, 180, 0)
+			3:  # Droite — était -90, maintenant 90
+				label.position         = pos + Vector3(-0.25, 0.05, 0)
+				label.rotation_degrees = Vector3(-90, 90, 0)
 
 		add_child(label)
-
 
 # ════════════════════════════ API publique ═════════════════════════════════
 
