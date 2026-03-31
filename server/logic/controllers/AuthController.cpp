@@ -3,6 +3,7 @@
 #include "Code.hpp"
 #include "DatabaseManager.hpp"
 #include <vector>
+#include <string>
 
 AuthController::AuthController(IObserver& obs) : IController(obs) {}
 
@@ -27,7 +28,8 @@ void AuthController::handler(const Message& msg) {
 void AuthController::login(const Message& msg) {
     std::vector<int> recipients = { msg.clientID };
     
-    std::optional<User> loggedInUser = DatabaseManager::login(msg.data["username"], msg.data["password"]);
+    std::hash<std::string> h;
+    std::optional<User> loggedInUser = DatabaseManager::login(msg.data["username"], std::to_string(h(msg.data["password"])));
 
     if (loggedInUser.has_value()) {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
@@ -41,7 +43,8 @@ void AuthController::login(const Message& msg) {
 void AuthController::registerUser(const Message& msg) {
     std::vector<int> recipients = { msg.clientID };
 
-    bool success = DatabaseManager::createUser(msg.data["username"], msg.data["password"]);
+    std::hash<std::string> h;
+    bool success = DatabaseManager::createUser(msg.data["username"], std::to_string(h(msg.data["password"])));
 
     if (success) {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
