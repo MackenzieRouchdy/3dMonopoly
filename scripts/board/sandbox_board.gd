@@ -1,11 +1,4 @@
 # sandbox_board.gd
-# Orchestre :
-#   • chargement de la carte
-#   • calcul des positions des 40 cases
-#   • spawn du pion 3D (Pion1.tscn) avec PawnController
-#   • caméra (BoardCamera) — vue globale / suivi pion
-#   • UI de test : bouton "Vue globale" + dialog départ/arrivée
-
 extends Node3D
 
 # ── Références scene ────────────────────────────────────────────────────────
@@ -49,11 +42,6 @@ func load_map(map_name: String) -> void:
 
 # ════════════════════════════ Positions des cases ══════════════════════════
 
-## Sens monopoly : case 0 = Départ (coin bas-droite), sens antihoraire
-##   0–10  : Bas    (bas-droite → bas-gauche,   X décroît)
-##   11–19 : Gauche (bas-gauche → haut-gauche,  Z décroît)
-##   20–30 : Haut   (haut-gauche → haut-droite, X croît)
-##   31–39 : Droite (haut-droite → bas-droite,  Z croît)
 func setup_square_positions() -> void:
 	var board_size     := 10.0
 	var square_spacing := board_size / 10.0
@@ -74,14 +62,11 @@ func setup_square_positions() -> void:
 	for i in range(1, 10):
 		square_positions.append(Vector3(offset + ox, 3.6, -offset + i * square_spacing + oz))
 
-## Retourne la position 3D d'une case.
 func get_square_position(square_id: int) -> Vector3:
 	if square_id >= 0 and square_id < square_positions.size():
 		return square_positions[square_id]
 	return Vector3.ZERO
 
-## Retourne le côté du plateau d'une case.
-## 0=Bas  1=Gauche  2=Haut  3=Droite
 func get_square_side(square_id: int) -> int:
 	if square_id <= 10: return 0   # Bas
 	if square_id <= 19: return 1   # Gauche
@@ -111,68 +96,78 @@ func _spawn_pion() -> void:
 
 
 # ════════════════════════════ Labels des cases ════════════════════════════
+
+func _make_label(txt: String, fsize: int) -> Label3D:
+	var l := Label3D.new()
+	l.font                 = load("res://ressource/fonts/Minecraft 2.ttf")
+	l.text                 = txt
+	l.font_size            = fsize
+	l.modulate             = Color(0.05, 0.05, 0.05)
+	l.outline_size         = 0
+	l.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
+	l.pixel_size           = 0.006
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode        = TextServer.AUTOWRAP_WORD
+	l.width                = 90
+	return l
+
 func _spawn_square_labels() -> void:
 	for sq in range(40):
 		var data = GameData.PROPERTIES.get(sq, null)
 		if data == null:
 			continue
 
-		# Cases coins — pas de label
+		# Coins — pas de label
 		if sq == 0 or sq == 10 or sq == 20 or sq == 30:
 			continue
 
-		var type : String = data.get("type", "")
+		var type  : String  = data.get("type", "")
+		var pos   : Vector3 = square_positions[sq]
+		var side  : int     = get_square_side(sq)
 
-		# Cases spéciales sans prix — juste le nom
-		var label_text := ""
+		var name_txt  : String = data["name"]
+		var price_txt : String = ""
 		match type:
-			"card_chance":
-				label_text = "?"
-			"card_community":
-				label_text = "📦"
+			"property", "station", "utility":
+				price_txt = "%d€" % data.get("price", 0)
 			"tax":
-				label_text = data["name"] + "\n-%d€" % data.get("price", 0)
+				price_txt = "-%d€" % data.get("price", 0)
+			"card_chance":
+				name_txt  = "Chance"
+			"card_community":
+				name_txt  = "Caisse"
 			"special":
-				label_text = data["name"]
-			"station", "utility":
-				label_text = data["name"] + "\n%d€" % data.get("price", 0)
-			"property":
-				label_text = data["name"] + "\n%d€" % data.get("price", 0)
-			_:
-				label_text = data["name"]
+				price_txt = ""
 
-		var label := Label3D.new()
-		label.text                 = label_text
-		label.font                 = load("res://ressource/fonts/Minecraft 2.ttf")
-		label.font_size            = 32
-		label.modulate             = Color(0.05, 0.05, 0.05)
-		label.outline_size         = 0
-		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
-		label.pixel_size           = 0.006
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode        = TextServer.AUTOWRAP_WORD
-		label.width                = 90
-
-		# Position de base sur la case + léger offset vers le centre du plateau
-		# pour être sous la bande couleur (qui est au bord extérieur)
-		var pos := square_positions[sq]
-		var side := get_square_side(sq)
+		var label_name  := _make_label(name_txt,  28)
+		var label_price := _make_label(price_txt, 24)
 
 		match side:
-			0:  # Bas — correct
-				label.position         = pos + Vector3(0, 0.05, -0.25)
-				label.rotation_degrees = Vector3(-90, 0, 0)
-			1:  # Gauche — était 90, maintenant -90
-				label.position         = pos + Vector3(0.25, 0.05, 0)
-				label.rotation_degrees = Vector3(-90, -90, 0)
-			2:  # Haut — était 180, maintenant 0
-				label.position         = pos + Vector3(0, 0.05, 0.25)
-				label.rotation_degrees = Vector3(-90, 180, 0)
-			3:  # Droite — était -90, maintenant 90
-				label.position         = pos + Vector3(-0.25, 0.05, 0)
-				label.rotation_degrees = Vector3(-90, 90, 0)
+			0:  # Bas
+				label_name.position          = pos + Vector3(0, 0.05, -0.15)
+				label_name.rotation_degrees  = Vector3(-90, 0, 0)
+				label_price.position         = pos + Vector3(0, 0.05,  0.18)
+				label_price.rotation_degrees = Vector3(-90, 0, 0)
+			1:  # Gauche
+				label_name.position          = pos + Vector3( 0.15, 0.05, 0)
+				label_name.rotation_degrees  = Vector3(-90, -90, 0)
+				label_price.position         = pos + Vector3(-0.18, 0.05, 0)
+				label_price.rotation_degrees = Vector3(-90, -90, 0)
+			2:  # Haut
+				label_name.position          = pos + Vector3(0, 0.05,  0.15)
+				label_name.rotation_degrees  = Vector3(-90, 180, 0)
+				label_price.position         = pos + Vector3(0, 0.05, -0.18)
+				label_price.rotation_degrees = Vector3(-90, 180, 0)
+			3:  # Droite
+				label_name.position          = pos + Vector3(-0.15, 0.05, 0)
+				label_name.rotation_degrees  = Vector3(-90, 90, 0)
+				label_price.position         = pos + Vector3( 0.18, 0.05, 0)
+				label_price.rotation_degrees = Vector3(-90, 90, 0)
 
-		add_child(label)
+		add_child(label_name)
+		if price_txt != "":
+			add_child(label_price)
+
 
 # ════════════════════════════ API publique ═════════════════════════════════
 
@@ -207,7 +202,6 @@ func _build_debug_ui() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(root)
 
-	# Container ancré en haut à droite
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	vbox.offset_left  = -210.0
@@ -215,19 +209,16 @@ func _build_debug_ui() -> void:
 	vbox.add_theme_constant_override("separation", 8)
 	root.add_child(vbox)
 
-	# Bouton Vue Globale
 	var btn_global := Button.new()
 	btn_global.text       = "🌍 Vue globale"
 	btn_global.focus_mode = Control.FOCUS_NONE
 	btn_global.pressed.connect(func(): camera_vue_globale())
 	vbox.add_child(btn_global)
 
-	# Label titre
 	var title := Label.new()
 	title.text = "── Déplacer le pion ──"
 	vbox.add_child(title)
 
-	# Départ
 	var hbox_from := HBoxContainer.new()
 	vbox.add_child(hbox_from)
 	var lbl_from := Label.new()
@@ -239,7 +230,6 @@ func _build_debug_ui() -> void:
 	_spin_from.value     = 0
 	hbox_from.add_child(_spin_from)
 
-	# Arrivée
 	var hbox_to := HBoxContainer.new()
 	vbox.add_child(hbox_to)
 	var lbl_to := Label.new()
@@ -251,7 +241,6 @@ func _build_debug_ui() -> void:
 	_spin_to.value     = 6
 	hbox_to.add_child(_spin_to)
 
-	# Bouton lancer
 	var btn_go := Button.new()
 	btn_go.text       = "▶  Lancer l'animation"
 	btn_go.focus_mode = Control.FOCUS_NONE
