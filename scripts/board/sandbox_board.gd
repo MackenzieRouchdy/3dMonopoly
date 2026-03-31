@@ -111,7 +111,6 @@ func _spawn_pion() -> void:
 
 
 # ════════════════════════════ Labels des cases ════════════════════════════
-
 func _spawn_square_labels() -> void:
 	for sq in range(40):
 		var data = GameData.PROPERTIES.get(sq, null)
@@ -119,8 +118,12 @@ func _spawn_square_labels() -> void:
 			continue
 
 		var label := Label3D.new()
-		label.text                 = data["name"]
-		label.font_size            = 24
+		label.font                 = load("res://ressource/fonts/Minecraft 2.ttf")
+		var price_str := ""
+		if data.has("price"):
+			price_str = "\n%d€" % data["price"]
+		label.text                 = data["name"] + price_str
+		label.font_size            = 30
 		label.modulate             = Color(0.05, 0.05, 0.05)
 		label.outline_size         = 0
 		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
@@ -128,7 +131,7 @@ func _spawn_square_labels() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode        = TextServer.AUTOWRAP_WORD
 		label.width                = 100
-		label.position             = square_positions[sq] + Vector3(0, 0.5, 0)
+		label.position             = square_positions[sq] + Vector3(0, 0, 0)
 
 		var side = get_square_side(sq)
 		match side:
@@ -137,17 +140,16 @@ func _spawn_square_labels() -> void:
 			2: label.rotation_degrees = Vector3(-90,   0,   0)  # Haut
 			3: label.rotation_degrees = Vector3(-90,   90,  0)  # Droite
 
-		# Coins — inclinaison 45° lisible des deux côtés adjacents
-		if sq == 0:   # Départ — bas-gauche
+		if sq == 0:
 			label.rotation_degrees = Vector3(-90, 45, 0)
 			label.position += Vector3(-0.3, 0, -0.3)
-		if sq == 10:  # Visite prison — bas-droite
+		if sq == 10:
 			label.rotation_degrees = Vector3(-90, 135, 0)
 			label.position += Vector3(0.3, 0, -0.3)
-		if sq == 20:  # Parc gratuit — haut-droite
+		if sq == 20:
 			label.rotation_degrees = Vector3(-90, -135, 0)
 			label.position += Vector3(0.3, 0, 0.3)
-		if sq == 30:  # Allez en prison — haut-gauche
+		if sq == 30:
 			label.rotation_degrees = Vector3(-90, -45, 0)
 			label.position += Vector3(-0.3, 0, 0.3)
 

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cj8th0lkx3hsa" path="res://scripts/board/sandbox_board.gd" id="1_wvp6g"]
 [ext_resource type="Script" path="res://scripts/board/camera_controller.gd" id="2_abhwx"]
 
-[node name="SandboxBoard" type="Node3D" unique_id=1237468327]
+[node name="SandboxBoard2" type="Node3D" unique_id=1237468327]
 script = ExtResource("1_wvp6g")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=642415676]
