@@ -11,7 +11,7 @@
  * =========================================================
  */
 enum class GameStatus {
-    LOBBY,
+    IN_LOBBY,
     IN_GAME,
     FINISHED
 };
@@ -23,11 +23,11 @@ enum class GameStatus {
  */
 inline std::string toString(GameStatus status) {
     switch (status) {
-        case GameStatus::LOBBY: return "LOBBY";
+        case GameStatus::IN_LOBBY: return "IN_LOBBY";
         case GameStatus::IN_GAME: return "IN_GAME";
         case GameStatus::FINISHED: return "FINISHED";
     }
-    return "LOBBY"; // fallback
+    return "IN_LOBBY"; // fallback
 }
 
 /*
@@ -36,7 +36,7 @@ inline std::string toString(GameStatus status) {
  * =========================================================
  */
 inline GameStatus fromString(const std::string& status) {
-    if (status == "LOBBY") return GameStatus::LOBBY;
+    if (status == "IN_LOBBY") return GameStatus::IN_LOBBY;
     if (status == "IN_GAME") return GameStatus::IN_GAME;
     if (status == "FINISHED") return GameStatus::FINISHED;
     throw std::runtime_error("Invalid game status");

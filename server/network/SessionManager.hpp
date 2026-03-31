@@ -6,7 +6,7 @@
 #include <vector>
 #include <memory>
 
-#include "websocketpp/config/asio_no_tls.hpp"
+#include "websocketpp/config/asio.hpp"
 #include "websocketpp/server.hpp"
 #include "json.hpp"
 #include "Session.hpp"

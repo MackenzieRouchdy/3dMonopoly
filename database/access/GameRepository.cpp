@@ -42,7 +42,7 @@ static Game buildGameFromRow(const pqxx::row& row) {
  * =========================================================
  */
 int GameRepository::createGame(int creatorId, const std::string& code,
-                               GameStatus status) {
+                          const std::string& status) {
     try {
         pqxx::work tx(Database::getConnection());
 
@@ -52,7 +52,7 @@ int GameRepository::createGame(int creatorId, const std::string& code,
             "RETURNING id",
             creatorId,
             code,
-            toString(status)
+            status
         );
 
         tx.commit();
@@ -190,13 +190,13 @@ std::vector<Game> GameRepository::findByCreatorId(int creatorId) {
  * Méthode : updateStatus
  * =========================================================
  */
-bool GameRepository::updateStatus(int gameId, GameStatus newStatus) {
+bool GameRepository::updateStatus(int gameId, const std::string& newStatus) {
     try {
         pqxx::work tx(Database::getConnection());
 
         pqxx::result result = tx.exec_params(
             "UPDATE game SET status = $1 WHERE id = $2",
-            toString(newStatus),
+            newStatus,
             gameId
         );
 

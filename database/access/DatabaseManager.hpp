@@ -59,7 +59,7 @@ public:
 
     // Création d'une partie
     static int createGame(int creatorId, const std::string& code,
-                          GameStatus status = GameStatus::LOBBY);
+                          GameStatus status = GameStatus::IN_LOBBY);
 
     // Recherche
     static std::optional<Game> findGameById(int gameId);
