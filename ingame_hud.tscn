@@ -6,11 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b8ysfs8mvbaxq" path="res://ressource/logo/exit_pressed.png" id="4_wmuuj"]
 [ext_resource type="Texture2D" uid="uid://duh8orpegg4rb" path="res://ressource/logo/test button.png" id="4_xaq45"]
+[ext_resource type="Script" uid="uid://cplsfuivw6dod" path="res://scripts/Buttons/icon_button.gd" id="5_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://dfno5irt3tv4f" path="res://ressource/logo/test button hover or clicked.png" id="5_j6dun"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
 [ext_resource type="Texture2D" uid="uid://b5fqgmy2cj07o" path="res://ressource/logo/info_pressed.png" id="6_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://0q4ocp0rebxd" path="res://ressource/logo/settings_pressed.png" id="8_qfqqa"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/rolldice_button.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="12_yhlje"]
 [ext_resource type="Texture2D" uid="uid://da017qj0ojak5" path="res://ressource/logo/camera_pressed.png" id="13_wmuuj"]
 
@@ -65,6 +67,7 @@ layout_mode = 2
 texture_normal = ExtResource("3_j6qxb")
 texture_pressed = ExtResource("4_wmuuj")
 stretch_mode = 0
+script = ExtResource("5_7dkb5")
 
 [node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1636485945]
 custom_minimum_size = Vector2(96, 96)
@@ -72,6 +75,7 @@ layout_mode = 2
 texture_normal = ExtResource("5_wxyp2")
 texture_pressed = ExtResource("6_7dkb5")
 stretch_mode = 0
+script = ExtResource("5_7dkb5")
 
 [node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1099076050]
 custom_minimum_size = Vector2(96, 96)
@@ -79,6 +83,7 @@ layout_mode = 2
 texture_normal = ExtResource("7_6cqqc")
 texture_pressed = ExtResource("8_qfqqa")
 stretch_mode = 0
+script = ExtResource("5_7dkb5")
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
 custom_minimum_size = Vector2(320, 1080)
@@ -270,8 +275,9 @@ alignment = 1
 [node name="ROLLDICE" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=2042562868]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
+script = ExtResource("12_7dkb5")
 
-[node name="BoutonRollDce" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
+[node name="BoutonRollDice" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -319,3 +325,4 @@ layout_mode = 2
 texture_normal = ExtResource("12_yhlje")
 texture_pressed = ExtResource("13_wmuuj")
 stretch_mode = 0
+script = ExtResource("5_7dkb5")
