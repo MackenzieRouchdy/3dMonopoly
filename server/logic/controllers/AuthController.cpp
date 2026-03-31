@@ -1,8 +1,9 @@
 #include "AuthController.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
-#include "user_repository.hpp"
+#include "DatabaseManager.hpp"
 #include <vector>
+#include <string>
 
 AuthController::AuthController(IObserver& obs) : IController(obs) {}
 
@@ -25,48 +26,32 @@ void AuthController::handler(const Message& msg) {
 }
 
 void AuthController::login(const Message& msg) {
-    std::string username = msg.data["username"];
-    std::string password = msg.data["password"];
+    std::vector<int> recipients = { msg.clientID };
     
-    std::optional<User> loggedInUser = UserRepository::login(username, password);
-    
-    json data;
-    std::vector<int> recipients = { msg.data["clientID"] };
+    std::hash<std::string> h;
+    std::optional<User> loggedInUser = DatabaseManager::login(msg.data["username"], std::to_string(h(msg.data["password"])));
 
     if (loggedInUser.has_value()) {
-        data["clientID"] = msg.data["clientID"];
-        
-        json response = MessageBuilder::buildResponse(1, 1, false, data);
+        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
         obs.update(response, recipients);
     } else {
-        data["codeErreur"] = AUTH_INVALID;
-        data["messageErreur"] = "Incorrect username or password.";
-        json response = MessageBuilder::buildResponse(1, 1, true, data);
+        json response = MessageBuilder::buildError(msg.mainID, msg.subID, AUTH_INVALID, "Incorrect username or password.");
         obs.update(response, recipients);
     }
 }
 
 void AuthController::registerUser(const Message& msg) {
-    std::string username = msg.data["username"];
-    std::string password = msg.data["password"];
+    std::vector<int> recipients = { msg.clientID };
 
-    bool success = UserRepository::createUser(username, password);
-
-    json data;
-    std::vector<int> recipients = { msg.data["clientID"] };
+    std::hash<std::string> h;
+    bool success = DatabaseManager::createUser(msg.data["username"], std::to_string(h(msg.data["password"])));
 
     if (success) {
-        data["clientID"] = msg.data["clientID"];
-
-        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, false, data);
+        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
         obs.update(response, recipients);
         
     } else {
-        data["codeErreur"] = USERNAME_TAKEN;
-        data["messageErreur"] = "Registration failed: this username is already taken.";
-        
-        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, true, data);
-        
+        json response = MessageBuilder::buildError(msg.mainID, msg.subID, USERNAME_TAKEN, "Registration failed: this username is already taken.");
         obs.update(response, recipients);
     }
 }

@@ -6,7 +6,7 @@
 #include <vector>
 #include <memory>
 
-#include "websocketpp/config/asio_no_tls.hpp"
+#include "websocketpp/config/asio.hpp"
 #include "websocketpp/server.hpp"
 #include "json.hpp"
 #include "Session.hpp"
@@ -19,7 +19,7 @@ private:
     std::map<int, Session> sessions;
     int nextSession = 1;
 
-    std::map<ConnectionHandle, int, std::owner_less<ConnectionHandle>> handleToIdMap;
+    std::map<ConnectionHandle, int, std::owner_less<ConnectionHandle>> handleToIDMap;
 
 public:
     SessionManager() = default;

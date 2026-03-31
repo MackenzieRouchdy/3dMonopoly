@@ -6,6 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Threads REQUIRED)
 
+# ✅ 1. AJOUT : Demander à CMake de trouver OpenSSL sur le système
+find_package(OpenSSL REQUIRED)
+
 # 1) Code commun (sans main.cpp) -> une lib interne
 file(GLOB_RECURSE LIB_SOURCES
     "server/core/*.cpp"
@@ -37,7 +40,8 @@ target_include_directories(monopoly_lib SYSTEM PUBLIC
     ${CMAKE_SOURCE_DIR}/server/libs/json
 )
 
-target_link_libraries(monopoly_lib PUBLIC Threads::Threads pqxx pq)
+# ✅ 2. MODIFICATION : On ajoute OpenSSL::SSL et OpenSSL::Crypto à la fin
+target_link_libraries(monopoly_lib PUBLIC Threads::Threads pqxx pq OpenSSL::SSL OpenSSL::Crypto)
 
 # 2) Exécutable serveur
 add_executable(MonopolyServer server/main.cpp)

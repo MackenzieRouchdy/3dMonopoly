@@ -10,6 +10,7 @@ Message MessageParser::parse(const std::string& message) {
         return Message(
             j.at("mainID").get<int>(),
             j.at("subID").get<int>(),
+            j.at("clientID").get<int>(),
             j.at("data")
         );
 

@@ -37,17 +37,6 @@ public:
      * Recherche un utilisateur par son identifiant.
      */
     static std::optional<User> findById(int id);
-    
-    static std::optional<User> login(const std::string& username,
-                                     const std::string& passwordHash);
-
-    /*
-     * Vérifie les identifiants de connexion d'un utilisateur.
-     * Retourne l'utilisateur si le pseudo et le mot de passe
-     * hashé correspondent, sinon retourne std::nullopt.
-     */
-    static std::optional<User> login(const std::string& username,
-                                     const std::string& passwordHash);
 
     /*
      * Vérifie les identifiants de connexion d'un utilisateur.

@@ -1,13 +1,12 @@
 #include "MessageBuilder.hpp"
 #include <iostream>
 
-json MessageBuilder::buildResponse(int mainID, int subID,
-                                    bool erreur, const json& data) {
+json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
     return {
         {"mainID", mainID},
         {"subID",  subID},
-        {"erreur", erreur},
-        {"data",   data}
+        {"erreur", false},
+        {"data",   {data}}
     };
 }
 

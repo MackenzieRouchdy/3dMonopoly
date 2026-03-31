@@ -4,7 +4,7 @@
 
 #include <iostream>
 #include <string>
-#include "websocketpp/config/asio_no_tls.hpp"
+#include "websocketpp/config/asio.hpp"
 #include "websocketpp/server.hpp"
 #include "json.hpp"
 #include "ThreadSafeQueue.hpp"
@@ -12,7 +12,7 @@
 #include "SessionManager.hpp"
 
 using json = nlohmann::json;
-using Server = websocketpp::server<websocketpp::config::asio>;
+using Server = websocketpp::server<websocketpp::config::asio_tls>;
 
 class NetworkServer : public IObserver {
 private:
@@ -31,4 +31,6 @@ public:
         : queue(queue), port(serverPort) {}
     void run();
     void update(json data, std::vector<int> recipients) override;
+    // À rajouter dans la partie private ou public de la classe NetworkServer
+    websocketpp::lib::shared_ptr<websocketpp::lib::asio::ssl::context> on_tls_init(websocketpp::connection_hdl hdl);
 };

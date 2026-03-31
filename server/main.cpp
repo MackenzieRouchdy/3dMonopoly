@@ -2,7 +2,7 @@
 #include <thread>
 #include <exception>
 
-#include "db_connection.hpp"
+#include "DatabaseManager.hpp"
 #include "ThreadSafeQueue.hpp"
 #include "NetworkServer.hpp"
 #include "LogicDispatcher.hpp"
@@ -11,15 +11,15 @@
 
 int main() {
     // 1. Database Connection Check
-    // try {
-    //     pqxx::connection& conn = Database::getConnection();
-    //     if (conn.is_open()) {
-    //         std::cout << "[DB] Successfully connected to database: " << conn.dbname() << std::endl;
-    //     }
-    // } catch (const std::exception& e) {
-    //     std::cerr << "[DB] Critical error: " << e.what() << std::endl;
-    //     return 1;
-    // }
+    try {
+        pqxx::connection& conn = DatabaseManager::getConnection();
+        if (conn.is_open()) {
+            std::cout << "[DB] Successfully connected to database: " << conn.dbname() << std::endl;
+        }
+    } catch (const std::exception& e) {
+        std::cerr << "[DB] Critical error: " << e.what() << std::endl;
+        return 1;
+    }
 
     // 2. Create the shared thread-safe queue
     ThreadSafeQueue messageQueue;
