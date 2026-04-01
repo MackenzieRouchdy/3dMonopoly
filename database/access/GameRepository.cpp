@@ -1,6 +1,5 @@
 /*
  * =========================================================
- * File: game_repository.cpp
  * Description:
  *  Implémentation du repository de la table game.
  * =========================================================

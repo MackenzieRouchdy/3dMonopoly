@@ -1,6 +1,5 @@
 /*
  * =========================================================
- * File: db_connection.hpp
  * Description:
  *  Gestion de la connexion PostgreSQL.
  *  Cette classe fournit une connexion unique réutilisée

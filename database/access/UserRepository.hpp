@@ -1,6 +1,5 @@
 /*
  * =========================================================
- * File: user_repository.hpp
  * Description:
  *  Repository chargé de l'accès aux données des utilisateurs.
  *

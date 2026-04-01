@@ -40,6 +40,33 @@ static Game buildGameFromRow(const pqxx::row& row) {
     return game;
 }
 
+static Result buildResultFromRow(const pqxx::row& row) {
+    Result result;
+    result.id = row["id"].as<int>();
+    result.game_id = row["game_id"].as<int>();
+    result.user_id = row["user_id"].as<int>();
+    result.rank = row["rank"].as<int>();
+    result.final_amount = row["final_amount"].as<int>();
+    result.created_at = row["created_at"].as<std::string>();
+    return result;
+}
+
+static UserStats buildUserStatsFromRow(const pqxx::row& row) {
+    UserStats stats;
+    stats.user_id = row["user_id"].as<int>();
+    stats.games_played = row["games_played"].as<int>();
+    stats.games_won = row["games_won"].as<int>();
+    stats.level = row["level"].as<int>();
+
+    if (row["last_game"].is_null()) {
+        stats.last_game = std::nullopt;
+    } else {
+        stats.last_game = row["last_game"].as<std::string>();
+    }
+
+    return stats;
+}
+
 // =========================================================
 // Connexion
 // =========================================================
@@ -352,8 +379,8 @@ bool DatabaseManager::isGameJoinable(int gameId) {
         pqxx::read_transaction tx(getConnection());
 
         auto result = tx.exec_params(
-            "SELECT 1 FROM game WHERE id = $1 AND status = 'LOBBY'",
-            gameId
+            "SELECT 1 FROM game WHERE id = $1 AND status = $2",
+            gameId, toString(GameStatus::IN_LOBBY)
         );
 
         return !result.empty();
@@ -378,6 +405,321 @@ bool DatabaseManager::deleteGame(int gameId) {
 
     } catch (const std::exception& e) {
         std::cerr << "[deleteGame] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// =========================================================
+// RESULT
+// =========================================================
+
+int DatabaseManager::createResult(int gameId, int userId, int rank, int finalAmount) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "INSERT INTO result (game_id, user_id, rank, final_amount) "
+            "VALUES ($1, $2, $3, $4) "
+            "RETURNING id",
+            gameId, userId, rank, finalAmount
+        );
+
+        tx.commit();
+        if (result.empty()) return -1;
+        return result[0]["id"].as<int>();
+
+    } catch (const std::exception& e) {
+        std::cerr << "[createResult] " << e.what() << std::endl;
+        return -1;
+    }
+}
+
+std::optional<Result> DatabaseManager::findResultById(int resultId) {
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT id, game_id, user_id, rank, final_amount, created_at "
+            "FROM result WHERE id = $1",
+            resultId
+        );
+
+        if (result.empty()) return std::nullopt;
+        return buildResultFromRow(result[0]);
+
+    } catch (const std::exception& e) {
+        std::cerr << "[findResultById] " << e.what() << std::endl;
+        return std::nullopt;
+    }
+}
+
+std::vector<Result> DatabaseManager::findResultsByGameId(int gameId) {
+    std::vector<Result> results;
+
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT id, game_id, user_id, rank, final_amount, created_at "
+            "FROM result WHERE game_id = $1 ORDER BY rank ASC",
+            gameId
+        );
+
+        for (const auto& row : result) {
+            results.push_back(buildResultFromRow(row));
+        }
+
+    } catch (const std::exception& e) {
+        std::cerr << "[findResultsByGameId] " << e.what() << std::endl;
+    }
+
+    return results;
+}
+
+std::vector<Result> DatabaseManager::findResultsByUserId(int userId) {
+    std::vector<Result> results;
+
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT id, game_id, user_id, rank, final_amount, created_at "
+            "FROM result WHERE user_id = $1 ORDER BY created_at DESC",
+            userId
+        );
+
+        for (const auto& row : result) {
+            results.push_back(buildResultFromRow(row));
+        }
+
+    } catch (const std::exception& e) {
+        std::cerr << "[findResultsByUserId] " << e.what() << std::endl;
+    }
+
+    return results;
+}
+
+bool DatabaseManager::resultExists(int resultId) {
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT 1 FROM result WHERE id = $1",
+            resultId
+        );
+
+        return !result.empty();
+
+    } catch (const std::exception& e) {
+        std::cerr << "[resultExists] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::deleteResult(int resultId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "DELETE FROM result WHERE id = $1",
+            resultId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[deleteResult] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+// =========================================================
+// USER_STATS
+// =========================================================
+
+bool DatabaseManager::createUserStats(int userId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "INSERT INTO user_stats (user_id, games_played, games_won, level) "
+            "VALUES ($1, 0, 0, 1) "
+            "ON CONFLICT (user_id) DO NOTHING",
+            userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[createUserStats] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+std::optional<UserStats> DatabaseManager::findUserStatsByUserId(int userId) {
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT user_id, games_played, games_won, level, last_game "
+            "FROM user_stats WHERE user_id = $1",
+            userId
+        );
+
+        if (result.empty()) return std::nullopt;
+        return buildUserStatsFromRow(result[0]);
+
+    } catch (const std::exception& e) {
+        std::cerr << "[findUserStatsByUserId] " << e.what() << std::endl;
+        return std::nullopt;
+    }
+}
+
+bool DatabaseManager::updateGamesPlayed(int userId, int gamesPlayed) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats SET games_played = $1 WHERE user_id = $2",
+            gamesPlayed, userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[updateGamesPlayed] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::updateGamesWon(int userId, int gamesWon) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats SET games_won = $1 WHERE user_id = $2",
+            gamesWon, userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[updateGamesWon] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::updateLevel(int userId, int level) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats SET level = $1 WHERE user_id = $2",
+            level, userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[updateLevel] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::updateLastGameNow(int userId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats SET last_game = NOW() WHERE user_id = $1",
+            userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[updateLastGameNow] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::incrementGamesPlayed(int userId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats "
+            "SET games_played = games_played + 1 "
+            "WHERE user_id = $1",
+            userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[incrementGamesPlayed] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::incrementGamesWon(int userId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "UPDATE user_stats "
+            "SET games_won = games_won + 1 "
+            "WHERE user_id = $1",
+            userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[incrementGamesWon] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::userStatsExists(int userId) {
+    try {
+        pqxx::read_transaction tx(getConnection());
+
+        auto result = tx.exec_params(
+            "SELECT 1 FROM user_stats WHERE user_id = $1",
+            userId
+        );
+
+        return !result.empty();
+
+    } catch (const std::exception& e) {
+        std::cerr << "[userStatsExists] " << e.what() << std::endl;
+        return false;
+    }
+}
+
+bool DatabaseManager::deleteUserStatsByUserId(int userId) {
+    try {
+        pqxx::work tx(getConnection());
+
+        auto result = tx.exec_params(
+            "DELETE FROM user_stats WHERE user_id = $1",
+            userId
+        );
+
+        tx.commit();
+        return result.affected_rows() > 0;
+
+    } catch (const std::exception& e) {
+        std::cerr << "[deleteUserStatsByUserId] " << e.what() << std::endl;
         return false;
     }
 }

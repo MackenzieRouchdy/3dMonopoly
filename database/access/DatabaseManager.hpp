@@ -7,78 +7,56 @@
 
 #include "User.hpp"
 #include "Game.hpp"
+#include "Result.hpp"
+#include "UserStats.hpp"
 
-/*
- * =========================================================
- * Classe : DatabaseManager
- * Description :
- *  Centralise :
- *   - la connexion PostgreSQL
- *   - les opérations liées aux utilisateurs
- *   - les opérations liées aux parties
- *
- *  NOTE :
- *   Cette classe agit comme un repository global.
- * =========================================================
- */
 class DatabaseManager {
 public:
-    // =========================
-    // Connexion
-    // =========================
     static pqxx::connection& getConnection();
 
-    // =========================
-    // User
-    // =========================
-
-    // Recherche par ID
+    // USER
     static std::optional<User> findUserById(int id);
-
-    // Recherche par username
     static std::optional<User> findUserByUsername(const std::string& username);
-
-    // Login (version simplifiée avec hash)
     static std::optional<User> login(const std::string& username,
                                      const std::string& passwordHash);
-
-    // Création utilisateur
     static bool createUser(const std::string& username,
                            const std::string& passwordHash);
-
-    // Création + retour ID
     static int createUserAndReturnId(const std::string& username,
                                      const std::string& passwordHash);
-
-    // Mise à jour last_login
     static bool updateLastLogin(int userId);
 
-    // =========================
-    // Game
-    // =========================
-
-    // Création d'une partie
+    // GAME
     static int createGame(int creatorId, const std::string& code,
                           GameStatus status = GameStatus::IN_LOBBY);
-
-    // Recherche
     static std::optional<Game> findGameById(int gameId);
     static std::optional<Game> findGameByCode(const std::string& code);
-
-    // Listes
     static std::vector<Game> findGamesByStatus(GameStatus status);
     static std::vector<Game> findGamesByCreatorId(int creatorId);
-
-    // Update
     static bool updateGameStatus(int gameId, GameStatus newStatus);
     static bool setGameEndedAtNow(int gameId);
-
-    // Vérifications
     static bool gameExists(int gameId);
     static bool isGameJoinable(int gameId);
-
-    // Suppression
     static bool deleteGame(int gameId);
+
+    // RESULT
+    static int createResult(int gameId, int userId, int rank, int finalAmount);
+    static std::optional<Result> findResultById(int resultId);
+    static std::vector<Result> findResultsByGameId(int gameId);
+    static std::vector<Result> findResultsByUserId(int userId);
+    static bool resultExists(int resultId);
+    static bool deleteResult(int resultId);
+
+    // USER_STATS
+    static bool createUserStats(int userId);
+    static std::optional<UserStats> findUserStatsByUserId(int userId);
+    static bool updateGamesPlayed(int userId, int gamesPlayed);
+    static bool updateGamesWon(int userId, int gamesWon);
+    static bool updateLevel(int userId, int level);
+    static bool updateLastGameNow(int userId);
+    static bool incrementGamesPlayed(int userId);
+    static bool incrementGamesWon(int userId);
+    static bool userStatsExists(int userId);
+    static bool deleteUserStatsByUserId(int userId);
 
 private:
     DatabaseManager() = default;

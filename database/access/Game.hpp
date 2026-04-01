@@ -18,7 +18,7 @@ enum class GameStatus {
 
 /*
  * =========================================================
- * Conversion enum → string
+ * Conversion enum to string
  * =========================================================
  */
 inline std::string toString(GameStatus status) {
@@ -32,7 +32,7 @@ inline std::string toString(GameStatus status) {
 
 /*
  * =========================================================
- * Conversion string → enum
+ * Conversion string to enum
  * =========================================================
  */
 inline GameStatus fromString(const std::string& status) {
@@ -49,7 +49,7 @@ inline GameStatus fromString(const std::string& status) {
  */
 struct Game {
     int id;
-    int creator_id;
+    int creator_id; 
     std::string code;
     GameStatus status; 
     std::string created_at;

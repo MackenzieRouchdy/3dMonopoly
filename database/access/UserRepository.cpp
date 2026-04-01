@@ -1,6 +1,5 @@
 /*
  * =========================================================
- * File: user_repository.cpp
  * Description:
  *  Implémentation du repository utilisateur.
  *
