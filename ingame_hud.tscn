@@ -5,16 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b8ysfs8mvbaxq" path="res://ressource/logo/exit_pressed.png" id="4_wmuuj"]
-[ext_resource type="Texture2D" uid="uid://duh8orpegg4rb" path="res://ressource/logo/test button.png" id="4_xaq45"]
 [ext_resource type="Script" uid="uid://cplsfuivw6dod" path="res://scripts/Buttons/icon_button.gd" id="5_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://dfno5irt3tv4f" path="res://ressource/logo/test button hover or clicked.png" id="5_j6dun"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
 [ext_resource type="Texture2D" uid="uid://b5fqgmy2cj07o" path="res://ressource/logo/info_pressed.png" id="6_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://0q4ocp0rebxd" path="res://ressource/logo/settings_pressed.png" id="8_qfqqa"]
+[ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/rolldice_button.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="12_yhlje"]
+[ext_resource type="Texture2D" uid="uid://qc2ftwpqii11" path="res://ressource/logo/button_normal.png" id="13_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://da017qj0ojak5" path="res://ressource/logo/camera_pressed.png" id="13_wmuuj"]
+[ext_resource type="Texture2D" uid="uid://bf6nihcsjkukf" path="res://ressource/logo/button_pressed.png" id="14_qfqqa"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
 
@@ -116,7 +117,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("4_xaq45")
+texture = ExtResource("10_6cqqc")
+stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1280976119]
 layout_mode = 1
@@ -162,7 +164,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("4_xaq45")
+texture = ExtResource("10_6cqqc")
+stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=1149546489]
 layout_mode = 1
@@ -208,7 +211,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("4_xaq45")
+texture = ExtResource("10_6cqqc")
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=330608850]
 layout_mode = 1
@@ -254,7 +257,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("4_xaq45")
+texture = ExtResource("10_6cqqc")
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=908148789]
 layout_mode = 1
@@ -328,8 +331,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("4_xaq45")
-texture_pressed = ExtResource("5_j6dun")
+texture_normal = ExtResource("13_6cqqc")
+texture_pressed = ExtResource("14_qfqqa")
 stretch_mode = 0
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
