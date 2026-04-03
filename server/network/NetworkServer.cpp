@@ -20,7 +20,6 @@ websocketpp::lib::shared_ptr<websocketpp::lib::asio::ssl::context> NetworkServer
                          websocketpp::lib::asio::ssl::context::no_sslv3 |
                          websocketpp::lib::asio::ssl::context::single_dh_use);
 
-        // ASSURE-TOI QUE CES FICHIERS SONT DANS LE MÊME DOSSIER QUE TON EXÉCUTABLE
         ctx->use_certificate_chain_file("server.crt");
         ctx->use_private_key_file("server.key", websocketpp::lib::asio::ssl::context::pem);
         

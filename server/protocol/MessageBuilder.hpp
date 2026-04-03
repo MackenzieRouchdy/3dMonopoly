@@ -1,5 +1,5 @@
 #pragma once
-#include "../libs/json/json.hpp"
+#include "json.hpp"
 
 using json = nlohmann::json;
 

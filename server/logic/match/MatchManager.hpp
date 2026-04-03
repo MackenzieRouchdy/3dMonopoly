@@ -22,4 +22,5 @@ public:
     int createMatch();
     Match* getMatch(int matchId);
     void removeMatch(int matchId);
+    Match* getMatchByClientID(int a);
 };

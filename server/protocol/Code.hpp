@@ -15,6 +15,8 @@
 
 #define USERNAME_TAKEN 7
 
+#define UNACLE_CREATE_LOBBY 8
+
 // AuthController, mainID = 1, subId :
 #define LOGIN 1
 #define LOGOUT 2
