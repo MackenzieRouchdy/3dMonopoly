@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ddiiwpuvuwu3h"]
 
 [ext_resource type="PackedScene" uid="uid://pdvt2tjjefps" path="res://assets/models/board/plateau_gen.glb" id="1_obrha"]
-[ext_resource type="Texture2D" uid="uid://xc53ws4qgdl8" path="res://assets/models/board/Board.jpg" id="2_u7ejq"]
+
+[ext_resource type="Texture2D" uid="uid://d1msvwuikkwew" path="res://assets/models/board/Print Area.png" id="2_u7ejq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d45j4"]
 albedo_texture = ExtResource("2_u7ejq")
