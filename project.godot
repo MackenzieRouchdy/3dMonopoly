@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="monopoly-engine"
-run/main_scene="uid://cfnq8cveggesy"
+run/main_scene="uid://b3x5ubmf1cnor"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

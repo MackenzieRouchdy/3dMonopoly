@@ -84,6 +84,7 @@ func _spawn_pion() -> void:
 
 	var mesh := PION_SCENE.instantiate()
 	wrapper.add_child(mesh)
+	mesh.scale = Vector3(0.3, 0.3, 0.3)
 
 	_pawn = wrapper as PawnController
 	_pawn.init(square_positions)
@@ -93,6 +94,8 @@ func _spawn_pion() -> void:
 	_pawn.movement_finished.connect(_on_pion_finished)
 
 	print("✅ Pion spawné à la case 0 : ", square_positions[0])
+	print("Position globale du pion : ", _pawn.global_position)
+
 
 
 # ════════════════════════════ API publique ═════════════════════════════════
@@ -228,3 +231,7 @@ func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
 	var s := SpinBox.new()
 	s.min_value = mn; s.max_value = mx; s.value = val
 	return s
+	
+	
+	
+	
