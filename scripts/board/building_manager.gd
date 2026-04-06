@@ -20,8 +20,9 @@ const HOUSE_OFFSETS : Array = [
 	Vector3( 0.10, 0, 0),
 	Vector3( 0.30, 0, 0),
 ]
-var _buildings        : Dictionary      = {}
-var _square_positions : Array[Vector3]  = []
+
+var _buildings        : Dictionary     = {}
+var _square_positions : Array[Vector3] = []
 
 
 func init(square_positions: Array[Vector3]) -> void:
@@ -59,14 +60,11 @@ func clear_all() -> void:
 
 func _spawn_building(property_id: int, pos: Vector3, scale_v: Vector3, color: Color, is_hotel: bool) -> void:
 	var node := HOUSE_SCENE.instantiate()
-
-	# ── Set final_scale AVANT add_child pour que _ready() le lise ──
 	node.final_scale = scale_v
-	node.position    = pos + Vector3(0, 0.1, 0)
+	node.position    = pos + Vector3(3, 0.1, 0)
 
 	add_child(node)
 
-	# Appliquer la couleur sur le mesh
 	var mesh_node : MeshInstance3D = node.get_node_or_null("HouseMesh")
 	if mesh_node:
 		var mat := StandardMaterial3D.new()

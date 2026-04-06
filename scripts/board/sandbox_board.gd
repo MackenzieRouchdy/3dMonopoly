@@ -2,7 +2,7 @@
 extends Node3D
 
 # ── Références scene ────────────────────────────────────────────────────────
-@onready var _camera          = $Camera3D
+@onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
 # ── Ressources ──────────────────────────────────────────────────────────────
@@ -52,15 +52,16 @@ func setup_square_positions() -> void:
 	var offset         := board_size / 2.0
 	var ox             := 3.47
 	var oz             := 0.6
+	var y              := 4.5  # hauteur sur le plateau
 
 	for i in range(11):
-		square_positions.append(Vector3(offset - i * square_spacing + ox, 3.6, offset + oz))
+		square_positions.append(Vector3(offset - i * square_spacing + ox, y, offset + oz))
 	for i in range(1, 10):
-		square_positions.append(Vector3(-offset + ox, 3.6, offset - i * square_spacing + oz))
+		square_positions.append(Vector3(-offset + ox, y, offset - i * square_spacing + oz))
 	for i in range(11):
-		square_positions.append(Vector3(-offset + i * square_spacing + ox, 3.6, -offset + oz))
+		square_positions.append(Vector3(-offset + i * square_spacing + ox, y, -offset + oz))
 	for i in range(1, 10):
-		square_positions.append(Vector3(offset + ox, 3.6, -offset + i * square_spacing + oz))
+		square_positions.append(Vector3(offset + ox, y, -offset + i * square_spacing + oz))
 
 func get_square_position(square_id: int) -> Vector3:
 	if square_id >= 0 and square_id < square_positions.size():
@@ -97,7 +98,6 @@ func _spawn_pion() -> void:
 	print("Position globale du pion : ", _pawn.global_position)
 
 
-
 # ════════════════════════════ API publique ═════════════════════════════════
 
 func camera_vue_globale() -> void:
@@ -109,8 +109,6 @@ func move_pion(from_sq: int, to_sq: int) -> void:
 	_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	await _pawn.move_to(from_sq, to_sq)
 
-## Appelable depuis GameScene.gd :
-##   get_node("SandboxBoard").place_buildings(property_id, nb_houses, has_hotel, owner_id)
 func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
 	_building_manager.update_buildings(property_id, nb_houses, has_hotel, owner_client_id)
 
@@ -146,14 +144,12 @@ func _build_debug_ui() -> void:
 	vbox.add_theme_constant_override("separation", 8)
 	root.add_child(vbox)
 
-	# ── Vue globale ──
 	var btn_global := Button.new()
 	btn_global.text       = "🌍 Vue globale"
 	btn_global.focus_mode = Control.FOCUS_NONE
 	btn_global.pressed.connect(func(): camera_vue_globale())
 	vbox.add_child(btn_global)
 
-	# ── Déplacer le pion ──
 	vbox.add_child(_make_separator("── Déplacer le pion ──"))
 
 	var hbox_from := HBoxContainer.new()
@@ -174,7 +170,6 @@ func _build_debug_ui() -> void:
 	btn_move.pressed.connect(func(): move_pion(int(_spin_from.value), int(_spin_to.value)))
 	vbox.add_child(btn_move)
 
-	# ── Construire bâtiment ──
 	vbox.add_child(_make_separator("── Bâtiment de test ──"))
 
 	var hbox_prop := HBoxContainer.new()
@@ -231,16 +226,14 @@ func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
 	var s := SpinBox.new()
 	s.min_value = mn; s.max_value = mx; s.value = val
 	return s
-	
-	
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var cam = $Camera3D
 		var ray_origin = cam.project_ray_origin(event.position)
 		var ray_dir    = cam.project_ray_normal(event.position)
 		if ray_dir.y != 0:
-			var t = (3.6 - ray_origin.y) / ray_dir.y
+			var t = (4.5 - ray_origin.y) / ray_dir.y
 			if t > 0:
 				var hit = ray_origin + ray_dir * t
 				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
-	
