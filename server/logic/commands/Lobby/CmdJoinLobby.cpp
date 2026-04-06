@@ -1,28 +1,37 @@
 #include "CmdJoinLobby.hpp"
+#include "MatchManager.hpp"
 #include <iostream>
 #include <algorithm>
 
 namespace Monopoly::Lobby {
     void CmdCreateLobby::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         json response;
+        bool joinSuccess = false;
 
         try {
             MatchManager* mm = MatchManager::getInstance();
 
+            // 1. Check if the player are already in a match
+            if (mm->getMatchByClientID(msg.clientID) != nullptr) {
+                throw std::runtime_error("Already in a match");
+            }
+
             // If the player is in any match
-            Match* m = mm->getMatchByClientID(msg.clientID);
-            if (m != nullptr) {
+            Match* m = mm->getMatchByMatchID(msg.data["matchID"]);
+            if (m == nullptr) {
                 throw std::runtime_error("Already in the match");
             }
 
             // Join a Match
-            int matchID = m->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
-            if (matchID == MATCH_NOT_FOUND) {
-                throw std::runtime_error("Error to join a match");
-            }
+            m->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
 
             // Response
-            json data = {{"matchID", matchID}};
+            json data = {
+                {"mapID", targetMatch->getMapID()},
+                {"numberTurn", targetMatch->getNumberTurn()},
+                {"moneyStart", targetMatch->getMoneyStart()},
+                {"players", targetMatch->getPlayersJSON()}
+            };
             response = MessageBuilder::buildResponse(msg.mainID, msg.subID, data);
 
             // Send the Response to other player
@@ -36,11 +45,8 @@ namespace Monopoly::Lobby {
             auto it = std::find(recipient.begin(), recipient.end(), msg->clientID);
             if (it != recipient.end())
                 recipient.erase(it);
-
-            for (IObserver* o : obs) {
-                o->update(response, recipient);
-            }
-
+            
+            joinSuccess = true;
 
         } catch (const std::exceotion& e) {
             // Response
@@ -50,7 +56,12 @@ namespace Monopoly::Lobby {
         // Send Response
         std::vector<int> recipient = {msg.clientID};
         for (IObserver* o : obs) {
+            std::vector<int> recipient = {msg.clientID};
             o->update(response, recipient);
+
+            if (joinSuccess && !otherPlayers.empty()) {
+                o->update(responseServerPush, otherPlayers);
+            }
         }
     }
 }
