@@ -50,8 +50,8 @@ func setup_square_positions() -> void:
 	var board_size     := 9.0
 	var square_spacing := board_size / 10.0
 	var offset         := board_size / 2.0
-	var ox             := 1.5
-	var oz             := 0.0
+	var ox             := 3.47
+	var oz             := 0.6
 
 	for i in range(11):
 		square_positions.append(Vector3(offset - i * square_spacing + ox, 3.6, offset + oz))
@@ -233,5 +233,14 @@ func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
 	return s
 	
 	
-	
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var cam = $Camera3D
+		var ray_origin = cam.project_ray_origin(event.position)
+		var ray_dir    = cam.project_ray_normal(event.position)
+		if ray_dir.y != 0:
+			var t = (3.6 - ray_origin.y) / ray_dir.y
+			if t > 0:
+				var hit = ray_origin + ray_dir * t
+				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
 	

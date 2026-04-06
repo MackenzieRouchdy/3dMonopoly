@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ddiiwpuvuwu3h" path="res://assets/models/board/plateau.tscn" id="2_yvngc"]
 
 [node name="classic_map" unique_id=1326918071 instance=ExtResource("1_rcs2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9156106, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent_id_path=PackedInt32Array(124540459) index="0" unique_id=1477915076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.302618, 5.3230176, 0.16899252)
@@ -25,10 +26,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309381, 5.3230176, 20.26155
 light_energy = 5.74
 
 [node name="plateau_gen" parent="." index="1" unique_id=306472077 instance=ExtResource("2_yvngc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.51, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.887043, 1.2059515, -1.7818174)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="2" unique_id=1728144468]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." index="3" unique_id=430311337]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 12.413795, 13.727779)
+
+[node name="boardRoot" type="Node3D" parent="." index="4" unique_id=591728428]
