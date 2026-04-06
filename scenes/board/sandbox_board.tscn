@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://2d8vo7ppnuds"]
 
 [ext_resource type="Script" uid="uid://cj8th0lkx3hsa" path="res://scripts/board/sandbox_board.gd" id="1_wvp6g"]
-[ext_resource type="Script" path="res://scripts/board/camera_controller.gd" id="2_abhwx"]
+[ext_resource type="Script" uid="uid://djiysemvgfqm1" path="res://scripts/board/camera_controller.gd" id="2_abhwx"]
+[ext_resource type="Script" uid="uid://b08ad53b4elgo" path="res://scripts/board/building_manager.gd" id="3_wavt0"]
 
 [node name="SandboxBoard2" type="Node3D" unique_id=1237468327]
 script = ExtResource("1_wvp6g")
@@ -12,3 +13,6 @@ script = ExtResource("2_abhwx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1773741831]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="BuildingManager" type="Node3D" parent="." unique_id=1294663918]
+script = ExtResource("3_wavt0")

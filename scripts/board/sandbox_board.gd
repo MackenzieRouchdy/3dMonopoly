@@ -2,7 +2,8 @@
 extends Node3D
 
 # ── Références scene ────────────────────────────────────────────────────────
-@onready var _camera = $Camera3D
+@onready var _camera          = $Camera3D
+@onready var _building_manager = $BuildingManager
 
 # ── Ressources ──────────────────────────────────────────────────────────────
 const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
@@ -15,8 +16,11 @@ var square_positions : Array[Vector3] = []
 var _pawn = null
 
 # ── UI interne ─────────────────────────────────────────────────────────────
-var _spin_from : SpinBox = null
-var _spin_to   : SpinBox = null
+var _spin_from     : SpinBox = null
+var _spin_to       : SpinBox = null
+var _spin_property : SpinBox = null
+var _spin_houses   : SpinBox = null
+var _spin_owner    : SpinBox = null
 
 
 # ════════════════════════════ Cycle de vie ═════════════════════════════════
@@ -24,8 +28,8 @@ var _spin_to   : SpinBox = null
 func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
+	_building_manager.init(square_positions)
 	_spawn_pion()
-	_spawn_square_labels()
 	_build_debug_ui()
 
 
@@ -43,22 +47,18 @@ func load_map(map_name: String) -> void:
 # ════════════════════════════ Positions des cases ══════════════════════════
 
 func setup_square_positions() -> void:
-	var board_size     := 10.0
+	var board_size     := 9.0
 	var square_spacing := board_size / 10.0
 	var offset         := board_size / 2.0
-	var ox             := 0.6
-	var oz             := 0.6
+	var ox             := 1.5
+	var oz             := 0.0
 
-	# Bas (0–10) : bas-droite → bas-gauche
 	for i in range(11):
 		square_positions.append(Vector3(offset - i * square_spacing + ox, 3.6, offset + oz))
-	# Gauche (11–19) : bas-gauche → haut-gauche
 	for i in range(1, 10):
 		square_positions.append(Vector3(-offset + ox, 3.6, offset - i * square_spacing + oz))
-	# Haut (20–30) : haut-gauche → haut-droite
 	for i in range(11):
 		square_positions.append(Vector3(-offset + i * square_spacing + ox, 3.6, -offset + oz))
-	# Droite (31–39) : haut-droite → bas-droite
 	for i in range(1, 10):
 		square_positions.append(Vector3(offset + ox, 3.6, -offset + i * square_spacing + oz))
 
@@ -68,10 +68,10 @@ func get_square_position(square_id: int) -> Vector3:
 	return Vector3.ZERO
 
 func get_square_side(square_id: int) -> int:
-	if square_id <= 10: return 0   # Bas
-	if square_id <= 19: return 1   # Gauche
-	if square_id <= 30: return 2   # Haut
-	return 3                       # Droite
+	if square_id <= 10: return 0
+	if square_id <= 19: return 1
+	if square_id <= 30: return 2
+	return 3
 
 
 # ════════════════════════════ Pion ══════════════════════════════════════════
@@ -95,80 +95,6 @@ func _spawn_pion() -> void:
 	print("✅ Pion spawné à la case 0 : ", square_positions[0])
 
 
-# ════════════════════════════ Labels des cases ════════════════════════════
-
-func _make_label(txt: String, fsize: int) -> Label3D:
-	var l := Label3D.new()
-	l.font                 = load("res://ressource/fonts/Minecraft 2.ttf")
-	l.text                 = txt
-	l.font_size            = fsize
-	l.modulate             = Color(0.05, 0.05, 0.05)
-	l.outline_size         = 0
-	l.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
-	l.pixel_size           = 0.006
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode        = TextServer.AUTOWRAP_WORD
-	l.width                = 90
-	return l
-
-func _spawn_square_labels() -> void:
-	for sq in range(40):
-		var data = GameData.PROPERTIES.get(sq, null)
-		if data == null:
-			continue
-
-		# Coins — pas de label
-		if sq == 0 or sq == 10 or sq == 20 or sq == 30:
-			continue
-
-		var type  : String  = data.get("type", "")
-		var pos   : Vector3 = square_positions[sq]
-		var side  : int     = get_square_side(sq)
-
-		var name_txt  : String = data["name"]
-		var price_txt : String = ""
-		match type:
-			"property", "station", "utility":
-				price_txt = "%d€" % data.get("price", 0)
-			"tax":
-				price_txt = "-%d€" % data.get("price", 0)
-			"card_chance":
-				name_txt  = "Chance"
-			"card_community":
-				name_txt  = "Caisse"
-			"special":
-				price_txt = ""
-
-		var label_name  := _make_label(name_txt,  28)
-		var label_price := _make_label(price_txt, 24)
-
-		match side:
-			0:  # Bas
-				label_name.position          = pos + Vector3(0, 0.05, -0.15)
-				label_name.rotation_degrees  = Vector3(-90, 0, 0)
-				label_price.position         = pos + Vector3(0, 0.05,  0.18)
-				label_price.rotation_degrees = Vector3(-90, 0, 0)
-			1:  # Gauche
-				label_name.position          = pos + Vector3( 0.15, 0.05, 0)
-				label_name.rotation_degrees  = Vector3(-90, -90, 0)
-				label_price.position         = pos + Vector3(-0.18, 0.05, 0)
-				label_price.rotation_degrees = Vector3(-90, -90, 0)
-			2:  # Haut
-				label_name.position          = pos + Vector3(0, 0.05,  0.15)
-				label_name.rotation_degrees  = Vector3(-90, 180, 0)
-				label_price.position         = pos + Vector3(0, 0.05, -0.18)
-				label_price.rotation_degrees = Vector3(-90, 180, 0)
-			3:  # Droite
-				label_name.position          = pos + Vector3(-0.15, 0.05, 0)
-				label_name.rotation_degrees  = Vector3(-90, 90, 0)
-				label_price.position         = pos + Vector3( 0.18, 0.05, 0)
-				label_price.rotation_degrees = Vector3(-90, 90, 0)
-
-		add_child(label_name)
-		if price_txt != "":
-			add_child(label_price)
-
-
 # ════════════════════════════ API publique ═════════════════════════════════
 
 func camera_vue_globale() -> void:
@@ -180,6 +106,14 @@ func move_pion(from_sq: int, to_sq: int) -> void:
 	_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	await _pawn.move_to(from_sq, to_sq)
 
+## Appelable depuis GameScene.gd :
+##   get_node("SandboxBoard").place_buildings(property_id, nb_houses, has_hotel, owner_id)
+func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
+	_building_manager.update_buildings(property_id, nb_houses, has_hotel, owner_client_id)
+
+func clear_buildings(property_id: int) -> void:
+	_building_manager.clear_property(property_id)
+
 
 # ════════════════════════════ Handlers signaux pion ═══════════════════════
 
@@ -187,7 +121,7 @@ func _on_pion_step(sq: int) -> void:
 	_camera.focus_on_square(square_positions[sq], get_square_side(sq))
 
 func _on_pion_finished(sq: int) -> void:
-	print("✅ Pion arrivé à la case %d (%s)" % [sq, _case_name(sq)])
+	print("✅ Pion arrivé à la case %d" % sq)
 
 
 # ════════════════════════════ UI de test ═══════════════════════════════════
@@ -204,54 +138,93 @@ func _build_debug_ui() -> void:
 
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	vbox.offset_left  = -210.0
+	vbox.offset_left  = -220.0
 	vbox.offset_right = -10.0
 	vbox.add_theme_constant_override("separation", 8)
 	root.add_child(vbox)
 
+	# ── Vue globale ──
 	var btn_global := Button.new()
 	btn_global.text       = "🌍 Vue globale"
 	btn_global.focus_mode = Control.FOCUS_NONE
 	btn_global.pressed.connect(func(): camera_vue_globale())
 	vbox.add_child(btn_global)
 
-	var title := Label.new()
-	title.text = "── Déplacer le pion ──"
-	vbox.add_child(title)
+	# ── Déplacer le pion ──
+	vbox.add_child(_make_separator("── Déplacer le pion ──"))
 
 	var hbox_from := HBoxContainer.new()
 	vbox.add_child(hbox_from)
-	var lbl_from := Label.new()
-	lbl_from.text = "Départ  : "
-	hbox_from.add_child(lbl_from)
-	_spin_from = SpinBox.new()
-	_spin_from.min_value = 0
-	_spin_from.max_value = 39
-	_spin_from.value     = 0
+	hbox_from.add_child(_make_label_ui("Départ  : "))
+	_spin_from = _make_spinbox(0, 39, 0)
 	hbox_from.add_child(_spin_from)
 
 	var hbox_to := HBoxContainer.new()
 	vbox.add_child(hbox_to)
-	var lbl_to := Label.new()
-	lbl_to.text = "Arrivée : "
-	hbox_to.add_child(lbl_to)
-	_spin_to = SpinBox.new()
-	_spin_to.min_value = 0
-	_spin_to.max_value = 39
-	_spin_to.value     = 6
+	hbox_to.add_child(_make_label_ui("Arrivée : "))
+	_spin_to = _make_spinbox(0, 39, 6)
 	hbox_to.add_child(_spin_to)
 
-	var btn_go := Button.new()
-	btn_go.text       = "▶  Lancer l'animation"
-	btn_go.focus_mode = Control.FOCUS_NONE
-	btn_go.pressed.connect(func():
-		move_pion(int(_spin_from.value), int(_spin_to.value))
+	var btn_move := Button.new()
+	btn_move.text       = "▶  Lancer l'animation"
+	btn_move.focus_mode = Control.FOCUS_NONE
+	btn_move.pressed.connect(func(): move_pion(int(_spin_from.value), int(_spin_to.value)))
+	vbox.add_child(btn_move)
+
+	# ── Construire bâtiment ──
+	vbox.add_child(_make_separator("── Bâtiment de test ──"))
+
+	var hbox_prop := HBoxContainer.new()
+	vbox.add_child(hbox_prop)
+	hbox_prop.add_child(_make_label_ui("Case     : "))
+	_spin_property = _make_spinbox(0, 39, 1)
+	hbox_prop.add_child(_spin_property)
+
+	var hbox_houses := HBoxContainer.new()
+	vbox.add_child(hbox_houses)
+	hbox_houses.add_child(_make_label_ui("Maisons  : "))
+	_spin_houses = _make_spinbox(0, 4, 1)
+	hbox_houses.add_child(_spin_houses)
+
+	var hbox_owner := HBoxContainer.new()
+	vbox.add_child(hbox_owner)
+	hbox_owner.add_child(_make_label_ui("Joueur   : "))
+	_spin_owner = _make_spinbox(0, 3, 0)
+	hbox_owner.add_child(_spin_owner)
+
+	var btn_house := Button.new()
+	btn_house.text       = "🏠 Construire maisons"
+	btn_house.focus_mode = Control.FOCUS_NONE
+	btn_house.pressed.connect(func():
+		place_buildings(int(_spin_property.value), int(_spin_houses.value), false, int(_spin_owner.value))
 	)
-	vbox.add_child(btn_go)
+	vbox.add_child(btn_house)
+
+	var btn_hotel := Button.new()
+	btn_hotel.text       = "🏨 Construire hôtel"
+	btn_hotel.focus_mode = Control.FOCUS_NONE
+	btn_hotel.pressed.connect(func():
+		place_buildings(int(_spin_property.value), 0, true, int(_spin_owner.value))
+	)
+	vbox.add_child(btn_hotel)
+
+	var btn_clear := Button.new()
+	btn_clear.text       = "🗑  Effacer case"
+	btn_clear.focus_mode = Control.FOCUS_NONE
+	btn_clear.pressed.connect(func():
+		clear_buildings(int(_spin_property.value))
+	)
+	vbox.add_child(btn_clear)
 
 
-# ════════════════════════════ Utilitaires ═════════════════════════════════
+# ── Helpers UI ──────────────────────────────────────────────────────────────
+func _make_separator(txt: String) -> Label:
+	var l := Label.new(); l.text = txt; return l
 
-func _case_name(sq: int) -> String:
-	var names := {0:"Départ", 10:"Visite prison", 20:"Parc gratuit", 30:"Allez en prison"}
-	return names.get(sq, "case %d" % sq)
+func _make_label_ui(txt: String) -> Label:
+	var l := Label.new(); l.text = txt; return l
+
+func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
+	var s := SpinBox.new()
+	s.min_value = mn; s.max_value = mx; s.value = val
+	return s
