@@ -35,6 +35,7 @@
 #define LOBBY_PLAYER_JOINED 0
 #define LOBBY_PLAYER_LEFT 0
 #define GAME_STARTED 0
+#define TURN_CHANGED 0
 
 
 
