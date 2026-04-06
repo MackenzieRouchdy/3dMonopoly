@@ -32,7 +32,8 @@ func _ready():
 	Reseau.joueur_en_faillite.connect(_on_joueur_en_faillite)
 	Reseau.jeu_termine.connect(_on_jeu_termine)
 	Reseau.jeu_demarre.connect(_on_jeu_demarre)
-	Reseau.partie_demarree.connect(_on_jeu_demarre)
+	#Reseau.partie_demarree.connect(_on_jeu_demarre)
+	Reseau.fin_tour.connect(_on_end_turn)
 	
 	#fcts de test
 	
@@ -81,11 +82,15 @@ func _ready():
 	$CanvasLayer/Control.add_child(btn_carte)
 	
 func _on_jeu_demarre(data: Dictionary):
-	match_id = data.get("MatchID", -1)
+	match_id = data.get("matchID", -1)
 	Global.positions_joueurs.clear()
 	for client_id in Global.joueurs:
 		Global.positions_joueurs[client_id] = 0
-	print("Partie démarrée ! MatchID : ", match_id)
+	print("Partie démarrée ! matchID : ", match_id)
+	
+	var first_player = data.get("currentClientID", -1)
+	if first_player != -1:
+		_on_tour_change(first_player)
 	
 func _on_tour_change(new_current_client_id: int):
 	current_player_id = new_current_client_id
@@ -105,6 +110,13 @@ func _update_ui():
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
 	pass
 	
+func _on_end_turn(client_id: int):
+	print("Joueur %d a terminé son tour, envoi ready..." % client_id)
+	action_ready_next_turn()
+
+
+
+	
 #ACTIONS JOUEUR
 #Faudra brancher les boutons de la scène aux fonctions
 
@@ -112,35 +124,90 @@ func action_lancer_des():
 	if not my_turn or des_deja_lances:
 		return
 	Reseau.send_data({
-		"MainID" : 3, "SubID" : 1,
-		"data" : {"clientID": Global.my_client_id, "MatchID": match_id}
+		"mainID" : 3, 
+		"subID" : 1,
+		"clientID": Global.my_client_id,
+		"data" : {
+			"matchID": match_id}
+	})
+	
+func action_get_out_of_jail():
+	if not my_turn:
+		return
+	Reseau.send_data({
+		"mainID":3,
+		"subID" : 2,
+		"clientID": Global.my_client_id,
+		"data" : {
+			"matchID": match_id
+			}
+	})
+	
+
+func action_use_a_card(cardID: int):
+	if not my_turn:
+		return
+	Reseau.send_data({
+		"mainID":3,
+		"subID" :3,
+		"clientID": Global.my_client_id,
+		"data" : {
+			"matchID": match_id,
+			"cardID": cardID
+		}
 	})
 	
 func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
 	Reseau.send_data({
-		"mainID": 3, "subID": 2,
+		"mainID": 3,
+		"subID": 4,
+		"clientID": Global.my_client_id,
 		"data": {
-			"clientID": Global.my_client_id,
-			"MatchID": match_id,
+			"matchID": match_id,
 			"propertyID": property_id
 			}
 		})
-
+		
+func action_construire_maison(property_id: int, totalHouses: int):
+	if not my_turn:
+		return
+	Reseau.send_data({
+		"mainID": 3,
+		"subID": 5,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": match_id,
+			"propertyID": property_id,
+			"totalHouses": totalHouses
+			}
+		})
+		
 func action_fin_tour():
 	if not my_turn or not des_deja_lances:
 		return
 	Reseau.send_data({
-		"mainID": 3, "subID": 3,
-		"data": {"clientID": Global.my_client_id, "MatchID": match_id}
-		})
-		
+		"mainID": 3,
+		"subID": 6,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": match_id
+		}
+	})
+
+func action_ready_next_turn():
+	Reseau.send_data({
+		"mainID": 3,
+		"subID": 7,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": match_id
+		}
+	})
+	
 #Handlers
 	
-
-
-
 
 func _on_des_lances(data: Dictionary):
 	des_deja_lances = true

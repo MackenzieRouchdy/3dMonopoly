@@ -21,6 +21,7 @@ func _on_join_button_pressed():
 	var request_data = {
 		"mainID": 1,
 		"subID": 1,
+		"clientID": Global.my_client_id,
 		"data": {
 			"username": username,
 			"password": password

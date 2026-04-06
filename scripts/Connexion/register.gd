@@ -18,7 +18,8 @@ func _on_btn_create_account_pressed():
 	# 2. Construction du JSON selon le protocole #NET-01 (MainID 1, SubID 3)
 	var request_data = {
 		"mainID": 1,
-		"subID": 3	,
+		"subID": 3,
+		"clientID": Global.my_client_id,
 		"data": {
 			"username": username,
 			"password": password

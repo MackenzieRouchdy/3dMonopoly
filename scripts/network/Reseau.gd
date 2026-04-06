@@ -22,6 +22,7 @@ signal jeu_demarre(data: Dictionary)
 
 # --- Signaux Server Push (Jeu) ---
 signal tour_change(current_client_id: int)
+signal fin_tour(client_id: int)
 signal des_lances(data: Dictionary)
 signal propriete_achetee(client_id: int, property_id: int)
 signal maison_construite(data: Dictionary)
@@ -144,20 +145,20 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 			else:
 				print("Erreur création lobby : ", data.get("messageErreur", "Inconnue"))
 
-		2: # JOIN_LOBBY
+		2:  # LEAVE_LOBBY
+			if not erreur:
+				print("Lobby quitté.")
+				lobby_quitte.emit()
+			else:
+				print("Erreur quitter lobby : ", data.get("messageErreur", "Inconnue"))
+			
+		3: # JOIN_LOBBY
 			if not erreur:
 				var players = data.get("players", [])
 				print("Lobby rejoint ! Joueurs : ", players)
 				lobby_rejoint.emit(players)
 			else:
 				print("Erreur rejoindre lobby : ", data.get("messageErreur", "Inconnue"))
-
-		3: # LEAVE_LOBBY
-			if not erreur:
-				print("Lobby quitté.")
-				lobby_quitte.emit()
-			else:
-				print("Erreur quitter lobby : ", data.get("messageErreur", "Inconnue"))
 
 		4: # START_GAME
 			if not erreur:
@@ -203,7 +204,9 @@ func _handle_event(event_type: String, payload: Dictionary):
 		# --- Tour ---
 		"TURN_CHANGED":
 			tour_change.emit(payload.get("currentClientID", -1))
-
+			
+		"END_TURN":
+			fin_tour.emit(payload.get("clientID", -1))
 		# --- Dés ---
 		"DICE_ROLLED":
 			des_lances.emit(payload)
