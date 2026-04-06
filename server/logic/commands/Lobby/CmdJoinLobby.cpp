@@ -7,11 +7,12 @@ namespace Monopoly::Lobby {
     void CmdCreateLobby::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         json response;
         bool joinSuccess = false;
+        std::vector<int> otherPlayers;
 
         try {
             MatchManager* mm = MatchManager::getInstance();
 
-            // 1. Check if the player are already in a match
+            // Check if the player are already in a match
             if (mm->getMatchByClientID(msg.clientID) != nullptr) {
                 throw std::runtime_error("Already in a match");
             }
@@ -21,6 +22,8 @@ namespace Monopoly::Lobby {
             if (m == nullptr) {
                 throw std::runtime_error("Already in the match");
             }
+
+            otherPlayers = m->getAllClientID();
 
             // Join a Match
             m->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
@@ -40,11 +43,6 @@ namespace Monopoly::Lobby {
                 {"username" : msg->data["username"]}
             };
             json reponseServerPush = MessageBuilder::buildServerPush(LOBBY_PLAYER_JOINED, payload);
-
-            std::vector<int> recipient = m->getAllClientID();
-            auto it = std::find(recipient.begin(), recipient.end(), msg->clientID);
-            if (it != recipient.end())
-                recipient.erase(it);
             
             joinSuccess = true;
 

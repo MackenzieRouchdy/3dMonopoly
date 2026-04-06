@@ -33,7 +33,7 @@
 
 // SERVER PUSH : eventType
 #define LOBBY_PLAYER_JOINED 0
-
+#define LOBBY_PLAYER_LEFT 0
 
 
 // AuthController, mainID = 1, subId :
