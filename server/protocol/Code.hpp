@@ -1,23 +1,48 @@
 #pragma once
 
+
+
 // mainID
 #define AUTHENTIFICATION 1
 #define LOBBY 2
 #define GAME 3
 #define SERVER_PUSH 4
 
+
+
 // Code Error
+
+/* General */
 #define BAD_JSON 1
 
 #define UNKNOWN_MESSAGE 3
 
+/* Authentication */
 #define AUTH_INVALID 5
 
 #define USERNAME_TAKEN 7
 
-#define UNACLE_CREATE_LOBBY 8
+/* Lobby */
+#define IMPOSSIBLE_TO_JOIN 10
+
+#define UNACLE_CREATE_LOBBY 0
+
+/* Game */
+
+
+
+// SERVER PUSH : eventType
+#define LOBBY_PLAYER_JOINED 0
+
+
 
 // AuthController, mainID = 1, subId :
 #define LOGIN 1
 #define LOGOUT 2
 #define REGISTER 3
+
+
+
+// Error function
+#define MATCH_NOT_FOUND 1
+#define ERROR_TO_CREAT_MATCH

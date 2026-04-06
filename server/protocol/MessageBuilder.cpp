@@ -10,6 +10,18 @@ json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
     };
 }
 
+json MessageBuilder::buildServerPush(int mainID, int subID, int eventType, const json& payload) {
+    return {
+        {"mainID", mainID},
+        {"subID",  subID},
+        {"erreur", false},
+        {"data",   {
+            {"eventType" : eventType},
+            {"payload" : payload}
+        }}
+    };
+}
+
 json MessageBuilder::buildError(int mainID, int subID,
                                  int codeErreur,
                                  const std::string& messageErreur) {

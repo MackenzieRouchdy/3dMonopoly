@@ -15,11 +15,14 @@ namespace Monopoly::Lobby {
             // If the player is in any match
             Match* m = mm->getMatchByClientID(msg.clientID);
             if (m != nullptr) {
-                throw std::runtime_error("ALREADY_IN_LOBBY");
+                throw std::runtime_error("Already in the match");
             }
 
             // Create a Match
             int matchID = mm->createMatch();
+            if (matchID == ERROR_TO_CREAT_MATCH) {
+                throw std::runtime_error("Erreur to create a match");
+            }
 
             // Response
             json data = {{"matchID", matchID}};
