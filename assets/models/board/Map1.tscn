@@ -26,7 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309381, 5.3230176, 20.26155
 light_energy = 5.74
 
 [node name="plateau_gen" parent="." index="1" unique_id=306472077 instance=ExtResource("2_yvngc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.867465, 1.3214769, -0.95660996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9425, 1.3214769, -0.9869878)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="2" unique_id=1728144468]
 transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)

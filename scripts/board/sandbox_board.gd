@@ -47,12 +47,12 @@ func load_map(map_name: String) -> void:
 # ════════════════════════════ Positions des cases ══════════════════════════
 
 func setup_square_positions() -> void:
-	var board_size     := 9.0
+	var board_size     := 10.947
 	var square_spacing := board_size / 10.0
 	var offset         := board_size / 2.0
-	var ox             := 3.47
-	var oz             := 0.6
-	var y              := 4.5  # hauteur sur le plateau
+	var ox             := 2.5770
+	var oz             := 0.3250
+	var y              := 4.4960
 
 	for i in range(11):
 		square_positions.append(Vector3(offset - i * square_spacing + ox, y, offset + oz))
