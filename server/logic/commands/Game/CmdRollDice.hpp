@@ -1,10 +1,11 @@
+
 #pragma once
 
 #include "ICommand.hpp"
 
-class CmdRollDice : public ICommand {
-private:
-
-public:
-
-};
+namespace Monopoly::Lobby {
+    class CmdRollDice : public ICommand {
+    public:
+        void execute(Match& match, Message& msg, std::vector<IObserver*> obs) override;
+    };
+}
