@@ -61,9 +61,13 @@ func clear_all() -> void:
 func _spawn_building(property_id: int, pos: Vector3, scale_v: Vector3, color: Color, is_hotel: bool) -> void:
 	var node := HOUSE_SCENE.instantiate()
 	node.final_scale = scale_v
-	node.position    = pos + Vector3(0, 0.3, 0)
 
 	add_child(node)
+
+	# Attendre un frame pour que le nœud soit bien initialisé
+	await get_tree().process_frame
+
+	node.global_position = pos
 
 	var mesh_node : MeshInstance3D = node.get_node_or_null("HouseMesh")
 	if mesh_node:
