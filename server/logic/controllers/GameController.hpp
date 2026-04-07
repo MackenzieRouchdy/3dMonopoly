@@ -1,8 +1,10 @@
 #pragma once
 
 #include "IController.hpp"
+#include "Match.hpp"
+#include "Message.hpp"
 
-typedef commandFunc (void(*)(Match*, const Message&, std::vector<IObserver*>))
+using commandFunc = void (*)(Match*, const Message&, std::vector<IObserver*>);
 
 class GameController : public IController {
 private:
