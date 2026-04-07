@@ -28,7 +28,7 @@
 #define UNACLE_CREATE_LOBBY 0
 
 /* Game */
-
+#define UNKNOWN_ERROR 0
 
 
 // SERVER PUSH : eventType
@@ -36,6 +36,7 @@
 #define LOBBY_PLAYER_LEFT 0
 #define GAME_STARTED 0
 #define TURN_CHANGED 0
+#define DICE_ROLLED 0
 
 
 
@@ -49,3 +50,8 @@
 // Error function
 #define MATCH_NOT_FOUND 1
 #define ERROR_TO_CREAT_MATCH
+
+
+
+// Tile
+enum class TILE { ROPERTY, GO_TO_JAIL, CHANCE, COMMUNITY_CHEST, EMPTY };
