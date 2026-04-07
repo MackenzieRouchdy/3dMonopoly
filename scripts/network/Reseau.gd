@@ -11,7 +11,7 @@ signal register_reussi
 
 # --- Signaux Lobby ---
 signal lobby_cree(match_id: int)
-signal lobby_rejoint(players: Array)
+signal lobby_rejoint(lobby_data: Dictionary)
 signal lobby_quitte
 signal partie_demarree(data: Dictionary)
 
@@ -154,9 +154,9 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 			
 		3: # JOIN_LOBBY
 			if not erreur:
-				var players = data.get("players", [])
-				print("Lobby rejoint ! Joueurs : ", players)
-				lobby_rejoint.emit(players)
+				var lobby_data = data
+				print("Lobby rejoint ! Joueurs : ", lobby_data)
+				lobby_rejoint.emit(lobby_data)
 			else:
 				print("Erreur rejoindre lobby : ", data.get("messageErreur", "Inconnue"))
 

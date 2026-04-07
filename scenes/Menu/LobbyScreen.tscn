@@ -354,24 +354,48 @@ stretch_mode = 6
 [node name="GameSettings" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1657796385]
 layout_mode = 2
 
-[node name="TurnsLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=843684349]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=1563023304]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("2_pa41s")
-theme_override_font_sizes/font_size = 24
-text = "Nombre de tours : 30 tours"
+theme_override_constants/separation = 10
 
-[node name="MoneyLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=1438566969]
+[node name="TurnsLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer" unique_id=843684349]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
-text = "Argent de départ : 1500 M"
+text = "Nombre de tours :"
+
+[node name="TurnValue" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer" unique_id=177022832]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 24
+text = "10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings" unique_id=1360161458]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="MoneyLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2" unique_id=1438566969]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 24
+text = "Argent de départ : "
+
+[node name="MoneyValue" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2" unique_id=383020129]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 24
+text = "1500 "
 
 [node name="GameCodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1315487327]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 20
+theme_override_constants/separation = 10
 
 [node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection" unique_id=985249409]
 layout_mode = 2
