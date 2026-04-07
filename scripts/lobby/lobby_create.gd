@@ -58,7 +58,8 @@ func update_money_selection(amount: int) -> void:
 func _on_create_lobby_pressed() -> void:
 	# Conversion "Illimité" → -1 (convention courante)
 	var number_turn = -1 if selected_tours == "Illimité" else int(selected_tours.split(" ")[0])
-	
+	Global.argent_depart = selected_money
+	Global.number_turn = 999 if selected_tours == "Illimité" else int(selected_tours.split(" ")[0])
 	var request_data = {
 		"mainID": 2,
 		"subID": 1,
