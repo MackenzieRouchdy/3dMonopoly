@@ -41,6 +41,7 @@
 #define TURN_CHANGED 0
 #define HOUSE_BOUGHT 0
 #define PROPERTY_BOUGHT 0
+#define GOT_OUT_OF_JAIL 0
 
 
 
