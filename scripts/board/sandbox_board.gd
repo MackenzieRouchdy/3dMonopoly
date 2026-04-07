@@ -1,29 +1,22 @@
 # sandbox_board.gd
 extends Node3D
 
-# ── Références scene ────────────────────────────────────────────────────────
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
-# ── Ressources ──────────────────────────────────────────────────────────────
 const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 
-# ── Données plateau ─────────────────────────────────────────────────────────
 var square_positions : Array[Vector3] = []
-
-# ── Pion ────────────────────────────────────────────────────────────────────
 var _pawn = null
+var _pawn_cam_mode : bool = false
 
-# ── UI interne ─────────────────────────────────────────────────────────────
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
 var _spin_property : SpinBox = null
 var _spin_houses   : SpinBox = null
 var _spin_owner    : SpinBox = null
 
-
-# ════════════════════════════ Cycle de vie ═════════════════════════════════
 
 func _ready() -> void:
 	load_map(Global.current_map_name)
@@ -33,8 +26,6 @@ func _ready() -> void:
 	_build_debug_ui()
 
 
-# ════════════════════════════ Carte ═══════════════════════════════════════
-
 func load_map(map_name: String) -> void:
 	var path     := "res://assets/models/board/" + map_name + ".tscn"
 	var resource := load(path) as PackedScene
@@ -43,8 +34,6 @@ func load_map(map_name: String) -> void:
 	else:
 		push_warning("sandbox_board : carte introuvable : " + path)
 
-
-# ════════════════════════════ Positions des cases ══════════════════════════
 
 func setup_square_positions() -> void:
 	var board_size     := 10.947
@@ -75,8 +64,6 @@ func get_square_side(square_id: int) -> int:
 	return 3
 
 
-# ════════════════════════════ Pion ══════════════════════════════════════════
-
 func _spawn_pion() -> void:
 	var wrapper := Node3D.new()
 	wrapper.set_script(PAWN_SCRIPT)
@@ -98,15 +85,21 @@ func _spawn_pion() -> void:
 	print("Position globale du pion : ", _pawn.global_position)
 
 
-# ════════════════════════════ API publique ═════════════════════════════════
-
 func camera_vue_globale() -> void:
+	_pawn_cam_mode = false
 	_camera.set_global_view()
 	print("📷 Vue globale")
 
+func camera_vue_pion() -> void:
+	_pawn_cam_mode = true
+	var sq : int = _pawn.current_square
+	_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+	print("📷 Vue pion")
+
 func move_pion(from_sq: int, to_sq: int) -> void:
 	print("🎲 Déplacement pion : case %d → case %d" % [from_sq, to_sq])
-	_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
+	if not _pawn_cam_mode:
+		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	await _pawn.move_to(from_sq, to_sq)
 
 func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
@@ -116,16 +109,15 @@ func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
 
 
-# ════════════════════════════ Handlers signaux pion ═══════════════════════
-
 func _on_pion_step(sq: int) -> void:
-	_camera.focus_on_square(square_positions[sq], get_square_side(sq))
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+	else:
+		_camera.focus_on_square(square_positions[sq], get_square_side(sq))
 
 func _on_pion_finished(sq: int) -> void:
 	print("✅ Pion arrivé à la case %d" % sq)
 
-
-# ════════════════════════════ UI de test ═══════════════════════════════════
 
 func _build_debug_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -144,12 +136,20 @@ func _build_debug_ui() -> void:
 	vbox.add_theme_constant_override("separation", 8)
 	root.add_child(vbox)
 
+	# ── Caméras ──
 	var btn_global := Button.new()
 	btn_global.text       = "🌍 Vue globale"
 	btn_global.focus_mode = Control.FOCUS_NONE
 	btn_global.pressed.connect(func(): camera_vue_globale())
 	vbox.add_child(btn_global)
 
+	var btn_pawn := Button.new()
+	btn_pawn.text       = "🎮 Vue pion"
+	btn_pawn.focus_mode = Control.FOCUS_NONE
+	btn_pawn.pressed.connect(func(): camera_vue_pion())
+	vbox.add_child(btn_pawn)
+
+	# ── Déplacer le pion ──
 	vbox.add_child(_make_separator("── Déplacer le pion ──"))
 
 	var hbox_from := HBoxContainer.new()
@@ -170,6 +170,7 @@ func _build_debug_ui() -> void:
 	btn_move.pressed.connect(func(): move_pion(int(_spin_from.value), int(_spin_to.value)))
 	vbox.add_child(btn_move)
 
+	# ── Bâtiment ──
 	vbox.add_child(_make_separator("── Bâtiment de test ──"))
 
 	var hbox_prop := HBoxContainer.new()
@@ -215,7 +216,6 @@ func _build_debug_ui() -> void:
 	vbox.add_child(btn_clear)
 
 
-# ── Helpers UI ──────────────────────────────────────────────────────────────
 func _make_separator(txt: String) -> Label:
 	var l := Label.new(); l.text = txt; return l
 

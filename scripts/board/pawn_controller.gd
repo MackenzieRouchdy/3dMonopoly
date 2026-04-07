@@ -39,16 +39,17 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		dir.y = 0.0
 		if not dir.is_zero_approx():
 			look_at(global_position + dir, Vector3.UP)
-			rotation.y += PI
+			rotation.y += PI  # corriger le sens du mesh
 
 		# ── Animation rebond ──
+
 		var mid_pos : Vector3 = global_position.lerp(dest, 0.5) + Vector3(0, 0.4, 0)
 
 		var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_property(self, "global_position", mid_pos, step_duration * 0.5)
 		tw.tween_property(self, "global_position", dest,    step_duration * 0.5)
 		await tw.finished
-
+		
 		current_square = next_sq
 		step_reached.emit(current_square)
 
