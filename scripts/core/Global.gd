@@ -12,6 +12,7 @@ var my_username : String = ""
 var current_match_id : int = -1
 
 var joueurs: Array = [] #Liste des client ID à récup dans le lobby
+var lobby_players: Array = []
 
 #nom de la map à load
 var number_turn: int = 999
