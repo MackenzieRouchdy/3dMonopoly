@@ -10,8 +10,8 @@ extends Node3D
 @export var final_scale    : Vector3 = Vector3(0.1, 0.1, 0.1)  # ← modifiable depuis building_manager
 
 func _ready() -> void:
-	house_mesh.scale      = Vector3(0.01, 0.01, 0.01)
-	house_mesh.position.y = 0.0
+	house_mesh.scale    = Vector3(0.01, 0.01, 0.01)
+	house_mesh.position = Vector3.ZERO  # ← reset X, Y ET Z
 	spawn_with_bounce()
 
 func spawn_with_bounce() -> void:
