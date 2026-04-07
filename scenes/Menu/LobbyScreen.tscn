@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cj0cqipm7vudi"]
 
+[ext_resource type="Script" uid="uid://dm462gdav5del" path="res://scripts/lobby/lobby_screen.gd" id="1_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://dbpfpn5t3w0xu" path="res://ressource/logo/lobbyplayer_container.png" id="2_m1dqt"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_pa41s"]
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="3_m1dqt"]
@@ -28,6 +29,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_i3eaa")
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1828222804]
 custom_minimum_size = Vector2(1400, 800)

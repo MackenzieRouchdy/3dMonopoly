@@ -60,6 +60,7 @@ func _on_create_lobby_pressed() -> void:
 	var number_turn = -1 if selected_tours == "Illimité" else int(selected_tours.split(" ")[0])
 	Global.argent_depart = selected_money
 	Global.number_turn = 999 if selected_tours == "Illimité" else int(selected_tours.split(" ")[0])
+	Global.is_host = true
 	var request_data = {
 		"mainID": 2,
 		"subID": 1,
