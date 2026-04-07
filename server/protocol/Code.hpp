@@ -39,6 +39,8 @@
 #define DICE_ROLLED 0
 #define END_TURN 0
 #define TURN_CHANGED 0
+#define HOUSE_BOUGHT 0
+
 
 
 // AuthController, mainID = 1, subId :
