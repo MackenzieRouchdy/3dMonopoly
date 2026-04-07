@@ -13,10 +13,10 @@ LobbyController::LobbyController(IObserver& obs) : IController(obs) {
     handlers.resize(10, nullptr);
 
     handlers[1] = &Monopoly::Lobby::CmdCreateLobby::execute;
+    handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::execute;
     handlers[3] = &Monopoly::Lobby::CmdJoinLobby::execute;
-    handlers[4] = &Monopoly::Lobby::CmdLeaveLobby::execute;
+    handlers[4] = &Monopoly::Lobby::CmdStartGame::execute;
     handlers[5] = &Monopoly::Lobby::CmdReady::execute;
-    handlers[6] = &Monopoly::Lobby::CmdStartGame::execute;
 }
 
 void LobbyController::handler(const Message& msg) {

@@ -5,9 +5,9 @@
 typedef commandFunc (void(*)(Match*, const Message&, std::vector<IObserver*>))
 
 class LobbyController : public IController {
-public:
-    std::vector<commandFunc> handlers;
+private:
 
+public:
     LobbyController(IObserver& obs);
 
     void handler(const Message& msg) override;
