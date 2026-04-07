@@ -36,7 +36,7 @@ extends Panel
 @onready var panel_elec: Panel = $BuyCompagnieElecPopup
 @onready var panel_eau: Panel = $BuyCompagnieEauPopup
 
-
+signal achat_confirme()
 
 func _ready() -> void:
 	hide()                    # On cache au démarrage
@@ -45,6 +45,12 @@ func _ready() -> void:
 	#show_property(39)     # Propriété classique (Rue de la Paix)
 	#show_property(12)        # Gare Montparnasse (pour tester les gares)
 
+func _on_btn_acheter_pressed():
+	achat_confirme.emit()
+	hide()
+
+func _on_btn_deny_pressed():
+	hide()
 
 func show_property(case_id: int) -> void:
 	

@@ -6,6 +6,8 @@ var my_turn : bool = false
 var match_id : int = -1
 var current_player_id : int = -1
 var des_deja_lances : bool = false
+var propriete_en_cours : int = -1
+
 
 # --- [UI] A Remplacer par les vrais chemins 
 # @onready var btn_des       = $%BtnLancerDes
@@ -17,6 +19,8 @@ var des_deja_lances : bool = false
 @onready var popup_achat = $CanvasLayer/Control/BuyPropertyPopup
 @onready var popup_chance = $CanvasLayer/Control/ChanceCardPopup
 @onready var popup_community = $CanvasLayer/Control/CommunityCardPopup
+@onready var popup_taxe_luxe = $CanvasLayer/Control/TaxeLuxe
+@onready var popup_taxe_impot = $CanvasLayer/Control/TaxeImpot
 
 
 func _ready():
@@ -34,6 +38,9 @@ func _ready():
 	Reseau.jeu_demarre.connect(_on_jeu_demarre)
 	#Reseau.partie_demarree.connect(_on_jeu_demarre)
 	Reseau.fin_tour.connect(_on_end_turn)
+	
+	#connexion signaux affichage
+	popup_achat.achat_confirme.connect(_on_buy_button_clicked)
 	
 	#fcts de test
 	
@@ -63,9 +70,8 @@ func _ready():
 	btn_achat.pressed.connect(func():
 		my_turn = true  # forcer mon tour
 		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 200}
-		# changer deuxième chiffre pour simuler une autre case, si c'est une carte c'est pas pris en compte dans cette version du test
-		#pas pris en charge pour les gares non plus 
-		_appliquer_effet_case(1, 4, fake_data)
+		# changer deuxième chiffre pour simuler une autre case
+		_appliquer_effet_case(1, 1, fake_data)
 	)
 	$CanvasLayer/Control.add_child(btn_achat)
 	
@@ -157,10 +163,25 @@ func action_use_a_card(cardID: int):
 		}
 	})
 	
+func _on_buy_button_clicked():
+	if propriete_en_cours!=-1:
+		action_acheter_propriete(propriete_en_cours)
+		propriete_en_cours=-1
+	
 func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
 	Reseau.send_data({
+		"mainID": 3,
+		"subID": 4,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": match_id,
+			"propertyID": property_id
+			}
+		})
+	#debug
+	print({
 		"mainID": 3,
 		"subID": 4,
 		"clientID": Global.my_client_id,
@@ -248,7 +269,7 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 			else:
 				pass #pas mon tour, pas de popup 
 		"tax":
-			_afficher_popup_tax(client_id)
+			_afficher_popup_tax(client_id, case_data.effect)
 		"card_chance","card_community":
 			var card_id = data.get("card",-1)
 			_appliquer_carte(client_id, card_id)
@@ -256,13 +277,36 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 			_appliquer_effet_special(client_id, case_data)
 
 func _afficher_popup_achat(position : int, case_data: Dictionary):
+	propriete_en_cours=position
 	popup_achat.show_property(position)
 	popup_achat.show()
 	
 	
-func _afficher_popup_tax(client_id: int):
-	#set popup ui later
-	print("joueur %d paie une taxe" % client_id)
+#fonction associée à un bouton, à voir si on la met ou si on reste sur le principe des popup qui s'auto clear
+func _clear_all_popups():
+	popup_achat.hide()
+	popup_chance.hide()
+	popup_community.hide()
+	popup_taxe_impot.hide()
+	popup_taxe_luxe.hide()
+	
+func _afficher_popup_tax(client_id: int, pop_up :String):
+	if my_turn:
+		if pop_up == "income_tax":
+			popup_taxe_impot.show()
+			await get_tree().create_timer(3.0).timeout
+			popup_taxe_impot.hide()
+			
+		elif pop_up == "luxury_tax":
+			popup_taxe_luxe.show()
+			await get_tree().create_timer(3.0).timeout
+			popup_taxe_luxe.hide()
+			
+		else:
+			print("Débug, erreur taxe non reconnue")
+		print("joueur %d paie une taxe" % client_id)
+	else:
+		return
 	
 func _appliquer_carte(client_id: int, card_id:int):
 	var card : Dictionary

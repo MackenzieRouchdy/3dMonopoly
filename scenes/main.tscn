@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://01ei3shr7o0g" path="res://scenes/PopUp/Commu_card_popup.tscn" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bg71mr2wb61d6" path="res://scenes/PopUp/chance_card_popup.tscn" id="6_o6xl0"]
 [ext_resource type="Script" uid="uid://b8dvkxgqtfow3" path="res://scripts/PopUp/community_card_popup.gd" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://c2u43jdbj1s8i" path="res://scenes/PopUp/taxe_luxe.tscn" id="8_choun"]
 [ext_resource type="Script" uid="uid://chlk8pw8bp000" path="res://scripts/test/TestSimulateur.gd" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://c2w2pjnxsoc7s" path="res://scenes/PopUp/taxe_impot.tscn" id="9_ya4ey"]
 
 [node name="Main" type="Node3D" unique_id=531096083]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 50, 0)
@@ -24,6 +26,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="DiceManager" parent="CanvasLayer/Control" unique_id=921236750 instance=ExtResource("3_sugp2")]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0
@@ -46,6 +49,7 @@ grow_horizontal = 1
 grow_vertical = 1
 
 [node name="CommunityCardPopup" parent="CanvasLayer/Control" unique_id=1622542625 instance=ExtResource("5_tefeu")]
+visible = false
 layout_mode = 1
 offset_left = 937.0
 offset_top = 529.0
@@ -54,11 +58,39 @@ offset_bottom = 529.0
 script = ExtResource("6_tipki")
 
 [node name="ChanceCardPopup" parent="CanvasLayer/Control" unique_id=41174084 instance=ExtResource("6_o6xl0")]
+visible = false
 layout_mode = 1
 offset_left = 942.0
 offset_top = 526.0
 offset_right = 942.0
 offset_bottom = 526.0
 
+[node name="TaxeLuxe" parent="CanvasLayer/Control" unique_id=996045386 instance=ExtResource("8_choun")]
+visible = false
+layout_mode = 1
+offset_left = 951.0
+offset_top = 523.0
+offset_right = 951.0
+offset_bottom = 523.0
+
+[node name="TaxeImpot" parent="CanvasLayer/Control" unique_id=1771614598 instance=ExtResource("9_ya4ey")]
+visible = false
+layout_mode = 1
+offset_left = 942.0
+offset_top = 529.0
+offset_right = 942.0
+offset_bottom = 529.0
+
+[node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=704206505]
+visible = false
+layout_mode = 0
+offset_left = 784.0
+offset_top = 799.0
+offset_right = 1114.0
+offset_bottom = 980.0
+text = "OK"
+
 [node name="TestSimulateur" type="Node" parent="." unique_id=1659615145]
 script = ExtResource("8_tipki")
+
+[connection signal="pressed" from="CanvasLayer/Control/Button" to="." method="_clear_all_popups"]

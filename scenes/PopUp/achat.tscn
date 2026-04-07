@@ -71,7 +71,6 @@ offset_bottom = 40.0
 color = Color(1, 0, 0, 1)
 
 [node name="BuyPropertyPopup" type="Panel" parent="." unique_id=1980393509]
-visible = false
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 1
 anchors_preset = 8
@@ -608,6 +607,7 @@ layout_mode = 2
 theme_override_constants/separation = 32
 
 [node name="BuyCompagnieElecPopup" type="Panel" parent="." unique_id=1936976957]
+visible = false
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 1
 anchors_preset = 8
@@ -760,3 +760,12 @@ text = "PASSER
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=1913999261]
 layout_mode = 2
 theme_override_constants/separation = 32
+
+[connection signal="pressed" from="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Acheter" to="." method="_on_btn_acheter_pressed"]
+[connection signal="pressed" from="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Button" to="." method="_on_btn_deny_pressed"]
+[connection signal="pressed" from="BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Acheter" to="." method="_on_btn_acheter_pressed"]
+[connection signal="pressed" from="BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Button" to="." method="_on_btn_deny_pressed"]
+[connection signal="pressed" from="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Acheter" to="." method="_on_btn_acheter_pressed"]
+[connection signal="pressed" from="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Button" to="." method="_on_btn_deny_pressed"]
+[connection signal="pressed" from="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Acheter" to="." method="_on_btn_acheter_pressed"]
+[connection signal="pressed" from="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/Button" to="." method="_on_btn_deny_pressed"]
