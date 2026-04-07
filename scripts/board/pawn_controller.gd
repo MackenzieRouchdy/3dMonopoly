@@ -23,8 +23,7 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		push_error("PawnController.move_to : indices invalides (%d → %d)" % [from_sq, to_sq])
 		return
 	if is_moving:
-		push_warning("PawnController : déjà en mouvement, appel ignoré")
-		return
+		await movement_finished
 
 	is_moving = true
 	teleport_to(from_sq)
