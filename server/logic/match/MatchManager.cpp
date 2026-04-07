@@ -8,6 +8,7 @@ MatchManager::~MatchManager() {
     for (auto& pair : matches)
         delete pair.second;
     matches.clear();
+    clientToMatch.clear();
 }
 
 MatchManager* MatchManager::getInstance() {
@@ -21,7 +22,7 @@ int MatchManager::createMatch() {
     return id;
 }
 
-Match* MatchManager::getMatch(int matchId) {
+Match* MatchManager::getMatchByMatchID(int matchId) {
     auto it = matches.find(matchId);
     if (it != matches.end()) {
         return it->second;
@@ -30,7 +31,28 @@ Match* MatchManager::getMatch(int matchId) {
     return nullptr; 
 }
 
-void MatchManager::removeMatch(int matchId) {
+Match* MatchManager::getMatchByClientID(int clientID) {
+    auto it = clientToMatch.find(clientID);
+
+    if (it != clientToMatch.end()) {
+        return it->second;
+    }
+
+    return nullptr; 
+}
+
+void MatchManager::addClientToMatch(int clientID, int matchID) {
+    Match* m = getMatchByMatchID(matchID);
+    if (m != nullptr) {
+        clientToMatch[clientID] = m;
+    }
+}
+
+void MatchManager::removeClient(int clientID) {
+    clientToMatch.erase(clientID);
+}
+
+void MatchManager::deleteMatch(int matchId) {
     auto it = matches.find(matchId);
     if (it != matches.end()) {
         delete it->second;

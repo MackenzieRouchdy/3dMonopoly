@@ -10,6 +10,8 @@ private:
     std::unordered_map<int, Match*> matches;
     int nextMatchId;
 
+    std::unordered_map<int, Match*> clientToMatch;
+
     MatchManager();
     ~MatchManager();
 
@@ -20,6 +22,9 @@ public:
     static MatchManager* getInstance();
 
     int createMatch();
-    Match* getMatch(int matchId);
-    void removeMatch(int matchId);
+    Match* getMatchByMatchID(int matchId);
+    Match* getMatchByClientID(int matchId);
+    void addClientToMatch(int clientID, int matchID);
+    void removeClient(int clientID):
+    void deleteMatch(int matchId);
 };
