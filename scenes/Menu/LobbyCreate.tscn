@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bu7umf4sk3cl"]
 
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
-[ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scenes/Menu/lobby_create.gd" id="1_p63lh"]
+[ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scripts/lobby/lobby_create.gd" id="1_p63lh"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
 [ext_resource type="Texture2D" uid="uid://djpfq5tjka0jt" path="res://design_raw/textures_sources/tile_0706.png" id="5_usf0x"]

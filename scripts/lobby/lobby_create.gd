@@ -28,6 +28,9 @@ var selected_map_id: int = 0   # Pour l'instant on met 0 (carte par défaut)
 func _ready() -> void:
 	update_tours_selection("Illimité")
 	update_money_selection(1500)
+	if not Reseau.lobby_cree.is_connected(_on_lobby_cree):
+		Reseau.lobby_cree.connect(_on_lobby_cree)
+
 
 
 # ==================== MISE À JOUR VISUELLE ====================
@@ -59,22 +62,23 @@ func _on_create_lobby_pressed() -> void:
 	var request_data = {
 		"mainID": 2,
 		"subID": 1,
+		"clientID": Global.my_client_id,
 		"data": {
-			#"clientID": Global.client_id,           # À remplir quand le système de login sera fait
 			"mapID": selected_map_id,
 			"numberTurn": number_turn,
 			"moneyStart": selected_money,
 		}
 	}
 	
-	print("Envoi de la requête de création de lobby :")
-	print(request_data)
+	Reseau.send_data(request_data)
 	
-	# TODO : Envoyer via ton système réseau
-	# Network.send_request(2, 1, request_data.data)
-
+	# ==================== Traitement requete recu ====================
+func _on_lobby_cree(match_id: int) -> void:
+	Global.current_match_id = match_id
+	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyScreen.tscn")
 
 # ==================== AUTRES FONCTIONS ====================
+
 
 func _on_tours_button_pressed(tours: String) -> void:
 	update_tours_selection(tours)
