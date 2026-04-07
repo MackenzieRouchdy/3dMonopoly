@@ -10,29 +10,24 @@ namespace Monopoly::Game {
         json responseServerPush;
 
         try {
-            MatchManager* mm = MatchManager::getInstance();
-            
-            // Find the match the player is in
-            Match* targetMatch = mm->getMatchByClientID(msg.clientID);
-
             // Validations (Security)
-            if (targetMatch == nullptr) {
+            if (match == nullptr) {
                 throw std::runtime_error("NOT_IN_GAME");
             }
 
             // Test if it is really their turn
-            if (targetMatch->getCurrentPlayerID() != msg.clientID) {
+            if (match->getCurrentPlayerID() != msg.clientID) {
                 throw std::runtime_error("NOT_YOUR_TURN");
             }
 
             // Optional but recommended: Check if the player has actually rolled the dice
             // You cannot end your turn if you haven't played!
-            if (!targetMatch->hasRolledDice(msg.clientID)) {
+            if (!match->hasRolledDice(msg.clientID)) {
                 throw std::runtime_error("INVALID_ACTION"); //
             }
 
             // Update the server's internal state
-            targetMatch->nextTurn();
+            match->nextTurn();
 
             // Build the broadcast message
             json payload = {
@@ -41,7 +36,7 @@ namespace Monopoly::Game {
             responseServerPush = MessageBuilder::buildServerPush(END_TURN, payload);
 
             // Get all players in the match & Broadcast to everyone in the match
-            std::vector<int> allPlayers = targetMatch->getAllClientID();
+            std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
             }

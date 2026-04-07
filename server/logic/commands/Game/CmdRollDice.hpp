@@ -9,6 +9,6 @@ namespace Monopoly::Game {
     
     private: 
         void applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID);
-        Match* runTests(Message& msg);
+        void runTests(Message& msg);
     };
 }

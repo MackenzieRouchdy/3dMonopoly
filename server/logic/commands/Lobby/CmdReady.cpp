@@ -8,33 +8,27 @@
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         try {
-            MatchManager* mm = MatchManager::getInstance();
-
-            // Get the match ID from the client's request
-            int targetMatchID = msg.data.at("matchID");
-            Match* targetMatch = mm->getMatchByID(targetMatchID);
-
             // Check if the match exists
-            if (targetMatch == nullptr) {
+            if (match == nullptr) {
                 throw std::runtime_error("Match not found");
             }
 
             // Mark the current player as "Ready"
-            targetMatch->setPlayerReady(msg.clientID);
+            match->setPlayerReady(msg.clientID);
 
             // Check if ALL players are ready
-            if (targetMatch->areAllPlayersReady()) {
+            if (match->areAllPlayersReady()) {
                 
                 // If everyone is ready, we start the first turn!
                 json payload = {
-                    {"currentClientID", targetMatch->getCurrentPlayerID()} //
+                    {"currentClientID", match->getCurrentPlayerID()} //
                 };
 
                 // TURN_CHANGED should be defined in Code.hpp
                 json responseServerPush = MessageBuilder::buildServerPush(TURN_CHANGED, payload);
 
                 // Get all players in the match
-                std::vector<int> allPlayers = targetMatch->getAllClientID();
+                std::vector<int> allPlayers = match->getAllClientID();
 
                 // Broadcast
                 for (IObserver* o : obs) {

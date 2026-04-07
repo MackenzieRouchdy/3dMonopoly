@@ -13,8 +13,7 @@ namespace Monopoly::Lobby {
             MatchManager* mm = MatchManager::getInstance();
 
             // If the player is in any match
-            Match* m = mm->getMatchByClientID(msg.clientID);
-            if (m != nullptr) {
+            if (match != nullptr) {
                 throw std::runtime_error("Already in the match");
             }
 

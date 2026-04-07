@@ -10,41 +10,31 @@ namespace Monopoly::Lobby {
         json responseServerPush;
 
         try {
-            MatchManager* mm = MatchManager::getInstance();
-
-            // Get the match ID from the client's request
-            int targetMatchID = msg.data.at("matchID");
-            Match* targetMatch = mm->getMatchByID(targetMatchID);
-
             // Check if the match exists
-            if (targetMatch == nullptr) {
+            if (match == nullptr) {
                 throw std::runtime_error("Match not found");
             }
 
             // Security: Check if the player has the right to start the game
             // Only the lobby owner can do this.
-            if (targetMatch->getOwnerID() != msg.clientID) {
+            if (match->getOwnerID() != msg.clientID) {
                 throw std::runtime_error("NOT_LOBBY_OWNER");
             }
 
             // Check if there are enough players (e.g., minimum 2)
-            if (targetMatch->getAllClientID().size() < 2) {
+            if (match->getAllClientID().size() < 2) {
                 throw std::runtime_error("NOT_ENOUGH_PLAYERS");
             }
 
             // Start the game (update the state inside the Match object)
-            targetMatch->start();
+            match->start();
 
             // Build the broadcast message (Server Push)
             json payload = {};
 
-            // GAME_STARTED should be defined in Code.hpp
-            responseServerPush = MessageBuilder::buildServerPush(GAME_STARTED, payload);
-
             // Get all players in the match
-            std::vector<int> allPlayers = targetMatch->getAllClientID();
-
-            // Send the "Game Started" notification to EVERYONE in the lobby
+            responseServerPush = MessageBuilder::buildServerPush(GAME_STARTED, payload);
+            std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
             }

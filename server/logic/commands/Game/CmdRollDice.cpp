@@ -11,18 +11,17 @@ namespace Monopoly::Game {
     void CmdRollDice::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         json responseServerPush;
         int d1 = 0, d2 = 0, cardID = -1;
-        Match* targetMatch = nullptr;
 
         try {
             // Run the test
-            targetMatch = runTests(msg);
+            runTests(match, msg);
 
             // Generate random dice values
             d1 = (std::rand() % 6) + 1;
             d2 = (std::rand() % 6) + 1;
 
             // Apply silent consequences to the server's internal state
-            applyConsequences(targetMatch, msg.clientID, d1, d2, cardID);
+            applyConsequences(match, msg.clientID, d1, d2, cardID);
 
             // Build the broadcast message (Server Push)
             json payload = {
@@ -45,32 +44,27 @@ namespace Monopoly::Game {
         }
 
         // Send the broadcast to all players in the match
-        std::vector<int> allPlayers = targetMatch->getAllClientID();
+        std::vector<int> allPlayers = match->getAllClientID();
         for (IObserver* o : obs) {
             o->update(responseServerPush, allPlayers);
         }
     }
 
-    Match* CmdRollDice::runTests(Message& msg) {
-        MatchManager* mm = MatchManager::getInstance();
-        Match* m = mm->getMatchByClientID(msg.clientID);
-
+    void CmdRollDice::runTests(Match& match, Message& msg) {
         // Is the player in a match?
-        if (m == nullptr) {
-            throw std::runtime_error("NOT_IN_GAME"); //
+        if (match == nullptr) {
+            throw std::runtime_error("NOT_IN_GAME");
         }
 
         // Is it the player's turn?
-        if (m->getCurrentPlayerID() != msg.clientID) {
-            throw std::runtime_error("NOT_YOUR_TURN"); //
+        if (match->getCurrentPlayerID() != msg.clientID) {
+            throw std::runtime_error("NOT_YOUR_TURN");
         }
 
         // Did the player already roll the dice?
-        if (m->hasRolledDice(msg.clientID)) {
-            throw std::runtime_error("INVALID_ACTION"); //
+        if (match->hasRolledDice(msg.clientID)) {
+            throw std::runtime_error("INVALID_ACTION");
         }
-
-        return m;
     }
 
     void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID) {

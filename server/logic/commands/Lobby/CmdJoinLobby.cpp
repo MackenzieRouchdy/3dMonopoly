@@ -10,23 +10,14 @@ namespace Monopoly::Lobby {
         std::vector<int> otherPlayers;
 
         try {
-            MatchManager* mm = MatchManager::getInstance();
-
-            // Check if the player are already in a match
-            if (mm->getMatchByClientID(msg.clientID) != nullptr) {
-                throw std::runtime_error("Already in a match");
-            }
-
-            // If the player is in any match
-            Match* m = mm->getMatchByMatchID(msg.data["matchID"]);
-            if (m == nullptr) {
+            if (match == nullptr) {
                 throw std::runtime_error("Already in the match");
             }
 
-            otherPlayers = m->getAllClientID();
+            otherPlayers = match->getAllClientID();
 
             // Join a Match
-            m->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
+            match->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
 
             // Response
             json data = {
