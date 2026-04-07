@@ -1,6 +1,6 @@
 #include "CmdEndTurn.hpp"
 
-namespace Monopoly::Lobby {
+namespace Monopoly::Game {
     void CmdEndTurn::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         
     }

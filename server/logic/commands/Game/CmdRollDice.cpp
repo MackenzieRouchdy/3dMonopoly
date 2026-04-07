@@ -1,6 +1,6 @@
 #include "CmdRollDice.hpp"
 
-namespace Monopoly::Lobby {
+namespace Monopoly::Game {
     void CmdRollDice::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         
     }

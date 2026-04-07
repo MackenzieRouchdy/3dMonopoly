@@ -1,6 +1,6 @@
 #include "CmdBuyHouse.hpp"
 
-namespace Monopoly::Lobby {
+namespace Monopoly::Game {
     void CmdBuyHouse::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         
     }

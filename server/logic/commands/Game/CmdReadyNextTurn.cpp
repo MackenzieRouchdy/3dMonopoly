@@ -1,6 +1,6 @@
 #include "CmdReadyNextTurn.hpp"
 
-namespace Monopoly::Lobby {
+namespace Monopoly::Game {
     void CmdReadyNextTurn::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         
     }
