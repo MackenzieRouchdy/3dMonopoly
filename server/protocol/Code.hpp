@@ -40,6 +40,7 @@
 #define END_TURN 0
 #define TURN_CHANGED 0
 #define HOUSE_BOUGHT 0
+#define PROPERTY_BOUGHT 0
 
 
 

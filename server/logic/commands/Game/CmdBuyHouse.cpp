@@ -7,6 +7,11 @@
 namespace Monopoly::Game {
     void CmdBuyHouse::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
         try {
+            // Check if the match exists
+            if (match == nullptr) {
+                throw std::runtime_error("Match not found");
+            }
+
             //Get the property ID the player wants to upgrade
             int propertyID = msg.data.at("propertyID");
 
@@ -34,7 +39,7 @@ namespace Monopoly::Game {
                 throw std::runtime_error("INSUFFICIENT_FUNDS");
             }
 
-            // Apply Consequences (Internal State Update)
+            // Apply Consequences
             
             // Deduct the money from the player's balance
             match.removePlayerMoney(msg.clientID, housePrice);
