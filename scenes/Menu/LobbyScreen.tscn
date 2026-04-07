@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="4_p1u3x"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://dhqo84o7de1nr" path="res://ressource/logo/lobbyinfo_container.png" id="6_m1dqt"]
-[ext_resource type="Texture2D" uid="uid://qc2ftwpqii11" path="res://ressource/logo/button_normal.png" id="8_p1u3x"]
-[ext_resource type="Texture2D" uid="uid://bf6nihcsjkukf" path="res://ressource/logo/button_pressed.png" id="9_i3eaa"]
+[ext_resource type="Texture2D" uid="uid://pw1aa7sbf5tq" path="res://ressource/logo/copycode_button.png" id="8_p1u3x"]
 [ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="10_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://v1o8q53xp0aq" path="res://ressource/logo/ready_button_clicked.png" id="11_ckx8f"]
 
@@ -29,15 +28,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Background" type="ColorRect" parent="." unique_id=1867910885]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.039215688, 0.039215688, 0.078431375, 0.5882353)
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1828222804]
 custom_minimum_size = Vector2(1400, 800)
@@ -341,7 +331,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 8
 theme_override_constants/separation = 30
-alignment = 1
+alignment = 2
 
 [node name="Title" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=216146887]
 layout_mode = 2
@@ -396,13 +386,13 @@ theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "1234-5678"
 
-[node name="CopyCode" type="Control" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection" unique_id=2046321956]
-custom_minimum_size = Vector2(96, 64)
+[node name="CopyCode" type="Control" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1551020435]
+custom_minimum_size = Vector2(256, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="TextureButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CopyCode" unique_id=1478257488]
+[node name="TextureButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/CopyCode" unique_id=510517408]
 custom_minimum_size = Vector2(96, 64)
 layout_mode = 1
 anchors_preset = 15
@@ -411,9 +401,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("8_p1u3x")
-texture_pressed = ExtResource("9_i3eaa")
 
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CopyCode" unique_id=1667970879]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/CopyCode" unique_id=1245134845]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -428,14 +417,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
-text = "Copier"
+text = "Copier le code"
 
-[node name="TimerLabel" type="Label" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1676339355]
+[node name="Control" type="Control" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1243577197]
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("2_pa41s")
-theme_override_font_sizes/font_size = 26
-text = "Temps restant : 30 s"
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=1524040456]
 layout_mode = 2

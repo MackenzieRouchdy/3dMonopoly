@@ -74,4 +74,4 @@ func show_card(card_id: int) -> void:
 # Test automatique (à supprimer ou commenter en production)
 func _ready() -> void:
 	hide()
-	#show_card(200)   # Test avec la première carte Caisse de Communauté
+	show_card(100)   # Test avec la première carte Caisse de Communauté
