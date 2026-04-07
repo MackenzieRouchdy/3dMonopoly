@@ -37,6 +37,7 @@
 #define GAME_STARTED 0
 #define TURN_CHANGED 0
 #define DICE_ROLLED 0
+#define END_TURN 0
 
 
 

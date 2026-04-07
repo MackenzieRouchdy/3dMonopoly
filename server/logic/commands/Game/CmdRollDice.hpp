@@ -6,5 +6,9 @@ namespace Monopoly::Game {
     class CmdRollDice : public ICommand {
     public:
         void execute(Match& match, Message& msg, std::vector<IObserver*> obs) override;
+    
+    private: 
+        void applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID);
+        Match* runTests(Message& msg);
     };
 }
