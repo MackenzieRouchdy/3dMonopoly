@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bu7umf4sk3cl"]
 
+[ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scripts/lobby/lobby_create.gd" id="1_3wi6f"]
 [ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://454ysyrs5xro" path="res://ressource/logo/lobbycreate.png" id="3_p63lh"]
@@ -24,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_3wi6f")
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1588017525]
 custom_minimum_size = Vector2(800, 992)
@@ -230,6 +232,8 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 24
 text = "Ilimité"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="20tours" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=2142949352]
 custom_minimum_size = Vector2(110, 68)
@@ -583,7 +587,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="TextureButton" type="TextureButton" parent="MainPanel/Content/CreateButton" unique_id=1783112752]
+[node name="Create" type="TextureButton" parent="MainPanel/Content/CreateButton" unique_id=1783112752]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -605,3 +609,14 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 42
 text = "Créer la partie"
+
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/ilimite/ilimite_button" to="." method="_on_tours_button_pressed" binds= [-1]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/20tours/20tours_button" to="." method="_on_tours_button_pressed" binds= [20]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/30tours/30tours_button" to="." method="_on_tours_button_pressed" binds= [30]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/40tours/40tours_button" to="." method="_on_tours_button_pressed" binds= [40]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/50tours/50tours_button" to="." method="_on_tours_button_pressed" binds= [50]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent1000/1000_button" to="." method="_on_money_button_pressed" binds= [1000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent1500/1500_button" to="." method="_on_money_button_pressed" binds= [1500]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent200/2000_button" to="." method="_on_money_button_pressed" binds= [2000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent3000/3000_button" to="." method="_on_money_button_pressed" binds= [3000]]
+[connection signal="pressed" from="MainPanel/Content/CreateButton/Create" to="." method="_on_create_lobby_pressed"]
