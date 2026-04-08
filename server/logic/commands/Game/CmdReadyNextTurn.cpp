@@ -6,28 +6,23 @@
 #include <iostream>
 
 namespace Monopoly::Game {
-    void CmdReadyNextTurn::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdReadyNextTurn::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            // Check if the match exists
-            if (match == nullptr) {
-                throw std::runtime_error("Match not found");
-            }
-
             // Mark this player as ready for the next turn
-            match->setPlayerReadyForNextTurn(msg.clientID);
+            match.setPlayerReadyForNextTurn(msg.clientID);
 
             // Check if ALL players in the game are ready
-            if (match->isEveryoneReadyForNextTurn()) {
+            if (match.isEveryoneReadyForNextTurn()) {
                 // If everyone is ready, we broadcast the new turn information
                 
                 // Build the TURN_CHANGED broadcast as defined in the protocol
                 json payload = {
-                    {"currentClientID", match->getCurrentPlayerID()}
+                    {"currentClientID", match.getCurrentPlayerID()}
                 };
                 json responseServerPush = MessageBuilder::buildServerPush(TURN_CHANGED, payload);
 
                 // Send
-                std::vector<int> allPlayers = match->getAllClientID();
+                std::vector<int> allPlayers = match.getAllClientID();
                 for (IObserver* o : obs) {
                     o->update(responseServerPush, allPlayers);
                 }

@@ -5,7 +5,7 @@
 namespace Monopoly::Game {
     class CmdUseCard : public ICommand {
     public:
-        void execute(Match& match, Message& msg, std::vector<IObserver*> obs) override;
+        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs) override;
 
     private:
         static void routeCardEffect(Match& match, int clientID, int cardID);

@@ -6,15 +6,10 @@
 #include <iostream>
 
 namespace Monopoly::Lobby {
-    void CmdStartGame::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdStartGame::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         json responseServerPush;
 
         try {
-            // Check if the match exists
-            if (match == nullptr) {
-                throw std::runtime_error("Match not found");
-            }
-
             // Security: Check if the player has the right to start the game
             // Only the lobby owner can do this.
             if (match->getOwnerID() != msg.clientID) {

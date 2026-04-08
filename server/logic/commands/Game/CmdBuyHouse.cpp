@@ -5,13 +5,8 @@
 #include <iostream>
 
 namespace Monopoly::Game {
-    void CmdBuyHouse::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdBuyHouse::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            // Check if the match exists
-            if (match == nullptr) {
-                throw std::runtime_error("Match not found");
-            }
-
             //Get the property ID the player wants to upgrade
             int propertyID = msg.data.at("propertyID");
 

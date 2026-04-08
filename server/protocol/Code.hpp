@@ -55,9 +55,9 @@
 
 // Error function
 #define MATCH_NOT_FOUND 1
-#define ERROR_TO_CREAT_MATCH
+#define ERROR_TO_CREAT_MATCH 0
 
 
 
 // Tile
-enum class TILE { ROPERTY, GO_TO_JAIL, CHANCE, COMMUNITY_CHEST, EMPTY };
+enum class TILE { PROPERTY, GO_TO_JAIL, CHANCE, COMMUNITY_CHEST, EMPTY };

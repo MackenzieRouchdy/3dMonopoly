@@ -2,44 +2,42 @@
 #include "MatchManager.hpp"
 #include <iostream>
 #include <algorithm>
+#include "json.hpp"
+#include "MessageBuilder.hpp"
 
 namespace Monopoly::Lobby {
-    void CmdCreateLobby::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
-        json response;
+    void CmdJoinLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        json response, responseServerPush;
         bool joinSuccess = false;
         std::vector<int> otherPlayers;
 
         try {
-            if (match == nullptr) {
-                throw std::runtime_error("Already in the match");
-            }
-
-            otherPlayers = match->getAllClientID();
+            otherPlayers = match.getAllClientID();
 
             // Join a Match
-            match->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
+            match.addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
             MatchManager* mm = MatchManager::getInstance();
-            mm->addClientToMatch(msg.clientID, matchID);
+            mm->addClientToMatch(msg.clientID, msg.data.at("matchID"));
 
             // Response
             json data = {
-                {"mapID", targetMatch->getMapID()},
-                {"numberTurn", targetMatch->getNumberTurn()},
-                {"moneyStart", targetMatch->getMoneyStart()},
-                {"players", targetMatch->getPlayersJSON()}
+                {"mapID", match.getMapID()},
+                {"numberTurn", match.getNumberTurn()},
+                {"moneyStart", match.getMoneyStart()},
+                {"players", match.getPlayersJSON()}
             };
             response = MessageBuilder::buildResponse(msg.mainID, msg.subID, data);
 
             // Send the Response to other player
             json payload = {
-                {"clientID" : msg->clientID},
-                {"username" : msg->data["username"]}
+                {"clientID", msg.clientID},
+                {"username", msg.data["username"]}
             };
-            json reponseServerPush = MessageBuilder::buildServerPush(LOBBY_PLAYER_JOINED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(LOBBY_PLAYER_JOINED, payload);
             
             joinSuccess = true;
 
-        } catch (const std::exceotion& e) {
+        } catch (const std::exception& e) {
             // Response
             response = MessageBuilder::buildError(msg.mainID, msg.subID, IMPOSSIBLE_TO_JOIN, e.what());
         }

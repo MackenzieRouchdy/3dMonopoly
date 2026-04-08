@@ -5,6 +5,6 @@
 namespace Monopoly::Lobby {
     class CmdJoinLobby : public ICommand {
     public:
-        void execute(Match& match, Message& msg, std::vector<IObserver*> obs) override;
+        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs) override;
     };
 }

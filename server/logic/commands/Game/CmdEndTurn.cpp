@@ -6,28 +6,23 @@
 #include <iostream>
 
 namespace Monopoly::Game {
-    void CmdEndTurn::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdEndTurn::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         json responseServerPush;
 
         try {
-            // Validations (Security)
-            if (match == nullptr) {
-                throw std::runtime_error("NOT_IN_GAME");
-            }
-
             // Test if it is really their turn
-            if (match->getCurrentPlayerID() != msg.clientID) {
+            if (match.getCurrentPlayerID() != msg.clientID) {
                 throw std::runtime_error("NOT_YOUR_TURN");
             }
 
             // Optional but recommended: Check if the player has actually rolled the dice
             // You cannot end your turn if you haven't played!
-            if (!match->hasRolledDice(msg.clientID)) {
+            if (!match.hasRolledDice(msg.clientID)) {
                 throw std::runtime_error("INVALID_ACTION"); //
             }
 
             // Update the server's internal state
-            match->nextTurn();
+            match.nextTurn();
 
             // Build the broadcast message
             json payload = {
@@ -36,7 +31,7 @@ namespace Monopoly::Game {
             responseServerPush = MessageBuilder::buildServerPush(END_TURN, payload);
 
             // Get all players in the match & Broadcast to everyone in the match
-            std::vector<int> allPlayers = match->getAllClientID();
+            std::vector<int> allPlayers = match.getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
             }

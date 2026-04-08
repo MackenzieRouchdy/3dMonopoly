@@ -6,22 +6,17 @@
 #include <iostream>
 
 namespace Monopoly::Lobby {
-    void CmdCreateLobby::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdCreateLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         json response;
 
         try {
             MatchManager* mm = MatchManager::getInstance();
 
-            // If the player is in any match
-            if (match != nullptr) {
-                throw std::runtime_error("Already in the match");
-            }
-
             // Create a Match
             int matchID = mm->createMatch();
-            addClientToMatch(msg.clientID, matchID);
+            mm->addClientToMatch(msg.clientID, matchID);
             if (matchID == ERROR_TO_CREAT_MATCH) {
-                throw std::runtime_error("Erreur to create a match");
+                throw std::runtime_error("Error to create a match");
             }
 
             // Response

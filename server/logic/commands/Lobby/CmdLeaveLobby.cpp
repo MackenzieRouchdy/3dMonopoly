@@ -7,7 +7,7 @@
 #include <algorithm>
 
 namespace Monopoly::Lobby {
-    void CmdLeaveLobby::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdLeaveLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         json responseServerPush;
         std::vector<int> otherPlayers;
 
@@ -15,12 +15,12 @@ namespace Monopoly::Lobby {
             MatchManager* mm = MatchManager::getInstance();
 
             // Remove the player from the match
-            match->removePlayer(msg.clientID);
+            match.removePlayer(msg.clientID);
             MatchManager* mm = MatchManager::getInstance();
             mm->removeClient(msg.clientID);
 
             // Get all players BEFORE the client leaves (to know who to notify)
-            otherPlayers = targetMatch->getAllClientID();
+            otherPlayers = match.getAllClientID();
 
             // Optional: If the match is empty, we can delete it
             if (otherPlayers.empty()) {

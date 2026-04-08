@@ -5,14 +5,9 @@
 #include <iostream>
 
 namespace Monopoly::Game {
-    void CmdGetOutJail::execute(Match& match, Message& msg, std::vector<IObserver*> obs) {
+    void CmdGetOutJail::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
         try {
             // Validations (Security & Monopoly Rules)
-
-            // Check if the match exists
-            if (match == nullptr) {
-                throw std::runtime_error("Match not found");
-            }
             
             // Check if it's the player's turn
             if (match.getCurrentPlayerID() != msg.clientID) {

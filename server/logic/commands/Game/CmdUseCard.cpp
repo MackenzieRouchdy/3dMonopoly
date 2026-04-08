@@ -1,7 +1,7 @@
 #include "CmdUseCard.hpp"
 #include "MessageBuilder.hpp"
 #include "json.hpp"
-#include "Code.hpp" // Needs a code like CARD_EFFECT_APPLIED
+#include "Code.hpp"
 #include <iostream>
 
 namespace Monopoly::Game {

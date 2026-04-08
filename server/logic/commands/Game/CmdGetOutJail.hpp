@@ -5,6 +5,6 @@
 namespace Monopoly::Game {
     class CmdGetOutJail : public ICommand {
     public:
-        void execute(Match& match, Message& msg, std::vector<IObserver*> obs) override;
+        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs) override;
     };
 }
