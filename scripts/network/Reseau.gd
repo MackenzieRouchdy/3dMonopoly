@@ -2,7 +2,7 @@ extends Node
 
 # --- Config ---
 var socket := WebSocketPeer.new()
-var url = "ws://185.155.93.105:19000" # Schéma complet requis par WebSocketPeer
+var url = "wss://185.155.93.105:19000" # Schéma complet requis par WebSocketPeer
 var _was_connected := false
 
 # --- Signaux Authentification ---
@@ -36,12 +36,17 @@ signal snapshot_recu(state: Dictionary)
 
 
 func _ready():
-	var err = socket.connect_to_url(url)
+	# --- MODIFICATION ICI ---
+	# Crée une configuration TLS qui accepte les certificats auto-signés (Pour le DEV uniquement)
+	var tls_options = TLSOptions.client_unsafe()
+	
+	# Passe cette configuration en deuxième paramètre de connect_to_url
+	var err = socket.connect_to_url(url, tls_options)
+	
 	if err != OK:
 		print("Impossible d'initier la connexion : ", err)
 	else:
-		print("Connexion initiée")
-		
+		print("Connexion initiée avec TLS Unsafe")
 
 
 func _process(_delta):
@@ -83,6 +88,8 @@ func send_data(data: Dictionary):
 	print("Envoi : ", json_string)
 
 
+
+
 # --- RÉCEPTION ET ROUTAGE ---
 func _on_data_received(packet: PackedByteArray):
 	var text = packet.get_string_from_utf8()
@@ -92,11 +99,11 @@ func _on_data_received(packet: PackedByteArray):
 		print("Erreur : JSON invalide reçu.")
 		return
 
-	print("Reçu du serveur : ", msg)
-
-	var mainID = msg.get("mainID", -1)
-	var subID = msg.get("subID", -1)
+	var mainID = int(msg.get("mainID", -1))
+	var subID = int(msg.get("subID", -1))
 	var erreur = msg.get("erreur", false)
+
+	print("Reçu du serveur : ", msg)
 
 	match mainID:
 		1: # Authentification
