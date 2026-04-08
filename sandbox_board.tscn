@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cj8th0lkx3hsa" path="res://scripts/board/sandbox_board.gd" id="1_mp65r"]
 [ext_resource type="PackedScene" uid="uid://11y5av0brdb1" path="res://scenes/PopUp/achat.tscn" id="2_orb53"]
-[ext_resource type="Script" path="res://scripts/board/camera_controller.gd" id="3_78sjl"]
+[ext_resource type="Script" uid="uid://djiysemvgfqm1" path="res://scripts/board/camera_controller.gd" id="3_78sjl"]
 
 [node name="SandboxBoard" type="Node3D" unique_id=1237468327]
 script = ExtResource("1_mp65r")
