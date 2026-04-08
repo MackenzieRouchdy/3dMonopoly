@@ -2,7 +2,7 @@
 extends Control
 
 @onready var code_line_edit: LineEdit = $MainPanel/MarginContainer/Content/CodeSection/CodeLineEdit
-@onready var join_button: Button = $MainPanel/MarginContainer/Content/JoinButton
+@onready var join_button: TextureButton = $MainPanel/MarginContainer/Content/JoinButton
 
 func _ready() -> void:
 	# Connexion au signal (qui envoie maintenant tout le dictionnaire "data")
@@ -26,9 +26,6 @@ func _on_join_button_pressed() -> void:
 	Global.is_host = false                     # On n'est PAS l'hôte
 	Global.lobby_players.clear()               # On vide avant de recevoir les vraies données
 	
-	# Désactive le bouton pendant l'attente
-	join_button.disabled = true
-	join_button.text = "Rejoindre en cours..."
 	
 	# Envoi de la requête JOIN_LOBBY
 	var request_data = {

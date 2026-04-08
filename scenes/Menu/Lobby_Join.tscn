@@ -55,13 +55,11 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 placeholder_text = "ex: 123456"
 
-[node name="JoinButton" type="Button" parent="MainPanel/MarginContainer/Content" unique_id=1451627901]
+[node name="JoinButton" type="TextureButton" parent="MainPanel/MarginContainer/Content" unique_id=276944087]
 layout_mode = 2
-text = "Rejoindre le lobby"
 
-[node name="BackButton" type="Button" parent="MainPanel/MarginContainer/Content" unique_id=245644306]
+[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/Content" unique_id=1369181758]
 layout_mode = 2
-text = "Retour"
 
 [connection signal="pressed" from="MainPanel/MarginContainer/Content/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/Content/BackButton" to="." method="_on_back_button_pressed"]
