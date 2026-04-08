@@ -114,6 +114,13 @@ theme_override_constants/separation = 24
 custom_minimum_size = Vector2(60, 100)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=1697448869]
 custom_minimum_size = Vector2(60, 100)
@@ -147,6 +154,13 @@ stretch_mode = 5
 custom_minimum_size = Vector2(60, 110)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1690946027]
 custom_minimum_size = Vector2(60, 100)
@@ -197,6 +211,13 @@ alignment = 1
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/ilimite" unique_id=889183519]
 layout_mode = 1
@@ -239,6 +260,13 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/20tours" unique_id=1307672031]
 layout_mode = 1
@@ -279,6 +307,13 @@ text = "20 tours"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/30tours" unique_id=2063456964]
 layout_mode = 1
@@ -319,6 +354,13 @@ text = "30 tours"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/40tours" unique_id=145245435]
 layout_mode = 1
@@ -359,6 +401,13 @@ text = "40 tours"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/50tours" unique_id=1437991944]
 layout_mode = 1
@@ -416,6 +465,13 @@ alignment = 1
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1000" unique_id=948792044]
 layout_mode = 1
@@ -456,6 +512,13 @@ text = "1000 M"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1500" unique_id=510306600]
 layout_mode = 1
@@ -496,6 +559,13 @@ text = "1500 M"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent200" unique_id=934038275]
 layout_mode = 1
@@ -536,6 +606,13 @@ text = "2000 M"
 custom_minimum_size = Vector2(110, 68)
 layout_mode = 2
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent3000" unique_id=844889540]
 layout_mode = 1
@@ -577,6 +654,13 @@ custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/CreateButton" unique_id=1913589308]
 layout_mode = 1

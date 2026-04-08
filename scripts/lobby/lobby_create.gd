@@ -43,32 +43,46 @@ func _on_money_button_pressed(amount: int) -> void:
 func _on_close_pressed() -> void:
 	queue_free()
 
-# ==================== MISE À JOUR VISUELLE (adapté aux entiers) ====================
+# ==================== MISE À JOUR VISUELLE TOURS ====================
 func update_tours_selection(tours: int) -> void:
 	selected_tours = tours
 	
+	_reset_all_tours()
+	
 	for btn in tours_buttons:
-		var is_selected = false
-		
-		if tours == -1 and btn.name == "ilimite_button":
-			is_selected = true
-		elif tours != -1 and btn.name.begins_with(str(tours) + "tours"):
-			is_selected = true
-		
-		btn.modulate = Color(1.0, 0.84, 0.0) if is_selected else Color(1.0, 1.0, 1.0)
+		if (tours == -1 and btn.name == "ilimite_button") or \
+		   (tours != -1 and btn.name.begins_with(str(tours) + "tours")):
+			btn.get_parent().set_selected(true) # On dit au parent de s'allumer
+			break
 
+# ==================== MISE À JOUR VISUELLE ARGENT ====================
 func update_money_selection(amount: int) -> void:
 	selected_money = amount
+	
+	_reset_all_money()
+	
 	for btn in money_buttons:
 		if btn.name.begins_with(str(amount)):
-			btn.modulate = Color(1.0, 0.84, 0.0)
-		else:
-			btn.modulate = Color(1.0, 1.0, 1.0)
+			btn.get_parent().set_selected(true) # On dit au parent de s'allumer
+			break
+
+# ==================== FONCTIONS HELPER ====================
+func _reset_all_tours() -> void:
+	for btn in tours_buttons:
+		if btn.get_parent().has_method("set_selected"):
+			btn.get_parent().set_selected(false)
+
+func _reset_all_money() -> void:
+	for btn in money_buttons:
+		if btn.get_parent().has_method("set_selected"):
+			btn.get_parent().set_selected(false)
+
 # ==================== ENVOI DE LA REQUÊTE ====================
 func _on_create_lobby_pressed() -> void:
 	# number_turn est déjà un int (-1 ou le nombre de tours)
 	var number_turn = selected_tours
-	
+	print(selected_money)
+	print(selected_tours)
 	Global.argent_depart = selected_money
 	Global.number_turn = 999 if selected_tours == -1 else selected_tours
 	Global.is_host = true
