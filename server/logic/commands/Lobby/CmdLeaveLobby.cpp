@@ -12,8 +12,6 @@ namespace Monopoly::Lobby {
         std::vector<int> otherPlayers;
 
         try {
-            MatchManager* mm = MatchManager::getInstance();
-
             // Remove the player from the match
             match.removePlayer(msg.clientID);
             MatchManager* mm = MatchManager::getInstance();
@@ -22,9 +20,9 @@ namespace Monopoly::Lobby {
             // Get all players BEFORE the client leaves (to know who to notify)
             otherPlayers = match.getAllClientID();
 
-            // Optional: If the match is empty, we can delete it
+            // If the match is empty, we can delete it
             if (otherPlayers.empty()) {
-                mm->deleteMatch(msg.data.at("matchID"));
+                mm->removeMatch(msg.data.at("matchID"));
             } else {
                 // Build the message for the other players (Server Push)
                 json payload = {

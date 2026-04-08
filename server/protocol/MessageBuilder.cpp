@@ -1,5 +1,6 @@
 #include "MessageBuilder.hpp"
 #include <iostream>
+#include "Code.hpp"
 
 json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
     return {
@@ -10,14 +11,14 @@ json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
     };
 }
 
-json MessageBuilder::buildServerPush(int mainID, int subID, int eventType, const json& payload) {
+json MessageBuilder::buildServerPush(int eventType, const json& payload) {
     return {
-        {"mainID", mainID},
-        {"subID",  subID},
+        {"mainID", SERVER_PUSH},
+        {"subID",  EVENT_TYPE},
         {"erreur", false},
         {"data",   {
-            {"eventType" : eventType},
-            {"payload" : payload}
+            {"eventType", eventType},
+            {"payload", payload}
         }}
     };
 }

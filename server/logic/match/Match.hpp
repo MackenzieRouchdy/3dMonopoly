@@ -31,7 +31,7 @@ public:
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReadyForNextTurn(int clientID);
-    void areAllPlayersReady();
+    bool areAllPlayersReady();
     int getOwnerID();
     void start();
     void addPlayer(int matchID, int clientID, std::string username);

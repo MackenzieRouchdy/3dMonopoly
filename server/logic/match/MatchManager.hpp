@@ -24,4 +24,5 @@ public:
     void removeMatch(int matchId);
     Match* getMatchByClientID(int a);
     void addClientToMatch(int clientID, int matchID);
+    void removeClient(int clientID);
 };

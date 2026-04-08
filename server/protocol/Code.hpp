@@ -31,6 +31,12 @@
 #define UNKNOWN_ERROR 0
 
 
+
+// MAINID = 2 sub = 2
+#define EVENT_TYPE 2
+
+
+
 // SERVER PUSH : eventType
 #define LOBBY_PLAYER_JOINED 0
 #define LOBBY_PLAYER_LEFT 0
