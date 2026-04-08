@@ -4,18 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
-[ext_resource type="Texture2D" uid="uid://b8ysfs8mvbaxq" path="res://ressource/logo/exit_pressed.png" id="4_wmuuj"]
-[ext_resource type="Script" uid="uid://cplsfuivw6dod" path="res://scripts/Buttons/icon_button.gd" id="5_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://b5fqgmy2cj07o" path="res://ressource/logo/info_pressed.png" id="6_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
-[ext_resource type="Texture2D" uid="uid://0q4ocp0rebxd" path="res://ressource/logo/settings_pressed.png" id="8_qfqqa"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/rolldice_button.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="12_yhlje"]
-[ext_resource type="Texture2D" uid="uid://qc2ftwpqii11" path="res://ressource/logo/button_normal.png" id="13_6cqqc"]
-[ext_resource type="Texture2D" uid="uid://da017qj0ojak5" path="res://ressource/logo/camera_pressed.png" id="13_wmuuj"]
-[ext_resource type="Texture2D" uid="uid://bf6nihcsjkukf" path="res://ressource/logo/button_pressed.png" id="14_qfqqa"]
+[ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="13_7dkb5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
 
@@ -62,29 +56,80 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 2
 
-[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=20458933]
+[node name="Control" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1334976793]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+script = ExtResource("12_7dkb5")
+
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control" unique_id=1516543136]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control" unique_id=20458933]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("3_j6qxb")
-texture_pressed = ExtResource("4_wmuuj")
 stretch_mode = 0
-script = ExtResource("5_7dkb5")
 
-[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1636485945]
+[node name="Control2" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1595435057]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+script = ExtResource("12_7dkb5")
+
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control2" unique_id=1871543029]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control2" unique_id=1636485945]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("5_wxyp2")
-texture_pressed = ExtResource("6_7dkb5")
 stretch_mode = 0
-script = ExtResource("5_7dkb5")
 
-[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons" unique_id=1099076050]
+[node name="Control3" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=601349184]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+script = ExtResource("12_7dkb5")
+
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control3" unique_id=877095916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control3" unique_id=1099076050]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("7_6cqqc")
-texture_pressed = ExtResource("8_qfqqa")
 stretch_mode = 0
-script = ExtResource("5_7dkb5")
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
 custom_minimum_size = Vector2(320, 1080)
@@ -111,6 +156,15 @@ theme_override_constants/separation = 32
 [node name="Player1" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=1070954704]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1081101309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=2046668409]
 custom_minimum_size = Vector2(0, 128)
@@ -159,6 +213,15 @@ text = "$1500"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=528876784]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=2040739971]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
@@ -206,6 +269,15 @@ text = "$1500"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1684613092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1215042557]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
@@ -251,6 +323,15 @@ text = "$1500"
 [node name="Player4" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=1308948653]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=1813031091]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=397350359]
 custom_minimum_size = Vector2(0, 128)
@@ -320,9 +401,18 @@ theme_override_constants/separation = 32
 alignment = 1
 
 [node name="ROLLDICE" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=2042562868]
-custom_minimum_size = Vector2(320, 0)
+custom_minimum_size = Vector2(320, 190)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
+
+[node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=358000059]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="BoutonRollDice" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
 layout_mode = 1
@@ -331,8 +421,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("13_6cqqc")
-texture_pressed = ExtResource("14_qfqqa")
+texture_normal = ExtResource("13_7dkb5")
 stretch_mode = 0
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
@@ -342,9 +431,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
+offset_left = -80.0
 offset_top = -14.0
-offset_right = 20.0
+offset_right = 80.0
 offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -366,10 +455,27 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 32
 
-[node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite" unique_id=1857796979]
+[node name="Control" type="Control" parent="BottomPanel/MargeBasDroite" unique_id=1783695058]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+script = ExtResource("12_7dkb5")
+
+[node name="ColorRect" type="ColorRect" parent="BottomPanel/MargeBasDroite/Control" unique_id=1190028548]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite/Control" unique_id=1857796979]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("12_yhlje")
-texture_pressed = ExtResource("13_wmuuj")
 stretch_mode = 0
-script = ExtResource("5_7dkb5")
