@@ -106,6 +106,7 @@ func _on_data_received(packet: PackedByteArray):
 	print("Reçu du serveur : ", msg)
 
 	match mainID:
+		# Premier echange avec le serveur et réception du clientID
 		0:
 			var test1 = msg.get("data", 0)
 			Global.my_client_id = int(test1.get("clientID", 0))
@@ -167,8 +168,13 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 				lobby_rejoint.emit(lobby_data)
 			else:
 				print("Erreur rejoindre lobby : ", data.get("messageErreur", "Inconnue"))
-
-		4: # START_GAME
+		
+		4: 
+			if not erreur:
+				print("Joueur ready : ", data)
+				#A COMPLETER ET CREE HANDLE
+			
+		5: # START_GAME
 			if not erreur:
 				print("Partie démarrée : ", data)
 				partie_demarree.emit(data)
