@@ -106,6 +106,10 @@ func _on_data_received(packet: PackedByteArray):
 	print("Reçu du serveur : ", msg)
 
 	match mainID:
+		0:
+			var test1 = msg.get("data", 0)
+			Global.my_client_id = int(test1.get("clientID", 0))
+			print("Client ID : ", Global.my_client_id)
 		1: # Authentification
 			_handle_auth(subID, erreur, msg.get("data", {}))
 		2: # Lobby
@@ -124,7 +128,6 @@ func _handle_auth(subID: int, erreur: bool, data: Dictionary):
 	match subID:
 		1: # LOGIN
 			if not erreur:
-				Global.my_client_id = data.get("clientID", 0)
 				print("Connexion réussie ! ID : ", Global.my_client_id)
 				login_reussi.emit()
 			else:
@@ -135,8 +138,6 @@ func _handle_auth(subID: int, erreur: bool, data: Dictionary):
 
 		3: # REGISTER
 			if not erreur:
-				Global.my_client_id = data.get("clientID", 0)
-				print("Inscription réussie ! ID : ", Global.my_client_id)
 				register_reussi.emit()
 			else:
 				print("Erreur inscription : ", data.get("messageErreur", "Inconnue"))
