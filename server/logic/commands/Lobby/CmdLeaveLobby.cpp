@@ -16,6 +16,8 @@ namespace Monopoly::Lobby {
 
             // Remove the player from the match
             match->removePlayer(msg.clientID);
+            MatchManager* mm = MatchManager::getInstance();
+            mm->removeClient(msg.clientID);
 
             // Get all players BEFORE the client leaves (to know who to notify)
             otherPlayers = targetMatch->getAllClientID();

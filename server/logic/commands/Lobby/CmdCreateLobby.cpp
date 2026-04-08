@@ -19,6 +19,7 @@ namespace Monopoly::Lobby {
 
             // Create a Match
             int matchID = mm->createMatch();
+            addClientToMatch(msg.clientID, matchID);
             if (matchID == ERROR_TO_CREAT_MATCH) {
                 throw std::runtime_error("Erreur to create a match");
             }

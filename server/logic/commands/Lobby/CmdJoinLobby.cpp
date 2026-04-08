@@ -18,6 +18,8 @@ namespace Monopoly::Lobby {
 
             // Join a Match
             match->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
+            MatchManager* mm = MatchManager::getInstance();
+            mm->addClientToMatch(msg.clientID, matchID);
 
             // Response
             json data = {
