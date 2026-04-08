@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://dhqo84o7de1nr" path="res://ressource/logo/lobbyinfo_container.png" id="6_m1dqt"]
 [ext_resource type="Texture2D" uid="uid://pw1aa7sbf5tq" path="res://ressource/logo/copycode_button.png" id="8_p1u3x"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="10_ckx8f"]
 [ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="10_i3eaa"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b2mx7"]
@@ -121,6 +122,15 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1" unique_id=581956331]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1" unique_id=123062040]
 layout_mode = 1
 anchors_preset = 15
@@ -172,6 +182,15 @@ text = "Non pret"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2" unique_id=743973552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2" unique_id=1249619265]
 layout_mode = 1
@@ -225,6 +244,15 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3" unique_id=1704447571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3" unique_id=1417856759]
 layout_mode = 1
 anchors_preset = 15
@@ -276,6 +304,15 @@ text = "Non pret"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4" unique_id=1719803006]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4" unique_id=430855497]
 layout_mode = 1
@@ -424,6 +461,16 @@ custom_minimum_size = Vector2(256, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+script = ExtResource("10_ckx8f")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/CopyCode" unique_id=1359233155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="TextureButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/CopyCode" unique_id=510517408]
 custom_minimum_size = Vector2(96, 64)
@@ -466,6 +513,16 @@ theme_override_constants/margin_bottom = 65
 [node name="Control" type="Control" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer" unique_id=1345879059]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+script = ExtResource("10_ckx8f")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control" unique_id=526147137]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="TextureButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control" unique_id=388935019]
 layout_mode = 1
