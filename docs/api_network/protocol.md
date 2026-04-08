@@ -263,7 +263,7 @@ When the client makes a request, the server **always** responds with the same en
       </td>
     </tr>
     <tr>
-      <td><strong>Start Game</strong></td>
+      <td><strong>Ready</strong></td>
       <td><code>4</code></td>
       <td>
 <pre><code>{
@@ -281,8 +281,10 @@ When the client makes a request, the server **always** responds with the same en
   "subID": 2,
   "erreur": false,
   "data": {
-    "eventType": GAME_STARTED,
-    "payload": {}
+    "eventType": READY,
+    "payload": {
+      "clientID": clientID
+    }
   }
 }</code></pre>
       </td>
@@ -292,14 +294,15 @@ When the client makes a request, the server **always** responds with the same en
   "subID": 2,
   "erreur": false,
   "data": {
-    "eventType": GAME_STARTED,
-    "payload": {}
+    "eventType": READY,
+    "payload": {
+      "clientID": clientID}
   }
 }</code></pre>
       </td>
     </tr>
     <tr>
-      <td><strong>Ready</strong></td>
+      <td><strong>Start Game</strong></td>
       <td><code>5</code></td>
       <td>
 <pre><code>{
@@ -340,7 +343,8 @@ When the client makes a request, the server **always** responds with the same en
     </tr>
   </tbody>
 </table>
------
+
+---
 
 ### 🔴 MAIN ID 3 : In-Game Actions
 
