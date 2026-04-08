@@ -1,79 +1,104 @@
-# LobbyScreen.gd
 extends Control
 
-# ====================== RÉFÉRENCES AUX NODES ======================
+# ====================== RÉFÉRENCES ======================
 @onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CodeValue
-
 @onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer/TurnValue
 @onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
 
 @onready var player1_pseudo: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
-
 @onready var player2_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2
 @onready var player3_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3
 @onready var player4_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4
 
+@onready var rdy_button: TextureButton = $MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy
+
+# Pour savoir qui est prêt (clientID → est prêt)
+var ready_players: Dictionary = {}
+
 func _ready() -> void:
-	# ====================== TEST (à enlever plus tard) ======================
-	#_test_populate_lobby(true)        # ← true = mode HÔTE
-	# _test_populate_lobby(false)     # ← false = mode JOUEUR (décommente pour tester l'autre mode)
+	# Test temporaire
+	_test_populate_lobby(true)
 	
 	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
 	
-	# 1. Code du lobby (visible pour tout le monde)
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
-	
-	# 2. Paramètres de la partie
 	turn_value.text = "Illimité" if Global.number_turn == 999 or Global.number_turn == -1 else str(Global.number_turn) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
-	# 3. Affichage selon le rôle
 	if Global.is_host:
 		_setup_host_view()
 	else:
 		_setup_non_host_view()
+	
+	# Connexions des signaux
+	Reseau.joueur_rejoint_lobby.connect(_on_joueur_rejoint_lobby)
+	Reseau.joueur_quitte_lobby.connect(_on_joueur_quitte_lobby)
+	Reseau.joueur_ready.connect(_on_joueur_ready)          # ← NOUVEAU
+	
+	rdy_button.pressed.connect(_on_rdy_button_pressed)
 
-# ====================== CONFIGURATION HÔTE ======================
+# ====================== VUE INITIALE ======================
 func _setup_host_view() -> void:
 	player1_pseudo.text = Global.my_username
-	
 	player2_container.visible = false
 	player3_container.visible = false
 	player4_container.visible = false
-	
-	print("👑 Mode HÔTE initialisé")
 
-# ====================== CONFIGURATION NON-HÔTE ======================
 func _setup_non_host_view() -> void:
+	_update_players_list()
+
+# ====================== MISE À JOUR LISTE JOUEURS ======================
+func _update_players_list() -> void:
 	var players = Global.lobby_players
-	var containers = [player1_pseudo, player2_container, player3_container, player4_container]
+	var player_nodes = [player1_pseudo, player2_container, player3_container, player4_container]
 	
-	for i in range(players.size()):
-		var player_data = players[i]
-		var username = player_data.get("username", "Joueur " + str(player_data.get("clientID", i+1)))
-		
+	for i in range(4):
 		if i == 0:
-			player1_pseudo.text = username
-		elif i == 1 and player2_container:
-			var p2_pseudo = player2_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
-			if p2_pseudo: p2_pseudo.text = username
-			player2_container.visible = true
-		elif i == 2 and player3_container:
-			var p3_pseudo = player3_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
-			if p3_pseudo: p3_pseudo.text = username
-			player3_container.visible = true
-		elif i == 3 and player4_container:
-			var p4_pseudo = player4_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
-			if p4_pseudo: p4_pseudo.text = username
-			player4_container.visible = true
+			var label = player1_pseudo
+			if i < players.size():
+				label.text = players[i].get("username", "Joueur")
+			continue
+		
+		var container = player_nodes[i]
+		if container == null: continue
+		
+		var pseudo_label = container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
+		
+		if i < players.size():
+			var p = players[i]
+			if pseudo_label:
+				pseudo_label.text = p.get("username", "Joueur")
+			container.visible = true
+		else:
+			container.visible = false
+
+# ====================== ÉVÉNEMENTS RÉSEAU ======================
+func _on_joueur_rejoint_lobby(client_id: int, username: String) -> void:
+	Global.lobby_players.append({"clientID": client_id, "username": username})
+	_update_players_list()
+
+func _on_joueur_quitte_lobby(client_id: int) -> void:
+	Global.lobby_players = Global.lobby_players.filter(func(p): return p.clientID != client_id)
+	_update_players_list()
+
+# ====================== NOUVEAU : ÉVÉNEMENT READY ======================
+func _on_joueur_ready(client_id: int) -> void:
+	ready_players[client_id] = true
+	print("✅ Joueur ", client_id, " est prêt")
 	
-	print("👥 Mode JOUEUR initialisé avec ", players.size(), " joueur(s)")
 
-
-
-
-
-
+# ====================== BOUTON READY ======================
+func _on_rdy_button_pressed() -> void:
+	var request = {
+		"mainID": 2,
+		"subID": 4,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": Global.current_match_id
+		}
+	}
+	Reseau.send_data(request)
+	print("📤 Ready envoyé au serveur")
 
 
 

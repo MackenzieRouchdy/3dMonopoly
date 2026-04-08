@@ -14,6 +14,7 @@ signal lobby_cree(match_id: int)
 signal lobby_rejoint(lobby_data: Dictionary)
 signal lobby_quitte
 signal partie_demarree(data: Dictionary)
+signal joueur_ready(client_id: int)
 
 # --- Signaux Server Push (Lobby) ---
 signal joueur_rejoint_lobby(client_id: int, username: String)
@@ -234,7 +235,8 @@ func _handle_event(event_type: String, payload: Dictionary):
 
 		"HOTEL_BUILT":
 			hotel_construit.emit(payload)
-
+		"READY":
+			joueur_ready.emit(payload.get("clientID", -1))
 		# --- Prison ---
 		"GOT_OUT_OF_JAIL":
 			sorti_de_prison.emit(payload.get("clientID", -1))
