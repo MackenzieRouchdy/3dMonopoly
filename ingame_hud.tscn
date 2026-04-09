@@ -26,6 +26,7 @@ mouse_filter = 2
 theme = ExtResource("1_2u6q4")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1614435278]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
