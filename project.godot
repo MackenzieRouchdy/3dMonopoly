@@ -26,6 +26,8 @@ UiAnimationManager="*uid://u8gh4vl00y87"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [physics]
 

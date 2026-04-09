@@ -24,6 +24,12 @@ var propriete_en_cours : int = -1
 
 
 func _ready():
+	# On attend une frame pour que l'éditeur finisse de calculer la taille
+	await get_tree().process_frame
+	
+	# On force la fenêtre à se comporter correctement
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	
 	#Connexion des signaux réseau
 	Reseau.snapshot_recu.connect(_on_snapshot_recu)
@@ -44,48 +50,48 @@ func _ready():
 	
 	#fcts de test
 	
-	#Dés
-	var btn = Button.new()
-	btn.text = "Test Dés"
-	btn.position = Vector2(50, 50)
-	btn.size = Vector2(150, 50)     
-	btn.focus_mode = Control.FOCUS_NONE
-	btn.pressed.connect(func():
-		var fake_data = {
-			"clientId": 1,
-			"dice1": randi_range(1, 6),
-			"dice2": randi_range(1, 6)
-		}
-		_on_des_lances(fake_data)
-		)
-	btn.focus_mode = Control.FOCUS_NONE
-	$CanvasLayer/Control.add_child(btn)
-	
-	#Achat propriété
-	var btn_achat = Button.new()
-	btn_achat.text = "Test Achat"
-	btn_achat.position = Vector2(50, 120)
-	btn_achat.size = Vector2(150, 50)
-	btn_achat.focus_mode = Control.FOCUS_NONE
-	btn_achat.pressed.connect(func():
-		my_turn = true  # forcer mon tour
-		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 200}
-		# changer deuxième chiffre pour simuler une autre case
-		_appliquer_effet_case(1, 1, fake_data)
-	)
-	$CanvasLayer/Control.add_child(btn_achat)
-	
-	#carte chance / commu
-	var btn_carte = Button.new()
-	btn_carte.text = "Test Carte"
-	btn_carte.position = Vector2(50, 190)
-	btn_carte.size = Vector2(150, 50)
-	btn_carte.focus_mode = Control.FOCUS_NONE
-	btn_carte.pressed.connect(func():
-		var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 100}
-		_appliquer_carte(1, 102)
-	)
-	$CanvasLayer/Control.add_child(btn_carte)
+	##Dés
+	#var btn = Button.new()
+	#btn.text = "Test Dés"
+	#btn.position = Vector2(50, 50)
+	#btn.size = Vector2(150, 50)     
+	#btn.focus_mode = Control.FOCUS_NONE
+	#btn.pressed.connect(func():
+		#var fake_data = {
+			#"clientId": 1,
+			#"dice1": randi_range(1, 6),
+			#"dice2": randi_range(1, 6)
+		#}
+		#_on_des_lances(fake_data)
+		#)
+	#btn.focus_mode = Control.FOCUS_NONE
+	#$CanvasLayer/Control.add_child(btn)
+	#
+	##Achat propriété
+	#var btn_achat = Button.new()
+	#btn_achat.text = "Test Achat"
+	#btn_achat.position = Vector2(50, 120)
+	#btn_achat.size = Vector2(150, 50)
+	#btn_achat.focus_mode = Control.FOCUS_NONE
+	#btn_achat.pressed.connect(func():
+		#my_turn = true  # forcer mon tour
+		#var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 200}
+		## changer deuxième chiffre pour simuler une autre case
+		#_appliquer_effet_case(1, 1, fake_data)
+	#)
+	#$CanvasLayer/Control.add_child(btn_achat)
+	#
+	##carte chance / commu
+	#var btn_carte = Button.new()
+	#btn_carte.text = "Test Carte"
+	#btn_carte.position = Vector2(50, 190)
+	#btn_carte.size = Vector2(150, 50)
+	#btn_carte.focus_mode = Control.FOCUS_NONE
+	#btn_carte.pressed.connect(func():
+		#var fake_data = {"clientID": 1, "dice1": 0, "dice2": 0, "card": 100}
+		#_appliquer_carte(1, 102)
+	#)
+	#$CanvasLayer/Control.add_child(btn_carte)
 	
 func _on_jeu_demarre(data: Dictionary):
 	match_id = data.get("matchID", -1)
