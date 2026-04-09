@@ -7,11 +7,13 @@ extends Node3D
 const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
+const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 
 var square_positions : Array[Vector3] = []
 var _pawn          = null
 var _pawn_cam_mode : bool  = false
 var _prison_effect = null
+var _go_effect     = null
 
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
@@ -26,6 +28,7 @@ func _ready() -> void:
 	_building_manager.init(square_positions)
 	_spawn_pion()
 	_spawn_prison_effect()
+	_spawn_go_effect()
 	_build_debug_ui()
 
 
@@ -106,6 +109,22 @@ func play_prison_animation() -> void:
 func remove_prison_cage() -> void:
 	_prison_effect.remove_cage()
 
+func _spawn_go_effect() -> void:
+	var node := Node3D.new()
+	node.set_script(GO_SCRIPT)
+	node.name = "GoEffect"
+	add_child(node)
+	_go_effect = node
+
+## Déclenche l'animation GO. Await-able.
+## [param is_my_turn] : true = seulement si c'est mon pion
+func play_go_animation(is_my_turn: bool = true) -> void:
+	if not is_my_turn:
+		return
+	var go_pos : Vector3 = square_positions[0]
+	_go_effect.play(go_pos)
+	await _go_effect.finished
+
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
 	_camera.set_global_view()
@@ -135,6 +154,9 @@ func _on_pion_step(sq: int) -> void:
 		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
 	else:
 		_camera.focus_on_square(square_positions[sq], get_square_side(sq))
+	# Détecter le passage par GO (case 0)
+	if sq == 0:
+		play_go_animation(true)
 
 func _on_pion_finished(sq: int) -> void:
 	print("✅ Pion arrivé à la case %d" % sq)
@@ -227,6 +249,15 @@ func _build_debug_ui() -> void:
 		place_buildings(int(_spin_property.value), 0, true, int(_spin_owner.value))
 	)
 	vbox.add_child(btn_hotel)
+
+	# ── GO ──
+	vbox.add_child(_make_separator("── GO test ──"))
+
+	var btn_go_fx := Button.new()
+	btn_go_fx.text       = "⭐ Test GO"
+	btn_go_fx.focus_mode = Control.FOCUS_NONE
+	btn_go_fx.pressed.connect(func(): play_go_animation(true))
+	vbox.add_child(btn_go_fx)
 
 	# ── Prison ──
 	vbox.add_child(_make_separator("── Prison test ──"))
