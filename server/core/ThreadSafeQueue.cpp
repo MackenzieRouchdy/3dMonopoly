@@ -1,6 +1,5 @@
 #include "ThreadSafeQueue.hpp"
 
-
 void ThreadSafeQueue::push(Message msg) {
     std::unique_lock<std::mutex> lock(mutex);
 

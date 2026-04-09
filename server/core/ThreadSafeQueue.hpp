@@ -3,7 +3,7 @@
 #include <queue>
 #include <mutex>
 #include <condition_variable>
-#include "../protocol/Message.hpp"
+#include "Message.hpp"
 
 class ThreadSafeQueue {
 private:

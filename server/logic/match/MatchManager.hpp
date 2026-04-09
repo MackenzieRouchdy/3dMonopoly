@@ -21,7 +21,7 @@ private:
 public:
     static MatchManager* getInstance();
 
-    int createMatch();
+    int createMatch(int ownerID);
     Match* getMatchByMatchID(int matchId);
     Match* getMatchByClientID(int matchId);
     void addClientToMatch(int clientID, int matchID);

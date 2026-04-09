@@ -2,15 +2,16 @@
 
 #include "ThreadSafeQueue.hpp"
 #include "IObserver.hpp"
-#include "Message.hpp"
 #include "GameController.hpp"
 #include "LobbyController.hpp"
 #include "AuthController.hpp"
+#include "Message.hpp"
+#include <vector>
 
 class LogicDispatcher {
 private:
     ThreadSafeQueue& queue;
-    IObserver& networkObserver;
+    std::vector<IObserver*> obs;
 
     GameController game;
     LobbyController lobby;
@@ -19,7 +20,7 @@ private:
     void dispatch(Message msg);
 
 public:
-    LogicDispatcher(ThreadSafeQueue& queue, IObserver& networkObserver);
+    LogicDispatcher(ThreadSafeQueue& queue, std::vector<IObserver*> obs);
     ~LogicDispatcher() = default;
 
     void run ();

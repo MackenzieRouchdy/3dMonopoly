@@ -1,14 +1,11 @@
 #include "LogicDispatcher.hpp"
-
 #include "MessageValidator.hpp"
-#include "Code.hpp"
-#include "json.hpp"
 #include "MessageBuilder.hpp"
-#include <vector>
+#include "Code.hpp"
 
 LogicDispatcher::LogicDispatcher
-    (ThreadSafeQueue& q, IObserver& obs) 
-    : queue(q), networkObserver(obs),
+    (ThreadSafeQueue& queue, std::vector<IObserver*> obs)
+    : queue(queue), obs(obs),
     game(obs), lobby(obs), auth(obs) {}
 
 void LogicDispatcher::run() {
@@ -17,10 +14,11 @@ void LogicDispatcher::run() {
 
         if (!MessageValidator::validate(msg)) {
             json response = MessageBuilder::buildError(msg.mainID, msg.subID, BAD_JSON, "The sent JSON format is invalid or corrupted.");
-            
             std::vector<int> recipients = { msg.clientID };
 
-            networkObserver.update(response, recipients);
+            for (IObserver* o : obs) {
+                o->update(response, recipients);
+            }
         } else
             dispatch(msg);
     }
@@ -46,9 +44,10 @@ void LogicDispatcher::dispatch(Message msg) {
 
     default:
         json response = MessageBuilder::buildError(msg.mainID, msg.subID, BAD_JSON, "The sent JSON format is invalid or corrupted.");
-        
         std::vector<int> recipients = { msg.clientID };
 
-        networkObserver.update(response, recipients);
+        for (IObserver* o : obs) {
+            o->update(response, recipients);
+        }
     }
 }

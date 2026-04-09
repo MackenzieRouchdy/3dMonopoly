@@ -1,8 +1,6 @@
 #include "CmdGetOutJail.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
-#include "Code.hpp" // Contains GOT_OUT_OF_JAIL and error codes
-#include <iostream>
+#include "Code.hpp"
 
 namespace Monopoly::Game {
     void CmdGetOutJail::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -55,5 +53,10 @@ namespace Monopoly::Game {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdGetOutJail::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdGetOutJail cmd;
+        cmd.execute(match, msg, obs);
     }
 }

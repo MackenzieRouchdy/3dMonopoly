@@ -1,19 +1,27 @@
 #include "GameController.hpp"
-#include "MessageBuilder.hpp"
 #include "MatchManager.hpp"
-#include <vector>
+#include "CmdRollDice.hpp"
+#include "CmdGetOutJail.hpp"
+#include "CmdUseCard.hpp"
+#include "CmdBuyProprety.hpp"
+#include "CmdBuyHouse.hpp"
+#include "CmdEndTurn.hpp"
+#include "CmdReadyNextTurn.hpp"
+#include "MessageBuilder.hpp"
+#include "Code.hpp"
 #include <iostream>
+#include <vector>
 
-GameController::GameController(IObserver& obs) : IController(obs) {
-    handlers.resize(10, nullptr);
+GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
+    handlers.resize(7, nullptr);
 
-    // handlers[1] = &Monopoly::Game::CmdRollDice::execute;
-    // handlers[2] = &Monopoly::Game::CmdGetOutJail::execute;
-    // handlers[3] = &Monopoly::Game::CmdUseCard::execute;
-    // handlers[4] = &Monopoly::Game::CmdBuyProprety::execute;
-    // handlers[5] = &Monopoly::Game::CmdBuyHouse::execute;
-    // handlers[6] = &Monopoly::Game::CmdEndTurn::execute;
-    // handlers[7] = &Monopoly::Game::CmdReadyNextTurn::execute;
+    handlers[1] = &Monopoly::Game::CmdRollDice::run;
+    handlers[2] = &Monopoly::Game::CmdGetOutJail::run;
+    handlers[3] = &Monopoly::Game::CmdUseCard::run;
+    handlers[4] = &Monopoly::Game::CmdBuyProprety::run;
+    handlers[5] = &Monopoly::Game::CmdBuyHouse::run;
+    handlers[6] = &Monopoly::Game::CmdEndTurn::run;
+    handlers[7] = &Monopoly::Game::CmdReadyNextTurn::run;
 }
 
 void GameController::handler(const Message& msg) {
@@ -24,10 +32,18 @@ void GameController::handler(const Message& msg) {
 
     commandFunc func = handlers[msg.subID];
 
-    std::vector<IObserver*> obsList = {&obs};
-
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    func(currentMatch, msg, obsList);
+    if (currentMatch != nullptr) {
+        Match& m = *currentMatch;
+        func(m, msg, obs);
+    } else {
+        // Error
+        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
+        std::vector<int> asker = {msg.clientID};
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
+        }
+    }
 }

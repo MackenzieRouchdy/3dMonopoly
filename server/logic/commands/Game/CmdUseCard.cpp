@@ -1,8 +1,6 @@
 #include "CmdUseCard.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
 #include "Code.hpp"
-#include <iostream>
 
 namespace Monopoly::Game {
 
@@ -43,6 +41,11 @@ namespace Monopoly::Game {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdUseCard::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdUseCard cmd;
+        cmd.execute(match, msg, obs);
     }
 
     void CmdUseCard::routeCardEffect(Match& match, int clientID, int cardID) {

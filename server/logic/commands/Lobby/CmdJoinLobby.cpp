@@ -1,9 +1,7 @@
 #include "CmdJoinLobby.hpp"
 #include "MatchManager.hpp"
-#include <iostream>
-#include <algorithm>
-#include "json.hpp"
 #include "MessageBuilder.hpp"
+#include "Code.hpp"
 
 namespace Monopoly::Lobby {
     void CmdJoinLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -52,5 +50,10 @@ namespace Monopoly::Lobby {
                 o->update(responseServerPush, otherPlayers);
             }
         }
+    }
+    
+    void CmdJoinLobby::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdJoinLobby cmd;
+        cmd.execute(match, msg, obs);
     }
 }

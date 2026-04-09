@@ -1,9 +1,6 @@
 #include "CmdReady.hpp"
-#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
 #include "Code.hpp"
-#include <iostream>
 
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -40,5 +37,10 @@ namespace Monopoly::Lobby {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdReady::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdReady cmd;
+        cmd.execute(match, msg, obs);
     }
 }

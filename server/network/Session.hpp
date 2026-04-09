@@ -5,8 +5,6 @@
 #include "websocketpp/config/asio.hpp"
 #include "websocketpp/server.hpp"
 #include "json.hpp"
-#include "Session.hpp"
-#include "ThreadSafeQueue.hpp"
 
 using Server = websocketpp::server<websocketpp::config::asio_tls>;
 using json = nlohmann::json;

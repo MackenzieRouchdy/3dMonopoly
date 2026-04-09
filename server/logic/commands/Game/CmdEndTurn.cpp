@@ -1,9 +1,6 @@
 #include "CmdEndTurn.hpp"
-#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
-#include "Code.hpp" // For event codes like END_TURN
-#include <iostream>
+#include "Code.hpp"
 
 namespace Monopoly::Game {
     void CmdEndTurn::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -44,5 +41,10 @@ namespace Monopoly::Game {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdEndTurn::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdEndTurn cmd;
+        cmd.execute(match, msg, obs);
     }
 }

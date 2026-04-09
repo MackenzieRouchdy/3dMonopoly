@@ -1,8 +1,4 @@
 #pragma once
-#include "json.hpp"
-#include <string>
-
-using json = nlohmann::json;
 
 #include "Message.hpp"
 

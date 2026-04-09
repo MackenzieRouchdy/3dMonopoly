@@ -6,26 +6,28 @@
 #include <iostream>
 #include <websocketpp/common/asio_ssl.hpp>
 
-// CONFIGURATION TLS (WSS)
-websocketpp::lib::shared_ptr<websocketpp::lib::asio::ssl::context> NetworkServer::on_tls_init(websocketpp::connection_hdl hdl) {
-    // Création du contexte SSL en forçant TLS v1.2 minimum pour la sécurité
-    auto ctx = websocketpp::lib::make_shared<websocketpp::lib::asio::ssl::context>(
-        websocketpp::lib::asio::ssl::context::tlsv12
-    );
+using ssl_context = websocketpp::lib::asio::ssl::context;
+using ssl_context_ptr = websocketpp::lib::shared_ptr<ssl_context>;
+using connection_hdl = websocketpp::connection_hdl;
+
+ssl_context_ptr NetworkServer::on_tls_init(connection_hdl hdl) {
+    auto ctx = websocketpp::lib::make_shared<ssl_context>(ssl_context::tlsv12);
 
     try {
-        // Options de sécurité recommandées
-        ctx->set_options(websocketpp::lib::asio::ssl::context::default_workarounds |
-                         websocketpp::lib::asio::ssl::context::no_sslv2 |
-                         websocketpp::lib::asio::ssl::context::no_sslv3 |
-                         websocketpp::lib::asio::ssl::context::single_dh_use);
+        ctx->set_options(
+            ssl_context::default_workarounds |
+            ssl_context::no_sslv2 |
+            ssl_context::no_sslv3 |
+            ssl_context::single_dh_use
+        );
 
         ctx->use_certificate_chain_file("server.crt");
-        ctx->use_private_key_file("server.key", websocketpp::lib::asio::ssl::context::pem);
-        
+        ctx->use_private_key_file("server.key", ssl_context::pem);
+
     } catch (std::exception& e) {
         std::cerr << "Erreur critique TLS Init : " << e.what() << "\n";
     }
+
     return ctx;
 }
 

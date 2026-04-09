@@ -1,8 +1,10 @@
 #pragma once
 
-#include "Match.hpp"
 #include "Message.hpp"
 #include <vector>
+
+class Match;
+class IObserver;
 
 class ICommand {
 public:

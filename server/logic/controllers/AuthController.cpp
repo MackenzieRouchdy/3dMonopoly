@@ -1,11 +1,9 @@
 #include "AuthController.hpp"
+#include "DatabaseManager.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
-#include "DatabaseManager.hpp"
-#include <vector>
-#include <string>
 
-AuthController::AuthController(IObserver& obs) : IController(obs) {}
+AuthController::AuthController(std::vector<IObserver*> obs) : IController(obs) {}
 
 void AuthController::handler(const Message& msg) {
     switch (msg.subID) {
@@ -33,10 +31,15 @@ void AuthController::login(const Message& msg) {
 
     if (loggedInUser.has_value()) {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
-        obs.update(response, recipients);
+        for (IObserver* o : obs) {
+            o->update(response, recipients);
+        }
+
     } else {
         json response = MessageBuilder::buildError(msg.mainID, msg.subID, AUTH_INVALID, "Incorrect username or password.");
-        obs.update(response, recipients);
+        for (IObserver* o : obs) {
+            o->update(response, recipients);
+        }
     }
 }
 
@@ -48,10 +51,14 @@ void AuthController::registerUser(const Message& msg) {
 
     if (success) {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, {});
-        obs.update(response, recipients);
+        for (IObserver* o : obs) {
+            o->update(response, recipients);
+        }
         
     } else {
         json response = MessageBuilder::buildError(msg.mainID, msg.subID, USERNAME_TAKEN, "Registration failed: this username is already taken.");
-        obs.update(response, recipients);
+        for (IObserver* o : obs) {
+            o->update(response, recipients);
+        }
     }
 }

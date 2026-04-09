@@ -28,7 +28,8 @@ int main() {
     NetworkServer networkServer(messageQueue, PORT);
 
     // 4. Create the Logic Dispatcher
-    LogicDispatcher logicDispatcher(messageQueue, networkServer);
+    std::vector<IObserver*> obs = {&networkServer};
+    LogicDispatcher logicDispatcher(messageQueue, obs);
 
     // 5. Launch the Threads
     std::cout << "[SYSTEM] Launching asynchronous processes..." << std::endl;

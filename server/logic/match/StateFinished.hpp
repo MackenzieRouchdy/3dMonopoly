@@ -1,10 +1,9 @@
 #pragma once
 
 #include "IMatchState.hpp"
+#include "ICommand.hpp"
 
 class StateFinished : public IMatchState {
-private:
-
 public:
-
+    bool canExecute(ICommand* cmd);
 };

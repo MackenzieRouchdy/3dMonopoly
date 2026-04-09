@@ -1,9 +1,6 @@
 #include "CmdStartGame.hpp"
-#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
-#include "Code.hpp" // Contains GAME_STARTED and error codes
-#include <iostream>
+#include "Code.hpp"
 
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -43,5 +40,10 @@ namespace Monopoly::Lobby {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdStartGame::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdStartGame cmd;
+        cmd.execute(match, msg, obs);
     }
 }

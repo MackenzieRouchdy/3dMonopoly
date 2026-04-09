@@ -1,33 +1,36 @@
 #pragma once
 
-#include <vector>
-#include "IObserver.hpp"
-#include "IMatchState.hpp"
 #include "GameState.hpp"
-#include "Code.hpp"
-#include <iostream>
-#include <string>
+#include "IMatchState.hpp"
 #include "json.hpp"
+#include <memory>
+#include <vector>
+#include <string>
+
+using json = nlohmann::json;
 
 class Match {
 private:
     int id;
-    IMatchState* statesRules;
+    std::unique_ptr<IMatchState> state;
     GameState gameState;
     std::vector<IObserver*> observers;
+    int clientOwnerId; 
+
+    Property& getProperty(int propertyID);
 
 public:
+    Match(int matchId, int ownerId);
     Match(int matchId);
     ~Match();
 
     bool joinMatch(int clientID);
-    void addObserver(IObserver* obs);
-    void notifyObservers();
-    void setState(IMatchState* newState);
+    void setState(std::unique_ptr<IMatchState> newState);
     GameState& getGameState();
 
 
     // Lobby
+    void removePlayer(int clientID);
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReadyForNextTurn(int clientID);
@@ -35,7 +38,6 @@ public:
     int getOwnerID();
     void start();
     void addPlayer(int matchID, int clientID, std::string username);
-    void removePlayer(int clientID);
 
 
     // Game
@@ -48,20 +50,21 @@ public:
     int getDoubleCount(int clientID);
     void resetDoubleCount(int clientID);
     void addPlayerMoney(int clientID, int money);
-    enum TILE getTileType(int clientID);
+    enum TileType getTileType(int clientID);
     int calculateRent(int position);
-    int randomCard(enum TILE t);
+    int randomCard(enum TileType t);
     void setRolledDice(int clientID, bool state);
     void incrementTurnsInJail(int clientID);
     void nextTurn();
     bool isEveryoneReadyForNextTurn();
     int getPropertyOwner(int propertyID);
-    int canBuyHouse(int propertyID);
+    bool canBuyHouse(int propertyID);
     int getHousePrice(int propertyID);
     void addHouseToProperty(int propertyID);
     int getPropertyPrice(int propertyID);
     void setPropertyOwner(int prepertyID, int clientID);
     int getPlayerMoney(int clientID);
+    
     void giveGetOutOfJailCard(int clientID, int cardID);
     void setPlayerPosition(int clientID, int position);
     int getPropertyHouseCount(int clientID);
@@ -72,4 +75,6 @@ public:
     int getNumberTurn();
     int getMoneyStart();
     json getPlayersJSON();
+
+
 };

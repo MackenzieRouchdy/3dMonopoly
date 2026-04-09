@@ -1,22 +1,22 @@
 #include "LobbyController.hpp"
-#include "MessageBuilder.hpp"
-#include <vector>
 #include "MatchManager.hpp"
+#include "MessageBuilder.hpp"
+#include "CmdCreateLobby.hpp"
+#include "CmdLeaveLobby.hpp"
+#include "CmdJoinLobby.hpp"
+#include "CmdStartGame.hpp"
+#include "CmdReady.hpp"
+#include "Code.hpp"
 #include <iostream>
-// #include "CmdCreateLobby.hpp"
-// #include "CmdJoinLobby.hpp"
-// #include "CmdLeaveLobby.hpp"
-// #include "CmdReady.hpp"
-// #include "CmdStartGame.hpp"
 
-LobbyController::LobbyController(IObserver& obs) : IController(obs) {
+LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs) {
     handlers.resize(10, nullptr);
 
-    // handlers[1] = &Monopoly::Lobby::CmdCreateLobby::execute;
-    // handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::execute;
-    // handlers[3] = &Monopoly::Lobby::CmdJoinLobby::execute;
-    // handlers[4] = &Monopoly::Lobby::CmdStartGame::execute;
-    // handlers[5] = &Monopoly::Lobby::CmdReady::execute;
+    handlers[1] = &Monopoly::Lobby::CmdCreateLobby::run;
+    handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::run;
+    handlers[3] = &Monopoly::Lobby::CmdJoinLobby::run;
+    handlers[4] = &Monopoly::Lobby::CmdStartGame::run;
+    handlers[5] = &Monopoly::Lobby::CmdReady::run;
 }
 
 void LobbyController::handler(const Message& msg) {
@@ -27,10 +27,18 @@ void LobbyController::handler(const Message& msg) {
 
     commandFunc func = handlers[msg.subID];
 
-    std::vector<IObserver*> obsList = {&obs};
-
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    func(currentMatch, msg, obsList);
+    if (currentMatch != nullptr) {
+        Match& m = *currentMatch;
+        func(m, msg, obs);
+    } else {
+        // Error
+        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
+        std::vector<int> asker = {msg.clientID};
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
+        }
+    }
 }

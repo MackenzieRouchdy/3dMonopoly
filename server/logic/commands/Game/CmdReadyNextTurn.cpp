@@ -1,9 +1,6 @@
 #include "CmdReadyNextTurn.hpp"
-#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
 #include "Code.hpp"
-#include <iostream>
 
 namespace Monopoly::Game {
     void CmdReadyNextTurn::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -38,5 +35,10 @@ namespace Monopoly::Game {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdReadyNextTurn::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdReadyNextTurn cmd;
+        cmd.execute(match, msg, obs);
     }
 }

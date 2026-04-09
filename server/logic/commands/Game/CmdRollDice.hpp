@@ -1,14 +1,19 @@
 #pragma once
 
+#include "Match.hpp"
+#include "Message.hpp"
+#include "IObserver.hpp"
 #include "ICommand.hpp"
 
 namespace Monopoly::Game {
     class CmdRollDice : public ICommand {
     public:
-        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs) override;
+        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        
+        static void run(Match& match, const Message& msg, std::vector<IObserver*> obs);
     
     private: 
-        void applyConsequences(Match& match, int clientID, int d1, int d2, int& outCardID);
-        void runTests(Match& match, const Message& msg);
+        static void applyConsequences(Match& match, int clientID, int d1, int d2, int& outCardID);
+        static void runTests(Match& match, const Message& msg);
     };
 }

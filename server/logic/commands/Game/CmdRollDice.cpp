@@ -1,10 +1,6 @@
 #include "CmdRollDice.hpp"
-#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
 #include "Code.hpp"
-#include <iostream>
-#include <cstdlib> // rand()
 
 namespace Monopoly::Game {
 
@@ -48,6 +44,11 @@ namespace Monopoly::Game {
         for (IObserver* o : obs) {
             o->update(responseServerPush, allPlayers);
         }
+    }
+    
+    void CmdRollDice::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdRollDice cmd;
+        cmd.execute(match, msg, obs);
     }
 
     void CmdRollDice::runTests(Match& match, const Message& msg) {
@@ -116,9 +117,9 @@ namespace Monopoly::Game {
         }
 
         // --- Tile Actions (Rent, Cards, Taxes) ---
-        enum TILE tileType = match.getTileType(newPos);
+        enum TileType tileType = match.getTileType(newPos);
         
-        if (tileType == TILE::PROPERTY) { // Define TILE_PROPERTY in your code
+        if (tileType == TileType::Property) { // Define TILE_PROPERTY in your code
             int ownerID = match.getPropertyOwner(newPos);
             if (ownerID != -1 && ownerID != clientID) {
                 // Pay rent to the owner
@@ -126,9 +127,9 @@ namespace Monopoly::Game {
                 match.removePlayerMoney(clientID, rent);
                 match.addPlayerMoney(ownerID, rent);
             }
-        } else if (tileType == TILE::GO_TO_JAIL) {
+        } else if (tileType == TileType::GoToJail) {
             match.sendPlayerToJail(clientID);
-        } else if (tileType == TILE::CHANCE || tileType == TILE::COMMUNITY_CHEST) {
+        } else if (tileType == TileType::Chance || tileType == TileType::CommunityChest) {
             // Draw a random card
             outCardID = match.randomCard(tileType);
         }

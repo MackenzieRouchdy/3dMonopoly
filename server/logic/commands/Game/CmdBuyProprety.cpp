@@ -1,8 +1,6 @@
 #include "CmdBuyProprety.hpp"
 #include "MessageBuilder.hpp"
-#include "json.hpp"
 #include "Code.hpp"
-#include <iostream>
 
 namespace Monopoly::Game {
     void CmdBuyProprety::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
@@ -59,5 +57,10 @@ namespace Monopoly::Game {
                 o->update(errorResponse, asker);
             }
         }
+    }
+    
+    void CmdBuyProprety::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+        CmdBuyProprety cmd;
+        cmd.execute(match, msg, obs);
     }
 }

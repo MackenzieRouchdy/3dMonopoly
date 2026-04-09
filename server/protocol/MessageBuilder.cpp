@@ -1,5 +1,4 @@
 #include "MessageBuilder.hpp"
-#include <iostream>
 #include "Code.hpp"
 
 json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {

@@ -1,8 +1,7 @@
 #pragma once
 
-#include <vector>
 #include "json.hpp"
-
+#include <vector>
 using json = nlohmann::json;
 
 class IObserver {
