@@ -75,6 +75,4 @@ public:
     int getNumberTurn();
     int getMoneyStart();
     json getPlayersJSON();
-
-
 };

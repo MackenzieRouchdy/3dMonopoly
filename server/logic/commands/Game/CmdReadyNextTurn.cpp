@@ -11,8 +11,7 @@ namespace Monopoly::Game {
             // Check if ALL players in the game are ready
             if (match.isEveryoneReadyForNextTurn()) {
                 // If everyone is ready, we broadcast the new turn information
-                
-                // Build the TURN_CHANGED broadcast as defined in the protocol
+                match.nextTurn();
                 json payload = {
                     {"currentClientID", match.getCurrentPlayerID()}
                 };
