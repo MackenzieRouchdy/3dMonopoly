@@ -8,12 +8,14 @@ const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
+const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
 var square_positions : Array[Vector3] = []
 var _pawn          = null
 var _pawn_cam_mode : bool  = false
 var _prison_effect = null
 var _go_effect     = null
+var _highlighter   = null
 
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
@@ -29,6 +31,7 @@ func _ready() -> void:
 	_spawn_pion()
 	_spawn_prison_effect()
 	_spawn_go_effect()
+	_spawn_highlighter()
 	_build_debug_ui()
 
 
@@ -124,6 +127,27 @@ func play_go_animation(is_my_turn: bool = true) -> void:
 	var go_pos : Vector3 = square_positions[0]
 	_go_effect.play(go_pos)
 	await _go_effect.finished
+
+func _spawn_highlighter() -> void:
+	var node := Node3D.new()
+	node.set_script(HIGHLIGHTER_SCRIPT)
+	node.name = "PropertyHighlighter"
+	add_child(node)
+	_highlighter = node
+	_highlighter.init(square_positions)
+
+## Colorie une case avec la couleur du propriétaire.
+## Appelable depuis GameScene._on_propriete_achetee()
+func highlight_property(property_id: int, owner_client_id: int) -> void:
+	_highlighter.highlight_property(property_id, owner_client_id)
+
+## Supprime la couleur d'une case.
+func clear_property_highlight(property_id: int) -> void:
+	_highlighter.clear_property(property_id)
+
+## Supprime toutes les couleurs (fin de partie / faillite).
+func clear_all_highlights() -> void:
+	_highlighter.clear_all()
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
@@ -249,6 +273,33 @@ func _build_debug_ui() -> void:
 		place_buildings(int(_spin_property.value), 0, true, int(_spin_owner.value))
 	)
 	vbox.add_child(btn_hotel)
+
+	# ── Highlight propriété ──
+	vbox.add_child(_make_separator("── Propriété test ──"))
+
+	var hbox_hl := HBoxContainer.new()
+	vbox.add_child(hbox_hl)
+	hbox_hl.add_child(_make_label_ui("Case : "))
+	var spin_hl := _make_spinbox(0, 39, 1)
+	hbox_hl.add_child(spin_hl)
+
+	var hbox_hl_owner := HBoxContainer.new()
+	vbox.add_child(hbox_hl_owner)
+	hbox_hl_owner.add_child(_make_label_ui("Joueur : "))
+	var spin_hl_owner := _make_spinbox(0, 3, 0)
+	hbox_hl_owner.add_child(spin_hl_owner)
+
+	var btn_hl := Button.new()
+	btn_hl.text       = "💡 Colorier case"
+	btn_hl.focus_mode = Control.FOCUS_NONE
+	btn_hl.pressed.connect(func(): highlight_property(int(spin_hl.value), int(spin_hl_owner.value)))
+	vbox.add_child(btn_hl)
+
+	var btn_hl_clear := Button.new()
+	btn_hl_clear.text       = "🚫 Effacer couleur"
+	btn_hl_clear.focus_mode = Control.FOCUS_NONE
+	btn_hl_clear.pressed.connect(func(): clear_property_highlight(int(spin_hl.value)))
+	vbox.add_child(btn_hl_clear)
 
 	# ── GO ──
 	vbox.add_child(_make_separator("── GO test ──"))
