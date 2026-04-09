@@ -97,10 +97,10 @@ func _spawn_prison_effect() -> void:
 
 ## Déclenche l'animation prison. Await-able.
 func play_prison_animation() -> void:
-	var prison_pos : Vector3 = square_positions[10]
+	var prison_pos : Vector3 = square_positions[30]
 	_prison_effect.play(_pawn, prison_pos)
 	await _prison_effect.finished
-	_pawn.current_square = 10
+	_pawn.current_square = 30
 
 ## Supprime la cage (quand le joueur sort de prison).
 func remove_prison_cage() -> void:
