@@ -6,10 +6,12 @@ extends Node3D
 
 const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
+const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 
 var square_positions : Array[Vector3] = []
-var _pawn = null
-var _pawn_cam_mode : bool = false
+var _pawn          = null
+var _pawn_cam_mode : bool  = false
+var _prison_effect = null
 
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
@@ -23,6 +25,7 @@ func _ready() -> void:
 	setup_square_positions()
 	_building_manager.init(square_positions)
 	_spawn_pion()
+	_spawn_prison_effect()
 	_build_debug_ui()
 
 
@@ -84,6 +87,24 @@ func _spawn_pion() -> void:
 	print("✅ Pion spawné à la case 0 : ", square_positions[0])
 	print("Position globale du pion : ", _pawn.global_position)
 
+
+func _spawn_prison_effect() -> void:
+	var node := Node3D.new()
+	node.set_script(PRISON_SCRIPT)
+	node.name = "PrisonEffect"
+	add_child(node)
+	_prison_effect = node
+
+## Déclenche l'animation prison. Await-able.
+func play_prison_animation() -> void:
+	var prison_pos : Vector3 = square_positions[10]
+	_prison_effect.play(_pawn, prison_pos)
+	await _prison_effect.finished
+	_pawn.current_square = 10
+
+## Supprime la cage (quand le joueur sort de prison).
+func remove_prison_cage() -> void:
+	_prison_effect.remove_cage()
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
@@ -206,6 +227,21 @@ func _build_debug_ui() -> void:
 		place_buildings(int(_spin_property.value), 0, true, int(_spin_owner.value))
 	)
 	vbox.add_child(btn_hotel)
+
+	# ── Prison ──
+	vbox.add_child(_make_separator("── Prison test ──"))
+
+	var btn_prison := Button.new()
+	btn_prison.text       = "🚔 Test Prison"
+	btn_prison.focus_mode = Control.FOCUS_NONE
+	btn_prison.pressed.connect(func(): play_prison_animation())
+	vbox.add_child(btn_prison)
+
+	var btn_remove_cage := Button.new()
+	btn_remove_cage.text       = "🔓 Sortir de prison"
+	btn_remove_cage.focus_mode = Control.FOCUS_NONE
+	btn_remove_cage.pressed.connect(func(): remove_prison_cage())
+	vbox.add_child(btn_remove_cage)
 
 	var btn_clear := Button.new()
 	btn_clear.text       = "🗑  Effacer case"
