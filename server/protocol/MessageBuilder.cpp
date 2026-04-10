@@ -8,7 +8,7 @@ json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
         {"mainID", mainID},
         {"subID",  subID},
         {"erreur", false},
-        {"data",   {data}}
+        {"data",   data}
     };
 }
 
