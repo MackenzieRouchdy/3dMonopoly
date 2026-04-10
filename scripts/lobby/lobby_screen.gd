@@ -44,48 +44,45 @@ func _ready() -> void:
 
 # ====================== VUE INITIALE ======================
 func _setup_host_view() -> void:
-# Si la liste des joueurs est vide (cas création de lobby), on ajoute soi-même
 	if Global.lobby_players.is_empty():
-		Global.lobby_players.append({
-			"clientID": Global.my_client_id,
-			"username": Global.my_username
-		})
+		Global.lobby_players = [{"clientID": Global.my_client_id, "username": Global.my_username}]
 	
-	# On utilise la même fonction que pour les joueurs (plus cohérent)
 	_update_players_list()
-	
-	player2_container.visible = false
-	player3_container.visible = false
-	player4_container.visible = false
+	_update_ready_statuses()          # ← important
 
 func _setup_non_host_view() -> void:
 	_update_players_list()
+	_update_ready_statuses()
 
 # ====================== MISE À JOUR LISTE JOUEURS ======================
 func _update_players_list() -> void:
 	var players = Global.lobby_players
-	var player_nodes = [player1_pseudo, player2_container, player3_container, player4_container]
+	
+	# Liste des labels pseudo (Player1 à Player4)
+	var pseudo_labels = [
+		player1_pseudo,
+		player2_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player2_container else null,
+		player3_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player3_container else null,
+		player4_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player4_container else null
+	]
+	
+	var containers = [null, player2_container, player3_container, player4_container]
 	
 	for i in range(4):
-		if i == 0:
-			var label = player1_pseudo
-			if i < players.size():
-				label.text = players[i].get("username", "Joueur")
-			continue
-		
-		var container = player_nodes[i]
-		if container == null: continue
-		
-		var pseudo_label = container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
-		
 		if i < players.size():
-			var p = players[i]
-			if pseudo_label:
-				pseudo_label.text = p.get("username", "Joueur")
-			container.visible = true
+			var username = players[i].get("username", "Joueur " + str(players[i].get("clientID", i+1)))
+			
+			# Mise à jour du pseudo
+			if pseudo_labels[i]:
+				pseudo_labels[i].text = username
+			
+			# Affichage du container (Player1 est toujours visible)
+			if i > 0 and containers[i]:
+				containers[i].visible = true
 		else:
-			container.visible = false
-
+			# Aucun joueur à cet emplacement
+			if i > 0 and containers[i]:
+				containers[i].visible = false
 
 # ====================== MISE À JOUR STATUT READY ======================
 # ====================== MISE À JOUR STATUT READY ======================
