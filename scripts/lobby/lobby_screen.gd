@@ -22,7 +22,7 @@ var ready_players: Dictionary = {}
 
 func _ready() -> void:
 	# Test temporaire
-	_test_populate_lobby(false)
+	#_test_populate_lobby(false)
 	
 	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
 	
