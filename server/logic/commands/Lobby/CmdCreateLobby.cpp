@@ -35,6 +35,6 @@ namespace Monopoly::Lobby {
     
     void CmdCreateLobby::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdCreateLobby cmd;
-        cmd.execute(nullptr, msg, obs);
+        cmd.execute(match, msg, obs);
     }
 }
