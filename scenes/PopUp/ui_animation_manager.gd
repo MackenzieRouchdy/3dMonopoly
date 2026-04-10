@@ -25,7 +25,7 @@ func animate_label(label: Label, delta: int) -> void:
 	# Comptage fluide du nombre
 	var count_tween = label.create_tween()
 	count_tween.tween_method(
-		func(v: float): label.text = str(int(round(v))),
+		func(v: float): label.text = "$" + str(int(round(v))),
 		float(start_value),
 		float(target_value),
 		money_duration
@@ -44,8 +44,10 @@ func animate_label(label: Label, delta: int) -> void:
 	
 	# Retour à la couleur normale
 	var color_tween = label.create_tween()
-	color_tween.tween_property(label, "modulate", Color.WHITE, 0.9).set_delay(0.35)
-
+	color_tween.tween_interval(0.35 + 0.9)  # attendre la durée totale
+	color_tween.tween_callback(func():
+		label.remove_theme_color_override("font_color")
+)
 # ====================== FLOATING TEXT ======================
 func spawn_floating_money(amount: int, screen_position: Vector2, duration: float = 1.4) -> void:
 	if not floating_container:

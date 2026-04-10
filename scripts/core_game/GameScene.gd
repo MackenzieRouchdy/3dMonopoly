@@ -22,15 +22,18 @@ var propriete_en_cours : int = -1
 @onready var popup_taxe_luxe = $CanvasLayer/Control/TaxeLuxe
 @onready var popup_taxe_impot = $CanvasLayer/Control/TaxeImpot
 
+@onready var bouton_roll_dice = $CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ROLLDICE
+
+@onready var label_money_p1 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/money
+@onready var label_money_p2 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/money
+@onready var label_money_p3 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/money
+@onready var label_money_p4 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/money
+
+var money_labels : Dictionary = {} # {client_id: label}
 
 func _ready():
 	# On attend une frame pour que l'éditeur finisse de calculer la taille
 	await get_tree().process_frame
-	
-	# On force la fenêtre à se comporter correctement
-	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-	
 	#Connexion des signaux réseau
 	Reseau.snapshot_recu.connect(_on_snapshot_recu)
 	Reseau.tour_change.connect(_on_tour_change)
@@ -96,10 +99,17 @@ func _ready():
 func _on_jeu_demarre(data: Dictionary):
 	match_id = data.get("matchID", -1)
 	Global.positions_joueurs.clear()
+	
+	await get_tree().process_frame
+	
+	var labels = [label_money_p1,label_money_p2,label_money_p3,label_money_p4]
+	var i = 0
 	for client_id in Global.joueurs:
 		Global.positions_joueurs[client_id] = 0
+		money_labels[client_id] = labels[i]
+		i+=1
+		
 	print("Partie démarrée ! matchID : ", match_id)
-	
 	var first_player = data.get("currentClientID", -1)
 	if first_player != -1:
 		_on_tour_change(first_player)
@@ -120,7 +130,11 @@ func _on_tour_change(new_current_client_id: int):
 func _update_ui():
 	#a update quand on aura la scène
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
-	pass
+	if my_turn:
+		bouton_roll_dice.show()
+	else :
+		bouton_roll_dice.hide()
+	
 	
 func _on_end_turn(client_id: int):
 	print("Joueur %d a terminé son tour, envoi ready..." % client_id)
@@ -131,6 +145,14 @@ func _on_end_turn(client_id: int):
 	
 #ACTIONS JOUEUR
 #Faudra brancher les boutons de la scène aux fonctions
+
+func update_money(client_id: int, delta: int) -> void:
+	print("money_labels : ", money_labels)
+	print("client_id cherché : ", client_id)
+	if money_labels.has(client_id):
+		UiAnimationManager.animate_label(money_labels[client_id], delta)
+	else:
+		print("ERREUR : client_id %d pas trouvé dans money_labels" % client_id)
 
 func action_lancer_des():
 	if not my_turn or des_deja_lances:
@@ -334,10 +356,12 @@ func _appliquer_carte(client_id: int, card_id:int):
 		"receive_money":        
 			# Serveur gère le virement, on affiche juste
 			print("Joueur %d reçoit %d" % [client_id, card["amount"]])
+			update_money(client_id, card["amount"])
 			
 		"pay_money":
 			print("Joueur %d paie %d" % [client_id, abs(card["amount"])])
-			
+			update_money(client_id, card["amount"])
+		
 		"move_to_start":
 			Global.positions_joueurs[client_id] = 0
 			# Animer le déplacement

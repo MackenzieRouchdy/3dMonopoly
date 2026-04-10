@@ -7,8 +7,6 @@ extends Node
 
 func _ready():
 	
-	return  
-	
 	Global.my_client_id = 1
 	Global.joueurs = [1, 99]
 	Global.positions_joueurs = {1: 0, 99: 0}
@@ -37,7 +35,7 @@ func _simuler_partie():
 		"clientID": Global.my_client_id,
 		"dice1": 3,
 		"dice2": 4,
-		"card": 100
+		"card": 101
 	})
 	await get_tree().create_timer(delai * 2).timeout  # laisser l'animation
 
