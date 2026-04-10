@@ -31,6 +31,8 @@ var propriete_en_cours : int = -1
 
 var money_labels : Dictionary = {} # {client_id: label}
 
+@onready var board = $SandboxBoard
+
 func _ready():
 	# On attend une frame pour que l'éditeur finisse de calculer la taille
 	await get_tree().process_frame
@@ -274,8 +276,8 @@ func _on_des_lances(data: Dictionary):
 	var nouvelle_pos : int = (ancienne_pos+total) % 40
 	Global.positions_joueurs[client_id] = nouvelle_pos
 	
+	await board.move_pion(ancienne_pos, nouvelle_pos)
 	_appliquer_effet_case(client_id, nouvelle_pos , data)
-	
 	_update_ui()
 	
 func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
@@ -319,22 +321,25 @@ func _clear_all_popups():
 	popup_taxe_luxe.hide()
 	
 func _afficher_popup_tax(client_id: int, pop_up :String):
-	if my_turn:
-		if pop_up == "income_tax":
+	
+	if pop_up == "income_tax":
+		if my_turn:
 			popup_taxe_impot.show()
 			await get_tree().create_timer(3.0).timeout
 			popup_taxe_impot.hide()
-			
-		elif pop_up == "luxury_tax":
+		update_money(client_id,-GameData.PROPERTIES[4].price)
+		
+	elif pop_up == "luxury_tax":
+		if my_turn:
 			popup_taxe_luxe.show()
 			await get_tree().create_timer(3.0).timeout
-			popup_taxe_luxe.hide()
-			
-		else:
-			print("Débug, erreur taxe non reconnue")
-		print("joueur %d paie une taxe" % client_id)
+		popup_taxe_luxe.hide()
+		update_money(client_id,-GameData.PROPERTIES[38].price)
+		
 	else:
-		return
+		print("Débug, erreur taxe non reconnue")
+	print("joueur %d paie une taxe" % client_id)
+
 	
 func _appliquer_carte(client_id: int, card_id:int):
 	var card : Dictionary
@@ -363,10 +368,12 @@ func _appliquer_carte(client_id: int, card_id:int):
 			update_money(client_id, card["amount"])
 		
 		"move_to_start":
+			update_money(client_id, 200)
+			board.move_pion(Global.positions_joueurs.get(client_id, 0),0)
 			Global.positions_joueurs[client_id] = 0
-			# Animer le déplacement
 			
 		"go_to_jail":
+			await board.play_prison_animation()
 			Global.positions_joueurs[client_id] = 10
 			print("Joueur %d envoyé en prison !" % client_id)
 			

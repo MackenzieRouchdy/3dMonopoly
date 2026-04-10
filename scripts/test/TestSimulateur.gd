@@ -33,9 +33,9 @@ func _simuler_partie():
 	print("[SIM] DICE_ROLLED - ton tour")
 	Reseau.des_lances.emit({
 		"clientID": Global.my_client_id,
-		"dice1": 3,
-		"dice2": 4,
-		"card": 101
+		"dice1": 1,
+		"dice2": 3,
+		"card": 104
 	})
 	await get_tree().create_timer(delai * 2).timeout  # laisser l'animation
 
@@ -54,8 +54,8 @@ func _simuler_partie():
 	Reseau.des_lances.emit({
 		"clientID": 99,
 		"dice1": 2,
-		"dice2": 2,
-		"card": -1
+		"dice2": 5,
+		"card": 100
 	})
 	await get_tree().create_timer(delai * 2).timeout
 
