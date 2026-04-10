@@ -23,7 +23,7 @@ private:
     Property& getProperty(int propertyID);
 
 public:
-    Match(int matchId, int ownerId, int mapID, int numberTurn, int moneyStart);
+    Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
     Match(int matchId);
     ~Match();
     void setState(std::unique_ptr<IMatchState> newState);

@@ -48,11 +48,6 @@ void GameState::addPlayer(int clientID, std::string name) {
     players.emplace_back(clientID);
 }
 
-void GameState::addPlayer(int clientID) {
-    Player p(clientID);
-    players.emplace_back(clientID);
-}
-
 int GameState::getPlayerCount() const {
     return players.size();
 }
