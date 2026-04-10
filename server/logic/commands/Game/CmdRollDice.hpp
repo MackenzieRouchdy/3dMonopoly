@@ -8,12 +8,12 @@
 namespace Monopoly::Game {
     class CmdRollDice : public ICommand {
     public:
-        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        void execute(Match* match, const Message& msg, std::vector<IObserver*> obs);
         
-        static void run(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
     
     private: 
-        static void applyConsequences(Match& match, int clientID, int d1, int d2, int& outCardID);
-        static void runTests(Match& match, const Message& msg);
+        static void applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID);
+        static void runTests(Match* match, const Message& msg);
     };
 }

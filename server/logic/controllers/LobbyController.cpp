@@ -15,8 +15,8 @@ LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs)
     handlers[1] = &Monopoly::Lobby::CmdCreateLobby::run;
     handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::run;
     handlers[3] = &Monopoly::Lobby::CmdJoinLobby::run;
-    handlers[4] = &Monopoly::Lobby::CmdStartGame::run;
-    handlers[5] = &Monopoly::Lobby::CmdReady::run;
+    handlers[4] = &Monopoly::Lobby::CmdReady::run;
+    handlers[5] = &Monopoly::Lobby::CmdStartGame::run;
 }
 
 void LobbyController::handler(const Message& msg) {
@@ -26,19 +26,24 @@ void LobbyController::handler(const Message& msg) {
     }
 
     commandFunc func = handlers[msg.subID];
-
     MatchManager* mm = MatchManager::getInstance();
-    Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    if (currentMatch != nullptr) {
-        Match& m = *currentMatch;
-        func(m, msg, obs);
+    if (msg.subID == 1) {
+        func(nullptr, msg, obs);
+    } else if (msg.subID == 3) {
+        func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
     } else {
-        // Error
-        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
-        std::vector<int> asker = {msg.clientID};
-        for (IObserver* o : obs) {
-            o->update(errorResponse, asker);
+        Match* currentMatch = mm->getMatchByClientID(msg.clientID);
+
+        if (currentMatch != nullptr) {
+            func(currentMatch, msg, obs);
+        } else {
+            // Error
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
+            std::vector<int> asker = {msg.clientID};
+            for (IObserver* o : obs) {
+                o->update(errorResponse, asker);
+            }
         }
     }
 }

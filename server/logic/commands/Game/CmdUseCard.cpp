@@ -4,13 +4,13 @@
 
 namespace Monopoly::Game {
 
-    void CmdUseCard::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdUseCard::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
             // Get the card ID from the message
             int cardID = msg.data.at("cardID");
 
             // Validate turn
-            if (match.getCurrentPlayerID() != msg.clientID) {
+            if (match->getCurrentPlayerID() != msg.clientID) {
                 throw std::runtime_error("NOT_YOUR_TURN");
             }
 
@@ -21,14 +21,14 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID},
                 {"cardID", cardID},
-                {"newBalance", match.getPlayerMoney(msg.clientID)},
-                {"newPosition", match.getPlayerPosition(msg.clientID)},
-                {"inJail", match.isPlayerInJail(msg.clientID)}
+                {"newBalance", match->getPlayerMoney(msg.clientID)},
+                {"newPosition", match->getPlayerPosition(msg.clientID)},
+                {"inJail", match->isPlayerInJail(msg.clientID)}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(CARD_EFFECT_APPLIED, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(USE_CARD, payload);
 
             // Broadcast to everyone
-            std::vector<int> allPlayers = match.getAllClientID();
+            std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
             }
@@ -43,12 +43,12 @@ namespace Monopoly::Game {
         }
     }
     
-    void CmdUseCard::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdUseCard::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdUseCard cmd;
         cmd.execute(match, msg, obs);
     }
 
-    void CmdUseCard::routeCardEffect(Match& match, int clientID, int cardID) {
+    void CmdUseCard::routeCardEffect(Match* match, int clientID, int cardID) {
         switch (cardID) {
             // CHANCE CARDS
             case 100: effectMoveToStart(match, clientID); break;
@@ -69,29 +69,29 @@ namespace Monopoly::Game {
         }
     }
 
-    void CmdUseCard::effectMoveToStart(Match& match, int clientID) {
-        match.setPlayerPosition(clientID, 0);
-        match.addPlayerMoney(clientID, 200);
+    void CmdUseCard::effectMoveToStart(Match* match, int clientID) {
+        match->setPlayerPosition(clientID, 0);
+        match->addPlayerMoney(clientID, 200);
     }
 
-    void CmdUseCard::effectReceiveMoney(Match& match, int clientID, int amount) {
-        match.addPlayerMoney(clientID, amount);
+    void CmdUseCard::effectReceiveMoney(Match* match, int clientID, int amount) {
+        match->addPlayerMoney(clientID, amount);
     }
 
-    void CmdUseCard::effectPayMoney(Match& match, int clientID, int amount) {
-        if (match.getPlayerMoney(clientID) < amount) {
-            match.removePlayerMoney(clientID, match.getPlayerMoney(clientID));
+    void CmdUseCard::effectPayMoney(Match* match, int clientID, int amount) {
+        if (match->getPlayerMoney(clientID) < amount) {
+            match->removePlayerMoney(clientID, match->getPlayerMoney(clientID));
         } else {
-            match.removePlayerMoney(clientID, amount);
+            match->removePlayerMoney(clientID, amount);
         }
     }
 
-    void CmdUseCard::effectGetOutJailFree(Match& match, int clientID, int cardID) {
-        match.giveGetOutOfJailCard(clientID, cardID);
+    void CmdUseCard::effectGetOutJailFree(Match* match, int clientID, int cardID) {
+        match->giveGetOutOfJailCard(clientID, cardID);
     }
 
-    void CmdUseCard::effectGoToJail(Match& match, int clientID) {
-        match.sendPlayerToJail(clientID);
-        match.setRolledDice(clientID, true);
+    void CmdUseCard::effectGoToJail(Match* match, int clientID) {
+        match->sendPlayerToJail(clientID);
+        match->setRolledDice(clientID, true);
     }
 }

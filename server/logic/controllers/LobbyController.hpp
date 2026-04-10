@@ -6,7 +6,7 @@ class Match;
 struct Message;
 class IObserver;
 
-using commandFunc = void (*)(Match&, const Message&, std::vector<IObserver*>);
+using commandFunc = void (*)(Match*, const Message&, std::vector<IObserver*>);
 
 class LobbyController : public IController {
 private:

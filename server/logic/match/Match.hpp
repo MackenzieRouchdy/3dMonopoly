@@ -16,15 +16,16 @@ private:
     GameState gameState;
     std::vector<IObserver*> observers;
     int clientOwnerId; 
+    int mapID;
+    int numberTurn;
+    int moneyStart;
 
     Property& getProperty(int propertyID);
 
 public:
-    Match(int matchId, int ownerId);
+    Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
     Match(int matchId);
     ~Match();
-
-    bool joinMatch(int clientID);
     void setState(std::unique_ptr<IMatchState> newState);
     GameState& getGameState();
 
@@ -37,7 +38,7 @@ public:
     bool areAllPlayersReady();
     int getOwnerID();
     void start();
-    void addPlayer(int matchID, int clientID, std::string username);
+    bool addPlayer(int clientID, std::string username);
 
 
     // Game

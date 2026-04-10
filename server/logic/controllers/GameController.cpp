@@ -13,7 +13,7 @@
 #include <vector>
 
 GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
-    handlers.resize(7, nullptr);
+    handlers.resize(10, nullptr);
 
     handlers[1] = &Monopoly::Game::CmdRollDice::run;
     handlers[2] = &Monopoly::Game::CmdGetOutJail::run;
@@ -36,8 +36,7 @@ void GameController::handler(const Message& msg) {
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
     if (currentMatch != nullptr) {
-        Match& m = *currentMatch;
-        func(m, msg, obs);
+        func(currentMatch, msg, obs);
     } else {
         // Error
         json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");

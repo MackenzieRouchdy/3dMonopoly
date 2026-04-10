@@ -29,22 +29,6 @@ bool MessageValidator::validateAuth(const Message& msg) {
 }
 
 bool MessageValidator::validateLobby(const Message& msg) {
-    if (msg.subID == 1) { // CREATE_LOBBY
-        if (!msg.data.contains("lobbyName") || !msg.data.contains("maxPlayers")) {
-            std::cerr << "[MessageValidator] CREATE_LOBBY: Missing fields\n";
-            return false;
-        }
-    } else if (msg.subID == 2) { // JOIN_LOBBY
-        if (!msg.data.contains("MatchID") || !msg.data.contains("username")) {
-            std::cerr << "[MessageValidator] JOIN_LOBBY: Missing fields\n";
-            return false;
-        }
-    } else if (msg.subID == 3 || msg.subID == 4) { // LEAVE_LOBBY, START_GAME
-        if (!msg.data.contains("MatchID")) {
-            std::cerr << "[MessageValidator] LEAVE/START: Missing fields\n";
-            return false;
-        }
-    }
     return true;
 }
 
