@@ -1,7 +1,6 @@
 #include "MessageBuilder.hpp"
-#include "Code.hpp"
 
-json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
+json MessageBuilder::buildResponse(Codes::MainID mainID, int subID, const json& data) {
     json safeData = (data.is_null() || data.empty()) ? json::object() : data;
 
     return {
@@ -16,8 +15,8 @@ json MessageBuilder::buildServerPush(int eventType, const json& payload) {
     json safePayload = (payload.is_null() || payload.empty()) ? json::object() : payload;
 
     return {
-        {"mainID", SERVER_PUSH},
-        {"subID",  EVENT_TYPE},
+        {"mainID", Codes::MainID::SERVER_PUSH},
+        {"subID",  Codes::SubID::Server_Push::EVENT_TYPE},
         {"erreur", false},
         {"data",   {
             {"eventType", eventType},
@@ -26,16 +25,15 @@ json MessageBuilder::buildServerPush(int eventType, const json& payload) {
     };
 }
 
-json MessageBuilder::buildError(int mainID, int subID,
-                                 int codeErreur,
-                                 const std::string& messageErreur) {
+json MessageBuilder::buildError(Codes::MainID mainID, int subID,
+                    Codes::ErrorCode errorCode) {
     return {
         {"mainID", mainID},
         {"subID",  subID},
         {"erreur", true},
         {"data", {
-            {"codeErreur",    codeErreur},
-            {"messageErreur", messageErreur}
+            {"codeErreur",    errorCode},
+            {"messageErreur", Codes::ErrorMessage[errorCode]}
         }}
     };
 }

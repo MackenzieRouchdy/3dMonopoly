@@ -25,7 +25,7 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID}
             };
-            responseServerPush = MessageBuilder::buildServerPush(END_TURN, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::END_TURN, payload);
 
             // Get all players in the match & Broadcast to everyone in the match
             std::vector<int> allPlayers = match->getAllClientID();
@@ -35,7 +35,7 @@ namespace Monopoly::Game {
 
         } catch (const std::exception& e) {
             // If there is an error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_END_TURN);
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);

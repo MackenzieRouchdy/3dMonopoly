@@ -13,9 +13,6 @@ namespace Monopoly::Lobby {
             // Create a Match
             int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
             mm->addClientToMatch(msg.clientID, matchID);
-            if (matchID == ERROR_TO_CREAT_MATCH) {
-                throw std::runtime_error("Error to create a match");
-            }
 
             // Response
             json data = {{"matchID", matchID}};
@@ -23,7 +20,7 @@ namespace Monopoly::Lobby {
 
         } catch(const std::exception& e ) {
             // Response
-            response = MessageBuilder::buildError(msg.mainID, msg.subID, UNACLE_CREATE_LOBBY, e.what());
+            response = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::LOBBY_NOT_CREATE);
         }
 
         // Send Response

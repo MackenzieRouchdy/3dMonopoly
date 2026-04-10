@@ -39,7 +39,7 @@ void GameController::handler(const Message& msg) {
         func(currentMatch, msg, obs);
     } else {
         // Error
-        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
+        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::BAD_JSON);
         std::vector<int> asker = {msg.clientID};
         for (IObserver* o : obs) {
             o->update(errorResponse, asker);

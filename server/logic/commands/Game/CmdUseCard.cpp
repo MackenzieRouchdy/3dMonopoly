@@ -25,7 +25,7 @@ namespace Monopoly::Game {
                 {"newPosition", match->getPlayerPosition(msg.clientID)},
                 {"inJail", match->isPlayerInJail(msg.clientID)}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(USE_CARD, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::USE_CARD, payload);
 
             // Broadcast to everyone
             std::vector<int> allPlayers = match->getAllClientID();
@@ -35,7 +35,7 @@ namespace Monopoly::Game {
 
         } catch (const std::exception& e) {
             // Error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_USE_CARD);
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);

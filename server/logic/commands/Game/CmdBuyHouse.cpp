@@ -47,7 +47,7 @@ namespace Monopoly::Game {
                 {"housesCount", match->getPropertyHouseCount(propertyID)},
                 {"newBalance", match->getPlayerMoney(msg.clientID)}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(HOUSE_BUILT, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::HOUSE_BUILT, payload);
 
             // Broadcast
             std::vector<int> allPlayers = match->getAllClientID();
@@ -57,7 +57,7 @@ namespace Monopoly::Game {
 
         } catch (const std::exception& e) {
             // If there is an error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_BUY_HOUSE);
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);
