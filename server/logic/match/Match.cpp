@@ -259,9 +259,27 @@ json Match::getPlayersJSON() {
     return data;
 }
 
-int Match::getTurnsInJail(int clientID) { return 0; }
-int Match::getPlayerPosition(int clientID) { return 0; }
-void Match::setPlayerPosition(int clientID, int position) {  }
-void Match::incrementDoubleCount(int clientID) {  }
-void Match::giveGetOutOfJailCard(int clientID, int cardID) {  }
-int Match::getPropertyHouseCount(int propertyID) { return 0; }
+
+int Match::getTurnsInJail(int clientID) {
+    return gameState.getPlayer(clientID).getJailTime();
+}
+
+int Match::getPlayerPosition(int clientID) {
+    return gameState.getPlayer(clientID).getPosition();
+}
+
+void Match::setPlayerPosition(int clientID, int position) {
+    gameState.getPlayer(clientID).setPosition(position);
+}
+
+void Match::incrementDoubleCount(int clientID) {
+    gameState.getPlayer(clientID).incrementDoubleCount();
+}
+
+void Match::giveGetOutOfJailCard(int clientID, int cardID) {
+    gameState.getPlayer(clientID).cards.push_back(cardID);
+}
+
+int Match::getPropertyHouseCount(int propertyID) {
+    return getProperty(propertyID).getHouseCount();
+}

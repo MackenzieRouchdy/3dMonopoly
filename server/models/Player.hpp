@@ -4,8 +4,6 @@
 #include <string>
 #include <vector>
 
-//using json = nlohmann::json;
-
 class Player {
 private:
     bool isReady;
@@ -19,7 +17,6 @@ private:
     bool hasRolledDice = false;
     int doubleCount;
 
-
 public:
     std::string playerName;
     std::string token;
@@ -27,8 +24,8 @@ public:
     
     std::vector<int> cards;
 
-    Player(int id, const std::string& name)  : id(id), playerName(name) {}
-    Player(int id)  : id(id) {}
+    Player(int id, const std::string& name) : id(id), playerName(name) {}
+    Player(int id) : id(id) {}
 
     void move(int cases);
     void addMoney(int amount);
@@ -46,13 +43,13 @@ public:
     void incrementDoubleCount();
     int getDoubleCount();
     void resetDoubleCount();
-    bool getIsEliminated(); 
+    bool getIsEliminated();
     int getMoney();
 
+    // ─── Nouveaux getters/setters ─────────────────────────────────────
+    int getPosition() const;      // retourne la position sur le plateau (0-39)
+    void setPosition(int pos);    // place le joueur à une position précise
+    int getJailTime() const;      // retourne le nombre de tours en prison
+
     Property& getProperty(Properties property);
-
-
-    
-
-    //json toJSON() const;
 };
