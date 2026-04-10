@@ -244,7 +244,16 @@ int Match::getMoneyStart() {
 }
 
 json Match::getPlayersJSON() {
-    return json::array();
+    json data = json::array();
+
+    for (const Player& p : gameState.getPlayers()) {
+        data.push_back({
+            {"clientID", p.getId()}, 
+            {"username", p.playerName}
+        });
+    }
+
+    return data;
 }
 
 int Match::getTurnsInJail(int clientID) { return 0; }

@@ -26,13 +26,13 @@ void LobbyController::handler(const Message& msg) {
     }
 
     commandFunc func = handlers[msg.subID];
+    MatchManager* mm = MatchManager::getInstance();
 
     if (msg.subID == 1) {
         func(nullptr, msg, obs);
     } else if (msg.subID == 3) {
-        func(getMatchByMatchID(msg.data["matchID"]), msg, obs);
+        func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
     } else {
-        MatchManager* mm = MatchManager::getInstance();
         Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
         if (currentMatch != nullptr) {
