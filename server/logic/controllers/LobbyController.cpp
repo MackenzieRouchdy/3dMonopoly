@@ -15,8 +15,8 @@ LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs)
     handlers[1] = &Monopoly::Lobby::CmdCreateLobby::run;
     handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::run;
     handlers[3] = &Monopoly::Lobby::CmdJoinLobby::run;
-    handlers[4] = &Monopoly::Lobby::CmdStartGame::run;
-    handlers[5] = &Monopoly::Lobby::CmdReady::run;
+    handlers[4] = &Monopoly::Lobby::CmdReady::run;
+    handlers[5] = &Monopoly::Lobby::CmdStartGame::run;
 }
 
 void LobbyController::handler(const Message& msg) {
