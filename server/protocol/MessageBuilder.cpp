@@ -2,6 +2,8 @@
 #include "Code.hpp"
 
 json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
+    json safeData = (data.is_null() || data.empty()) ? json::object() : data;
+
     return {
         {"mainID", mainID},
         {"subID",  subID},
@@ -11,13 +13,15 @@ json MessageBuilder::buildResponse(int mainID, int subID, const json& data) {
 }
 
 json MessageBuilder::buildServerPush(int eventType, const json& payload) {
+    json safePayload = (payload.is_null() || payload.empty()) ? json::object() : payload;
+
     return {
         {"mainID", SERVER_PUSH},
         {"subID",  EVENT_TYPE},
         {"erreur", false},
         {"data",   {
             {"eventType", eventType},
-            {"payload", payload}
+            {"payload", safePayload}
         }}
     };
 }
