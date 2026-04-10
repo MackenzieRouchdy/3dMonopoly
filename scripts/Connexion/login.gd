@@ -38,7 +38,9 @@ func _on_join_button_pressed():
 
 func _on_login_confirme():
 	print("Mon ID : ", Global.my_client_id)
-
+	var err = get_tree().change_scene_to_file("res://main_menu_v2.tscn")
+	if err != OK:
+		push_error("Erreur changement de scène : " + str(err))
 	
 
 

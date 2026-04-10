@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="4_4f8ya"]
 [ext_resource type="Texture2D" uid="uid://dqggkdit31mcw" path="res://ressource/logo/inventory_test.png" id="5_yisah"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="6_sjmkj"]
+[ext_resource type="Script" uid="uid://bwjyf2mn8pdj2" path="res://main_menu.gd" id="7_4f8ya"]
 
 [node name="MainMenu_revamp" type="Control" unique_id=960664423]
 layout_mode = 3
@@ -15,6 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_g13we")
+script = ExtResource("7_4f8ya")
 
 [node name="Background" type="TextureRect" parent="." unique_id=766898188]
 layout_mode = 1
@@ -148,3 +150,6 @@ text = "REJOINDRE UNE PARTIE"
 
 [node name="CenterContent" type="Control" parent="MainLayout" unique_id=1783561093]
 layout_mode = 2
+
+[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/CreateGameButton" to="." method="_on_create_button_pressed"]
+[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/JoinGameButton" to="." method="_on_join_button_pressed"]

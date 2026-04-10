@@ -64,4 +64,6 @@ func _on_lobby_rejoint(lobby_data: Dictionary) -> void:
 
 # ==================== BOUTON RETOUR ====================
 func _on_back_button_pressed() -> void:
-	queue_free()
+	var err = get_tree().change_scene_to_file("res://main_menu_v2.tscn")
+	if err != OK:
+		push_error("Erreur changement de scène : " + str(err))

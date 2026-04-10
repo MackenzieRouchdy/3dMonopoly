@@ -12,12 +12,17 @@ extends Control
 
 @onready var rdy_button: TextureButton = $MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy
 
+
+@onready var player1_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
+@onready var player2_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
+@onready var player3_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
+@onready var player4_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
 # Pour savoir qui est prêt (clientID → est prêt)
 var ready_players: Dictionary = {}
 
 func _ready() -> void:
 	# Test temporaire
-	_test_populate_lobby(true)
+	_test_populate_lobby(false)
 	
 	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
 	
@@ -72,6 +77,36 @@ func _update_players_list() -> void:
 		else:
 			container.visible = false
 
+
+# ====================== MISE À JOUR STATUT READY ======================
+# ====================== MISE À JOUR STATUT READY ======================
+func _update_ready_statuses() -> void:
+	var ready_labels = [
+		player1_ready_status,
+		player2_ready_status,
+		player3_ready_status,
+		player4_ready_status
+	]
+	
+	for i in range(4):                                   # On boucle sur les 4 slots
+		if i >= ready_labels.size() or ready_labels[i] == null:
+			continue
+			
+		var label = ready_labels[i]
+		var client_id = -1
+		
+		# Récupère le clientID du joueur à cet emplacement
+		if i < Global.lobby_players.size():
+			client_id = Global.lobby_players[i].get("clientID", -1)
+		
+		if client_id != -1 and ready_players.get(client_id, false):
+			# Joueur prêt
+			label.text = "Prêt"
+			label.modulate = Color(0.0, 1.0, 0.0)     # Vert
+		else:
+			# Joueur non prêt
+			label.text = "En attente"                 # ← change ici si tu veux autre chose
+			label.modulate = Color(0.7, 0.7, 0.7)     # Gris clair
 # ====================== ÉVÉNEMENTS RÉSEAU ======================
 func _on_joueur_rejoint_lobby(client_id: int, username: String) -> void:
 	Global.lobby_players.append({"clientID": client_id, "username": username})
@@ -84,8 +119,8 @@ func _on_joueur_quitte_lobby(client_id: int) -> void:
 # ====================== NOUVEAU : ÉVÉNEMENT READY ======================
 func _on_joueur_ready(client_id: int) -> void:
 	ready_players[client_id] = true
-	print("✅ Joueur ", client_id, " est prêt")
-	
+	_update_ready_statuses()
+	print("✅ Joueur", client_id, "est prêt")
 
 # ====================== BOUTON READY ======================
 func _on_rdy_button_pressed() -> void:
@@ -99,6 +134,9 @@ func _on_rdy_button_pressed() -> void:
 	}
 	Reseau.send_data(request)
 	print("📤 Ready envoyé au serveur")
+	ready_players[Global.my_client_id] = true
+	_update_players_list()
+	_update_ready_statuses()
 
 
 
@@ -134,6 +172,7 @@ func _test_populate_lobby(is_host_mode: bool = true) -> void:
 		# === MODE JOUEUR (non-hôte) ===
 		Global.is_host = false
 		Global.my_username = "ScapinLeo"
+		Global.my_client_id = 12
 		
 		Global.lobby_players = [
 			{"clientID": 7,  "username": "Alice"},
