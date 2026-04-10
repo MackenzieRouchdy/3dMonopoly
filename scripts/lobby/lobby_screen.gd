@@ -44,7 +44,12 @@ func _ready() -> void:
 
 # ====================== VUE INITIALE ======================
 func _setup_host_view() -> void:
-	player1_pseudo.text = Global.my_username
+	if Global.lobby_players.is_empty():
+		Global.lobby_players.append({
+			"clientID": Global.my_client_id,
+			"username": Global.my_username
+		})
+	_update_players_list()
 	player2_container.visible = false
 	player3_container.visible = false
 	player4_container.visible = false

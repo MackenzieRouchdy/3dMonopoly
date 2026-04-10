@@ -149,7 +149,7 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 	match subID:
 		1: # CREATE_LOBBY
 			if not erreur:
-				var match_id = data.get("MatchID", -1)
+				var match_id = data.get("matchID", -1)
 				print("Lobby créé ! MatchID : ", match_id)
 				lobby_cree.emit(match_id)
 			else:
