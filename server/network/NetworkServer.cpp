@@ -40,7 +40,7 @@ void NetworkServer::configureOnClientConnected() {
         int clientID = sessionManager.addNewSession(handler);
 
         // Json data
-        json data = MessageBuilder::buildResponse(0, 0, {"clientID", clientID});
+        json data = MessageBuilder::buildResponse(0, 0, {{"clientID", clientID}});
 
         // Send the ID to Client
         Session* clientSession = sessionManager.getSession(clientID);

@@ -8,17 +8,17 @@
 namespace Monopoly::Game {
     class CmdUseCard : public ICommand {
     public:
-        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        void execute(Match* match, const Message& msg, std::vector<IObserver*> obs);
         
-        static void run(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
 
     private:
-        static void routeCardEffect(Match& match, int clientID, int cardID);
+        static void routeCardEffect(Match* match, int clientID, int cardID);
 
-        static void effectMoveToStart(Match& match, int clientID);
-        static void effectReceiveMoney(Match& match, int clientID, int amount);
-        static void effectPayMoney(Match& match, int clientID, int amount);
-        static void effectGetOutJailFree(Match& match, int clientID, int cardID);
-        static void effectGoToJail(Match& match, int clientID);
+        static void effectMoveToStart(Match* match, int clientID);
+        static void effectReceiveMoney(Match* match, int clientID, int amount);
+        static void effectPayMoney(Match* match, int clientID, int amount);
+        static void effectGetOutJailFree(Match* match, int clientID, int cardID);
+        static void effectGoToJail(Match* match, int clientID);
     };
 }

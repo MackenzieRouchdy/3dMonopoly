@@ -37,7 +37,6 @@ public:
 
     bool ownerHasAllPropertyColors(int playerId,  ColorGroup color);
 
-    void addPlayer(int clientID);
     void addPlayer(int clientID, std::string name);
     void removePlayer(int clientID);
     
