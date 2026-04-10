@@ -23,7 +23,7 @@ namespace Monopoly::Lobby {
 
             // Build the broadcast message (Server Push)
             json payload = {
-                {"currentClientID" : match->getCurrentPlayerID()}
+                {"currentClientID", match->getCurrentPlayerID()}
             };
 
             // Get all players in the match
