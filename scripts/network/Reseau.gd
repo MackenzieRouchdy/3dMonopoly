@@ -218,6 +218,7 @@ func _handle_event(event_type: int, payload: Dictionary):
 		#"GAME_STARTED"
 		3:
 			jeu_demarre.emit(payload)
+			print("La partie commence")
 
 		# --- Tour ---
 		#"TURN_CHANGED"
