@@ -13,7 +13,7 @@
 #include <vector>
 
 GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
-    handlers.resize(7, nullptr);
+    handlers.resize(10, nullptr);
 
     handlers[1] = &Monopoly::Game::CmdRollDice::run;
     handlers[2] = &Monopoly::Game::CmdGetOutJail::run;
