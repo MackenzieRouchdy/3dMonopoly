@@ -207,45 +207,58 @@ func _handle_server_push(subID: int, data: Dictionary):
 func _handle_event(event_type: String, payload: Dictionary):
 	match event_type:
 		# --- Lobby ---
-		"LOBBY_PLAYER_JOINED":
+		#"LOBBY_PLAYER_JOINED"
+		1:
 			joueur_rejoint_lobby.emit(payload.get("clientID", -1), payload.get("username", ""))
 
-		"LOBBY_PLAYER_LEFT":
+		#"LOBBY_PLAYER_LEFT"
+		2:
 			joueur_quitte_lobby.emit(payload.get("clientID", -1))
 
-		"GAME_STARTED":
+		#"GAME_STARTED"
+		3:
 			jeu_demarre.emit(payload)
 
 		# --- Tour ---
-		"TURN_CHANGED":
+		#"TURN_CHANGED"
+		4:
 			tour_change.emit(payload.get("currentClientID", -1))
 			
-		"END_TURN":
+		#"END_TURN"
+		10:
 			fin_tour.emit(payload.get("clientID", -1))
 		# --- Dés ---
-		"DICE_ROLLED":
+		#"DICE_ROLLED"
+		5:
 			des_lances.emit(payload)
 
 		# --- Propriétés ---
-		"PROPERTY_BOUGHT":
+		#"PROPERTY_BOUGHT"
+		6:
 			propriete_achetee.emit(payload.get("clientID", -1), payload.get("propertyID", -1))
 
-		"HOUSE_BUILT":
+		#"HOUSE_BUILT"
+		7:
 			maison_construite.emit(payload)
 
+		#"HOTEL_BUILT" #Implementer dans reseau
 		"HOTEL_BUILT":
 			hotel_construit.emit(payload)
-		"READY":
+		#"READY"
+		12:
 			joueur_ready.emit(payload.get("clientID", -1))
 		# --- Prison ---
-		"GOT_OUT_OF_JAIL":
+		#"GOT_OUT_OF_JAIL"
+		8:
 			sorti_de_prison.emit(payload.get("clientID", -1))
 
 		# --- Fin de partie ---
+		#"PLAYER_BANKRUPT" # a implementer coté serveur
 		"PLAYER_BANKRUPT":
 			joueur_en_faillite.emit(payload.get("clientID", -1))
 
-		"GAME_ENDED":
+		#"GAME_ENDED"
+		11:
 			jeu_termine.emit(payload.get("winnerID", -1))
 
 		_:
