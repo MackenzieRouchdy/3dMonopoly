@@ -48,39 +48,33 @@ func _setup_host_view() -> void:
 		Global.lobby_players = [{"clientID": Global.my_client_id, "username": Global.my_username}]
 	
 	_update_players_list()
-	_update_ready_statuses()          # ← important
+	_update_ready_statuses()
 
 func _setup_non_host_view() -> void:
 	_update_players_list()
 	_update_ready_statuses()
-
 # ====================== MISE À JOUR LISTE JOUEURS ======================
 func _update_players_list() -> void:
 	var players = Global.lobby_players
 	
-	# Liste des labels pseudo (Player1 à Player4)
-	var pseudo_labels = [
-		player1_pseudo,
-		player2_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player2_container else null,
-		player3_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player3_container else null,
-		player4_container.get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo") if player4_container else null
-	]
-	
+	# Liste des containers pour les joueurs 2, 3 et 4
 	var containers = [null, player2_container, player3_container, player4_container]
 	
 	for i in range(4):
 		if i < players.size():
-			var username = players[i].get("username", "Joueur " + str(players[i].get("clientID", i+1)))
+			var player_data = players[i]
+			var username = player_data.get("username", "Joueur " + str(player_data.get("clientID", i+1)))
 			
 			# Mise à jour du pseudo
-			if pseudo_labels[i]:
-				pseudo_labels[i].text = username
-			
-			# Affichage du container (Player1 est toujours visible)
-			if i > 0 and containers[i]:
+			if i == 0:
+				player1_pseudo.text = username
+			else:
+				var pseudo_label = containers[i].get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
+				if pseudo_label:
+					pseudo_label.text = username
 				containers[i].visible = true
 		else:
-			# Aucun joueur à cet emplacement
+			# Aucun joueur à cet emplacement → on cache le container
 			if i > 0 and containers[i]:
 				containers[i].visible = false
 
