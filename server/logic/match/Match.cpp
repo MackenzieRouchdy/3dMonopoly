@@ -5,18 +5,14 @@
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 
-Match::Match(int matchId, int ownerId)
-    : id(matchId), state(nullptr), clientOwnerId(ownerId) {}
+Match::Match(int matchId, int ownerId, int mapID, int numberTurn, int moneyStart)
+    : id(matchId), state(nullptr), clientOwnerId(ownerId),
+    mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {}
 
 Match::~Match() {}
 
 void Match::removePlayer(int clientID) {
     gameState.removePlayer(clientID);
-}
-
-bool Match::joinMatch(int clientID) {
-    gameState.addPlayer(clientID);
-    return true;
 }
 
 void Match::setState(std::unique_ptr<IMatchState> newState) {
@@ -69,8 +65,9 @@ void Match::start() {
     setState(std::make_unique<StatePlaying>());
 }
 
-void Match::addPlayer(int matchID, int clientID, std::string username) {
+bool Match::addPlayer(int clientID, std::string username) {
     gameState.addPlayer(clientID, username);
+    return true;
 }
 
 void Match::setPlayerReady(int clientID) {
@@ -234,13 +231,25 @@ int Match::getPlayerMoney(int clientID) {
 }
 
 // TO FINISH
+int Match::getMapID() {
+    return mapID;
+}
+
+int Match::getNumberTurn() {
+    return numberTurn;
+}
+
+int Match::getMoneyStart() {
+    return moneyStart;
+}
+
+json Match::getPlayersJSON() {
+    return json::array();
+}
+
 int Match::getTurnsInJail(int clientID) { return 0; }
 int Match::getPlayerPosition(int clientID) { return 0; }
 void Match::setPlayerPosition(int clientID, int position) {  }
 void Match::incrementDoubleCount(int clientID) {  }
 void Match::giveGetOutOfJailCard(int clientID, int cardID) {  }
-int Match::getMapID() { return 1; }
-int Match::getNumberTurn() { return 0; }
-int Match::getMoneyStart() { return 1500; }
-json Match::getPlayersJSON() { return json::array(); }
 int Match::getPropertyHouseCount(int propertyID) { return 0; }

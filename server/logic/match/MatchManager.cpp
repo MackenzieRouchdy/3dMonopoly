@@ -15,9 +15,9 @@ MatchManager* MatchManager::getInstance() {
     return &instance;
 }
 
-int MatchManager::createMatch(int ownerID) {
+int MatchManager::createMatch(int ownerID, int mapID, int numberTurn, int moneyStart) {
     int id = nextMatchId++;
-    matches[id] = new Match(id, ownerID);
+    matches[id] = new Match(id, ownerID, mapID, numberTurn, moneyStart);
 
     return id;
 }

@@ -11,7 +11,7 @@ namespace Monopoly::Lobby {
             MatchManager* mm = MatchManager::getInstance();
 
             // Create a Match
-            int matchID = mm->createMatch(msg.clientID);
+            int matchID = mm->createMatch(msg.clientID, msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
             mm->addClientToMatch(msg.clientID, matchID);
             if (matchID == ERROR_TO_CREAT_MATCH) {
                 throw std::runtime_error("Error to create a match");
