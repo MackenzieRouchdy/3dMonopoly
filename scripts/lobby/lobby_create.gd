@@ -105,11 +105,6 @@ func _on_create_lobby_pressed() -> void:
 # ==================== RÉCEPTION DU SIGNAL ====================
 func _on_lobby_cree(match_id: int) -> void:
 	Global.current_match_id = match_id
-	if Global.lobby_players.is_empty():
-		Global.lobby_players = [{
-			"clientID": Global.my_client_id,
-			"username": Global.my_username
-		}]
 	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyScreen.tscn")
 	if err != OK:
 		push_error("❌ Erreur changement de scène : " + str(err))
