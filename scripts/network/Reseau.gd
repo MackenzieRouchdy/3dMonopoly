@@ -204,7 +204,7 @@ func _handle_server_push(subID: int, data: Dictionary):
 			print("subID Server Push inconnu : ", subID)
 
 
-func _handle_event(event_type: String, payload: Dictionary):
+func _handle_event(event_type: int, payload: Dictionary):
 	match event_type:
 		# --- Lobby ---
 		#"LOBBY_PLAYER_JOINED"
