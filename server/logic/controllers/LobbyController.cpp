@@ -31,10 +31,6 @@ void LobbyController::handler(const Message& msg) {
     if (msg.subID == 1) {
         func(nullptr, msg, obs);
     } else if (msg.subID == 3) {
-        if (mm->getMatchByMatchID(msg.data["matchID"]) == nullptr) {
-            std::cout << "========================================AAAAAAAAAAAAAA" << std::endl;
-        }
-
         func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
     } else {
         Match* currentMatch = mm->getMatchByClientID(msg.clientID);
