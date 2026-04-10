@@ -25,7 +25,7 @@ namespace Monopoly::Game {
                 {"newPosition", match->getPlayerPosition(msg.clientID)},
                 {"inJail", match->isPlayerInJail(msg.clientID)}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(CARD_EFFECT_APPLIED, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(USE_CARD, payload);
 
             // Broadcast to everyone
             std::vector<int> allPlayers = match->getAllClientID();

@@ -38,18 +38,18 @@
 
 
 // SERVER PUSH : eventType
-#define LOBBY_PLAYER_JOINED 0
-#define LOBBY_PLAYER_LEFT 0
-#define GAME_STARTED 0
-#define TURN_CHANGED 0
-#define DICE_ROLLED 0
-#define END_TURN 0
-#define TURN_CHANGED 0
-#define HOUSE_BOUGHT 0
-#define PROPERTY_BOUGHT 0
-#define GOT_OUT_OF_JAIL 0
-#define CARD_EFFECT_APPLIED 0
-
+#define LOBBY_PLAYER_JOINED 1
+#define LOBBY_PLAYER_LEFT 2
+#define GAME_STARTED 3
+#define TURN_CHANGED 4
+#define DICE_ROLLED 5
+#define PROPERTY_BOUGHT 6
+#define HOUSE_BUILT 7
+#define GOT_OUT_OF_JAIL 8
+#define USE_CARD 9
+#define END_TURN 10
+#define GAME_ENDED 11
+#define READY 12
 
 
 // AuthController, mainID = 1, subId :

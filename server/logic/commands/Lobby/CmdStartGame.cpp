@@ -22,10 +22,12 @@ namespace Monopoly::Lobby {
             match->start();
 
             // Build the broadcast message (Server Push)
-            json payload = {};
+            json payload = {
+                {"currentClientID" : match->getCurrentPlayerID()}
+            };
 
             // Get all players in the match
-            responseServerPush = MessageBuilder::buildServerPush(GAME_STARTED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(TURN_CHANGED, payload);
             std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);

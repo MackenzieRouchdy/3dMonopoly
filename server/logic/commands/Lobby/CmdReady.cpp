@@ -13,11 +13,11 @@ namespace Monopoly::Lobby {
                 
                 // If everyone is ready, we start the first turn!
                 json payload = {
-                    {"currentClientID", match->getCurrentPlayerID()} //
+                    {"clientID", msg.clientID}
                 };
 
                 // TURN_CHANGED should be defined in Code.hpp
-                json responseServerPush = MessageBuilder::buildServerPush(TURN_CHANGED, payload);
+                json responseServerPush = MessageBuilder::buildServerPush(READY, payload);
 
                 // Get all players in the match
                 std::vector<int> allPlayers = match->getAllClientID();
