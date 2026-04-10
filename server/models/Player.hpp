@@ -31,7 +31,7 @@ public:
     void addMoney(int amount);
     void removeMoney(int amount);
     void setIsReady();
-    bool checkIsReady();
+    bool checkIsReady()const;
     void setNotReady();
     void setHasRolledDice(bool state);
     bool getHasRolledDice();
@@ -44,7 +44,7 @@ public:
     int getDoubleCount();
     void resetDoubleCount();
     bool getIsEliminated();
-    int getMoney();
+    int getMoney() const;
 
     // ─── Nouveaux getters/setters ─────────────────────────────────────
     int getPosition() const;      // retourne la position sur le plateau (0-39)
