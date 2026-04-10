@@ -45,7 +45,7 @@ Tile& GameState::getTile(int index) {
 
 void GameState::addPlayer(int clientID, std::string name) {
     Player p(clientID, name);
-    players.emplace_back(clientID);
+    players.emplace_back(p);
 }
 
 int GameState::getPlayerCount() const {

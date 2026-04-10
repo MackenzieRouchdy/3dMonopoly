@@ -43,7 +43,6 @@ namespace Monopoly::Lobby {
         // Send Response
         std::vector<int> recipient = {msg.clientID};
         for (IObserver* o : obs) {
-            std::vector<int> recipient = {msg.clientID};
             o->update(response, recipient);
 
             if (joinSuccess && !otherPlayers.empty()) {
