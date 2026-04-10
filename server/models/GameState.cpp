@@ -155,6 +155,28 @@ void GameState::removePlayer(int clientID) {
     );
 }
 
+json GameState::toJSON() const {
+    json result;
+
+    result["currentPlayerID"] = currentPlayerID;
+
+    json playersJSON = json::array();
+    for (int i = 0; i < (int)players.size(); i++) {
+        const Player& p = players.at(i);
+        json playerJSON = {
+            {"id",       p.getId()},
+            {"name",     p.playerName},
+            {"money",    p.getMoney()},
+            {"position", p.getPosition()},
+            {"inJail",   p.checkIfInJail()},
+            {"isReady",  p.checkIsReady()}
+        };
+        playersJSON.push_back(playerJSON);
+    }
+    result["players"] = playersJSON;
+
+    return result;
+}
 
 
 
