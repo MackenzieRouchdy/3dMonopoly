@@ -27,18 +27,21 @@ void LobbyController::handler(const Message& msg) {
 
     commandFunc func = handlers[msg.subID];
 
-    MatchManager* mm = MatchManager::getInstance();
-    Match* currentMatch = mm->getMatchByClientID(msg.clientID);
-
-    if (currentMatch != nullptr) {
-        Match& m = *currentMatch;
-        func(m, msg, obs);
+    if (msg.subID == 1) {
+        func(nullptr, msg, obs);
     } else {
-        // Error
-        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
-        std::vector<int> asker = {msg.clientID};
-        for (IObserver* o : obs) {
-            o->update(errorResponse, asker);
+        MatchManager* mm = MatchManager::getInstance();
+        Match* currentMatch = mm->getMatchByClientID(msg.clientID);
+
+        if (currentMatch != nullptr) {
+            func(currentMatch, msg, obs);
+        } else {
+            // Error
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
+            std::vector<int> asker = {msg.clientID};
+            for (IObserver* o : obs) {
+                o->update(errorResponse, asker);
+            }
         }
     }
 }

@@ -4,7 +4,7 @@
 #include "Code.hpp"
 
 namespace Monopoly::Lobby {
-    void CmdCreateLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdCreateLobby::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         json response;
 
         try {
@@ -33,8 +33,8 @@ namespace Monopoly::Lobby {
         }
     }
     
-    void CmdCreateLobby::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdCreateLobby::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdCreateLobby cmd;
-        cmd.execute(match, msg, obs);
+        cmd.execute(nullptr, msg, obs);
     }
 }

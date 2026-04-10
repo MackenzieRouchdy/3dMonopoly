@@ -8,8 +8,8 @@
 namespace Monopoly::Game {
     class CmdEndTurn : public ICommand {
     public:
-        void execute(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        void execute(Match* match, const Message& msg, std::vector<IObserver*> obs);
         
-        static void run(Match& match, const Message& msg, std::vector<IObserver*> obs);
+        static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
     };
 }

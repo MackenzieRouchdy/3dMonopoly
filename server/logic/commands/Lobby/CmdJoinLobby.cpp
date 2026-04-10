@@ -4,25 +4,25 @@
 #include "Code.hpp"
 
 namespace Monopoly::Lobby {
-    void CmdJoinLobby::execute(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdJoinLobby::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         json response, responseServerPush;
         bool joinSuccess = false;
         std::vector<int> otherPlayers;
 
         try {
-            otherPlayers = match.getAllClientID();
+            otherPlayers = match->getAllClientID();
 
             // Join a Match
-            match.addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
+            match->addPlayer(msg.data["matchID"], msg.data["clientID"], msg.data["username"]);
             MatchManager* mm = MatchManager::getInstance();
             mm->addClientToMatch(msg.clientID, msg.data.at("matchID"));
 
             // Response
             json data = {
-                {"mapID", match.getMapID()},
-                {"numberTurn", match.getNumberTurn()},
-                {"moneyStart", match.getMoneyStart()},
-                {"players", match.getPlayersJSON()}
+                {"mapID", match->getMapID()},
+                {"numberTurn", match->getNumberTurn()},
+                {"moneyStart", match->getMoneyStart()},
+                {"players", match->getPlayersJSON()}
             };
             response = MessageBuilder::buildResponse(msg.mainID, msg.subID, data);
 
@@ -52,7 +52,7 @@ namespace Monopoly::Lobby {
         }
     }
     
-    void CmdJoinLobby::run(Match& match, const Message& msg, std::vector<IObserver*> obs) {
+    void CmdJoinLobby::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdJoinLobby cmd;
         cmd.execute(match, msg, obs);
     }

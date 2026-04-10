@@ -36,8 +36,7 @@ void GameController::handler(const Message& msg) {
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
     if (currentMatch != nullptr) {
-        Match& m = *currentMatch;
-        func(m, msg, obs);
+        func(currentMatch, msg, obs);
     } else {
         // Error
         json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, "Action impossible : vous n'etes dans aucune partie active.");
