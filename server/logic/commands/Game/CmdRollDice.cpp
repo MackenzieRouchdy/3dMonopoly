@@ -172,6 +172,7 @@ namespace Monopoly::Game {
                 break;
 
             default:
+                break;
         }
     }
 
