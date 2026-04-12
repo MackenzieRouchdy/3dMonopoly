@@ -6,18 +6,12 @@ extends Node3D
 
 const PION1_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PION2_SCENE : PackedScene = preload("res://design_raw/Pion2/Pion_2.tscn")
+const PION3_SCENE : PackedScene = preload("res://design_raw/Pion3/Pion3.tscn")
+const PION4_SCENE : PackedScene = preload("res://design_raw/Pion4/Pion4.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
-
-# Couleurs de teinte par joueur (index 0-3)
-const PAWN_TINTS : Array = [
-	Color(1.0, 1.0, 1.0),        # Joueur 0 — normal (pas de teinte)
-	Color(1.0, 1.0, 1.0),        # Joueur 1 — normal (pas de teinte)
-	Color(0.4, 1.0, 0.4),        # Joueur 2 — teinte verte
-	Color(1.0, 0.9, 0.2),        # Joueur 3 — teinte jaune
-]
 
 var square_positions : Array[Vector3] = []
 
@@ -102,8 +96,14 @@ func _spawn_all_pawns() -> void:
 
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	# Choisir le mesh selon l'index
-	var scene : PackedScene = PION1_SCENE if player_index % 2 == 0 else PION2_SCENE
-	var tint   : Color      = PAWN_TINTS[player_index % PAWN_TINTS.size()]
+	var scene : PackedScene
+	match player_index % 4:
+		0: scene = PION1_SCENE
+		1: scene = PION2_SCENE
+		2: scene = PION3_SCENE
+		3: scene = PION4_SCENE
+		_: scene = PION1_SCENE
+	var tint : Color = Color(1, 1, 1)
 
 	var wrapper := Node3D.new()
 	wrapper.set_script(PAWN_SCRIPT)
