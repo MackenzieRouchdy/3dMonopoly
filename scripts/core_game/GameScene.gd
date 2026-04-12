@@ -206,7 +206,7 @@ func action_lancer_des():
 		"subID" : 1,
 		"clientID": Global.my_client_id,
 		"data" : {
-			"matchID": match_id}
+			"matchID": Global.current_match_id}
 	})
 
 	
