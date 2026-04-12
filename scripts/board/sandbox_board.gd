@@ -184,7 +184,7 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 		push_warning("move_pion: client_id %d inconnu" % client_id)
 		return
 	var pawn = _pawns[client_id]
-	if client_id == Global.my_client_id or client_id == _followed_id:
+	if true:
 		if not _pawn_cam_mode:
 			_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
