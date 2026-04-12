@@ -42,6 +42,20 @@ func _ready() -> void:
 	
 	rdy_button.pressed.connect(_on_rdy_button_pressed)
 
+
+# ====================== VÉRIFICATION TOUS PRÊTS ======================
+func are_all_players_ready() -> bool:
+	if Global.lobby_players.is_empty():
+		return false
+	
+	for player in Global.lobby_players:
+		var client_id = player.get("clientID", -1)
+		if client_id == -1:
+			return false
+		if not ready_players.get(client_id, false):
+			return false  # Au moins un joueur n'est pas prêt
+	
+	return true  # Tous les joueurs sont prêts
 # ====================== VUE INITIALE ======================
 func _setup_host_view() -> void:
 	if Global.lobby_players.is_empty():
@@ -121,7 +135,11 @@ func _on_joueur_ready(client_id: int) -> void:
 	ready_players[client_id] = true
 	_update_ready_statuses()
 	print("✅ Joueur", client_id, "est prêt")
-
+	if are_all_players_ready():
+		print("🎉 TOUS LES JOUEURS SONT PRÊTS ! Chargement de la partie...")
+		var err = get_tree().change_scene_to_file("res://scenes/main.tscn")
+		if err != OK:
+			push_error("❌ Erreur changement de scène : " + str(err))
 # ====================== BOUTON READY ======================
 func _on_rdy_button_pressed() -> void:
 	var request = {
