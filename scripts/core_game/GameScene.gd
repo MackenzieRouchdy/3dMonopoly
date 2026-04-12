@@ -127,7 +127,7 @@ func _ready():
 	#$CanvasLayer/Control.add_child(btn_carte)
 	
 func _on_jeu_demarre(data: Dictionary):
-	match_id = data.get("matchID", -1)
+	match_id = Global.current_match_id
 	Global.positions_joueurs.clear()
 	
 	board._spawn_all_pawns()
