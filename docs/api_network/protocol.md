@@ -56,11 +56,49 @@ When the client makes a request, the server **always** responds with the same en
 }
 ```
 
+### 🔔 Server Push (Asynchronous Event)
+
+A **Server Push** (`mainID: 4`) is an automatic broadcast sent by the server to notify players of real-time events (like dice rolls or turn changes). The `"erreur"` field is generally `false` because these messages report actions that are already confirmed.
+
+```json
+{
+  "mainID": 4,
+  "subID": int,
+  "erreur": false,
+  "data": {
+    "eventType": int, // Specifies the exact event (Used mostly with subID = 2)
+    "payload": {
+      // Dynamic data depending on the event (e.g., dice values, player names)
+    }
+  }
+}
+```
+
 -----
 
 ## 2\. Client Actions (Requests & Responses)
 
 > ⚠️ **Note:** The responses illustrated below assume the action was successful (`"erreur": false`). In case of failure, the server will always return `"erreur": true` along with the standard error format (see Section 1).
+
+### ⚪ MAIN ID 0 : Connection / Initialization (Server Push)
+
+**Trigger :** Automatically sent by the server the moment a WebSocket connection is successfully established. 
+
+The client does **not** send a request for this. The server immediately assigns a unique `clientID` to the session. **The client must save this `clientID`** and include it in every subsequent request sent to the server.
+
+**Server Response (Initial Handshake) :**
+```json
+{
+  "mainID": 0,
+  "subID": 0,
+  "erreur": false,
+  "data": {
+    "clientID": int
+  }
+}
+```
+
+---
 
 ### 🟢 MAIN ID 1 : Authentication
 
@@ -168,6 +206,7 @@ When the client makes a request, the server **always** responds with the same en
   "subID": 1,
   "clientID": int,
   "data": {
+    "username", string
     "mapID": int,
     "numberTurn": int, // -1 for infinite turns 
     "moneyStart": int
