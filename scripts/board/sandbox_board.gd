@@ -14,9 +14,9 @@ const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
 const PAWN_OFFSETS : Array = [
-	Vector3(-0.40, 0,  0.65),  # Joueur 0 — coin bas-gauche
+	Vector3(-0.40, 0,  0.50),  # Joueur 0 — coin bas-gauche
 	Vector3( 0.15, 0,  0.50),  # Joueur 1 — coin bas-droite
-	Vector3(-0.50, 0, -0.20),  # Joueur 2 — coin haut-gauche
+	Vector3(-0.40, 0, -0.20),  # Joueur 2 — coin haut-gauche
 	Vector3( 0.15, 0, -0.20),  # Joueur 3 — coin haut-droite
 ]
 
@@ -184,9 +184,10 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 		push_warning("move_pion: client_id %d inconnu" % client_id)
 		return
 	var pawn = _pawns[client_id]
-	if true:
-		if not _pawn_cam_mode:
-			_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
+	# Mettre à jour le pion suivi par la caméra
+	_followed_id = client_id
+	if not _pawn_cam_mode:
+		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
 	await pawn.move_to(from_sq, to_sq)
 
