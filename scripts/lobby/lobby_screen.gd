@@ -106,6 +106,7 @@ func _update_players_list() -> void:
 
 # ====================== MISE À JOUR STATUT READY ======================
 # ====================== MISE À JOUR STATUT READY ======================
+# ====================== MISE À JOUR STATUT READY (VERSION CORRIGÉE) ======================
 func _update_ready_statuses() -> void:
 	var ready_labels = [
 		player1_ready_status,
@@ -114,25 +115,26 @@ func _update_ready_statuses() -> void:
 		player4_ready_status
 	]
 	
-	for i in range(4):                                   # On boucle sur les 4 slots
-		if i >= ready_labels.size() or ready_labels[i] == null:
+	# 1. On remet TOUT à "En attente" (important pour les autres clients)
+	for label in ready_labels:
+		if label:
+			label.text = "En attente"
+			label.modulate = Color(0.7, 0.7, 0.7)
+	
+	# 2. On met "Prêt" uniquement pour les joueurs qui le sont
+	for i in range(Global.lobby_players.size()):
+		if i >= ready_labels.size():
+			break
+			
+		var client_id = Global.lobby_players[i].get("clientID", -1)
+		if client_id == -1:
 			continue
 			
-		var label = ready_labels[i]
-		var client_id = -1
-		
-		# Récupère le clientID du joueur à cet emplacement
-		if i < Global.lobby_players.size():
-			client_id = Global.lobby_players[i].get("clientID", -1)
-		
-		if client_id != -1 and ready_players.get(client_id, false):
-			# Joueur prêt
-			label.text = "Prêt"
-			label.modulate = Color(0.0, 1.0, 0.0)     # Vert
-		else:
-			# Joueur non prêt
-			label.text = "En attente"                 # ← change ici si tu veux autre chose
-			label.modulate = Color(0.7, 0.7, 0.7)     # Gris clair
+		if ready_players.get(client_id, false):
+			var label = ready_labels[i]
+			if label:
+				label.text = "Prêt"
+				label.modulate = Color(0.0, 1.0, 0.0)
 # ====================== ÉVÉNEMENTS RÉSEAU ======================
 func _on_joueur_rejoint_lobby(client_id: int, username: String) -> void:
 	Global.lobby_players.append({"clientID": client_id, "username": username})
@@ -145,13 +147,16 @@ func _on_joueur_quitte_lobby(client_id: int) -> void:
 # ====================== NOUVEAU : ÉVÉNEMENT READY ======================
 func _on_joueur_ready(client_id: int) -> void:
 	ready_players[client_id] = true
-	_update_ready_statuses()
-	print("✅ Joueur", client_id, "est prêt")
+	print("✅ Signal READY reçu pour le joueur", client_id, "sur ce client")
+	
+	_update_ready_statuses()   # Mise à jour immédiate sur TOUS les clients
+	
+	# Vérification finale : tout le monde est prêt ?
 	if are_all_players_ready():
 		print("🎉 TOUS LES JOUEURS SONT PRÊTS ! Chargement de la partie...")
-		
 		_populate_global_joueurs()
-		
+
+		await get_tree().create_timer(0.8).timeout
 		
 		var err = get_tree().change_scene_to_file("res://scenes/main.tscn")
 		if err != OK:
