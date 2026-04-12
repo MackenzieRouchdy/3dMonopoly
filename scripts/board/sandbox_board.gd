@@ -218,7 +218,7 @@ func play_prison_animation(client_id: int = -1) -> void:
 	var pawn = _get_pawn(client_id)
 	if pawn == null:
 		return
-	var prison_pos : Vector3 = square_positions[30]
+	var prison_pos : Vector3 = square_positions[10]
 	_prison_effect.play(pawn, prison_pos)
 	await _prison_effect.finished
 	pawn.current_square = 30
