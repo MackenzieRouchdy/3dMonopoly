@@ -13,10 +13,20 @@ const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd"
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
+# Offsets pour espacer les pions sur la même case (4 coins)
+# X = gauche/droite, Z = haut/bas de la case (haut/bas de la zone centrale)
+const PAWN_OFFSETS : Array = [
+	Vector3(-0.22, 0,  0.15),  # Joueur 0 — coin bas-gauche
+	Vector3( 0.22, 0,  0.15),  # Joueur 1 — coin bas-droite
+	Vector3(-0.22, 0, -0.15),  # Joueur 2 — coin haut-gauche
+	Vector3( 0.22, 0, -0.15),  # Joueur 3 — coin haut-droite
+]
+
 var square_positions : Array[Vector3] = []
 
 # { client_id: PawnController }
-var _pawns         : Dictionary = {}
+var _pawns         : Dictionary = {}  # { client_id: PawnController }
+var _pawn_indices  : Dictionary = {}  # { client_id: int } index pour les offsets
 var _pawn_cam_mode : bool       = false
 var _followed_id   : int        = -1   # client_id du pion suivi par la caméra
 
@@ -84,10 +94,6 @@ func get_square_side(square_id: int) -> int:
 
 
 # ════════════════════════════ Spawn des pions ══════════════════════════════
-# TEST — à supprimer après pour le spawn des 4 pions
-	if Global.joueurs.is_empty():
-		Global.joueurs = [0, 1, 2, 3]
-
 
 func _spawn_all_pawns() -> void:
 	# Si pas encore de joueurs dans Global (test solo), spawn un seul pion
@@ -127,12 +133,14 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 
 	var pawn := wrapper as PawnController
 	pawn.init(square_positions)
+	pawn.pawn_offset = PAWN_OFFSETS[player_index % PAWN_OFFSETS.size()]
 	pawn.teleport_to(0)
 
 	pawn.step_reached.connect(func(sq): _on_pion_step(sq, client_id))
 	pawn.movement_finished.connect(func(sq): _on_pion_finished(sq, client_id))
 
-	_pawns[client_id] = pawn
+	_pawns[client_id]        = pawn
+	_pawn_indices[client_id] = player_index
 	print("✅ Pion spawné pour joueur %d à la case 0" % client_id)
 
 func _apply_tint(mesh_node: Node3D, tint: Color) -> void:
@@ -210,7 +218,7 @@ func play_prison_animation(client_id: int = -1) -> void:
 	var pawn = _get_pawn(client_id)
 	if pawn == null:
 		return
-	var prison_pos : Vector3 = square_positions[10]
+	var prison_pos : Vector3 = square_positions[30]
 	_prison_effect.play(pawn, prison_pos)
 	await _prison_effect.finished
 	pawn.current_square = 30
