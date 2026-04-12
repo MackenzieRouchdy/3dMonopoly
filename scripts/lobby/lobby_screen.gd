@@ -115,26 +115,22 @@ func _update_ready_statuses() -> void:
 		player4_ready_status
 	]
 	
-	# 1. On remet TOUT à "En attente" (important pour les autres clients)
+	# 1. On remet tout à "En attente"
 	for label in ready_labels:
 		if label:
 			label.text = "En attente"
 			label.modulate = Color(0.7, 0.7, 0.7)
 	
-	# 2. On met "Prêt" uniquement pour les joueurs qui le sont
+	# 2. On met "Prêt" en vert pour les bons joueurs (recherche par clientID)
 	for i in range(Global.lobby_players.size()):
-		if i >= ready_labels.size():
-			break
-			
-		var client_id = Global.lobby_players[i].get("clientID", -1)
-		if client_id == -1:
+		if i >= ready_labels.size() or ready_labels[i] == null:
 			continue
 			
-		if ready_players.get(client_id, false):
+		var client_id = int(Global.lobby_players[i].get("clientID", -1))  # conversion en int
+		if client_id != -1 and ready_players.get(client_id, false):
 			var label = ready_labels[i]
-			if label:
-				label.text = "Prêt"
-				label.modulate = Color(0.0, 1.0, 0.0)
+			label.text = "Prêt"
+			label.modulate = Color(0.0, 1.0, 0.0)   # Vert
 # ====================== ÉVÉNEMENTS RÉSEAU ======================
 func _on_joueur_rejoint_lobby(client_id: int, username: String) -> void:
 	Global.lobby_players.append({"clientID": client_id, "username": username})
@@ -145,17 +141,21 @@ func _on_joueur_quitte_lobby(client_id: int) -> void:
 	_update_players_list()
 
 # ====================== NOUVEAU : ÉVÉNEMENT READY ======================
-func _on_joueur_ready(client_id: int) -> void:
+func _on_joueur_ready(client_id_float) -> void:
+	# On convertit toujours en int pour éviter le problème float/int
+	var client_id = int(client_id_float)
+	
 	ready_players[client_id] = true
 	print("✅ Signal READY reçu pour le joueur", client_id, "sur ce client")
 	
-	_update_ready_statuses()   # Mise à jour immédiate sur TOUS les clients
+	_update_ready_statuses()   # Mise à jour forcée de l'UI
 	
 	# Vérification finale : tout le monde est prêt ?
 	if are_all_players_ready():
 		print("🎉 TOUS LES JOUEURS SONT PRÊTS ! Chargement de la partie...")
 		_populate_global_joueurs()
 
+		
 		await get_tree().create_timer(0.8).timeout
 		
 		var err = get_tree().change_scene_to_file("res://scenes/main.tscn")
