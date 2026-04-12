@@ -6,8 +6,8 @@ extends Node3D
 
 const PION1_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PION2_SCENE : PackedScene = preload("res://design_raw/Pion2/Pion_2.tscn")
-const PION3_SCENE : PackedScene = preload("res://design_raw/Pion3/Pion3.tscn")
-const PION4_SCENE : PackedScene = preload("res://design_raw/Pion4/Pion4.tscn")
+const PION3_SCENE : PackedScene = preload("res://design_raw/Pion3/Pion_3.tscn")
+const PION4_SCENE : PackedScene = preload("res://design_raw/Pion4/Pion_4.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
