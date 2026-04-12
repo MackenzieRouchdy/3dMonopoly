@@ -13,6 +13,7 @@ namespace Monopoly::Game {
         static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
     
     private: 
+        static void applyCardEffect(Match* match, int clientID, int cardID);
         static void applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID);
         static void runTests(Match* match, const Message& msg);
     };
