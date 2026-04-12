@@ -4,15 +4,28 @@ extends Node3D
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
-const PION_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
+const PION1_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
+const PION2_SCENE : PackedScene = preload("res://design_raw/Pion2/Pion_2.tscn")
 const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.gd")
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
+# Couleurs de teinte par joueur (index 0-3)
+const PAWN_TINTS : Array = [
+	Color(1.0, 1.0, 1.0),        # Joueur 0 — normal (pas de teinte)
+	Color(1.0, 1.0, 1.0),        # Joueur 1 — normal (pas de teinte)
+	Color(0.4, 1.0, 0.4),        # Joueur 2 — teinte verte
+	Color(1.0, 0.9, 0.2),        # Joueur 3 — teinte jaune
+]
+
 var square_positions : Array[Vector3] = []
-var _pawn          = null
-var _pawn_cam_mode : bool  = false
+
+# { client_id: PawnController }
+var _pawns         : Dictionary = {}
+var _pawn_cam_mode : bool       = false
+var _followed_id   : int        = -1   # client_id du pion suivi par la caméra
+
 var _prison_effect = null
 var _go_effect     = null
 var _highlighter   = null
@@ -28,7 +41,7 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_building_manager.init(square_positions)
-	_spawn_pion()
+	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
@@ -73,26 +86,58 @@ func get_square_side(square_id: int) -> int:
 	return 3
 
 
-func _spawn_pion() -> void:
+# ════════════════════════════ Spawn des pions ══════════════════════════════
+
+func _spawn_all_pawns() -> void:
+	# Si pas encore de joueurs dans Global (test solo), spawn un seul pion
+	var ids : Array = Global.joueurs if Global.joueurs.size() > 0 else [0]
+
+	for i in range(ids.size()):
+		var client_id : int = ids[i]
+		_spawn_pawn_for(client_id, i)
+
+	# Le premier pion est suivi par défaut
+	if ids.size() > 0:
+		_followed_id = ids[0]
+
+func _spawn_pawn_for(client_id: int, player_index: int) -> void:
+	# Choisir le mesh selon l'index
+	var scene : PackedScene = PION1_SCENE if player_index % 2 == 0 else PION2_SCENE
+	var tint   : Color      = PAWN_TINTS[player_index % PAWN_TINTS.size()]
+
 	var wrapper := Node3D.new()
 	wrapper.set_script(PAWN_SCRIPT)
-	wrapper.name = "Pion"
+	wrapper.name = "Pion_%d" % client_id
 	add_child(wrapper)
 
-	var mesh := PION_SCENE.instantiate()
+	var mesh := scene.instantiate()
 	wrapper.add_child(mesh)
 	mesh.scale = Vector3(0.3, 0.3, 0.3)
 
-	_pawn = wrapper as PawnController
-	_pawn.init(square_positions)
-	_pawn.teleport_to(0)
+	# Appliquer la teinte si nécessaire
+	if tint != Color(1, 1, 1):
+		_apply_tint(mesh, tint)
 
-	_pawn.step_reached.connect(_on_pion_step)
-	_pawn.movement_finished.connect(_on_pion_finished)
+	var pawn := wrapper as PawnController
+	pawn.init(square_positions)
+	pawn.teleport_to(0)
 
-	print("✅ Pion spawné à la case 0 : ", square_positions[0])
-	print("Position globale du pion : ", _pawn.global_position)
+	pawn.step_reached.connect(func(sq): _on_pion_step(sq, client_id))
+	pawn.movement_finished.connect(func(sq): _on_pion_finished(sq, client_id))
 
+	_pawns[client_id] = pawn
+	print("✅ Pion spawné pour joueur %d à la case 0" % client_id)
+
+func _apply_tint(mesh_node: Node3D, tint: Color) -> void:
+	for child in mesh_node.get_children():
+		if child is MeshInstance3D:
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = tint
+			child.material_overlay = mat
+		_apply_tint(child, tint)
+
+
+# ════════════════════════════ Effets ══════════════════════════════════════
 
 func _spawn_prison_effect() -> void:
 	var node := Node3D.new()
@@ -101,32 +146,12 @@ func _spawn_prison_effect() -> void:
 	add_child(node)
 	_prison_effect = node
 
-## Déclenche l'animation prison. Await-able.
-func play_prison_animation() -> void:
-	var prison_pos : Vector3 = square_positions[30]
-	_prison_effect.play(_pawn, prison_pos)
-	await _prison_effect.finished
-	_pawn.current_square = 30
-
-## Supprime la cage (quand le joueur sort de prison).
-func remove_prison_cage() -> void:
-	_prison_effect.remove_cage()
-
 func _spawn_go_effect() -> void:
 	var node := Node3D.new()
 	node.set_script(GO_SCRIPT)
 	node.name = "GoEffect"
 	add_child(node)
 	_go_effect = node
-
-## Déclenche l'animation GO. Await-able.
-## [param is_my_turn] : true = seulement si c'est mon pion
-func play_go_animation(is_my_turn: bool = true) -> void:
-	if not is_my_turn:
-		return
-	var go_pos : Vector3 = square_positions[0]
-	_go_effect.play(go_pos)
-	await _go_effect.finished
 
 func _spawn_highlighter() -> void:
 	var node := Node3D.new()
@@ -136,35 +161,70 @@ func _spawn_highlighter() -> void:
 	_highlighter = node
 	_highlighter.init(square_positions)
 
-## Colorie une case avec la couleur du propriétaire.
-## Appelable depuis GameScene._on_propriete_achetee()
-func highlight_property(property_id: int, owner_client_id: int) -> void:
-	_highlighter.highlight_property(property_id, owner_client_id)
 
-## Supprime la couleur d'une case.
-func clear_property_highlight(property_id: int) -> void:
-	_highlighter.clear_property(property_id)
-
-## Supprime toutes les couleurs (fin de partie / faillite).
-func clear_all_highlights() -> void:
-	_highlighter.clear_all()
+# ════════════════════════════ API publique ═════════════════════════════════
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
 	_camera.set_global_view()
-	print("📷 Vue globale")
 
 func camera_vue_pion() -> void:
 	_pawn_cam_mode = true
-	var sq : int = _pawn.current_square
-	_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
-	print("📷 Vue pion")
+	if _followed_id in _pawns:
+		var pawn = _pawns[_followed_id]
+		var sq : int = pawn.current_square
+		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
 
-func move_pion(from_sq: int, to_sq: int) -> void:
-	print("🎲 Déplacement pion : case %d → case %d" % [from_sq, to_sq])
-	if not _pawn_cam_mode:
-		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
-	await _pawn.move_to(from_sq, to_sq)
+## Déplace le pion d'un joueur spécifique.
+## [param client_id] : identifiant du joueur
+func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
+	if not _pawns.has(client_id):
+		push_warning("move_pion: client_id %d inconnu" % client_id)
+		return
+
+	var pawn = _pawns[client_id]
+
+	# Suivre avec la caméra seulement si c'est le pion du joueur local
+	if client_id == Global.my_client_id or client_id == _followed_id:
+		if not _pawn_cam_mode:
+			_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
+
+	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
+	await pawn.move_to(from_sq, to_sq)
+
+## Version sans client_id pour le debug (bouge le premier pion)
+func move_pion_debug(from_sq: int, to_sq: int) -> void:
+	if _pawns.is_empty():
+		return
+	var first_id : int = _pawns.keys()[0]
+	await move_pion(first_id, from_sq, to_sq)
+
+func play_prison_animation(client_id: int = -1) -> void:
+	var pawn = _get_pawn(client_id)
+	if pawn == null:
+		return
+	var prison_pos : Vector3 = square_positions[30]
+	_prison_effect.play(pawn, prison_pos)
+	await _prison_effect.finished
+	pawn.current_square = 30
+
+func remove_prison_cage() -> void:
+	_prison_effect.remove_cage()
+
+func play_go_animation(is_my_turn: bool = true) -> void:
+	if not is_my_turn:
+		return
+	_go_effect.play(square_positions[0])
+	await _go_effect.finished
+
+func highlight_property(property_id: int, owner_client_id: int) -> void:
+	_highlighter.highlight_property(property_id, owner_client_id)
+
+func clear_property_highlight(property_id: int) -> void:
+	_highlighter.clear_property(property_id)
+
+func clear_all_highlights() -> void:
+	_highlighter.clear_all()
 
 func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
 	_building_manager.update_buildings(property_id, nb_houses, has_hotel, owner_client_id)
@@ -173,18 +233,38 @@ func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
 
 
-func _on_pion_step(sq: int) -> void:
-	if _pawn_cam_mode:
-		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
-	else:
-		_camera.focus_on_square(square_positions[sq], get_square_side(sq))
-	# Détecter le passage par GO (case 0)
-	if sq == 0:
-		play_go_animation(true)
+# ════════════════════════════ Handlers signaux pion ═══════════════════════
 
-func _on_pion_finished(sq: int) -> void:
-	print("✅ Pion arrivé à la case %d" % sq)
+func _on_pion_step(sq: int, client_id: int) -> void:
+	# Caméra suit seulement le pion local ou le pion suivi
+	if client_id == Global.my_client_id or client_id == _followed_id:
+		if _pawn_cam_mode:
+			_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+		else:
+			_camera.focus_on_square(square_positions[sq], get_square_side(sq))
+		if sq == 0:
+			play_go_animation(true)
 
+func _on_pion_finished(sq: int, client_id: int) -> void:
+	print("✅ Joueur %d arrivé à la case %d" % [client_id, sq])
+
+
+# ════════════════════════════ Utilitaires ═════════════════════════════════
+
+func _get_pawn(client_id: int):
+	if client_id == -1:
+		# Retourner le pion local par défaut
+		if Global.my_client_id in _pawns:
+			return _pawns[Global.my_client_id]
+		elif not _pawns.is_empty():
+			return _pawns[_pawns.keys()[0]]
+		return null
+	if _pawns.has(client_id):
+		return _pawns[client_id]
+	return null
+
+
+# ════════════════════════════ UI de test ═══════════════════════════════════
 
 func _build_debug_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -234,7 +314,7 @@ func _build_debug_ui() -> void:
 	var btn_move := Button.new()
 	btn_move.text       = "▶  Lancer l'animation"
 	btn_move.focus_mode = Control.FOCUS_NONE
-	btn_move.pressed.connect(func(): move_pion(int(_spin_from.value), int(_spin_to.value)))
+	btn_move.pressed.connect(func(): move_pion_debug(int(_spin_from.value), int(_spin_to.value)))
 	vbox.add_child(btn_move)
 
 	# ── Bâtiment ──
@@ -328,9 +408,7 @@ func _build_debug_ui() -> void:
 	var btn_clear := Button.new()
 	btn_clear.text       = "🗑  Effacer case"
 	btn_clear.focus_mode = Control.FOCUS_NONE
-	btn_clear.pressed.connect(func():
-		clear_buildings(int(_spin_property.value))
-	)
+	btn_clear.pressed.connect(func(): clear_buildings(int(_spin_property.value)))
 	vbox.add_child(btn_clear)
 
 
