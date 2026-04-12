@@ -23,13 +23,24 @@ var propriete_en_cours : int = -1
 @onready var popup_taxe_impot = $CanvasLayer/Control/TaxeImpot
 
 @onready var bouton_roll_dice = $CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ROLLDICE
+@onready var bouton_roll_dice_real = $CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ROLLDICE/BoutonRollDice
 
 @onready var label_money_p1 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/money
 @onready var label_money_p2 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/money
 @onready var label_money_p3 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/money
 @onready var label_money_p4 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/money
-
 var money_labels : Dictionary = {} # {client_id: label}
+
+@onready var text_change_turn = $/root/Main/CanvasLayer/Control/HUD/Text_change_turn
+
+@onready var end_turn_button =  $/root/Main/CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ENDTURN
+@onready var end_turn_button_real =  $/root/Main/CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ENDTURN/BoutonEndTurn
+
+@onready var player1_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
+@onready var player2_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
+@onready var player3_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
+@onready var player4_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
+var _slot_labels : Array
 
 @onready var board = $SandboxBoard
 
@@ -49,9 +60,26 @@ func _ready():
 	Reseau.jeu_demarre.connect(_on_jeu_demarre)
 	#Reseau.partie_demarree.connect(_on_jeu_demarre)
 	Reseau.fin_tour.connect(_on_end_turn)
-	
+
 	#connexion signaux affichage
 	popup_achat.achat_confirme.connect(_on_buy_button_clicked)
+	
+	bouton_roll_dice_real.pressed.connect(action_lancer_des.bind())
+	end_turn_button_real.pressed.connect(action_fin_tour.bind())
+	
+	_slot_labels = [player1_name, player2_name, player3_name, player4_name]
+	for i in Global.lobby_players.size():
+		_slot_labels[i].text = Global.lobby_players[i]["username"]
+	_update_ui()
+	Reseau.send_data({
+		"mainID": 2,
+		"subID": 5,
+		"clientID": Global.my_client_id,
+			"data": {
+			"matchID": Global.current_match_id
+		}
+	}
+	)
 	
 	#fcts de test
 	
@@ -102,6 +130,7 @@ func _on_jeu_demarre(data: Dictionary):
 	match_id = data.get("matchID", -1)
 	Global.positions_joueurs.clear()
 	
+	board._spawn_all_pawns()
 	await get_tree().process_frame
 	
 	var labels = [label_money_p1,label_money_p2,label_money_p3,label_money_p4]
@@ -115,19 +144,33 @@ func _on_jeu_demarre(data: Dictionary):
 	var first_player = data.get("currentClientID", -1)
 	if first_player != -1:
 		_on_tour_change(first_player)
+	_update_ui()
 	
-func _on_tour_change(new_current_client_id: int):
+func get_username(client_id: int) -> String:
+	for player in Global.lobby_players:
+		if player.get("clientID") == client_id:
+			return player.get("username", "Joueur inconnu")
+	return "Joueur " + str(client_id)  # fallback si pas trouvé
+
+func _on_tour_change(new_current_client_id: int) -> void:
 	current_player_id = new_current_client_id
 	my_turn = (current_player_id == Global.my_client_id)
 	des_deja_lances = false
-	
-	#Débug, à changer quand on a la scène
+
+	var username = get_username(new_current_client_id)
+
 	if my_turn:
-		print("C'est mon tour")
+		print("C'est mon tour !")
+		text_change_turn.text = "C'est ton tour !"
 	else:
-		print("Tour du joueur: ", current_player_id)
-	
+		print("Tour du joueur : ", username)
+		text_change_turn.text = "Tour de " + username
+
+	text_change_turn.show()
 	_update_ui()
+
+	await get_tree().create_timer(2.0).timeout
+	text_change_turn.hide()
 	
 func _update_ui():
 	#a update quand on aura la scène
@@ -136,6 +179,7 @@ func _update_ui():
 		bouton_roll_dice.show()
 	else :
 		bouton_roll_dice.hide()
+		end_turn_button.hide()
 	
 	
 func _on_end_turn(client_id: int):
@@ -149,8 +193,6 @@ func _on_end_turn(client_id: int):
 #Faudra brancher les boutons de la scène aux fonctions
 
 func update_money(client_id: int, delta: int) -> void:
-	print("money_labels : ", money_labels)
-	print("client_id cherché : ", client_id)
 	if money_labels.has(client_id):
 		UiAnimationManager.animate_label(money_labels[client_id], delta)
 	else:
@@ -166,6 +208,7 @@ func action_lancer_des():
 		"data" : {
 			"matchID": match_id}
 	})
+
 	
 func action_get_out_of_jail():
 	if not my_turn:
@@ -202,16 +245,6 @@ func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
 	Reseau.send_data({
-		"mainID": 3,
-		"subID": 4,
-		"clientID": Global.my_client_id,
-		"data": {
-			"matchID": match_id,
-			"propertyID": property_id
-			}
-		})
-	#debug
-	print({
 		"mainID": 3,
 		"subID": 4,
 		"clientID": Global.my_client_id,
@@ -257,13 +290,14 @@ func action_ready_next_turn():
 		}
 	})
 	
+
 #Handlers
 	
 
 func _on_des_lances(data: Dictionary):
 	des_deja_lances = true
 	
-	var client_id: int = data.get("clientID", -1)
+	#var client_id: int = data.get("clientID", -1)
 	var d1: int = data.get("dice1", 0)
 	var d2: int = data.get("dice2", 0)
 	var total := d1 + d2
@@ -272,12 +306,16 @@ func _on_des_lances(data: Dictionary):
 	des_ui.show()
 	await des_ui.run_dice_animation(d1, d2)
 
-	var ancienne_pos : int = Global.positions_joueurs.get(client_id, 0)
+	var ancienne_pos : int = Global.positions_joueurs.get(current_player_id, 0)
 	var nouvelle_pos : int = (ancienne_pos+total) % 40
-	Global.positions_joueurs[client_id] = nouvelle_pos
+	Global.positions_joueurs[current_player_id] = nouvelle_pos
 	
-	await board.move_pion(ancienne_pos, nouvelle_pos)
-	_appliquer_effet_case(client_id, nouvelle_pos , data)
+	
+	print("positions actuelles : ", Global.positions_joueurs)
+	print("client_id=%d  ancienne=%d  nouvelle=%d" % [current_player_id, ancienne_pos, nouvelle_pos])
+	await board.move_pion(current_player_id, ancienne_pos, nouvelle_pos)
+	await get_tree().create_timer(1.0).timeout
+	_appliquer_effet_case(current_player_id, nouvelle_pos , data)
 	_update_ui()
 	
 func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
@@ -292,6 +330,7 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 				if proprietaire == -1: 
 					#personne ne possède la propriété, on met le popup
 					_afficher_popup_achat(position, case_data)
+					await get_tree().create_timer(2.0).timeout
 				else:
 					#la propriété est déjà achetée on affiche pas le popup
 					#[UI] Maybe afficher un popup pour le loyer 
@@ -300,11 +339,14 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 				pass #pas mon tour, pas de popup 
 		"tax":
 			_afficher_popup_tax(client_id, case_data.effect)
+			await get_tree().create_timer(2.0).timeout
 		"card_chance","card_community":
 			var card_id = data.get("card",-1)
 			_appliquer_carte(client_id, card_id)
 		"special":
 			_appliquer_effet_special(client_id, case_data)
+			await get_tree().create_timer(2.0).timeout
+	end_turn_button.show()
 
 func _afficher_popup_achat(position : int, case_data: Dictionary):
 	propriete_en_cours=position
@@ -356,6 +398,7 @@ func _appliquer_carte(client_id: int, card_id:int):
 		print("carte inconnue id: " ,card_id)
 		return
 		
+	await get_tree().create_timer(2.0).timeout
 	# Appliquer l'effet
 	match card.get("effect", ""):
 		"receive_money":        
@@ -369,11 +412,11 @@ func _appliquer_carte(client_id: int, card_id:int):
 		
 		"move_to_start":
 			update_money(client_id, 200)
-			board.move_pion(Global.positions_joueurs.get(client_id, 0),0)
+			board.move_pion(current_player_id,Global.positions_joueurs.get(client_id, 0),0)
 			Global.positions_joueurs[client_id] = 0
 			
 		"go_to_jail":
-			await board.play_prison_animation()
+			await board.play_prison_animation(current_player_id)
 			Global.positions_joueurs[client_id] = 10
 			print("Joueur %d envoyé en prison !" % client_id)
 			

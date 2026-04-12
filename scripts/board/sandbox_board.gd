@@ -41,13 +41,11 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_building_manager.init(square_positions)
-	if Global.joueurs.size() < 2:
-		Global.joueurs = [0, 1, 2, 3]
-	_spawn_all_pawns()
+	#_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
-	_build_debug_ui()
+	#_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
@@ -89,6 +87,7 @@ func get_square_side(square_id: int) -> int:
 
 
 func _spawn_all_pawns() -> void:
+	print("spawn pawns, joueurs = ", Global.joueurs)
 	var ids : Array = Global.joueurs if Global.joueurs.size() > 0 else [0]
 	for i in range(ids.size()):
 		var client_id : int = ids[i]
@@ -98,7 +97,7 @@ func _spawn_all_pawns() -> void:
 
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	var scene : PackedScene
-	match player_index % 4:
+	match player_index % Global.joueurs.size():
 		0: scene = PION1_SCENE
 		1: scene = PION2_SCENE
 		2: scene = PION3_SCENE
@@ -129,8 +128,8 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	pawn.pawn_offset = PAWN_OFFSETS[player_index % PAWN_OFFSETS.size()]
 	pawn.teleport_to(0)
 
-	pawn.step_reached.connect(func(sq): _on_pion_step(sq, client_id))
-	pawn.movement_finished.connect(func(sq): _on_pion_finished(sq, client_id))
+	pawn.step_reached.connect(func(sq, cid=client_id): _on_pion_step(sq, cid))
+	pawn.movement_finished.connect(func(sq, cid=client_id): _on_pion_finished(sq, cid))
 
 	_pawns[client_id]        = pawn
 	_pawn_indices[client_id] = player_index

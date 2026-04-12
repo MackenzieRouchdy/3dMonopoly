@@ -68,3 +68,5 @@ func set_selected(selected: bool) -> void:
 		hover_scale if button.is_hovered() else normal_scale,
 		hover_color if button.is_hovered() else normal_color
 	)
+
+	
