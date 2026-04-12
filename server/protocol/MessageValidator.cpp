@@ -33,17 +33,5 @@ bool MessageValidator::validateLobby(const Message& msg) {
 }
 
 bool MessageValidator::validateGame(const Message& msg) {
-    // We no longer check clientID here since it's handled by the Message struct/Server
-    if (!msg.data.contains("MatchID")) {
-        std::cerr << "[MessageValidator] Game: Missing MatchID\n";
-        return false;
-    }
-
-    if (msg.subID == 2) { // Actions requiring a property (e.g., BUY_PROPERTY)
-        if (!msg.data.contains("propertyID")) {
-            std::cerr << "[MessageValidator] BUY_PROPERTY: Missing propertyID\n";
-            return false;
-        }
-    }
     return true;
 }

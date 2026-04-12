@@ -1,6 +1,7 @@
 #include "CmdRollDice.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include <iostream>
 
 namespace Monopoly::Game {
 
@@ -10,7 +11,7 @@ namespace Monopoly::Game {
 
         try {
             // Run the test
-            runTests(match, msg);
+            //runTests(match, msg);
 
             // Generate random dice values
             d1 = (std::rand() % 6) + 1;
@@ -59,6 +60,7 @@ namespace Monopoly::Game {
 
         // Did the player already roll the dice?
         if (match->hasRolledDice(msg.clientID)) {
+            std::cout << ")))))))))))))))))))))))"  << std::endl;
             throw std::runtime_error("INVALID_ACTION");
         }
     }

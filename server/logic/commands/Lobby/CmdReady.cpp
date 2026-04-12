@@ -10,7 +10,7 @@ namespace Monopoly::Lobby {
             json payload = {
                 {"clientID", msg.clientID}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Lobby::READY, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::ET_READY, payload);
 
             // Broadcast
             std::vector<int> allPlayers = match->getAllClientID();

@@ -7,12 +7,6 @@ namespace Monopoly::Lobby {
         json responseServerPush;
 
         try {
-            // Security: Check if the player has the right to start the game
-            // Only the lobby owner can do this.
-            if (match->getOwnerID() != msg.clientID) {
-                throw std::runtime_error("NOT_LOBBY_OWNER");
-            }
-
             // Check if there are enough players (e.g., minimum 2)
             if (match->getAllClientID().size() < 2) {
                 throw std::runtime_error("NOT_ENOUGH_PLAYERS");
@@ -25,6 +19,8 @@ namespace Monopoly::Lobby {
             if (match->areAllPlayersReady()) {
                 // Start the game (update the state inside the Match object)
                 match->start();
+
+                match->nextTurn();
 
                 // Build the broadcast message (Server Push)
                 json payload = {

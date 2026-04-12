@@ -72,7 +72,8 @@ namespace Codes {
                 GOT_OUT_OF_JAIL = 8,
                 USE_CARD = 9,
                 END_TURN = 10,
-                GAME_ENDED = 11
+                GAME_ENDED = 11,
+                ET_READY = 12
             };
         }
     }
