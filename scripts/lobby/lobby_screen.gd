@@ -46,18 +46,22 @@ func _ready() -> void:
 # ====================== VÉRIFICATION TOUS PRÊTS ======================
 func are_all_players_ready() -> bool:
 	if Global.lobby_players.is_empty():
+		print("❌ are_all_players_ready → Liste des joueurs vide")
 		return false
 	
+	print("🔍 Vérification tous prêts - Joueurs dans le lobby :", Global.lobby_players.size())
+	
 	for player in Global.lobby_players:
-		var client_id = player.get("clientID", -1)
-		if client_id == -1:
-			return false
-		if not ready_players.get(client_id, false):
+		var client_id = int(player.get("clientID", -1))
+		var is_ready = ready_players.get(client_id, false)
+		
+		print("   → Joueur", client_id, "est prêt :", is_ready)
+		
+		if not is_ready:
 			return false  # Au moins un joueur n'est pas prêt
 	
-	return true  # Tous les joueurs sont prêts
-	
-	
+	print("🎉 TOUS LES JOUEURS SONT PRÊTS !")
+	return true
 	
 	# ====================== REMPLIR Global.joueurs ======================
 func _populate_global_joueurs() -> void:
@@ -142,17 +146,16 @@ func _on_joueur_quitte_lobby(client_id: int) -> void:
 
 # ====================== NOUVEAU : ÉVÉNEMENT READY ======================
 func _on_joueur_ready(client_id_float) -> void:
-	# On convertit toujours en int pour éviter le problème float/int
-	var client_id = int(client_id_float)
+	var client_id = int(client_id_float)   # Conversion obligatoire (le serveur envoie des floats)
 	
 	ready_players[client_id] = true
 	print("✅ Signal READY reçu pour le joueur", client_id, "sur ce client")
 	
-	_update_ready_statuses()   # Mise à jour forcée de l'UI
+	_update_ready_statuses()
 	
-	# Vérification finale : tout le monde est prêt ?
+	# Vérification finale
 	if are_all_players_ready():
-		print("🎉 TOUS LES JOUEURS SONT PRÊTS ! Chargement de la partie...")
+		print("🚀 LANCEMENT DE LA PARTIE...")
 		_populate_global_joueurs()
 
 		
