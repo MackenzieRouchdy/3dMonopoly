@@ -46,7 +46,7 @@ func play(pawn_node: Node3D, prison_pos: Vector3) -> void:
 
 	# 3. Téléporter le pion
 	pawn_node.global_position = prison_pos
-	pawn_node.current_square  = 30
+	pawn_node.current_square  = 10
 
 	# 4. Déplacer les lumières sur la case prison
 	if _light_blue and _light_red:
