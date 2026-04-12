@@ -35,6 +35,9 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_building_manager.init(square_positions)
+	# TEST — à supprimer après
+	if Global.joueurs.size() < 2:
+		Global.joueurs = [0, 1, 2, 3]
 	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
@@ -81,6 +84,10 @@ func get_square_side(square_id: int) -> int:
 
 
 # ════════════════════════════ Spawn des pions ══════════════════════════════
+# TEST — à supprimer après pour le spawn des 4 pions
+	if Global.joueurs.is_empty():
+		Global.joueurs = [0, 1, 2, 3]
+
 
 func _spawn_all_pawns() -> void:
 	# Si pas encore de joueurs dans Global (test solo), spawn un seul pion
