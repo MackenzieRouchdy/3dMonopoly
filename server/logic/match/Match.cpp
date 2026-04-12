@@ -135,10 +135,10 @@ int Match::calculateRent(int position) {
 int Match::randomCard(TileType tileType) {
     // 32 cartes en monopoly en total
     if (tileType == TileType::Chance) {
-        int r = rand() % 16;
+        int r = 100 + (rand() % 16);
         return gameState.getCards().at(r);
     } else if (tileType == TileType::CommunityChest) {
-        int r = (rand() % 16) + 16;
+        int r = 200 + (rand() % 16);
         return gameState.getCards().at(r);
     } else {
         throw std::runtime_error("Pas une valide case");

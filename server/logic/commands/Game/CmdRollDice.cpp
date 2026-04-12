@@ -24,7 +24,7 @@ namespace Monopoly::Game {
                 {"clientID", msg.clientID},
                 {"dice1", d1},
                 {"dice2", d2},
-                {"card", cardID} // -1 if no card was drawn
+                {"card", cardID}
             };
 
             responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::DICE_ROLLED, payload);
@@ -66,7 +66,7 @@ namespace Monopoly::Game {
     void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID) {
         bool isDouble = (d1 == d2);
 
-        // --- Jail Logic ---
+        // Jail Logic
         if (match->isPlayerInJail(clientID)) {
             match->incrementTurnsInJail(clientID); 
 
@@ -83,18 +83,7 @@ namespace Monopoly::Game {
             }
         }
 
-        if (match->isPlayerInJail(clientID)) {
-            if (isDouble) {
-                match->releasePlayerFromJail(clientID);
-                // Note: The client will deduce the release because it receives the dice roll.
-            } else {
-                // Not a double, player stays in jail. End of logic.
-                match->setRolledDice(clientID, true);
-                return; 
-            }
-        }
-
-        // --- Speeding Logic (3 consecutive doubles) ---
+        // Speeding Logic (3 consecutive doubles)
         if (isDouble) {
             match->incrementDoubleCount(clientID);
             if (match->getDoubleCount(clientID) == 3) {
@@ -106,7 +95,7 @@ namespace Monopoly::Game {
             match->resetDoubleCount(clientID);
         }
 
-        // --- Movement and Passing GO ---
+        // Movement and Passing GO
         int oldPos = match->getPlayerPosition(clientID);
         int newPos = (oldPos + d1 + d2) % 40; // 40 tiles on the board
         match->setPlayerPosition(clientID, newPos);
@@ -116,10 +105,10 @@ namespace Monopoly::Game {
             match->addPlayerMoney(clientID, 200); 
         }
 
-        // --- Tile Actions (Rent, Cards, Taxes) ---
+        // Tile Interaction
         enum TileType tileType = match->getTileType(newPos);
         
-        if (tileType == TileType::Property) { // Define TILE_PROPERTY in your code
+        if (tileType == TileType::Property) {
             int ownerID = match->getPropertyOwner(newPos);
             if (ownerID != -1 && ownerID != clientID) {
                 // Pay rent to the owner
@@ -127,17 +116,63 @@ namespace Monopoly::Game {
                 match->removePlayerMoney(clientID, rent);
                 match->addPlayerMoney(ownerID, rent);
             }
+
         } else if (tileType == TileType::GoToJail) {
             match->sendPlayerToJail(clientID);
+
         } else if (tileType == TileType::Chance || tileType == TileType::CommunityChest) {
             // Draw a random card
             outCardID = match->randomCard(tileType);
+            applyCardEffect(match, clientID, outCardID);
         }
 
-        // --- End of action status ---
+        // Post-Roll Status
         if (!isDouble) {
             // Player cannot roll again
             match->setRolledDice(clientID, true);
         }
     }
+
+    void CmdRollDice::applyCardEffect(Match* match, int clientID, int cardID) {
+        switch (cardID) {
+            // CHANCE CARDS (100+)
+            case 100: // Advance to GO
+                match->setPlayerPosition(clientID, 0);
+                match->addPlayerMoney(clientID, 200);
+                break;
+            case 101: // Bank error in your favor
+                match->addPlayerMoney(clientID, 200);
+                break;
+            case 102: // School fees
+                match->removePlayerMoney(clientID, 150);
+                break;
+            case 103: // Get Out of Jail Free
+                match->giveGetOutOfJailCard(clientID, cardID);
+                break;
+            case 104: // Go to Jail
+                match->sendPlayerToJail(clientID);
+                match->setRolledDice(clientID, true);
+                break;
+
+            // COMMUNITY CHEST CARDS (200+)
+            case 200: // Inheritance
+                match->addPlayerMoney(clientID, 100);
+                break;
+            case 201: // Life insurance
+                match->addPlayerMoney(clientID, 100);
+                break;
+            case 202: // Hospital fees
+                match->removePlayerMoney(clientID, 50);
+                break;
+            case 203: // Get Out of Jail Free
+                match->giveGetOutOfJailCard(clientID, cardID);
+                break;
+            case 204: // Speeding fine
+                match->removePlayerMoney(clientID, 15);
+                break;
+
+            default:
+        }
+    }
+
 }
