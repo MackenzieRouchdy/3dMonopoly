@@ -17,20 +17,26 @@ namespace Monopoly::Lobby {
             if (match->getAllClientID().size() < 2) {
                 throw std::runtime_error("NOT_ENOUGH_PLAYERS");
             }
+            
+            // Mark the current player as "Ready"
+            match->setPlayerReady(msg.clientID);
 
-            // Start the game (update the state inside the Match object)
-            match->start();
+            // Check if ALL players are ready
+            if (match->areAllPlayersReady()) {
+                // Start the game (update the state inside the Match object)
+                match->start();
 
-            // Build the broadcast message (Server Push)
-            json payload = {
-                {"currentClientID", match->getCurrentPlayerID()}
-            };
+                // Build the broadcast message (Server Push)
+                json payload = {
+                    {"currentClientID", match->getCurrentPlayerID()}
+                };
 
-            // Get all players in the match
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::TURN_CHANGED, payload);
-            std::vector<int> allPlayers = match->getAllClientID();
-            for (IObserver* o : obs) {
-                o->update(responseServerPush, allPlayers);
+                // Get all players in the match
+                responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::TURN_CHANGED, payload);
+                std::vector<int> allPlayers = match->getAllClientID();
+                for (IObserver* o : obs) {
+                    o->update(responseServerPush, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {
