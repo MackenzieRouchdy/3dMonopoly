@@ -4,6 +4,7 @@ extends Node
 @export var delai : float = 2.0
 
 func _ready():
+	return
 	Global.my_client_id = 1
 	Global.joueurs = [1, 99, 54 , 55]
 	Global.lobby_players = [

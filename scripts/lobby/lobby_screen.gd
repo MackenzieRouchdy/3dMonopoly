@@ -56,6 +56,18 @@ func are_all_players_ready() -> bool:
 			return false  # Au moins un joueur n'est pas prêt
 	
 	return true  # Tous les joueurs sont prêts
+	
+	
+	
+	# ====================== REMPLIR Global.joueurs ======================
+func _populate_global_joueurs() -> void:
+	Global.joueurs.clear()
+	for player in Global.lobby_players:
+		var client_id = player.get("clientID", -1)
+		if client_id != -1:
+			Global.joueurs.append(client_id)
+	
+	print("📋 Global.joueurs rempli avec ", Global.joueurs.size(), " joueurs : ", Global.joueurs)
 # ====================== VUE INITIALE ======================
 func _setup_host_view() -> void:
 	if Global.lobby_players.is_empty():
@@ -137,6 +149,10 @@ func _on_joueur_ready(client_id: int) -> void:
 	print("✅ Joueur", client_id, "est prêt")
 	if are_all_players_ready():
 		print("🎉 TOUS LES JOUEURS SONT PRÊTS ! Chargement de la partie...")
+		
+		_populate_global_joueurs()
+		
+		
 		var err = get_tree().change_scene_to_file("res://scenes/main.tscn")
 		if err != OK:
 			push_error("❌ Erreur changement de scène : " + str(err))
