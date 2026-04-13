@@ -47,7 +47,7 @@ namespace Monopoly::Game {
                 {"housesCount", match->getPropertyHouseCount(propertyID)},
                 {"newBalance", match->getPlayerMoney(msg.clientID)}
             };
-            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::HOUSE_BUILT, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::HOUSE_BUILT, payload);
 
             // Broadcast
             std::vector<int> allPlayers = match->getAllClientID();

@@ -36,7 +36,7 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID},
             };
-            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::GOT_OUT_OF_JAIL, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::GOT_OUT_OF_JAIL, payload);
 
             // Broadcast to everyone
             std::vector<int> allPlayers = match->getAllClientID();

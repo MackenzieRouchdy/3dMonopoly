@@ -1,4 +1,5 @@
 #include "Player.hpp"
+#include <stdexcept>
 
 void Player::move(int cases) {
     const int BOARD_SIZE = 40;

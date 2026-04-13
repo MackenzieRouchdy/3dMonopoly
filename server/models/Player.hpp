@@ -1,6 +1,7 @@
 #pragma once
 
-#include "Property.hpp"
+#include "StreetTile.hpp"
+#include "EProperties.hpp"
 #include <string>
 #include <vector>
 
@@ -51,5 +52,5 @@ public:
     void setPosition(int pos);    // place le joueur à une position précise
     int getJailTime() const;      // retourne le nombre de tours en prison
 
-    Property& getProperty(Properties property);
+    StreetTile& getProperty(EProperties property);
 };

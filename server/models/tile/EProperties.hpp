@@ -1,6 +1,6 @@
 #pragma once
 
-enum class Properties {
+enum class EProperties {
 
     // Lilac
     BOUL_BELLEVILLE,

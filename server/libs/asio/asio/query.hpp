@@ -119,7 +119,7 @@ enum overload_type
   ill_formed
 };
 
-template <typename Impl, typename T, typename Properties,
+template <typename Impl, typename T, typename EProperties,
     typename = void, typename = void, typename = void, typename = void>
 struct call_traits
 {

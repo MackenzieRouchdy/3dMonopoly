@@ -68,9 +68,9 @@ inline constexpr unspecified require = unspecified;
 /**
  * Class template @c can_require is a trait that is derived from
  * @c true_type if the expression <tt>asio::require(std::declval<T>(),
- * std::declval<Properties>()...)</tt> is well formed; otherwise @c false_type.
+ * std::declval<EProperties>()...)</tt> is well formed; otherwise @c false_type.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct can_require :
   integral_constant<bool, automatically_determined>
 {
@@ -80,9 +80,9 @@ struct can_require :
 /**
  * Class template @c is_nothrow_require is a trait that is derived from
  * @c true_type if the expression <tt>asio::require(std::declval<T>(),
- * std::declval<Properties>()...)</tt> is @c noexcept; otherwise @c false_type.
+ * std::declval<EProperties>()...)</tt> is @c noexcept; otherwise @c false_type.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct is_nothrow_require :
   integral_constant<bool, automatically_determined>
 {
@@ -92,9 +92,9 @@ struct is_nothrow_require :
 /**
  * Class template @c require_result is a trait that determines the result
  * type of the expression <tt>asio::require(std::declval<T>(),
- * std::declval<Properties>()...)</tt>.
+ * std::declval<EProperties>()...)</tt>.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct require_result
 {
   /// The result of the @c require expression.
@@ -128,7 +128,7 @@ enum overload_type
   ill_formed
 };
 
-template <typename Impl, typename T, typename Properties, typename = void,
+template <typename Impl, typename T, typename EProperties, typename = void,
     typename = void, typename = void, typename = void, typename = void>
 struct call_traits
 {
@@ -417,11 +417,11 @@ typedef asio_require_fn::impl require_t;
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct can_require :
   integral_constant<bool,
     asio_require_fn::call_traits<
-      require_t, T, void(Properties...)>::overload
+      require_t, T, void(EProperties...)>::overload
         != asio_require_fn::ill_formed>
 {
 };
@@ -463,19 +463,19 @@ struct can_require<T> :
 
 #if defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
-template <typename T, typename ASIO_ELLIPSIS Properties>
+template <typename T, typename ASIO_ELLIPSIS EProperties>
 constexpr bool can_require_v
-  = can_require<T, Properties ASIO_ELLIPSIS>::value;
+  = can_require<T, EProperties ASIO_ELLIPSIS>::value;
 
 #endif // defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct is_nothrow_require :
   integral_constant<bool,
     asio_require_fn::call_traits<
-      require_t, T, void(Properties...)>::is_noexcept>
+      require_t, T, void(EProperties...)>::is_noexcept>
 {
 };
 
@@ -516,19 +516,19 @@ struct is_nothrow_require<T> :
 
 #if defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
-template <typename T, typename ASIO_ELLIPSIS Properties>
+template <typename T, typename ASIO_ELLIPSIS EProperties>
 constexpr bool is_nothrow_require_v
-  = is_nothrow_require<T, Properties ASIO_ELLIPSIS>::value;
+  = is_nothrow_require<T, EProperties ASIO_ELLIPSIS>::value;
 
 #endif // defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct require_result
 {
   typedef typename asio_require_fn::call_traits<
-      require_t, T, void(Properties...)>::result_type type;
+      require_t, T, void(EProperties...)>::result_type type;
 };
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)

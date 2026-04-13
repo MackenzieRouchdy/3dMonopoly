@@ -25,7 +25,7 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID}
             };
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::END_TURN, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::END_TURN, payload);
 
             // Get all players in the match & Broadcast to everyone in the match
             std::vector<int> allPlayers = match->getAllClientID();

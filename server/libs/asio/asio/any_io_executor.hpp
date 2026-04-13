@@ -114,8 +114,8 @@ public:
 
   /// Construct to point to the same target as another any_executor.
 #if defined(GENERATING_DOCUMENTATION)
-  template <class... OtherSupportableProperties>
-    any_io_executor(execution::any_executor<OtherSupportableProperties...> e);
+  template <class... OtherSupportableEProperties>
+    any_io_executor(execution::any_executor<OtherSupportableEProperties...> e);
 #else // defined(GENERATING_DOCUMENTATION)
   template <typename OtherAnyExecutor>
   any_io_executor(OtherAnyExecutor e,

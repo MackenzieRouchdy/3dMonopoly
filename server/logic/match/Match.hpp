@@ -20,7 +20,7 @@ private:
     int numberTurn;
     int moneyStart;
 
-    Property& getProperty(int propertyID);
+    IOwnableTile& getProperty(int propertyID);
 
 public:
     Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
@@ -51,9 +51,9 @@ public:
     int getDoubleCount(int clientID);
     void resetDoubleCount(int clientID);
     void addPlayerMoney(int clientID, int money);
-    enum TileType getTileType(int clientID);
+    enum ETileType getETileType(int clientID);
     int calculateRent(int position);
-    int randomCard(enum TileType t);
+    int randomCard(enum ETileType t);
     void setRolledDice(int clientID, bool state);
     void incrementTurnsInJail(int clientID);
     void nextTurn();

@@ -11,7 +11,7 @@ namespace Monopoly::Game {
 
         try {
             // Run the test
-            //runTests(match, msg);
+            runTests(match, msg);
 
             // Generate random dice values
             d1 = (std::rand() % 6) + 1;
@@ -28,9 +28,10 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::DICE_ROLLED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::DICE_ROLLED, payload);
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION ROLL: " << e.what() << std::endl;
             // Send error ONLY to the player who asked
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_ROLL_DICE);
             std::vector<int> asker = {msg.clientID};
@@ -55,12 +56,12 @@ namespace Monopoly::Game {
     void CmdRollDice::runTests(Match* match, const Message& msg) {
         // Is it the player's turn?
         if (match->getCurrentPlayerID() != msg.clientID) {
+            std::cout << "NOT_YOUR_TURN: Current " << match->getCurrentPlayerID() << " vs Msg " << msg.clientID << std::endl;
             throw std::runtime_error("NOT_YOUR_TURN");
         }
 
         // Did the player already roll the dice?
         if (match->hasRolledDice(msg.clientID)) {
-            std::cout << ")))))))))))))))))))))))"  << std::endl;
             throw std::runtime_error("INVALID_ACTION");
         }
     }
@@ -108,9 +109,9 @@ namespace Monopoly::Game {
         }
 
         // Tile Interaction
-        enum TileType tileType = match->getTileType(newPos);
+        enum ETileType tileType = match->getETileType(newPos);
         
-        if (tileType == TileType::Property) {
+        if (tileType == ETileType::PROPERTY) {
             int ownerID = match->getPropertyOwner(newPos);
             if (ownerID != -1 && ownerID != clientID) {
                 // Pay rent to the owner
@@ -119,10 +120,10 @@ namespace Monopoly::Game {
                 match->addPlayerMoney(ownerID, rent);
             }
 
-        } else if (tileType == TileType::GoToJail) {
+        } else if (tileType == ETileType::GO_TO_JAIL) {
             match->sendPlayerToJail(clientID);
 
-        } else if (tileType == TileType::Chance || tileType == TileType::CommunityChest) {
+        } else if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             // Draw a random card
             outCardID = match->randomCard(tileType);
             applyCardEffect(match, clientID, outCardID);

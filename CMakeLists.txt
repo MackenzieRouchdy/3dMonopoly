@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 project(MonopolyServer)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -46,6 +48,7 @@ add_library(monopoly_lib STATIC ${LIB_SOURCES})
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
     ${CMAKE_CURRENT_SOURCE_DIR}/server/models
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/models/tile
     ${CMAKE_CURRENT_SOURCE_DIR}/server/network
     ${CMAKE_CURRENT_SOURCE_DIR}/server/protocol
     ${CMAKE_CURRENT_SOURCE_DIR}/database/access
@@ -86,6 +89,7 @@ if(TEST_SOURCES)
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core
         ${CMAKE_SOURCE_DIR}/server/models
+        ${CMAKE_SOURCE_DIR}/server/models/tile
         ${CMAKE_SOURCE_DIR}/server/network
         ${CMAKE_SOURCE_DIR}/server/protocol
         ${CMAKE_SOURCE_DIR}/database/access

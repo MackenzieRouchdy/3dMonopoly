@@ -44,7 +44,7 @@ namespace asio {
 namespace execution {
 
 /// Polymorphic executor wrapper.
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 class any_executor
 {
 public:
@@ -61,8 +61,8 @@ public:
   any_executor(any_executor&& e) noexcept;
 
   /// Construct to point to the same target as another any_executor.
-  template <class... OtherSupportableProperties>
-    any_executor(any_executor<OtherSupportableProperties...> e);
+  template <class... OtherSupportableEProperties>
+    any_executor(any_executor<OtherSupportableEProperties...> e);
 
   /// Construct a polymorphic wrapper for the specified executor.
   template <typename Executor>
@@ -141,7 +141,7 @@ public:
   /// Obtain the underlying execution context.
   /**
    * This function is provided for backward compatibility. It is automatically
-   * defined when the @c SupportableProperties... list includes a property of
+   * defined when the @c SupportableEProperties... list includes a property of
    * type <tt>execution::context_as<U></tt>, for some type <tt>U</tt>.
    */
   automatically_determined context() const;
@@ -167,49 +167,49 @@ public:
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
-bool operator==(const any_executor<SupportableProperties...>& a,
-    const any_executor<SupportableProperties...>& b) noexcept;
+template <typename... SupportableEProperties>
+bool operator==(const any_executor<SupportableEProperties...>& a,
+    const any_executor<SupportableEProperties...>& b) noexcept;
 
 /// Equality operator.
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
-bool operator==(const any_executor<SupportableProperties...>& a,
+template <typename... SupportableEProperties>
+bool operator==(const any_executor<SupportableEProperties...>& a,
     nullptr_t) noexcept;
 
 /// Equality operator.
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 bool operator==(nullptr_t,
-    const any_executor<SupportableProperties...>& b) noexcept;
+    const any_executor<SupportableEProperties...>& b) noexcept;
 
 /// Inequality operator.
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
-bool operator!=(const any_executor<SupportableProperties...>& a,
-    const any_executor<SupportableProperties...>& b) noexcept;
+template <typename... SupportableEProperties>
+bool operator!=(const any_executor<SupportableEProperties...>& a,
+    const any_executor<SupportableEProperties...>& b) noexcept;
 
 /// Inequality operator.
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
-bool operator!=(const any_executor<SupportableProperties...>& a,
+template <typename... SupportableEProperties>
+bool operator!=(const any_executor<SupportableEProperties...>& a,
     nullptr_t) noexcept;
 
 /// Inequality operator.
 /**
  * @relates any_executor
  */
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 bool operator!=(nullptr_t,
-    const any_executor<SupportableProperties...>& b) noexcept;
+    const any_executor<SupportableEProperties...>& b) noexcept;
 
 } // namespace execution
 
@@ -222,7 +222,7 @@ namespace execution {
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 class any_executor;
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)
@@ -1224,8 +1224,8 @@ public:
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-  template <typename... OtherSupportableProperties>
-  any_executor(any_executor<OtherSupportableProperties...> other)
+  template <typename... OtherSupportableEProperties>
+  any_executor(any_executor<OtherSupportableEProperties...> other)
     : detail::any_executor_base(
         static_cast<const detail::any_executor_base&>(other))
   {
@@ -1370,13 +1370,13 @@ inline void swap(any_executor<>& a, any_executor<>& b) ASIO_NOEXCEPT
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 class any_executor :
   public detail::any_executor_base,
   public detail::any_executor_context<
-    any_executor<SupportableProperties...>,
+    any_executor<SupportableEProperties...>,
       typename detail::supportable_properties<
-        0, void(SupportableProperties...)>::find_context_as_property>
+        0, void(SupportableEProperties...)>::find_context_as_property>
 {
 public:
   any_executor() ASIO_NOEXCEPT
@@ -1398,7 +1398,7 @@ public:
           !is_same<Executor, any_executor>::value
             && !is_base_of<detail::any_executor_base, Executor>::value,
           detail::is_valid_target_executor<
-            Executor, void(SupportableProperties...)>,
+            Executor, void(SupportableEProperties...)>,
           false_type
         >::type::value
       >::type* = 0)
@@ -1408,23 +1408,23 @@ public:
   {
   }
 
-  template <typename... OtherSupportableProperties>
-  any_executor(any_executor<OtherSupportableProperties...> other,
+  template <typename... OtherSupportableEProperties>
+  any_executor(any_executor<OtherSupportableEProperties...> other,
       typename enable_if<
         conditional<
           !is_same<
-            any_executor<OtherSupportableProperties...>,
+            any_executor<OtherSupportableEProperties...>,
             any_executor
           >::value,
           typename detail::supportable_properties<
-            0, void(SupportableProperties...)>::template is_valid_target<
-              any_executor<OtherSupportableProperties...> >,
+            0, void(SupportableEProperties...)>::template is_valid_target<
+              any_executor<OtherSupportableEProperties...> >,
           false_type
         >::type::value
       >::type* = 0)
     : detail::any_executor_base(ASIO_MOVE_CAST(
-          any_executor<OtherSupportableProperties...>)(other), true_type()),
-      prop_fns_(prop_fns_table<any_executor<OtherSupportableProperties...> >())
+          any_executor<OtherSupportableEProperties...>)(other), true_type()),
+      prop_fns_(prop_fns_table<any_executor<OtherSupportableEProperties...> >())
   {
   }
 
@@ -1562,7 +1562,7 @@ public:
   template <typename T>
   struct find_convertible_property :
       detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_property<T> {};
 
   template <typename Property>
@@ -1651,7 +1651,7 @@ public:
   template <typename T>
   struct find_convertible_requirable_property :
       detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_requirable_property<T> {};
 
   template <typename Property>
@@ -1668,7 +1668,7 @@ public:
   template <typename T>
   struct find_convertible_preferable_property :
       detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_preferable_property<T> {};
 
   template <typename Property>
@@ -1690,11 +1690,11 @@ public:
     {
       {
         &detail::any_executor_base::query_fn<
-            Ex, SupportableProperties>,
+            Ex, SupportableEProperties>,
         &detail::any_executor_base::require_fn<
-            any_executor, Ex, SupportableProperties>,
+            any_executor, Ex, SupportableEProperties>,
         &detail::any_executor_base::prefer_fn<
-            any_executor, Ex, SupportableProperties>
+            any_executor, Ex, SupportableEProperties>
       }...
     };
     return fns;
@@ -1703,9 +1703,9 @@ public:
   const prop_fns<any_executor>* prop_fns_;
 };
 
-template <typename... SupportableProperties>
-inline void swap(any_executor<SupportableProperties...>& a,
-    any_executor<SupportableProperties...>& b) ASIO_NOEXCEPT
+template <typename... SupportableEProperties>
+inline void swap(any_executor<SupportableEProperties...>& a,
+    any_executor<SupportableEProperties...>& b) ASIO_NOEXCEPT
 {
   return a.swap(b);
 }
@@ -2140,8 +2140,8 @@ namespace traits {
 #if !defined(ASIO_HAS_DEDUCED_EQUALITY_COMPARABLE_TRAIT)
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename... SupportableProperties>
-struct equality_comparable<execution::any_executor<SupportableProperties...> >
+template <typename... SupportableEProperties>
+struct equality_comparable<execution::any_executor<SupportableEProperties...> >
 {
   static const bool is_valid = true;
   static const bool is_noexcept = true;
@@ -2175,8 +2175,8 @@ struct equality_comparable<execution::any_executor<> >
 #if !defined(ASIO_HAS_DEDUCED_EXECUTE_MEMBER_TRAIT)
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename F, typename... SupportableProperties>
-struct execute_member<execution::any_executor<SupportableProperties...>, F>
+template <typename F, typename... SupportableEProperties>
+struct execute_member<execution::any_executor<SupportableEProperties...>, F>
 {
   static const bool is_valid = true;
   static const bool is_noexcept = false;
@@ -2213,19 +2213,19 @@ struct execute_member<execution::any_executor<>, F>
 #if !defined(ASIO_HAS_DEDUCED_QUERY_MEMBER_TRAIT)
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename Prop, typename... SupportableProperties>
+template <typename Prop, typename... SupportableEProperties>
 struct query_member<
-    execution::any_executor<SupportableProperties...>, Prop,
+    execution::any_executor<SupportableEProperties...>, Prop,
     typename enable_if<
       execution::detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_property<Prop>::value
     >::type>
 {
   static const bool is_valid = true;
   static const bool is_noexcept = false;
   typedef typename execution::detail::supportable_properties<
-      0, void(SupportableProperties...)>::template
+      0, void(SupportableEProperties...)>::template
         find_convertible_property<Prop>::query_result_type result_type;
 };
 
@@ -2257,18 +2257,18 @@ struct query_member<
 #if !defined(ASIO_HAS_DEDUCED_REQUIRE_MEMBER_TRAIT)
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename Prop, typename... SupportableProperties>
+template <typename Prop, typename... SupportableEProperties>
 struct require_member<
-    execution::any_executor<SupportableProperties...>, Prop,
+    execution::any_executor<SupportableEProperties...>, Prop,
     typename enable_if<
       execution::detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_requirable_property<Prop>::value
     >::type>
 {
   static const bool is_valid = true;
   static const bool is_noexcept = false;
-  typedef execution::any_executor<SupportableProperties...> result_type;
+  typedef execution::any_executor<SupportableEProperties...> result_type;
 };
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)
@@ -2298,18 +2298,18 @@ struct require_member<
 #if !defined(ASIO_HAS_DEDUCED_PREFER_FREE_TRAIT)
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename Prop, typename... SupportableProperties>
+template <typename Prop, typename... SupportableEProperties>
 struct prefer_member<
-    execution::any_executor<SupportableProperties...>, Prop,
+    execution::any_executor<SupportableEProperties...>, Prop,
     typename enable_if<
       execution::detail::supportable_properties<
-        0, void(SupportableProperties...)>::template
+        0, void(SupportableEProperties...)>::template
           find_convertible_preferable_property<Prop>::value
     >::type>
 {
   static const bool is_valid = true;
   static const bool is_noexcept = false;
-  typedef execution::any_executor<SupportableProperties...> result_type;
+  typedef execution::any_executor<SupportableEProperties...> result_type;
 };
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)

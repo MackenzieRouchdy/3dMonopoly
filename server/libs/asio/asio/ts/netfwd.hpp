@@ -68,7 +68,7 @@ namespace execution {
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename... SupportableProperties>
+template <typename... SupportableEProperties>
 class any_executor;
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)

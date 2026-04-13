@@ -79,9 +79,9 @@ inline constexpr unspecified prefer = unspecified;
 /**
  * Class template @c can_prefer is a trait that is derived from
  * @c true_type if the expression <tt>asio::prefer(std::declval<T>(),
- * std::declval<Properties>()...)</tt> is well formed; otherwise @c false_type.
+ * std::declval<EProperties>()...)</tt> is well formed; otherwise @c false_type.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct can_prefer :
   integral_constant<bool, automatically_determined>
 {
@@ -91,9 +91,9 @@ struct can_prefer :
 /**
  * Class template @c is_nothrow_prefer is a trait that is derived from
  * @c true_type if the expression <tt>asio::prefer(std::declval<T>(),
- * std::declval<Properties>()...)</tt> is @c noexcept; otherwise @c false_type.
+ * std::declval<EProperties>()...)</tt> is @c noexcept; otherwise @c false_type.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct is_nothrow_prefer :
   integral_constant<bool, automatically_determined>
 {
@@ -103,9 +103,9 @@ struct is_nothrow_prefer :
 /**
  * Class template @c prefer_result is a trait that determines the result
  * type of the expression <tt>asio::prefer(std::declval<T>(),
- * std::declval<Properties>()...)</tt>.
+ * std::declval<EProperties>()...)</tt>.
  */
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct prefer_result
 {
   /// The result of the @c prefer expression.
@@ -144,7 +144,7 @@ enum overload_type
   ill_formed
 };
 
-template <typename Impl, typename T, typename Properties,
+template <typename Impl, typename T, typename EProperties,
     typename = void, typename = void, typename = void, typename = void,
     typename = void, typename = void, typename = void>
 struct call_traits
@@ -577,11 +577,11 @@ typedef asio_prefer_fn::impl prefer_t;
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct can_prefer :
   integral_constant<bool,
     asio_prefer_fn::call_traits<
-      prefer_t, T, void(Properties...)>::overload
+      prefer_t, T, void(EProperties...)>::overload
         != asio_prefer_fn::ill_formed>
 {
 };
@@ -626,19 +626,19 @@ struct can_prefer<T> :
 
 #if defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
-template <typename T, typename ASIO_ELLIPSIS Properties>
+template <typename T, typename ASIO_ELLIPSIS EProperties>
 constexpr bool can_prefer_v
-  = can_prefer<T, Properties ASIO_ELLIPSIS>::value;
+  = can_prefer<T, EProperties ASIO_ELLIPSIS>::value;
 
 #endif // defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct is_nothrow_prefer :
   integral_constant<bool,
     asio_prefer_fn::call_traits<
-      prefer_t, T, void(Properties...)>::is_noexcept>
+      prefer_t, T, void(EProperties...)>::is_noexcept>
 {
 };
 
@@ -679,19 +679,19 @@ struct is_nothrow_prefer<T> :
 
 #if defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
-template <typename T, typename ASIO_ELLIPSIS Properties>
+template <typename T, typename ASIO_ELLIPSIS EProperties>
 constexpr bool is_nothrow_prefer_v
-  = is_nothrow_prefer<T, Properties ASIO_ELLIPSIS>::value;
+  = is_nothrow_prefer<T, EProperties ASIO_ELLIPSIS>::value;
 
 #endif // defined(ASIO_HAS_VARIABLE_TEMPLATES)
 
 #if defined(ASIO_HAS_VARIADIC_TEMPLATES)
 
-template <typename T, typename... Properties>
+template <typename T, typename... EProperties>
 struct prefer_result
 {
   typedef typename asio_prefer_fn::call_traits<
-      prefer_t, T, void(Properties...)>::result_type type;
+      prefer_t, T, void(EProperties...)>::result_type type;
 };
 
 #else // defined(ASIO_HAS_VARIADIC_TEMPLATES)
