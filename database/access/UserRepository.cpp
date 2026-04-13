@@ -26,10 +26,10 @@ std::optional<User> UserRepository::findById(int id) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user WHERE id = $1",
-            id
+            pqxx::params{id}
         );
 
         if (result.empty()) {
@@ -73,12 +73,11 @@ std::optional<User> UserRepository::login(const std::string& username,
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user "
             "WHERE user_name = $1 AND password_hash = $2",
-            username,
-            passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         if (result.empty()) {
@@ -118,10 +117,10 @@ std::optional<User> UserRepository::findByUsername(const std::string& username) 
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user WHERE user_name = $1",
-            username
+            pqxx::params{username}
         );
 
         if (result.empty()) {
@@ -161,13 +160,12 @@ bool UserRepository::createUser(const std::string& username,
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "INSERT INTO app_user (user_name, password_hash) "
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username,
-            passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         tx.commit();
@@ -193,13 +191,12 @@ int UserRepository::createUserAndReturnId(const std::string& username,
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "INSERT INTO app_user (user_name, password_hash) "
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username,
-            passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         tx.commit();
@@ -228,11 +225,11 @@ bool UserRepository::updateLastLogin(int userId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec_params(
+        pqxx::result result = tx.exec(
             "UPDATE app_user "
             "SET last_login = NOW() "
             "WHERE id = $1",
-            userId
+            pqxx::params{userId}
         );
 
         tx.commit();

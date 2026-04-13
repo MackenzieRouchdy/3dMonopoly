@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 #include <iostream>
+#include <cstdlib>
 
 // =========================================================
 // Helpers
@@ -45,19 +46,14 @@ static Game buildGameFromRow(const pqxx::row& row) {
 // =========================================================
 
 pqxx::connection& DatabaseManager::getConnection() {
-    static pqxx::connection conn(
-        "dbname=monopoly3d "
-        "user=monopoly "
-        "password=monopoly_l3S6 "
-        "host=db "
-        "port=5432"
+    const char* env_host = std::getenv("DB_HOST");
+    std::string host = env_host ? env_host : "localhost";
+
+    // Utiliser "new" pour éviter le crash double-free d'ASAN à la fermeture
+    static pqxx::connection* conn = new pqxx::connection(
+        "dbname=monopoly3d user=monopoly password=monopoly_l3S6 host=" + host + " port=5432"
     );
-
-    if (!conn.is_open()) {
-        throw std::runtime_error("Impossible d'ouvrir la connexion PostgreSQL.");
-    }
-
-    return conn;
+    return *conn;
 }
 
 // =========================================================
@@ -68,10 +64,10 @@ std::optional<User> DatabaseManager::findUserById(int id) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user WHERE id = $1",
-            id
+            pqxx::params{id}
         );
 
         if (result.empty()) return std::nullopt;
@@ -87,10 +83,10 @@ std::optional<User> DatabaseManager::findUserByUsername(const std::string& usern
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user WHERE user_name = $1",
-            username
+            pqxx::params{username}
         );
 
         if (result.empty()) return std::nullopt;
@@ -107,10 +103,10 @@ std::optional<User> DatabaseManager::login(const std::string& username,
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user WHERE user_name = $1 AND password_hash = $2",
-            username, passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         if (result.empty()) return std::nullopt;
@@ -127,12 +123,12 @@ bool DatabaseManager::createUser(const std::string& username,
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "INSERT INTO app_user (user_name, password_hash) "
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username, passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         tx.commit();
@@ -149,12 +145,12 @@ int DatabaseManager::createUserAndReturnId(const std::string& username,
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "INSERT INTO app_user (user_name, password_hash) "
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username, passwordHash
+            pqxx::params{username, passwordHash}
         );
 
         tx.commit();
@@ -171,9 +167,9 @@ bool DatabaseManager::updateLastLogin(int userId) {
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "UPDATE app_user SET last_login = NOW() WHERE id = $1",
-            userId
+            pqxx::params{userId}
         );
 
         tx.commit();
@@ -194,10 +190,10 @@ int DatabaseManager::createGame(int creatorId, const std::string& code,
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "INSERT INTO game (creator_id, code, status) "
             "VALUES ($1, $2, $3) RETURNING id",
-            creatorId, code, toString(status)
+            pqxx::params{creatorId, code, toString(status)}
         );
 
         tx.commit();
@@ -214,10 +210,10 @@ std::optional<Game> DatabaseManager::findGameById(int gameId) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game WHERE id = $1",
-            gameId
+            pqxx::params{gameId}
         );
 
         if (result.empty()) return std::nullopt;
@@ -233,10 +229,10 @@ std::optional<Game> DatabaseManager::findGameByCode(const std::string& code) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game WHERE code = $1",
-            code
+            pqxx::params{code}
         );
 
         if (result.empty()) return std::nullopt;
@@ -254,10 +250,10 @@ std::vector<Game> DatabaseManager::findGamesByStatus(GameStatus status) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game WHERE status = $1 ORDER BY created_at DESC",
-            toString(status)
+            pqxx::params{toString(status)}
         );
 
         for (const auto& row : result) {
@@ -277,10 +273,10 @@ std::vector<Game> DatabaseManager::findGamesByCreatorId(int creatorId) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game WHERE creator_id = $1 ORDER BY created_at DESC",
-            creatorId
+            pqxx::params{creatorId}
         );
 
         for (const auto& row : result) {
@@ -298,9 +294,9 @@ bool DatabaseManager::updateGameStatus(int gameId, GameStatus newStatus) {
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "UPDATE game SET status = $1 WHERE id = $2",
-            toString(newStatus), gameId
+            pqxx::params{toString(newStatus), gameId}
         );
 
         tx.commit();
@@ -316,9 +312,9 @@ bool DatabaseManager::setGameEndedAtNow(int gameId) {
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "UPDATE game SET ended_at = NOW() WHERE id = $1",
-            gameId
+            pqxx::params{gameId}
         );
 
         tx.commit();
@@ -334,9 +330,9 @@ bool DatabaseManager::gameExists(int gameId) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT 1 FROM game WHERE id = $1",
-            gameId
+            pqxx::params{gameId}
         );
 
         return !result.empty();
@@ -351,9 +347,9 @@ bool DatabaseManager::isGameJoinable(int gameId) {
     try {
         pqxx::read_transaction tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "SELECT 1 FROM game WHERE id = $1 AND status = 'LOBBY'",
-            gameId
+            pqxx::params{gameId}
         );
 
         return !result.empty();
@@ -368,9 +364,9 @@ bool DatabaseManager::deleteGame(int gameId) {
     try {
         pqxx::work tx(getConnection());
 
-        auto result = tx.exec_params(
+        auto result = tx.exec(
             "DELETE FROM game WHERE id = $1",
-            gameId
+            pqxx::params{gameId}
         );
 
         tx.commit();
