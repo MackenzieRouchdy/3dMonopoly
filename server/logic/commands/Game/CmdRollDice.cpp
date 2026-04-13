@@ -115,18 +115,17 @@ namespace Monopoly::Game {
             // Draw a random card
             (*outCardID) = match->randomCard(tileType);
             applyCardEffect(match, clientID, *outCardID);
-        } else {
+        } else if (tileType == ETileType::GO_TO_JAIL) {
             (*outCardID) = newPos;
-            if (tileType == ETileType::GO_TO_JAIL) {
-                match->sendPlayerToJail(clientID);
-            } else if (tileType == ETileType::PROPERTY) {
-                int ownerID = match->getPropertyOwner(newPos);
-                if (ownerID != -1 && ownerID != clientID) {
-                    // Pay rent to the owner
-                    int rent = match->calculateRent(newPos);
-                    match->removePlayerMoney(clientID, rent);
-                    match->addPlayerMoney(ownerID, rent);
-                }
+            match->sendPlayerToJail(clientID);
+        } else if (tileType == ETileType::PROPERTY) {
+            (*outCardID) = newPos;
+            int ownerID = match->getPropertyOwner(newPos);
+            if (ownerID != -1 && ownerID != clientID) {
+                // Pay rent to the owner
+                int rent = match->calculateRent(newPos);
+                match->removePlayerMoney(clientID, rent);
+                match->addPlayerMoney(ownerID, rent);
             }
         }
 
