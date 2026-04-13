@@ -18,9 +18,6 @@ namespace Monopoly::Game {
                 throw std::runtime_error("INVALID_ACTION"); //
             }
 
-            // Update the server's internal state
-            match->nextTurn();
-
             // Build the broadcast message
             json payload = {
                 {"clientID", msg.clientID}

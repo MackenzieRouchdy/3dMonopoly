@@ -14,8 +14,8 @@ namespace Monopoly::Game {
             runTests(match, msg);
 
             // Generate random dice values
-            d1 = 5;
-            d2 = 2;
+            d1 = (std::rand() % 6) + 1;
+            d2 = (std::rand() % 6) + 1;
 
             // Apply silent consequences to the server's internal state
             applyConsequences(match, msg.clientID, d1, d2, &cardID);

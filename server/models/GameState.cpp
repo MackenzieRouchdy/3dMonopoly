@@ -101,45 +101,28 @@ int GameState::getPlayerCount() const {
 }
 
 void GameState::nextTurn() {
-    int size = getPlayerCount();
+    if (players.empty()) return;
 
-    if (size == 0) {
-        throw std::runtime_error("Aucun joueur");
+    // Réinitialisation globale
+    for (auto& p : players) {
+        p.setNotReady();
+        p.setHasRolledDice(false);
     }
 
-    for (int i = 0; i < size; i++) {
-        players.at(i).setNotReady();
-        players.at(i).setHasRolledDice(false);
+    // Trouver l'index du joueur actuel (ou -1 si début)
+    int currentIdx = -1;
+    for (int i = 0; i < (int)players.size(); i++) {
+        if (players[i].getId() == currentPlayerID) currentIdx = i;
     }
 
-    if (currentPlayerID == -1) {
-        int r = rand() % size;
-        currentPlayerID = players.at(r).getId();
-        return;
-    }
-
-
-    int currentPlayerIndex = -1;
-    for (int i = 0; i < size; i++) {
-        if (players.at(i).getId() == currentPlayerID) {
-            currentPlayerIndex = i;
-            break;
-        }
-    }
-
-    if (currentPlayerIndex == -1) {
-        throw std::runtime_error("Joueur courant introuvable");
-    }
-
-    for (int i = 1; i <= size; i++) {
-        int nextIndex = (currentPlayerIndex + i) % size;
-        if (!players.at(nextIndex).getIsEliminated()) {
-            currentPlayerID = players.at(nextIndex).getId();
+    // Trouver le prochain joueur non éliminé
+    for (int i = 1; i <= (int)players.size(); i++) {
+        int nextIdx = (currentIdx + i) % players.size();
+        if (!players[nextIdx].getIsEliminated()) {
+            currentPlayerID = players[nextIdx].getId();
             return;
         }
     }
-
-    throw std::runtime_error("Aucun joueur actif");
 }
 
 std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) {
