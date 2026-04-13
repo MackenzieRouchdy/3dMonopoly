@@ -46,11 +46,11 @@ int GameRepository::createGame(int creatorId, const std::string& code,
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "INSERT INTO game (creator_id, code, status) "
             "VALUES ($1, $2, $3) "
             "RETURNING id",
-            pqxx::params{creatorId, code, status}
+            creatorId, code, status
         );
 
         tx.commit();
@@ -76,11 +76,11 @@ std::optional<Game> GameRepository::findById(int gameId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game "
             "WHERE id = $1",
-            pqxx::params{gameId}
+            gameId
         );
 
         if (result.empty()) {
@@ -104,11 +104,11 @@ std::optional<Game> GameRepository::findByCode(const std::string& code) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game "
             "WHERE code = $1",
-            pqxx::params{code}
+            code
         );
 
         if (result.empty()) {
@@ -134,12 +134,12 @@ std::vector<Game> GameRepository::findByStatus(const std::string& status) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game "
             "WHERE status = $1 "
             "ORDER BY created_at DESC",
-            pqxx::params{status}
+            status
         );
 
         for (const auto& row : result) {
@@ -164,12 +164,12 @@ std::vector<Game> GameRepository::findByCreatorId(int creatorId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT id, creator_id, code, status, created_at, ended_at "
             "FROM game "
             "WHERE creator_id = $1 "
             "ORDER BY created_at DESC",
-            pqxx::params{creatorId}
+            creatorId
         );
 
         for (const auto& row : result) {
@@ -192,9 +192,9 @@ bool GameRepository::updateStatus(int gameId, const std::string& newStatus) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "UPDATE game SET status = $1 WHERE id = $2",
-            pqxx::params{newStatus, gameId}
+            newStatus, gameId
         );
 
         tx.commit();
@@ -216,11 +216,11 @@ bool GameRepository::setEndedAtNow(int gameId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "UPDATE game "
             "SET ended_at = NOW() "
             "WHERE id = $1",
-            pqxx::params{gameId}
+            gameId
         );
 
         tx.commit();
@@ -242,9 +242,9 @@ bool GameRepository::exists(int gameId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT 1 FROM game WHERE id = $1",
-            pqxx::params{gameId}
+            gameId
         );
 
         return !result.empty();
@@ -264,9 +264,9 @@ bool GameRepository::isJoinable(int gameId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "SELECT 1 FROM game WHERE id = $1 AND status = 'LOBBY'",
-            pqxx::params{gameId}
+            gameId
         );
 
         return !result.empty();
@@ -286,9 +286,9 @@ bool GameRepository::deleteGame(int gameId) {
     try {
         pqxx::work tx(Database::getConnection());
 
-        pqxx::result result = tx.exec(
+        pqxx::result result = tx.exec_params(
             "DELETE FROM game WHERE id = $1",
-            pqxx::params{gameId}
+            gameId
         );
 
         tx.commit();

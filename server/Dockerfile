@@ -14,8 +14,8 @@ WORKDIR /app
 
 COPY . .
 
-RUN cmake -S . -B build -DBUILD_TESTS=ON
-RUN cmake --build build
+RUN cmake -S . -B build
+RUN cmake --build build --target MonopolyServer
 
 RUN openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 \
     -subj "/C=FR/ST=GrandEst/L=Strasbourg/O=Monopoly/CN=localhost" \

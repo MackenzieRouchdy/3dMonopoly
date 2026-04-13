@@ -6,31 +6,41 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# --- 1) OPTIMISATIONS DE COMPILATION ---
+# --- 1) RECHERCHE DES DÉPENDANCES SYSTÈME ---
+# On fait cela AVANT d'ajouter des flags exotiques (ASAN, Mold) 
+# pour ne pas casser les tests internes de compilation de CMake
+set(CMAKE_THREAD_PREFER_PTHREAD TRUE)
+set(THREADS_PREFER_PTHREAD_FLAG TRUE)
+find_package(Threads REQUIRED)
+find_package(OpenSSL REQUIRED)
 
-# CCACHE : Accélère les recompilations suivantes
+# --- 2) OPTIMISATIONS DE COMPILATION ---
+
+# CCACHE : Accélère les recompilations
 find_program(CCACHE_PROGRAM ccache)
 if(CCACHE_PROGRAM)
     set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
 endif()
 
+# MOLD : Linker ultra-rapide (Conditionnel pour Docker !)
+find_program(MOLD_PROGRAM mold)
+if(MOLD_PROGRAM)
+    message(STATUS "Mold linker trouvé, utilisation de mold.")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fuse-ld=mold")
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=mold")
+else()
+    message(STATUS "Mold linker non trouvé (normal dans Docker), utilisation du linker standard.")
+endif()
+
 # ASAN & DEBUG : Détection des fuites mémoire et erreurs de segmentation
+# Attention: Assure-toi que la libasan est installée dans ton Dockerfile (ex: apt-get install libasan5)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
 
-# MOLD : Linker ultra-rapide (indispensable sur Arch Linux pour gagner du temps)
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fuse-ld=mold")
-set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fuse-ld=mold")
-
-# On ignore les alertes de dépréciation OpenSSL 3.0 pour y voir clair dans les logs
+# On ignore les alertes de dépréciation OpenSSL 3.0
 add_definitions(-Wno-deprecated-declarations)
 
-# --- 2) RECHERCHE DES DÉPENDANCES SYSTÈME ---
-find_package(Threads REQUIRED)
-find_package(OpenSSL REQUIRED)
-
 # --- 3) LIBRAIRIE INTERNE (monopoly_lib) ---
-# On regroupe toute la logique pour ne pas la compiler deux fois
 file(GLOB_RECURSE LIB_SOURCES 
     "server/core/*.cpp" 
     "server/logic/*.cpp" 
@@ -42,9 +52,6 @@ file(GLOB_RECURSE LIB_SOURCES
 
 add_library(monopoly_lib STATIC ${LIB_SOURCES})
 
-# ÉTAPE CRUCIALE : On définit les dossiers d'inclusion en PUBLIC.
-# Cela signifie que tout ce qui se lie à monopoly_lib (Serveur et Tests)
-# héritera AUTOMATIQUEMENT de ces chemins vers tes .hpp et libs locales.
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
     ${CMAKE_CURRENT_SOURCE_DIR}/server/models
@@ -57,10 +64,9 @@ target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Game
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Lobby
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/controllers
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match
-    # Chemins vers tes bibliothèques locales fournies dans le dépôt
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/asio/asio/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/websocketpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/asio
     ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/json
 )
 
@@ -76,16 +82,13 @@ target_link_libraries(monopoly_lib PUBLIC
 add_executable(MonopolyServer server/main.cpp)
 target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
 
-# --- 3) Section Tests ---
-
-# --- Section Tests ---
+# --- 5) SECTION TESTS ---
 file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/server/tests/*.cpp")
 
 if(TEST_SOURCES)
     message(STATUS "Tests trouvés : ${TEST_SOURCES}")
-    add_executable(MonopolyTests ${TEST_SOURCES})
+    add_executable(MonopolyTests EXCLUDE_FROM_ALL ${TEST_SOURCES})
 
-    # Inclusions miroirs de ta bibliothèque
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core
         ${CMAKE_SOURCE_DIR}/server/models
@@ -100,17 +103,16 @@ if(TEST_SOURCES)
         ${CMAKE_SOURCE_DIR}/server/logic/controllers
         ${CMAKE_SOURCE_DIR}/server/logic/match
         ${CMAKE_SOURCE_DIR}/server/tests/
+        ${CMAKE_SOURCE_DIR}/server/libs
         "/usr/include/UnitTest++"
     )
 
-    # Inclusions des libs locales
     target_include_directories(MonopolyTests SYSTEM PRIVATE
-        ${CMAKE_SOURCE_DIR}/server/libs/asio/asio/include
-        ${CMAKE_SOURCE_DIR}/server/libs/websocketpp
+        ${CMAKE_SOURCE_DIR}/server/libs/asio
+        ${CMAKE_SOURCE_DIR}/server/libs
         ${CMAKE_SOURCE_DIR}/server/libs/json
     )
 
-    # Liens
     target_link_libraries(MonopolyTests PRIVATE 
         monopoly_lib 
         UnitTest++
@@ -119,5 +121,11 @@ if(TEST_SOURCES)
         Threads::Threads
     )
 
-    enable_testing()
+    # Target pour compiler et lancer les tests avec 'make tests'
+    add_custom_target(tests 
+        COMMAND ./MonopolyTests
+        DEPENDS MonopolyTests
+        WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+        COMMENT "Compilation et exécution des tests..."
+    )
 endif()
