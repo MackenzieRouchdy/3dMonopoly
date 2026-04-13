@@ -15,19 +15,24 @@ logs:
 db:
 	docker exec -it monopoly-db psql -U monopoly -d monopoly3d
 
-# Server
-all: build
+# Server / Project Build
+all:
+	mkdir -p build && cd build && cmake .. && make all -j
 
-build:
-	mkdir -p build
-	cd build && cmake .. && make -j
-
-run: build
-	openssl req -newkey rsa:2048 -nodes -keyout server.key -x509 -days 365 -out server.crt
-	LSAN_OPTIONS=suppressions=$PWD/asan.supp DB_HOST=localhost ./build/MonopolyServer
+server:
+	mkdir -p build && cd build && cmake .. && make server -j
 
 test:
-	LSAN_OPTIONS=suppressions=$PWD/asan.supp DB_HOST=localhost ./build/MonopolyTests
+	mkdir -p build && cd build && cmake .. && make test -j
+
+tests:
+	mkdir -p build && cd build && cmake .. && make tests -j
+
+build: all
+
+run: server
+	openssl req -newkey rsa:2048 -nodes -keyout server.key -x509 -days 365 -out server.crt -subj "/C=FR/ST=GrandEst/L=Strasbourg/O=Monopoly/CN=localhost" || true
+	LSAN_OPTIONS=suppressions=$PWD/asan.supp DB_HOST=localhost ./build/MonopolyServer
 
 clean:
 	rm -rf build

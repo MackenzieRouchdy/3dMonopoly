@@ -14,11 +14,11 @@ namespace Monopoly::Game {
             runTests(match, msg);
 
             // Generate random dice values
-            d1 = (std::rand() % 6) + 1;
-            d2 = (std::rand() % 6) + 1;
+            d1 = 5;
+            d2 = 2;
 
             // Apply silent consequences to the server's internal state
-            applyConsequences(match, msg.clientID, d1, d2, cardID);
+            applyConsequences(match, msg.clientID, d1, d2, &cardID);
 
             // Build the broadcast message (Server Push)
             json payload = {
@@ -66,7 +66,7 @@ namespace Monopoly::Game {
         }
     }
 
-    void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID) {
+    void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int* outCardID) {
         bool isDouble = (d1 == d2);
 
         // Jail Logic
@@ -111,22 +111,23 @@ namespace Monopoly::Game {
         // Tile Interaction
         enum ETileType tileType = match->getETileType(newPos);
         
-        if (tileType == ETileType::PROPERTY) {
-            int ownerID = match->getPropertyOwner(newPos);
-            if (ownerID != -1 && ownerID != clientID) {
-                // Pay rent to the owner
-                int rent = match->calculateRent(newPos);
-                match->removePlayerMoney(clientID, rent);
-                match->addPlayerMoney(ownerID, rent);
-            }
-
-        } else if (tileType == ETileType::GO_TO_JAIL) {
-            match->sendPlayerToJail(clientID);
-
-        } else if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
+        if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             // Draw a random card
-            outCardID = match->randomCard(tileType);
-            applyCardEffect(match, clientID, outCardID);
+            (*outCardID) = match->randomCard(tileType);
+            applyCardEffect(match, clientID, *outCardID);
+        } else {
+            (*outCardID) = newPos;
+            if (tileType == ETileType::GO_TO_JAIL) {
+                match->sendPlayerToJail(clientID);
+            } else if (tileType == ETileType::PROPERTY) {
+                int ownerID = match->getPropertyOwner(newPos);
+                if (ownerID != -1 && ownerID != clientID) {
+                    // Pay rent to the owner
+                    int rent = match->calculateRent(newPos);
+                    match->removePlayerMoney(clientID, rent);
+                    match->addPlayerMoney(ownerID, rent);
+                }
+            }
         }
 
         // Post-Roll Status

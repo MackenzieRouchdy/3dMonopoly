@@ -82,12 +82,15 @@ target_link_libraries(monopoly_lib PUBLIC
 add_executable(MonopolyServer server/main.cpp)
 target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
 
+# Alias pour compiler uniquement le serveur avec 'make server'
+add_custom_target(server DEPENDS MonopolyServer)
+
 # --- 5) SECTION TESTS ---
 file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/server/tests/*.cpp")
 
 if(TEST_SOURCES)
     message(STATUS "Tests trouvés : ${TEST_SOURCES}")
-    add_executable(MonopolyTests EXCLUDE_FROM_ALL ${TEST_SOURCES})
+    add_executable(MonopolyTests ${TEST_SOURCES})
 
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core
@@ -121,7 +124,10 @@ if(TEST_SOURCES)
         Threads::Threads
     )
 
-    # Target pour compiler et lancer les tests avec 'make tests'
+    # Alias pour compiler uniquement les tests avec 'make test'
+    add_custom_target(test DEPENDS MonopolyTests)
+
+    # Alias existant 'make tests' qui compile ET lance les tests
     add_custom_target(tests 
         COMMAND ./MonopolyTests
         DEPENDS MonopolyTests
