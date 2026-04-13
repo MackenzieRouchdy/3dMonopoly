@@ -41,7 +41,7 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_building_manager.init(square_positions)
-	#_spawn_all_pawns()
+	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
