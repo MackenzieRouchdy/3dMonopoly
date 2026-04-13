@@ -10,6 +10,9 @@
 #define PORT 10000
 
 int main() {
+    // 0. Initialize Random Number Generator
+    std::srand(std::time(nullptr));
+
     // 1. Database Connection Check
     try {
         pqxx::connection& conn = DatabaseManager::getConnection();

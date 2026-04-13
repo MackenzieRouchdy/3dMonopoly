@@ -75,6 +75,8 @@ namespace Monopoly::Game {
 
             if (isDouble) {
                 match->releasePlayerFromJail(clientID);
+                // In Monopoly, rolling doubles to escape jail does NOT grant an extra turn.
+                match->setRolledDice(clientID, true);
             } else {
                 if (match->getTurnsInJail(clientID) >= 3) {
                     match->removePlayerMoney(clientID, 50);
@@ -115,17 +117,19 @@ namespace Monopoly::Game {
             // Draw a random card
             (*outCardID) = match->randomCard(tileType);
             applyCardEffect(match, clientID, *outCardID);
-        } else if (tileType == ETileType::GO_TO_JAIL) {
-            (*outCardID) = newPos;
-            match->sendPlayerToJail(clientID);
-        } else if (tileType == ETileType::PROPERTY) {
-            (*outCardID) = newPos;
-            int ownerID = match->getPropertyOwner(newPos);
-            if (ownerID != -1 && ownerID != clientID) {
-                // Pay rent to the owner
-                int rent = match->calculateRent(newPos);
-                match->removePlayerMoney(clientID, rent);
-                match->addPlayerMoney(ownerID, rent);
+        } else {
+            if (tileType == ETileType::GO_TO_JAIL) {
+                (*outCardID) = 10;
+                match->sendPlayerToJail(clientID);
+            } else if (tileType == ETileType::PROPERTY || tileType == ETileType::RAILROAD || tileType == ETileType::UTILITY) {
+                (*outCardID) = newPos;
+                int ownerID = match->getPropertyOwner(newPos);
+                if (ownerID != -1 && ownerID != clientID) {
+                    // Pay rent to the owner
+                    int rent = match->calculateRent(newPos);
+                    match->removePlayerMoney(clientID, rent);
+                    match->addPlayerMoney(ownerID, rent);
+                }
             }
         }
 

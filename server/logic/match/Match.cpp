@@ -9,7 +9,7 @@
 #include <iostream>
 
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
-    : id(matchId), state(nullptr), clientOwnerId(ownerId),
+    : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
         gameState.addPlayer(ownerId, username);
     }
