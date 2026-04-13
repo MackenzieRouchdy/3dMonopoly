@@ -8,7 +8,6 @@ var current_player_id : int = -1
 var des_deja_lances : bool = false
 var propriete_en_cours : int = -1
 
-
 # --- [UI] A Remplacer par les vrais chemins 
 # @onready var btn_des       = $%BtnLancerDes
 # @onready var btn_acheter   = $%BtnAcheter
@@ -140,7 +139,7 @@ func _on_jeu_demarre(data: Dictionary):
 		money_labels[client_id] = labels[i]
 		i+=1
 		
-	print("Partie démarrée ! matchID : ", match_id)
+	print("Partie démarrée ! matchID : ", Global.current_match_id)
 	var first_player = data.get("currentClientID", -1)
 	if first_player != -1:
 		_on_tour_change(first_player)
@@ -218,7 +217,7 @@ func action_get_out_of_jail():
 		"subID" : 2,
 		"clientID": Global.my_client_id,
 		"data" : {
-			"matchID": match_id
+			"matchID": Global.current_match_id
 			}
 	})
 	
@@ -231,7 +230,7 @@ func action_use_a_card(cardID: int):
 		"subID" :3,
 		"clientID": Global.my_client_id,
 		"data" : {
-			"matchID": match_id,
+			"matchID": Global.current_match_id,
 			"cardID": cardID
 		}
 	})
@@ -249,7 +248,7 @@ func action_acheter_propriete(property_id: int):
 		"subID": 4,
 		"clientID": Global.my_client_id,
 		"data": {
-			"matchID": match_id,
+			"matchID": Global.current_match_id,
 			"propertyID": property_id
 			}
 		})
@@ -262,7 +261,7 @@ func action_construire_maison(property_id: int, totalHouses: int):
 		"subID": 5,
 		"clientID": Global.my_client_id,
 		"data": {
-			"matchID": match_id,
+			"matchID": Global.current_match_id,
 			"propertyID": property_id,
 			"totalHouses": totalHouses
 			}
@@ -276,7 +275,7 @@ func action_fin_tour():
 		"subID": 6,
 		"clientID": Global.my_client_id,
 		"data": {
-			"matchID": match_id
+			"matchID": Global.current_match_id
 		}
 	})
 
@@ -286,7 +285,7 @@ func action_ready_next_turn():
 		"subID": 7,
 		"clientID": Global.my_client_id,
 		"data": {
-			"matchID": match_id
+			"matchID": Global.current_match_id
 		}
 	})
 	
