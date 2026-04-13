@@ -76,4 +76,5 @@ public:
     int getNumberTurn();
     int getMoneyStart();
     json getPlayersJSON();
+    void setLastDiceRoll(int roll);
 };

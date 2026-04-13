@@ -17,11 +17,10 @@ private:
     std::vector<std::shared_ptr<ITile>> board;
     std::vector<int> cards;
 
-    void incrementPlayerTurn();
-
     std::vector<IOwnableTile*> getPropertiesByColor(EColorGroup color);
 
     int currentPlayerID = -1;
+    int lastDiceRoll = 0;  // somme du dernier lancer, utilisée par UtilityTile::getCurrentRent
 
 public:
     
@@ -37,7 +36,7 @@ public:
 
     bool ownerHasAllPropertyColors(int playerId,  EColorGroup color);
 
-    void addPlayer(int clientID, std::string name);
+    void addPlayer(int clientID, const std::string& name);
     void removePlayer(int clientID);
     
     int getPlayerCount() const;
@@ -49,4 +48,7 @@ public:
     std::vector<IOwnableTile*> getAllProperties();
 
     json toJSON() const;
+
+    void setLastDiceRoll(int roll);
+    int  getLastDiceRoll() const;
 };

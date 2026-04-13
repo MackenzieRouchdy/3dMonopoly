@@ -17,8 +17,10 @@ int UtilityTile::getCurrentRent(GameState& game) const {
         }
     }
 
-    // In Monopoly, 4x dice roll if one utility, 10x if both.
-    // For now, we return a fixed value or a multiplier if we had the dice roll.
-    // Let's assume a default roll of 7 for now, or just return the multiplier.
-    return (count == 1) ? 4 : 10; 
+    // En Monopoly, le loyer d'un Service est :
+    //   x4 la somme des dés si on possède 1 service
+    //   x10 la somme des dés si on possède les 2 services
+    int diceRoll = game.getLastDiceRoll();
+    if (diceRoll <= 0) diceRoll = 7; // fallback au lancer moyen si non initialisé
+    return (count == 1) ? 4 * diceRoll : 10 * diceRoll;
 }

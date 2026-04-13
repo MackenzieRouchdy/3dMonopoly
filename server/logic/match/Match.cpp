@@ -269,3 +269,7 @@ int Match::getPropertyHouseCount(int propertyID) {
     }
     return 0;
 }
+
+void Match::setLastDiceRoll(int roll) {
+    gameState.setLastDiceRoll(roll);
+}

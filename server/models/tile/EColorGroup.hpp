@@ -5,7 +5,6 @@ enum class EColorGroup {
     LIGHT_BLUE,
     PURPLE,
     ORANGE,
-    Orange,
     RED,
     YELLOW,
     GREEN,

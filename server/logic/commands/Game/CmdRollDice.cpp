@@ -103,6 +103,7 @@ namespace Monopoly::Game {
         // Movement and Passing GO
         int oldPos = match->getPlayerPosition(clientID);
         int newPos = (oldPos + d1 + d2) % 40; // 40 tiles on the board
+        match->setLastDiceRoll(d1 + d2);  // requis pour UtilityTile::getCurrentRent
         match->setPlayerPosition(clientID, newPos);
 
         if (newPos < oldPos) {

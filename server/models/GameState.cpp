@@ -54,7 +54,7 @@ GameState::GameState() {
     board.push_back(std::make_shared<StreetTile>("Boulevard des Capucines", EColorGroup::GREEN, 320, 28, 200, std::vector<int>{150, 450, 1000, 1200}, 1400));
     board.push_back(std::make_shared<StationTile>("Gare Saint-Lazare"));
     board.push_back(std::make_shared<StandardTile>("Chance", ETileType::CHANCE));
-    board.push_back(std::make_shared<StreetTile>("Avenue des Champs-Élysées", EColorGroup::GREEN, 320, 28, 200, std::vector<int>{150, 450, 1000, 1200}, 1400));
+    board.push_back(std::make_shared<StreetTile>("Avenue des Champs-Élysées", EColorGroup::DARK_BLUE, 350, 35, 200, std::vector<int>{175, 500, 1100, 1300}, 1500));
     board.push_back(std::make_shared<StandardTile>("Taxe de luxe", ETileType::TAX));
     board.push_back(std::make_shared<StreetTile>("Rue de la Paix", EColorGroup::DARK_BLUE, 400, 50, 200, std::vector<int>{200, 600, 1400, 1700}, 2000));
 
@@ -91,13 +91,13 @@ ITile& GameState::getTile(int index) {
     return *board.at(index);
 }
 
-void GameState::addPlayer(int clientID, std::string name) {
+void GameState::addPlayer(int clientID, const std::string& name) {
     Player p(clientID, name);
     players.emplace_back(p);
 }
 
 int GameState::getPlayerCount() const {
-    return players.size();
+    return static_cast<int>(players.size());
 }
 
 void GameState::nextTurn() {
@@ -123,6 +123,8 @@ void GameState::nextTurn() {
             return;
         }
     }
+    // Aucun joueur actif : fin de partie
+    currentPlayerID = -1;
 }
 
 std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) {
@@ -179,6 +181,8 @@ std::vector<IOwnableTile*> GameState::getAllProperties() {
 }
 
 void GameState::removePlayer(int clientID) {
+    bool wasCurrentPlayer = (clientID == currentPlayerID);
+
     players.erase(
         std::remove_if(players.begin(), players.end(),
             [clientID](const Player& p) {
@@ -186,6 +190,11 @@ void GameState::removePlayer(int clientID) {
             }),
         players.end()
     );
+
+    // Si le joueur supprimé était le joueur actif, passer au suivant
+    if (wasCurrentPlayer) {
+        nextTurn();
+    }
 }
 
 json GameState::toJSON() const {
@@ -210,7 +219,13 @@ json GameState::toJSON() const {
 
     return result;
 }
+void GameState::setLastDiceRoll(int roll) {
+    lastDiceRoll = roll;
+}
 
+int GameState::getLastDiceRoll() const {
+    return lastDiceRoll;
+}
 
 
 
