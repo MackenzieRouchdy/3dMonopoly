@@ -1,7 +1,8 @@
 #pragma once
 
-#include <unordered_map>
 #include "Match.hpp"
+#include <unordered_map>
+#include <string>
 
 class MatchManager {
 private:
@@ -9,6 +10,8 @@ private:
 
     std::unordered_map<int, Match*> matches;
     int nextMatchId;
+
+    std::unordered_map<int, Match*> clientToMatch;
 
     MatchManager();
     ~MatchManager();
@@ -19,7 +22,10 @@ private:
 public:
     static MatchManager* getInstance();
 
-    int createMatch();
-    Match* getMatch(int matchId);
-    void removeMatch(int matchId);
+    int createMatch(int ownerID, std::string username, int mapID, int numberTurn, int moneyStart);
+    Match* getMatchByMatchID(int matchId);
+    Match* getMatchByClientID(int matchId);
+    void addClientToMatch(int clientID, int matchID);
+    void removeClient(int clientID);
+    void deleteMatch(int matchId);
 };

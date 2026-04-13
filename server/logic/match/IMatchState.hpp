@@ -1,8 +1,8 @@
 #pragma once
 
+#include "ICommand.hpp"
+
 class IMatchState {
-private:
-
 public:
-
+    virtual bool canExecute(ICommand* cmd) = 0;
 };

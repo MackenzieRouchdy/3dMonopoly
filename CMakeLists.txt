@@ -3,10 +3,12 @@ project(MonopolyServer)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
 
 find_package(Threads REQUIRED)
 
-# ✅ 1. AJOUT : Demander à CMake de trouver OpenSSL sur le système
+# Demander à CMake de trouver OpenSSL sur le système
 find_package(OpenSSL REQUIRED)
 
 # 1) Code commun (sans main.cpp) -> une lib interne
@@ -30,6 +32,8 @@ target_include_directories(monopoly_lib PUBLIC
     
     ${CMAKE_SOURCE_DIR}/server/logic
     ${CMAKE_SOURCE_DIR}/server/logic/commands
+    ${CMAKE_SOURCE_DIR}/server/logic/commands/Game
+    ${CMAKE_SOURCE_DIR}/server/logic/commands/Lobby
     ${CMAKE_SOURCE_DIR}/server/logic/controllers
     ${CMAKE_SOURCE_DIR}/server/logic/match
 )
@@ -40,10 +44,9 @@ target_include_directories(monopoly_lib SYSTEM PUBLIC
     ${CMAKE_SOURCE_DIR}/server/libs/json
 )
 
-# ✅ 2. MODIFICATION : On ajoute OpenSSL::SSL et OpenSSL::Crypto à la fin
 target_link_libraries(monopoly_lib PUBLIC Threads::Threads pqxx pq OpenSSL::SSL OpenSSL::Crypto)
 
-# 2) Exécutable serveur
+# Exécutable serveur
 add_executable(MonopolyServer server/main.cpp)
 target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
 

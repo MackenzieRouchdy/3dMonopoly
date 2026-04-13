@@ -1,12 +1,49 @@
 #include "LobbyController.hpp"
+#include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
-#include <vector>
+#include "CmdCreateLobby.hpp"
+#include "CmdLeaveLobby.hpp"
+#include "CmdJoinLobby.hpp"
+#include "CmdStartGame.hpp"
+#include "CmdReady.hpp"
+#include "Code.hpp"
+#include <iostream>
 
-LobbyController::LobbyController(IObserver& obs) : IController(obs) {}
+LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs) {
+    handlers.resize(10, nullptr);
+
+    handlers[1] = &Monopoly::Lobby::CmdCreateLobby::run;
+    handlers[2] = &Monopoly::Lobby::CmdLeaveLobby::run;
+    handlers[3] = &Monopoly::Lobby::CmdJoinLobby::run;
+    handlers[4] = &Monopoly::Lobby::CmdReady::run;
+    handlers[5] = &Monopoly::Lobby::CmdStartGame::run;
+}
 
 void LobbyController::handler(const Message& msg) {
-    switch (msg.subID) {
-    default:
-        break;
+    if (msg.subID < 0 || msg.subID >= handlers.size()) {
+        std::cerr << "LobbyController: SubID hors limites (" << msg.subID << ")\n";
+        return;
+    }
+
+    commandFunc func = handlers[msg.subID];
+    MatchManager* mm = MatchManager::getInstance();
+
+    if (msg.subID == 1) {
+        func(nullptr, msg, obs);
+    } else if (msg.subID == 3) {
+        func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
+    } else {
+        Match* currentMatch = mm->getMatchByClientID(msg.clientID);
+
+        if (currentMatch != nullptr) {
+            func(currentMatch, msg, obs);
+        } else {
+            // Error
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::LOBBY_NOT_FOUND);
+            std::vector<int> asker = {msg.clientID};
+            for (IObserver* o : obs) {
+                o->update(errorResponse, asker);
+            }
+        }
     }
 }

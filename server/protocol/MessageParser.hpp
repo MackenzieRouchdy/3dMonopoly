@@ -1,11 +1,6 @@
 #pragma once
 
-#include <string>
-
-#include "json.hpp"
 #include "Message.hpp"
-
-using json = nlohmann::json;
 
 class MessageParser {
 public:

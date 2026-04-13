@@ -1,5 +1,4 @@
 #include "Session.hpp"
-#include <iostream>
 
 Session::Session(ConnectionHandle hdl) : hdl(hdl) {}
 

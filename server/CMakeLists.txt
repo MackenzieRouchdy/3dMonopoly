@@ -31,7 +31,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}
     ${CMAKE_SOURCE_DIR}/core
     ${CMAKE_SOURCE_DIR}/logic
-    ${CMAKE_SOURCE_DIR}/logic/commands
+    ${CMAKE_SOURCE_DIR}/logic/commands/
+    ${CMAKE_SOURCE_DIR}/logic/commands/Game
+    ${CMAKE_SOURCE_DIR}/logic/commands/Lobby
     ${CMAKE_SOURCE_DIR}/logic/controllers
     ${CMAKE_SOURCE_DIR}/logic/match
     ${CMAKE_SOURCE_DIR}/models

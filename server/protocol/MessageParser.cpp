@@ -8,7 +8,7 @@ Message MessageParser::parse(const std::string& message) {
 
         // 2. Return the Message object
         return Message(
-            j.at("mainID").get<int>(),
+            j.at("mainID").get<Codes::MainID>(),
             j.at("subID").get<int>(),
             j.at("clientID").get<int>(),
             j.at("data")

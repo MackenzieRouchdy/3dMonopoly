@@ -2,14 +2,10 @@
 
 #define ASIO_STANDALONE
 
-#include <map>
-#include <vector>
-#include <memory>
-
 #include "websocketpp/config/asio.hpp"
 #include "websocketpp/server.hpp"
-#include "json.hpp"
 #include "Session.hpp"
+#include "json.hpp"
 
 using json = nlohmann::json;
 using ConnectionHandle = websocketpp::connection_hdl;
