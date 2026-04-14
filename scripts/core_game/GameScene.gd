@@ -79,6 +79,8 @@ func _ready():
 		}
 	}
 	)
+	_on_jeu_demarre()
+	
 	
 	#fcts de test
 	
@@ -124,39 +126,22 @@ func _ready():
 		#_appliquer_carte(1, 102)
 	#)
 	#$CanvasLayer/Control.add_child(btn_carte)
-func _on_jeu_demarre(data: Dictionary) -> void:
+func _on_jeu_demarre() -> void:
 	match_id = Global.current_match_id
-	print("Partie démarrée ! matchID : ", Global.current_match_id)
-	
-	# Réinitialisation
 	Global.positions_joueurs.clear()
 	money_labels.clear()
-	
-	# Spawn des pions
-	board._spawn_all_pawns()
-	await get_tree().process_frame
-	
-	# === INITIALISATION CORRECTE DES LABELS D'ARGENT ===
+
 	var labels = [label_money_p1, label_money_p2, label_money_p3, label_money_p4]
-	
-	for i in range(Global.joueurs.size()):
-		var client_id = Global.joueurs[i]
+	for i in range(Global.lobby_players.size()):
+		var client_id = int(Global.lobby_players[i].get("clientID", -1))
+		if client_id == -1:
+			continue
 		Global.positions_joueurs[client_id] = 0
-		
 		if i < labels.size():
 			money_labels[client_id] = labels[i]
-			# Optionnel : initialiser l'argent de départ
-			labels[i].text = str(Global.argent_depart)
-		else:
-			print("⚠️ Pas assez de labels pour le joueur", client_id)
-	
-	print("💰 money_labels initialisé avec ", money_labels.size(), " joueurs")
-	
-	# Premier tour
-	var first_player = data.get("currentClientID", -1)
-	if first_player != -1:
-		_on_tour_change(first_player)
-	
+
+	print("money_labels : ", money_labels.keys())
+	print("lobby_players : ", Global.lobby_players)
 	_update_ui()
 	
 func get_username(client_id: int) -> String:
@@ -186,11 +171,6 @@ func _on_tour_change(new_current_client_id: int) -> void:
 	text_change_turn.hide()
 	
 func _update_ui():
-	var labels = [label_money_p1,label_money_p2,label_money_p3,label_money_p4]
-	var i = 0
-	for client_id in Global.joueurs:
-		money_labels[client_id] = labels[i]
-		i+=1
 	#a update quand on aura la scène
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
 	if my_turn:
@@ -211,8 +191,9 @@ func _on_end_turn(client_id: int):
 #Faudra brancher les boutons de la scène aux fonctions
 
 func update_money(client_id: int, delta: int) -> void:
-	if money_labels.has(client_id):
-		UiAnimationManager.animate_label(money_labels[client_id], delta)
+	var id= int(client_id)
+	if money_labels.has(id):
+		UiAnimationManager.animate_label(money_labels[id], delta)
 	else:
 		print("ERREUR : client_id %d pas trouvé dans money_labels" % client_id)
 
