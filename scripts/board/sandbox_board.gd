@@ -100,6 +100,7 @@ func _spawn_all_pawns() -> void:
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	var scene : PackedScene
 	match player_index % Global.joueurs.size():
+	#match player_index % 4:
 		0: scene = PION1_SCENE
 		1: scene = PION2_SCENE
 		2: scene = PION3_SCENE
