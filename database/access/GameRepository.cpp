@@ -50,9 +50,7 @@ int GameRepository::createGame(int creatorId, const std::string& code,
             "INSERT INTO game (creator_id, code, status) "
             "VALUES ($1, $2, $3) "
             "RETURNING id",
-            creatorId,
-            code,
-            status
+            creatorId, code, status
         );
 
         tx.commit();
@@ -196,8 +194,7 @@ bool GameRepository::updateStatus(int gameId, const std::string& newStatus) {
 
         pqxx::result result = tx.exec_params(
             "UPDATE game SET status = $1 WHERE id = $2",
-            newStatus,
-            gameId
+            newStatus, gameId
         );
 
         tx.commit();

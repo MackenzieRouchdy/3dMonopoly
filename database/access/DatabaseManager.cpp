@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 #include <iostream>
+#include <cstdlib>
 
 // =========================================================
 // Helpers
@@ -45,19 +46,14 @@ static Game buildGameFromRow(const pqxx::row& row) {
 // =========================================================
 
 pqxx::connection& DatabaseManager::getConnection() {
-    static pqxx::connection conn(
-        "dbname=monopoly3d "
-        "user=monopoly "
-        "password=monopoly_l3S6 "
-        "host=db "
-        "port=5432"
+    const char* env_host = std::getenv("DB_HOST");
+    std::string host = env_host ? env_host : "localhost";
+
+    // Utiliser "new" pour éviter le crash double-free d'ASAN à la fermeture
+    static pqxx::connection* conn = new pqxx::connection(
+        "dbname=monopoly3d user=monopoly password=monopoly_l3S6 host=" + host + " port=5432"
     );
-
-    if (!conn.is_open()) {
-        throw std::runtime_error("Impossible d'ouvrir la connexion PostgreSQL.");
-    }
-
-    return conn;
+    return *conn;
 }
 
 // =========================================================

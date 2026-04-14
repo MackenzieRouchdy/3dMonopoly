@@ -1,52 +1,54 @@
 #pragma once
 
 #include "json.hpp"
-#include "Tile.hpp"
-#include "ColorGroup.hpp"
+#include "ITile.hpp"
+#include "EColorGroup.hpp"
 #include <vector>
 #include <string>
 
 class Player;
-class Property;
+class IOwnableTile;
 
 using json = nlohmann::json;
 
 class GameState {
 private:
     std::vector<Player> players; 
-    std::vector<Tile> board;
+    std::vector<std::shared_ptr<ITile>> board;
     std::vector<int> cards;
 
-    void incrementPlayerTurn();
-
-    std::vector<Property*> getPropertiesByColor(ColorGroup color);
+    std::vector<IOwnableTile*> getPropertiesByColor(EColorGroup color);
 
     int currentPlayerID = -1;
+    int lastDiceRoll = 0;  // somme du dernier lancer, utilisée par UtilityTile::getCurrentRent
 
 public:
     
-    GameState() = default;
+    GameState();
     ~GameState() = default;
 
     int getCurrentPlayerID();
 
     Player& getPlayer(int id);
-    Property& getPropertyByIndex(int index);
-    Property& getPropertyByID(int propertyID);
-    Tile& getTile(int index);
+    IOwnableTile& getPropertyByIndex(int index);
+    IOwnableTile& getPropertyByID(int propertyID);
+    ITile& getTile(int index);
 
-    bool ownerHasAllPropertyColors(int playerId,  ColorGroup color);
+    bool ownerHasAllPropertyColors(int playerId,  EColorGroup color);
 
-    void addPlayer(int clientID, std::string name);
+    void addPlayer(int clientID, const std::string& name, int initialMoney);
     void removePlayer(int clientID);
     
     int getPlayerCount() const;
     void nextTurn();
 
     std::vector<Player>& getPlayers();
-    std::vector<Tile>& getBoard();
+    std::vector<std::shared_ptr<ITile>>& getBoard();
     std::vector<int>& getCards();
-    std::vector<Property*> getAllProperties();
+    std::vector<IOwnableTile*> getAllProperties();
 
     json toJSON() const;
+
+    void setLastDiceRoll(int roll);
+    int  getLastDiceRoll() const;
 };

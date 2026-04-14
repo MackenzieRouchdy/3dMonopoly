@@ -1,15 +1,17 @@
 #include "Match.hpp"
 #include "Player.hpp"
-#include "Utilities.hpp"
-#include "RailRoads.hpp"
+#include "UtilityTile.hpp"
+#include "StationTile.hpp"
+#include "StreetTile.hpp"
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
+#include <iostream>
 
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
-    : id(matchId), state(nullptr), clientOwnerId(ownerId),
+    : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
-        gameState.addPlayer(ownerId, username);
+        gameState.addPlayer(ownerId, username, moneyStart);
     }
 
 Match::~Match() {}
@@ -71,7 +73,7 @@ void Match::start() {
 }
 
 bool Match::addPlayer(int clientID, std::string username) {
-    gameState.addPlayer(clientID, username);
+    gameState.addPlayer(clientID, username, moneyStart);
     return true;
 }
 
@@ -116,34 +118,30 @@ void Match::addPlayerMoney(int clientID, int amount) {
     gameState.getPlayer(clientID).addMoney(amount);
 }
 
-TileType Match::getTileType(int position) {
-    return gameState.getBoard().at(position).type;
+ETileType Match::getETileType(int position) {
+    return gameState.getBoard().at(position)->getType();
 }
 
 int Match::calculateRent(int position) {
-    Tile* tile = &gameState.getBoard().at(position);
- 
-    if (Property* p = dynamic_cast<Property*>(tile)) {
-        return p->getCurrentRent(gameState);
-    } else if (Utilities* p = dynamic_cast<Utilities*>(tile)) {
-        return p->getCurrentRent(gameState);
-    } else if (RailRoads* p = dynamic_cast<RailRoads*>(tile)) {
-        return p->getCurrentRent(gameState);
+    auto& tile = gameState.getBoard().at(position);
+    
+    if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+        return ownable->getCurrentRent(gameState);
     }
 
     throw std::runtime_error("Cannot calculate rent for this square");
 }
 
-int Match::randomCard(TileType tileType) {
+int Match::randomCard(ETileType tileType) {
     // 32 cartes en monopoly en total
-    if (tileType == TileType::Chance) {
-        int r = 100 + (rand() % 16);
-        return gameState.getCards().at(r);
-    } else if (tileType == TileType::CommunityChest) {
-        int r = 200 + (rand() % 16);
-        return gameState.getCards().at(r);
+    if (tileType == ETileType::CHANCE) {
+        int index = rand() % 5; 
+        return gameState.getCards().at(index);
+    } else if (tileType == ETileType::COMMUNITY_CHEST) {
+        int index = 5 + (rand() % 5);
+        return gameState.getCards().at(index);
     } else {
-        throw std::runtime_error("Pas une valide case");
+        throw std::runtime_error("Pas une case de tirage de carte valide");
     }
 }
 
@@ -168,67 +166,49 @@ bool Match::isEveryoneReadyForNextTurn() {
 }
 
 int Match::getPropertyOwner(int propertyID) {
-
-    int ownerID = getProperty(propertyID).getOwnerId();
-
-    if (ownerID == -1) {
-        throw std::runtime_error("Pas de owner");
-    }      
-    return ownerID;       
+    return getProperty(propertyID).getOwnerId();
 }
 
-Property& Match::getProperty(int propertyID) {
-    return gameState.getPropertyByID(propertyID);
+IOwnableTile& Match::getProperty(int propertyID) {
+    return gameState.getPropertyByIndex(propertyID);
 }
 
 bool Match::canBuyHouse(int propertyID) {
-    bool ownerHasAllColours = false;
-    bool hasFewerThan4Houses = false;
-    bool playerHasEnoughMoney = false;
-
     int buyerID = gameState.getCurrentPlayerID();
-    Property& property = getProperty(propertyID);
+    auto& tile = getProperty(propertyID);
 
+    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+        bool ownerHasAllColours = gameState.ownerHasAllPropertyColors(buyerID, street->getColor());
+        bool hasFewerThan4Houses = street->getHouseCount() < 4;
+        bool playerHasEnoughMoney = gameState.getPlayer(buyerID).getMoney() >= street->getHousePrice();
 
-    if(gameState.ownerHasAllPropertyColors(buyerID, property.getColor())) {
-        ownerHasAllColours = true;
+        return ownerHasAllColours && hasFewerThan4Houses && playerHasEnoughMoney;
     }
-
-    if(property.getHouseCount() < 4) {
-        hasFewerThan4Houses = true;
-    }
-
-    int budget = gameState.getPlayer(buyerID).getMoney();
-
-    if(budget >= property.getHousePrice()) {
-        playerHasEnoughMoney = true;
-    }
-    
-    if(ownerHasAllColours && hasFewerThan4Houses && playerHasEnoughMoney) {
-        return true;
-    } 
 
     return false;
 }   
 
 int Match::getHousePrice(int propertyID) {
-    return gameState.getPropertyByID(propertyID).getHousePrice();
+    auto& tile = getProperty(propertyID);
+    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+        return street->getHousePrice();
+    }
+    return 0;
 }
 
 void Match::addHouseToProperty(int propertyID) {
-    Property& p = gameState.getPropertyByID(propertyID);
-    p.incrementHouseCount();
+    auto& tile = getProperty(propertyID);
+    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+        street->incrementHouseCount();
+    }
 }
 
 int Match::getPropertyPrice(int propertyID) {
-    Property& p = gameState.getPropertyByID(propertyID);
-
-    return p.getPrice();
+    return getProperty(propertyID).getPrice();
 }
 
 void Match::setPropertyOwner(int propertyID, int clientID) {
-    Property& p = gameState.getPropertyByID(propertyID);
-    p.setOwner(clientID);
+    getProperty(propertyID).setOwnerId(clientID);
 }
 
 int Match::getPlayerMoney(int clientID) {
@@ -283,5 +263,13 @@ void Match::giveGetOutOfJailCard(int clientID, int cardID) {
 }
 
 int Match::getPropertyHouseCount(int propertyID) {
-    return getProperty(propertyID).getHouseCount();
+    auto& tile = getProperty(propertyID);
+    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+        return street->getHouseCount();
+    }
+    return 0;
+}
+
+void Match::setLastDiceRoll(int roll) {
+    gameState.setLastDiceRoll(roll);
 }

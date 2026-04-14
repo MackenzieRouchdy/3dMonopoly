@@ -1,21 +1,20 @@
 #pragma once
 
-#include "Property.hpp"
+#include "StreetTile.hpp"
 #include <string>
 #include <vector>
 
 class Player {
 private:
-    bool isReady;
-
-    int id;
-    int money;
-    int position;
-    bool inJail;
-    int jailTime;
-    bool isEliminated = false;
+    bool isReady    = false;
+    int  id         = -1;
+    int  money      = 0;
+    int  position   = 0;
+    bool inJail     = false;
+    int  jailTime   = 0;
+    bool isEliminated  = false;
     bool hasRolledDice = false;
-    int doubleCount;
+    int  doubleCount   = 0;
 
 public:
     std::string playerName;
@@ -34,22 +33,20 @@ public:
     bool checkIsReady()const;
     void setNotReady();
     void setHasRolledDice(bool state);
-    bool getHasRolledDice();
+    bool getHasRolledDice() const;
     int getId() const;
     void placeInJail();
     void freeFromJail();
     bool checkIfInJail() const;
     void incrementTurnsInJail();
     void incrementDoubleCount();
-    int getDoubleCount();
+    int getDoubleCount() const;
     void resetDoubleCount();
-    bool getIsEliminated();
+    bool getIsEliminated() const;
     int getMoney() const;
 
     // ─── Nouveaux getters/setters ─────────────────────────────────────
     int getPosition() const;      // retourne la position sur le plateau (0-39)
     void setPosition(int pos);    // place le joueur à une position précise
     int getJailTime() const;      // retourne le nombre de tours en prison
-
-    Property& getProperty(Properties property);
 };

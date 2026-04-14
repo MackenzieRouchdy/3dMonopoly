@@ -1,4 +1,5 @@
 #include "Player.hpp"
+#include <stdexcept>
 
 void Player::move(int cases) {
     const int BOARD_SIZE = 40;
@@ -15,11 +16,15 @@ void Player::addMoney(int amount) {
 }
 
 void Player::removeMoney(int amount) {
-    if (amount >= 0) {
-        money -= amount;
-        return;
-    } 
-    throw std::runtime_error("impossible de retirer de l'argent négatif");
+    if (amount < 0) 
+        throw std::runtime_error("impossible de retirer de l'argent négatif");
+    
+    money -= amount;
+    if (money < 0) {
+        // Faillite : le joueur n'a plus assez pour payer
+        isEliminated = true;
+        money = 0;
+    }
 }
 
 void Player::setIsReady() {
@@ -38,7 +43,7 @@ void Player::setHasRolledDice(bool state) {
     this->hasRolledDice = state;
 }
 
-bool Player::getHasRolledDice() {
+bool Player::getHasRolledDice() const {
     return this->hasRolledDice;
 }
 
@@ -68,7 +73,7 @@ void Player::incrementDoubleCount() {
     this->doubleCount++;
 }
 
-int Player::getDoubleCount() {
+int Player::getDoubleCount() const {
     return this->doubleCount;
 }
 
@@ -76,7 +81,7 @@ void Player::resetDoubleCount() {
     this->doubleCount = 0;
 }
 
-bool Player::getIsEliminated() {
+bool Player::getIsEliminated() const {
     return this->isEliminated;
 }
 

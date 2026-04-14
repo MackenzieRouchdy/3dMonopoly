@@ -6,19 +6,22 @@
 namespace Monopoly::Game {
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        // 0. Initialize Random Number Generator
+        std::srand(std::time(nullptr));
+
         json responseServerPush;
         int d1 = 0, d2 = 0, cardID = -1;
 
         try {
             // Run the test
-            //runTests(match, msg);
+            runTests(match, msg);
 
             // Generate random dice values
             d1 = (std::rand() % 6) + 1;
             d2 = (std::rand() % 6) + 1;
 
             // Apply silent consequences to the server's internal state
-            applyConsequences(match, msg.clientID, d1, d2, cardID);
+            applyConsequences(match, msg.clientID, d1, d2, &cardID);
 
             // Build the broadcast message (Server Push)
             json payload = {
@@ -28,9 +31,10 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::DICE_ROLLED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::DICE_ROLLED, payload);
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION ROLL: " << e.what() << std::endl;
             // Send error ONLY to the player who asked
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_ROLL_DICE);
             std::vector<int> asker = {msg.clientID};
@@ -55,17 +59,17 @@ namespace Monopoly::Game {
     void CmdRollDice::runTests(Match* match, const Message& msg) {
         // Is it the player's turn?
         if (match->getCurrentPlayerID() != msg.clientID) {
+            std::cout << "NOT_YOUR_TURN: Current " << match->getCurrentPlayerID() << " vs Msg " << msg.clientID << std::endl;
             throw std::runtime_error("NOT_YOUR_TURN");
         }
 
         // Did the player already roll the dice?
         if (match->hasRolledDice(msg.clientID)) {
-            std::cout << ")))))))))))))))))))))))"  << std::endl;
             throw std::runtime_error("INVALID_ACTION");
         }
     }
 
-    void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int& outCardID) {
+    void CmdRollDice::applyConsequences(Match* match, int clientID, int d1, int d2, int* outCardID) {
         bool isDouble = (d1 == d2);
 
         // Jail Logic
@@ -74,6 +78,8 @@ namespace Monopoly::Game {
 
             if (isDouble) {
                 match->releasePlayerFromJail(clientID);
+                // In Monopoly, rolling doubles to escape jail does NOT grant an extra turn.
+                match->setRolledDice(clientID, true);
             } else {
                 if (match->getTurnsInJail(clientID) >= 3) {
                     match->removePlayerMoney(clientID, 50);
@@ -100,6 +106,7 @@ namespace Monopoly::Game {
         // Movement and Passing GO
         int oldPos = match->getPlayerPosition(clientID);
         int newPos = (oldPos + d1 + d2) % 40; // 40 tiles on the board
+        match->setLastDiceRoll(d1 + d2);  // requis pour UtilityTile::getCurrentRent
         match->setPlayerPosition(clientID, newPos);
 
         if (newPos < oldPos) {
@@ -108,24 +115,26 @@ namespace Monopoly::Game {
         }
 
         // Tile Interaction
-        enum TileType tileType = match->getTileType(newPos);
+        enum ETileType tileType = match->getETileType(newPos);
         
-        if (tileType == TileType::Property) {
-            int ownerID = match->getPropertyOwner(newPos);
-            if (ownerID != -1 && ownerID != clientID) {
-                // Pay rent to the owner
-                int rent = match->calculateRent(newPos);
-                match->removePlayerMoney(clientID, rent);
-                match->addPlayerMoney(ownerID, rent);
-            }
-
-        } else if (tileType == TileType::GoToJail) {
-            match->sendPlayerToJail(clientID);
-
-        } else if (tileType == TileType::Chance || tileType == TileType::CommunityChest) {
+        if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             // Draw a random card
-            outCardID = match->randomCard(tileType);
-            applyCardEffect(match, clientID, outCardID);
+            (*outCardID) = match->randomCard(tileType);
+            applyCardEffect(match, clientID, *outCardID);
+        } else {
+            if (tileType == ETileType::GO_TO_JAIL) {
+                (*outCardID) = 10;
+                match->sendPlayerToJail(clientID);
+            } else if (tileType == ETileType::PROPERTY || tileType == ETileType::RAILROAD || tileType == ETileType::UTILITY) {
+                (*outCardID) = newPos;
+                int ownerID = match->getPropertyOwner(newPos);
+                if (ownerID != -1 && ownerID != clientID) {
+                    // Pay rent to the owner
+                    int rent = match->calculateRent(newPos);
+                    match->removePlayerMoney(clientID, rent);
+                    match->addPlayerMoney(ownerID, rent);
+                }
+            }
         }
 
         // Post-Roll Status

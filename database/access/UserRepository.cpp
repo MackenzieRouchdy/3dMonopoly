@@ -77,8 +77,7 @@ std::optional<User> UserRepository::login(const std::string& username,
             "SELECT id, user_name, password_hash, created_at, last_login "
             "FROM app_user "
             "WHERE user_name = $1 AND password_hash = $2",
-            username,
-            passwordHash
+            username, passwordHash
         );
 
         if (result.empty()) {
@@ -166,8 +165,7 @@ bool UserRepository::createUser(const std::string& username,
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username,
-            passwordHash
+            username, passwordHash
         );
 
         tx.commit();
@@ -198,8 +196,7 @@ int UserRepository::createUserAndReturnId(const std::string& username,
             "VALUES ($1, $2) "
             "ON CONFLICT (user_name) DO NOTHING "
             "RETURNING id",
-            username,
-            passwordHash
+            username, passwordHash
         );
 
         tx.commit();

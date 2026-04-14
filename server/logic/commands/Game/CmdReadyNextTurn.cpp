@@ -15,7 +15,7 @@ namespace Monopoly::Game {
                 json payload = {
                     {"currentClientID", match->getCurrentPlayerID()}
                 };
-                json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::TURN_CHANGED, payload);
+                json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::TURN_CHANGED, payload);
 
                 // Send
                 std::vector<int> allPlayers = match->getAllClientID();
