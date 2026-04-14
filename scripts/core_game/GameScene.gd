@@ -124,25 +124,39 @@ func _ready():
 		#_appliquer_carte(1, 102)
 	#)
 	#$CanvasLayer/Control.add_child(btn_carte)
-	
-func _on_jeu_demarre(data: Dictionary):
+func _on_jeu_demarre(data: Dictionary) -> void:
 	match_id = Global.current_match_id
-	Global.positions_joueurs.clear()
+	print("Partie démarrée ! matchID : ", Global.current_match_id)
 	
+	# Réinitialisation
+	Global.positions_joueurs.clear()
+	money_labels.clear()
+	
+	# Spawn des pions
 	board._spawn_all_pawns()
 	await get_tree().process_frame
 	
-	var labels = [label_money_p1,label_money_p2,label_money_p3,label_money_p4]
-	var i = 0
-	for client_id in Global.joueurs:
+	# === INITIALISATION CORRECTE DES LABELS D'ARGENT ===
+	var labels = [label_money_p1, label_money_p2, label_money_p3, label_money_p4]
+	
+	for i in range(Global.joueurs.size()):
+		var client_id = Global.joueurs[i]
 		Global.positions_joueurs[client_id] = 0
-		money_labels[client_id] = labels[i]
-		i+=1
 		
-	print("Partie démarrée ! matchID : ", Global.current_match_id)
+		if i < labels.size():
+			money_labels[client_id] = labels[i]
+			# Optionnel : initialiser l'argent de départ
+			labels[i].text = str(Global.argent_depart)
+		else:
+			print("⚠️ Pas assez de labels pour le joueur", client_id)
+	
+	print("💰 money_labels initialisé avec ", money_labels.size(), " joueurs")
+	
+	# Premier tour
 	var first_player = data.get("currentClientID", -1)
 	if first_player != -1:
 		_on_tour_change(first_player)
+	
 	_update_ui()
 	
 func get_username(client_id: int) -> String:
