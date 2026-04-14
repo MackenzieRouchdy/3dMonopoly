@@ -27,11 +27,11 @@ namespace Monopoly::Game {
                 {"card", cardID} // -1 if no card was drawn
             };
 
-            responseServerPush = MessageBuilder::buildServerPush(DICE_ROLLED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::DICE_ROLLED, payload);
 
         } catch (const std::exception& e) {
             // Send error ONLY to the player who asked
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_ROLL_DICE);
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);

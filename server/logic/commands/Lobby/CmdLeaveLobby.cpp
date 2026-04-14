@@ -26,7 +26,7 @@ namespace Monopoly::Lobby {
                     {"clientID", msg.clientID}
                 };
 
-                responseServerPush = MessageBuilder::buildServerPush(LOBBY_PLAYER_LEFT, payload);
+                responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::LOBBY_PLAYER_LEFT, payload);
                 
                 // Send the notification to the other players
                 for (IObserver* o : obs) {
@@ -37,7 +37,7 @@ namespace Monopoly::Lobby {
         } catch (const std::exception& e) {
             // If there is an error
             std::vector<int> asker = {msg.clientID};
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
             
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);

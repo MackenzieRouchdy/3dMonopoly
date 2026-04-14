@@ -7,14 +7,14 @@ AuthController::AuthController(std::vector<IObserver*> obs) : IController(obs) {
 
 void AuthController::handler(const Message& msg) {
     switch (msg.subID) {
-    case LOGIN:
+    case Codes::SubID::Auth::LOGIN:
         this->login(msg);
         break;
 
-    case LOGOUT:
+    case Codes::SubID::Auth::LOGOUT:
         break;
 
-    case REGISTER:
+    case Codes::SubID::Auth::REGISTER:
         this->registerUser(msg);
         break;
 
@@ -36,7 +36,7 @@ void AuthController::login(const Message& msg) {
         }
 
     } else {
-        json response = MessageBuilder::buildError(msg.mainID, msg.subID, AUTH_INVALID, "Incorrect username or password.");
+        json response = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::AUTH_INVALID);
         for (IObserver* o : obs) {
             o->update(response, recipients);
         }
@@ -56,7 +56,7 @@ void AuthController::registerUser(const Message& msg) {
         }
         
     } else {
-        json response = MessageBuilder::buildError(msg.mainID, msg.subID, USERNAME_TAKEN, "Registration failed: this username is already taken.");
+        json response = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::USERNAME_TAKEN);
         for (IObserver* o : obs) {
             o->update(response, recipients);
         }

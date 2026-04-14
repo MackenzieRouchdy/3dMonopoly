@@ -27,7 +27,7 @@ namespace Monopoly::Lobby {
             };
 
             // Get all players in the match
-            responseServerPush = MessageBuilder::buildServerPush(TURN_CHANGED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::TURN_CHANGED, payload);
             std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
@@ -35,7 +35,7 @@ namespace Monopoly::Lobby {
 
         } catch (const std::exception& e) {
             // If there is an error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
             std::vector<int> asker = {msg.clientID};
             
             for (IObserver* o : obs) {

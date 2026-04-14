@@ -36,7 +36,7 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID},
             };
-            json responseServerPush = MessageBuilder::buildServerPush(GOT_OUT_OF_JAIL, payload);
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::Game::GOT_OUT_OF_JAIL, payload);
 
             // Broadcast to everyone
             std::vector<int> allPlayers = match->getAllClientID();
@@ -46,7 +46,7 @@ namespace Monopoly::Game {
 
         } catch (const std::exception& e) {
             // If there is an error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, UNKNOWN_ERROR, e.what());
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
             std::vector<int> asker = {msg.clientID};
             
             for (IObserver* o : obs) {
