@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://w281ffm06jjf" path="res://ressource/logo/iron_bars.png" id="7_5orkx"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
@@ -166,17 +165,16 @@ theme_override_constants/separation = 32
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=374359544]
+[node name="JailBackground" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=650494444]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("7_5orkx")
 stretch_mode = 1
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1081101309]
+[node name="ColorBackground" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1081101309]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -185,7 +183,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=2046668409]
+[node name="Frame" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=2046668409]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
@@ -232,7 +230,15 @@ text = "$1500"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=528876784]
+[node name="JailBackground" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=410106869]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorBackground" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=528876784]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -241,7 +247,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=2040739971]
+[node name="Frame" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=2040739971]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
@@ -288,7 +294,15 @@ text = "$1500"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1684613092]
+[node name="JailBackground" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1728725080]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorBackground" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1684613092]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,7 +311,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1215042557]
+[node name="Frame" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=1215042557]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
@@ -343,7 +357,15 @@ text = "$1500"
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=1813031091]
+[node name="JailBackground" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=786089046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorBackground" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=1813031091]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -352,7 +374,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Background" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=397350359]
+[node name="Frame" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=397350359]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
