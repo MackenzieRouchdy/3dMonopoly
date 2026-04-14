@@ -234,7 +234,8 @@ json Match::getPlayersJSON() {
     for (const Player& p : gameState.getPlayers()) {
         data.push_back({
             {"clientID", p.getId()}, 
-            {"username", p.playerName}
+            {"username", p.playerName},
+            {"ready", p.checkIsReady()}
         });
     }
 
