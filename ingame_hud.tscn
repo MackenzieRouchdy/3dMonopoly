@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bwu7s2k6wgdmt"]
 
 [ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
-[ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
@@ -24,16 +23,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_2u6q4")
-
-[node name="Background" type="TextureRect" parent="." unique_id=1614435278]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_ddald")
 
 [node name="TopBar" type="Control" parent="." unique_id=455492709]
 layout_mode = 1
