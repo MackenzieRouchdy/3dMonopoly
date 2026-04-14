@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://b8qcf5j6cpmrn"]
 
 [ext_resource type="Script" uid="uid://bur3ulqy3gba5" path="res://scenes/Menu/LobbyJoin.gd" id="1_vq83e"]
-[ext_resource type="Texture2D" uid="uid://cbgiixh8fit4l" path="res://ressource/logo/creategame_button.png" id="2_y2kgw"]
-[ext_resource type="Texture2D" uid="uid://v1o8q53xp0aq" path="res://ressource/logo/ready_button_clicked.png" id="3_rx3wp"]
+[ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="2_mfqi5"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
+[ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="3_rx3wp"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="4_nhxme"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mfqi5"]
 
 [node name="LobbyJoin" type="Control" unique_id=473474588]
 layout_mode = 3
@@ -14,56 +18,160 @@ grow_vertical = 2
 script = ExtResource("1_vq83e")
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1470608403]
-custom_minimum_size = Vector2(500, 800)
+custom_minimum_size = Vector2(680, 800)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -400.0
+offset_right = 275.0
+offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mfqi5")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=732049577]
+[node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=1670458355]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+texture = ExtResource("2_mfqi5")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=732049577]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -307.0
+offset_right = 307.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
 
 [node name="Content" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=503742276]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 64
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="MainPanel/MarginContainer/Content" unique_id=1391277572]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_y2kgw")
+theme_override_font_sizes/font_size = 32
 text = "Rejoindre un lobby"
 
 [node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=1810183361]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/CodeSection" unique_id=1551377002]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_y2kgw")
+theme_override_font_sizes/font_size = 24
 text = "Code du lobby :"
 
 [node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/Content/CodeSection" unique_id=1824570636]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
 placeholder_text = "ex: 123456"
+alignment = 1
 
-[node name="JoinButton" type="TextureButton" parent="MainPanel/MarginContainer/Content" unique_id=276944087]
+[node name="JoinControl" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=2144556102]
+custom_minimum_size = Vector2(550, 80)
 layout_mode = 2
-texture_normal = ExtResource("2_y2kgw")
+script = ExtResource("4_nhxme")
 
-[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/Content" unique_id=1369181758]
-layout_mode = 2
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=86864748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="JoinButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=276944087]
+custom_minimum_size = Vector2(550, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -40.0
+offset_right = 210.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("3_rx3wp")
 
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/BackButton" to="." method="_on_back_button_pressed"]
+[node name="Join" type="Label" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=50713211]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_y2kgw")
+theme_override_font_sizes/font_size = 32
+text = "Join"
+
+[node name="BackControl" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=183627660]
+custom_minimum_size = Vector2(550, 80)
+layout_mode = 2
+script = ExtResource("4_nhxme")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=42631028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=1369181758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_rx3wp")
+
+[node name="Back" type="Label" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=315092471]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -16.0
+offset_right = 40.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_y2kgw")
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="pressed" from="MainPanel/MarginContainer/Content/JoinControl/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/Content/BackControl/BackButton" to="." method="_on_back_button_pressed"]
