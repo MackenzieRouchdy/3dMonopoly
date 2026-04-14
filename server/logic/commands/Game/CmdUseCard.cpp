@@ -34,6 +34,8 @@ namespace Monopoly::Game {
             }
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION USE CARD: " << e.what() << std::endl;
+
             // Error
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_USE_CARD);
             std::vector<int> asker = {msg.clientID};

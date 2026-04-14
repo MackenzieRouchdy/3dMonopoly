@@ -2,6 +2,7 @@
 
 #include "Message.hpp"
 #include <vector>
+#include <iostream>
 
 class Match;
 class IObserver;

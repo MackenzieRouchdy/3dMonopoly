@@ -19,6 +19,8 @@ namespace Monopoly::Lobby {
             response = MessageBuilder::buildResponse(msg.mainID, msg.subID, data);
 
         } catch(const std::exception& e ) {
+            std::cout << "EXCEPTION CREATE LOBBY: " << e.what() << std::endl;
+
             // Response
             response = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::LOBBY_NOT_CREATE);
         }

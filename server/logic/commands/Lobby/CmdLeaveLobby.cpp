@@ -35,6 +35,8 @@ namespace Monopoly::Lobby {
             }
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION LEAVE LOBBY: " << e.what() << std::endl;
+
             // If there is an error
             std::vector<int> asker = {msg.clientID};
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);

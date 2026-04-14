@@ -35,6 +35,7 @@ namespace Monopoly::Game {
 
         } catch (const std::exception& e) {
             std::cout << "EXCEPTION ROLL: " << e.what() << std::endl;
+
             // Send error ONLY to the player who asked
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_ROLL_DICE);
             std::vector<int> asker = {msg.clientID};
@@ -57,12 +58,6 @@ namespace Monopoly::Game {
     }
 
     void CmdRollDice::runTests(Match* match, const Message& msg) {
-        // Is it the player's turn?
-        if (match->getCurrentPlayerID() != msg.clientID) {
-            std::cout << "NOT_YOUR_TURN: Current " << match->getCurrentPlayerID() << " vs Msg " << msg.clientID << std::endl;
-            throw std::runtime_error("NOT_YOUR_TURN");
-        }
-
         // Did the player already roll the dice?
         if (match->hasRolledDice(msg.clientID)) {
             throw std::runtime_error("INVALID_ACTION");

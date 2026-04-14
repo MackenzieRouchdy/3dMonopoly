@@ -8,26 +8,8 @@ namespace Monopoly::Game {
             //Get the property ID the player wants to upgrade
             int propertyID = msg.data.at("propertyID");
 
-            // Validations (Security & Monopoly Rules)
-            
-            // Check if it's the player's turn 
-            if (match->getCurrentPlayerID() != msg.clientID) {
-                throw std::runtime_error("NOT_YOUR_TURN");
-            }
-
-            // Check if the player actually owns this property
-            if (match->getPropertyOwner(propertyID) != msg.clientID) {
-                throw std::runtime_error("NOT_PROPERTY_OWNER");
-            }
-
-            // Check if a house can be built here 
-            if (!match->canBuyHouse(propertyID)) {
-                throw std::runtime_error("CANNOT_BUY_HOUSE_HERE");
-            }
-
-            int housePrice = match->getHousePrice(propertyID);
-
             // Check if the player has enough money
+            int housePrice = match->getHousePrice(propertyID);
             if (match->getPlayerMoney(msg.clientID) < housePrice) {
                 throw std::runtime_error("INSUFFICIENT_FUNDS");
             }
@@ -56,6 +38,8 @@ namespace Monopoly::Game {
             }
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION BUY HOUSE: " << e.what() << std::endl;
+
             // If there is an error
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_BUY_HOUSE);
             std::vector<int> asker = {msg.clientID};

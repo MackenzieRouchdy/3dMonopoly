@@ -5,23 +5,6 @@
 namespace Monopoly::Game {
     void CmdGetOutJail::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            // Validations (Security & Monopoly Rules)
-            
-            // Check if it's the player's turn
-            if (match->getCurrentPlayerID() != msg.clientID) {
-                throw std::runtime_error("NOT_YOUR_TURN");
-            }
-
-            // Check if the player is actually in jail
-            if (!match->isPlayerInJail(msg.clientID)) {
-                throw std::runtime_error("NOT_IN_JAIL");
-            }
-
-            // Check if the player already rolled the dice
-            if (match->hasRolledDice(msg.clientID)) {
-                throw std::runtime_error("ALREADY_ROLLED_DICE");
-            }
-            
             // Check if they have enough money
             if (match->getPlayerMoney(msg.clientID) < 50) {
                 throw std::runtime_error("INSUFFICIENT_FUNDS");
@@ -45,6 +28,8 @@ namespace Monopoly::Game {
             }
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION GET OUT OF JAIL: " << e.what() << std::endl;
+
             // If there is an error
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
             std::vector<int> asker = {msg.clientID};

@@ -36,6 +36,8 @@ namespace Monopoly::Lobby {
             }
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION START GAME: " << e.what() << std::endl;
+
             // If there is an error
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
             std::vector<int> asker = {msg.clientID};
