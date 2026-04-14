@@ -16,14 +16,16 @@ Match::Match(int matchId, int ownerId, std::string username, int mapID, int numb
 
 Match::~Match() {}
 
-
-
 void Match::removePlayer(int clientID) {
     gameState.removePlayer(clientID);
 }
 
 void Match::setState(std::unique_ptr<IMatchState> newState) {
     state = std::move(newState);
+}
+
+IMatchState& Match::getState() {
+    return *state;
 }
 
 GameState& Match::getGameState() {

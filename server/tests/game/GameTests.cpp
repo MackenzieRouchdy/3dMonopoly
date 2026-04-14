@@ -92,7 +92,7 @@ SUITE(PreciseGameLoopSuite) {
         
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
         CHECK_EQUAL(Codes::SubID::Server_Push::EVENT_TYPE, broadcastResponse["subID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::DICE_ROLLED, broadcastResponse["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::DICE_ROLLED, broadcastResponse["data"]["eventType"].get<int>());
 
         // Extraction des valeurs de dés issues du JSON
         dice1 = broadcastResponse["data"]["payload"]["dice1"].get<int>();
@@ -126,7 +126,7 @@ SUITE(PreciseGameLoopSuite) {
 
             broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
             // Vérification Broadcast PROPERTY_BOUGHT
-            CHECK_EQUAL(Codes::SubID::EventType::PROPERTY_BOUGHT, broadcastResponse["data"]["eventType"].get<int>());
+            CHECK_EQUAL(Codes::EventType::PROPERTY_BOUGHT, broadcastResponse["data"]["eventType"].get<int>());
             printf("[TEST] Broadcast PROPERTY_BOUGHT bien reçu par J1 et J2.\n");
 
         } else if (isCard(currentPosition)) {
@@ -161,7 +161,7 @@ SUITE(PreciseGameLoopSuite) {
         broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
         // Vérification du broadcast synchronisé pour annoncer la fin de tour
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::END_TURN, broadcastResponse["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::END_TURN, broadcastResponse["data"]["eventType"].get<int>());
         printf("[TEST] Broadcast END_TURN transmis de manière synchrone par le serveur pour chaque client.\n");
 
         // ==========================================
@@ -171,13 +171,13 @@ SUITE(PreciseGameLoopSuite) {
         
         json p1Ready = {
             {"mainID", Codes::MainID::GAME},
-            {"subID", Codes::SubID::Game::TURN_CHANGED}, // SubID = 7
+            {"subID", Codes::SubID::Game::READY_NEXT_TURN}, // SubID = 7
             {"clientID", TestContext::id1},
             {"data", { {"matchID", TestContext::currentMatchID} }}
         };
         json p2Ready = {
             {"mainID", Codes::MainID::GAME},
-            {"subID", Codes::SubID::Game::TURN_CHANGED}, // SubID = 7
+            {"subID", Codes::SubID::Game::READY_NEXT_TURN}, // SubID = 7
             {"clientID", TestContext::id2},
             {"data", { {"matchID", TestContext::currentMatchID} }}
         };
@@ -192,7 +192,7 @@ SUITE(PreciseGameLoopSuite) {
 
         // Vérification que le match state passe au prochain tour (Evenement global TURN_CHANGED)
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::TURN_CHANGED, broadcastResponse["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::TURN_CHANGED, broadcastResponse["data"]["eventType"].get<int>());
         
         int newCurrentPlayer = broadcastResponse["data"]["payload"]["currentClientID"].get<int>();
         printf("[TEST] Étape Finale complétée : Le serveur a relayé l'événement TURN_CHANGED.\n");

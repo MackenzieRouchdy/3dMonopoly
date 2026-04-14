@@ -15,13 +15,13 @@
 GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
     handlers.resize(10, nullptr);
 
-    handlers[1] = &Monopoly::Game::CmdRollDice::run;
-    handlers[2] = &Monopoly::Game::CmdGetOutJail::run;
-    handlers[3] = &Monopoly::Game::CmdUseCard::run;
-    handlers[4] = &Monopoly::Game::CmdBuyProprety::run;
-    handlers[5] = &Monopoly::Game::CmdBuyHouse::run;
-    handlers[6] = &Monopoly::Game::CmdEndTurn::run;
-    handlers[7] = &Monopoly::Game::CmdReadyNextTurn::run;
+    handlers[Codes::SubID::Game::DICE_ROLLED] = &Monopoly::Game::CmdRollDice::run;
+    handlers[Codes::SubID::Game::GOT_OUT_OF_JAIL] = &Monopoly::Game::CmdGetOutJail::run;
+    handlers[Codes::SubID::Game::USE_CARD] = &Monopoly::Game::CmdUseCard::run;
+    handlers[Codes::SubID::Game::PROPERTY_BOUGHT] = &Monopoly::Game::CmdBuyProprety::run;
+    handlers[Codes::SubID::Game::HOUSE_BUILT] = &Monopoly::Game::CmdBuyHouse::run;
+    handlers[Codes::SubID::Game::END_TURN] = &Monopoly::Game::CmdEndTurn::run;
+    handlers[Codes::SubID::Game::READY_NEXT_TURN] = &Monopoly::Game::CmdReadyNextTurn::run;
 }
 
 void GameController::handler(const Message& msg) {
@@ -35,7 +35,7 @@ void GameController::handler(const Message& msg) {
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    if (currentMatch != nullptr) {
+    if (currentMatch != nullptr && currentMatch->getState().canExecute(msg.mainID, msg.subID)) {
         func(currentMatch, msg, obs);
     } else {
         // Error

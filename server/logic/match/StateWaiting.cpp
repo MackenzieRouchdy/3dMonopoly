@@ -1,12 +1,11 @@
 #include "StateWaiting.hpp"
+#include "Code.hpp"
 
-bool StateWaiting::canExecute(ICommand* cmd) {
-    /*
-    if (dynamic_cast<CmdJoinLobby*>(cmd)) return true;
-    if (dynamic_cast<CmdLeaveLobby*>(cmd)) return true;
-    if (dynamic_cast<CmdReady*>(cmd)) return true;
-    if (dynamic_cast<CmdStartGame*>(cmd)) return true;
-    */
+bool StateWaiting::canExecute(int mainID, int subID) {
+    if (mainID == Codes::MainID::LOBBY && (subID == Codes::SubID::Lobby::LEAVE_LOBBY || 
+        subID == Codes::SubID::Lobby::READY ||
+        subID == Codes::SubID::Lobby::START_GAME )) 
+        return true;
 
     return false;
 }

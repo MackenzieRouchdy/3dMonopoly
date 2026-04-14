@@ -26,7 +26,7 @@ namespace Monopoly::Lobby {
                     {"clientID", msg.clientID}
                 };
 
-                responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::LOBBY_PLAYER_LEFT, payload);
+                responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::LOBBY_PLAYER_LEFT, payload);
                 
                 // Send the notification to the other players
                 for (IObserver* o : obs) {

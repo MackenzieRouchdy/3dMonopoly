@@ -45,7 +45,7 @@ namespace Codes {
                 PROPERTY_BOUGHT = 4,
                 HOUSE_BUILT = 5,
                 END_TURN = 6,
-                TURN_CHANGED = 7
+                READY_NEXT_TURN = 7
             };
         }
 
@@ -57,25 +57,25 @@ namespace Codes {
                 EVENT_TYPE = 2
             };
         }
-        
-        // EventType
-        namespace EventType {
-            enum {
-                NONE = 0,
-                LOBBY_PLAYER_JOINED = 1,
-                LOBBY_PLAYER_LEFT = 2,
-                GAME_STARTED = 3,
-                TURN_CHANGED = 4,
-                DICE_ROLLED = 5,
-                PROPERTY_BOUGHT = 6,
-                HOUSE_BUILT = 7,
-                GOT_OUT_OF_JAIL = 8,
-                USE_CARD = 9,
-                END_TURN = 10,
-                GAME_ENDED = 11,
-                ET_READY = 12
-            };
-        }
+    }
+
+    // EventType
+    namespace EventType {
+        enum {
+            NONE = 0,
+            LOBBY_PLAYER_JOINED = 1,
+            LOBBY_PLAYER_LEFT = 2,
+            GAME_STARTED = 3,
+            TURN_CHANGED = 4,
+            DICE_ROLLED = 5,
+            PROPERTY_BOUGHT = 6,
+            HOUSE_BUILT = 7,
+            GOT_OUT_OF_JAIL = 8,
+            USE_CARD = 9,
+            END_TURN = 10,
+            GAME_ENDED = 11,
+            ET_READY = 12
+        };
     }
 
     // Error Code

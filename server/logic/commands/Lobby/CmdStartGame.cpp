@@ -28,7 +28,7 @@ namespace Monopoly::Lobby {
                 };
 
                 // Get all players in the match
-                responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::TURN_CHANGED, payload);
+                responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
                 std::vector<int> allPlayers = match->getAllClientID();
                 for (IObserver* o : obs) {
                     o->update(responseServerPush, allPlayers);

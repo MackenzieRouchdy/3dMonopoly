@@ -31,7 +31,7 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::DICE_ROLLED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
 
         } catch (const std::exception& e) {
             std::cout << "EXCEPTION ROLL: " << e.what() << std::endl;

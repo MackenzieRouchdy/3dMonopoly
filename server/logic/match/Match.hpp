@@ -2,6 +2,7 @@
 
 #include "GameState.hpp"
 #include "IMatchState.hpp"
+#include "IObserver.hpp"
 #include "json.hpp"
 #include <memory>
 #include <vector>
@@ -27,6 +28,7 @@ public:
     Match(int matchId);
     ~Match();
     void setState(std::unique_ptr<IMatchState> newState);
+    IMatchState& getState();
     GameState& getGameState();
 
 
