@@ -172,6 +172,11 @@ func _on_tour_change(new_current_client_id: int) -> void:
 	text_change_turn.hide()
 	
 func _update_ui():
+	var labels = [label_money_p1,label_money_p2,label_money_p3,label_money_p4]
+	var i = 0
+	for client_id in Global.joueurs:
+		money_labels[client_id] = labels[i]
+		i+=1
 	#a update quand on aura la scène
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
 	if my_turn:
@@ -300,6 +305,8 @@ func _on_des_lances(data: Dictionary):
 	var d1: int = data.get("dice1", 0)
 	var d2: int = data.get("dice2", 0)
 	var total := d1 + d2
+	if d1==d2:
+		des_deja_lances= false
 	
 	#animation des dés, popup 
 	des_ui.show()
