@@ -6,6 +6,9 @@
 namespace Monopoly::Game {
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        // 0. Initialize Random Number Generator
+        std::srand(std::time(nullptr));
+
         json responseServerPush;
         int d1 = 0, d2 = 0, cardID = -1;
 

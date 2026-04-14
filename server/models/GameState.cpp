@@ -91,8 +91,9 @@ ITile& GameState::getTile(int index) {
     return *board.at(index);
 }
 
-void GameState::addPlayer(int clientID, const std::string& name) {
+void GameState::addPlayer(int clientID, const std::string& name, int initialMoney) {
     Player p(clientID, name);
+    p.addMoney(initialMoney);
     players.emplace_back(p);
 }
 

@@ -110,28 +110,24 @@ SUITE(PreciseGameLoopSuite) {
         if (isProperty(currentPosition)) {
             printf("[TEST] Case Propriété détectée.\n");
             
-            if ((rand() % 100) < 50) {
-                printf("[TEST] Décision (virtuelle) : Le joueur va acheter la propriété %d.\n", currentPosition);
-                json buyMsg = {
-                    {"mainID", Codes::MainID::GAME},
-                    {"subID", Codes::SubID::Game::PROPERTY_BOUGHT}, // SubID = 4
-                    {"clientID", activePlayer},
-                    {"data", { 
-                        {"matchID", TestContext::currentMatchID},
-                        {"propertyID", currentPosition} 
-                    }}
-                };
-                activeClient->send(activeHandle, buyMsg.dump(), websocketpp::frame::opcode::text);
-                
-                pollBoth(15, 50);
+            printf("[TEST] Décision (virtuelle) : Le joueur va acheter la propriété %d.\n", currentPosition);
+            json buyMsg = {
+                {"mainID", Codes::MainID::GAME},
+                {"subID", Codes::SubID::Game::PROPERTY_BOUGHT}, // SubID = 4
+                {"clientID", activePlayer},
+                {"data", { 
+                    {"matchID", TestContext::currentMatchID},
+                    {"propertyID", currentPosition} 
+                }}
+            };
+            activeClient->send(activeHandle, buyMsg.dump(), websocketpp::frame::opcode::text);
+            
+            pollBoth(15, 50);
 
-                broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
-                // Vérification Broadcast PROPERTY_BOUGHT
-                CHECK_EQUAL(Codes::SubID::EventType::PROPERTY_BOUGHT, broadcastResponse["data"]["eventType"].get<int>());
-                printf("[TEST] Broadcast PROPERTY_BOUGHT bien reçu par J1 et J2.\n");
-            } else {
-                printf("[TEST] Décision : Le joueur choisit de NE PAS acheter (passer le tour).\n");
-            }
+            broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
+            // Vérification Broadcast PROPERTY_BOUGHT
+            CHECK_EQUAL(Codes::SubID::EventType::PROPERTY_BOUGHT, broadcastResponse["data"]["eventType"].get<int>());
+            printf("[TEST] Broadcast PROPERTY_BOUGHT bien reçu par J1 et J2.\n");
 
         } else if (isCard(currentPosition)) {
             printf("[TEST] Case Carte détectée (Chance/Caisse de Commune).\n");

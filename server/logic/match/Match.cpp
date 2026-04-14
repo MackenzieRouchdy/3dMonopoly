@@ -11,7 +11,7 @@
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
     : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
-        gameState.addPlayer(ownerId, username);
+        gameState.addPlayer(ownerId, username, moneyStart);
     }
 
 Match::~Match() {}
@@ -73,7 +73,7 @@ void Match::start() {
 }
 
 bool Match::addPlayer(int clientID, std::string username) {
-    gameState.addPlayer(clientID, username);
+    gameState.addPlayer(clientID, username, moneyStart);
     return true;
 }
 
