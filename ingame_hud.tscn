@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bwu7s2k6wgdmt"]
 
 [ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
+[ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
+[ext_resource type="Texture2D" uid="uid://w281ffm06jjf" path="res://ressource/logo/iron_bars.png" id="7_5orkx"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
@@ -23,6 +25,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_2u6q4")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1614435278]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ddald")
 
 [node name="TopBar" type="Control" parent="." unique_id=455492709]
 layout_mode = 1
@@ -50,12 +62,12 @@ mouse_filter = 2
 theme_override_constants/separation = 24
 alignment = 2
 
-[node name="Control" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1334976793]
+[node name="ExitControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1334976793]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control" unique_id=1516543136]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=1516543136]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,7 +76,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control" unique_id=20458933]
+[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=20458933]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -75,12 +87,12 @@ grow_vertical = 2
 texture_normal = ExtResource("3_j6qxb")
 stretch_mode = 0
 
-[node name="Control2" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1595435057]
+[node name="InfoControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1595435057]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control2" unique_id=1871543029]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1871543029]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,7 +101,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control2" unique_id=1636485945]
+[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1636485945]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -100,12 +112,12 @@ grow_vertical = 2
 texture_normal = ExtResource("5_wxyp2")
 stretch_mode = 0
 
-[node name="Control3" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=601349184]
+[node name="SettingsControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=601349184]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/Control3" unique_id=877095916]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=877095916]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -114,7 +126,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/Control3" unique_id=1099076050]
+[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=1099076050]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -153,6 +165,16 @@ theme_override_constants/separation = 32
 [node name="Player1" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=1070954704]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=374359544]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_5orkx")
+stretch_mode = 1
 
 [node name="ColorRect" type="ColorRect" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1081101309]
 layout_mode = 1
@@ -485,12 +507,12 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 32
 
-[node name="Control" type="Control" parent="BottomPanel/MargeBasDroite" unique_id=1783695058]
+[node name="CameraControl" type="Control" parent="BottomPanel/MargeBasDroite" unique_id=1783695058]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
-[node name="ColorRect" type="ColorRect" parent="BottomPanel/MargeBasDroite/Control" unique_id=1190028548]
+[node name="ColorRect" type="ColorRect" parent="BottomPanel/MargeBasDroite/CameraControl" unique_id=1190028548]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -499,7 +521,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite/Control" unique_id=1857796979]
+[node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite/CameraControl" unique_id=1857796979]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
