@@ -281,7 +281,7 @@ The client does **not** send a request for this. The server immediately assigns 
     "numberTurn": int, -1 for infinite turns
     "moneyStart": int,  
     "players": [
-      { "clientID": int, "username": string }
+      { "clientID": int, "username": string, "ready": bool }
     ]
   }
 }</code></pre>
