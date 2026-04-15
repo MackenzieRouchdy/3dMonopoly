@@ -1,7 +1,7 @@
 #include "StatePlaying.hpp"
 #include "Code.hpp"
 
-returnExecute StatePlaying::canExecute(int mainID, int subID) {
+returnExecute StatePlaying::canExecute(const Match& match, int mainID, int subID) {
     
     /*
     if (mainID == Codes::MainID::GAME && (subID == Codes::SubID::Game::DICE_ROLLED ||

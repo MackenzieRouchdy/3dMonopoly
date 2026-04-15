@@ -37,7 +37,7 @@ void LobbyController::handler(const Message& msg) {
     } else {
         Match* currentMatch = mm->getMatchByClientID(msg.clientID);
         returnExecute returnResult;
-        returnResult = currentMatch->getState().canExecute(msg.mainID, msg.subID);
+        returnResult = currentMatch->getState().canExecute(*currentMatch, msg.mainID, msg.subID);
 
         if (currentMatch != nullptr && (returnResult.ok)) {
         func(currentMatch, msg, obs);

@@ -36,7 +36,7 @@ void GameController::handler(const Message& msg) {
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    returnResult = currentMatch->getState().canExecute(msg.mainID, msg.subID);
+    returnResult = currentMatch->getState().canExecute(*currentMatch, msg.mainID, msg.subID);
 
     if (currentMatch != nullptr && (returnResult.ok)) {
         func(currentMatch, msg, obs);
@@ -48,4 +48,5 @@ void GameController::handler(const Message& msg) {
             o->update(errorResponse, asker);
         }
     }
+
 }

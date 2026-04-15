@@ -1,7 +1,7 @@
 #include "StateWaiting.hpp"
 #include "Code.hpp"
 
-returnExecute StateWaiting::canExecute(int mainID, int subID) {
+returnExecute StateWaiting::canExecute(const Match& match, int mainID, int subID) {
     /*
          if (mainID == Codes::MainID::LOBBY && (subID == Codes::SubID::Lobby::LEAVE_LOBBY || 
         subID == Codes::SubID::Lobby::READY ||

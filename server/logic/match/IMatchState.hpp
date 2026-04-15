@@ -2,6 +2,8 @@
 #include "Code.hpp"
 #include <optional>
 
+
+class Match;
 struct returnExecute {
         bool ok;
         Codes::ErrorCode error;
@@ -19,6 +21,6 @@ class IMatchState {
 private:
 
 public:
-    virtual returnExecute canExecute(int mainID, int subID) = 0;
+    virtual returnExecute canExecute(const Match& match, int mainID, int subID) = 0;
     virtual ~IMatchState() = default;
 };
