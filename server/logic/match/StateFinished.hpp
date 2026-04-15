@@ -4,5 +4,5 @@
 
 class StateFinished : public IMatchState {
 public:
-    bool canExecute(int mainID, int subID);
+    returnExecute canExecute(int mainID, int subID);
 };

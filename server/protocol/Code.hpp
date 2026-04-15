@@ -96,7 +96,8 @@ namespace Codes {
         CANNOT_ROLL_DICE = 13,
         CANNOT_USE_CARD = 14,
         USERNAME_TAKEN = 15,
-        AUTH_INVALID = 16
+        AUTH_INVALID = 16,
+        NO_ERROR = 17
     };
     // Error Message Array
     static constexpr const char* ErrorMessage[] = {

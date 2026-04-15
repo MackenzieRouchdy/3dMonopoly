@@ -8,6 +8,7 @@
 #include "CmdReady.hpp"
 #include "Code.hpp"
 #include <iostream>
+#include "IMatchState.hpp"
 
 LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs) {
     handlers.resize(10, nullptr);
@@ -35,16 +36,18 @@ void LobbyController::handler(const Message& msg) {
         func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
     } else {
         Match* currentMatch = mm->getMatchByClientID(msg.clientID);
+        returnExecute returnResult;
+        returnResult = currentMatch->getState().canExecute(msg.mainID, msg.subID);
 
-        if (currentMatch != nullptr && currentMatch->getState().canExecute(msg.mainID,msg.subID)) {
-            func(currentMatch, msg, obs);
-        } else {
-            // Error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::LOBBY_NOT_FOUND);
-            std::vector<int> asker = {msg.clientID};
-            for (IObserver* o : obs) {
-                o->update(errorResponse, asker);
-            }
+        if (currentMatch != nullptr && (returnResult.ok)) {
+        func(currentMatch, msg, obs);
+    } else {
+
+        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, returnResult.error);
+        std::vector<int> asker = {msg.clientID};
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
         }
+    }
     }
 }

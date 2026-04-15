@@ -11,6 +11,7 @@
 #include "Code.hpp"
 #include <iostream>
 #include <vector>
+#include "IMatchState.hpp"
 
 GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
     handlers.resize(10, nullptr);
@@ -35,11 +36,13 @@ void GameController::handler(const Message& msg) {
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    if (currentMatch != nullptr && currentMatch->getState().canExecute(msg.mainID, msg.subID)) {
+    returnResult = currentMatch->getState().canExecute(msg.mainID, msg.subID);
+
+    if (currentMatch != nullptr && (returnResult.ok)) {
         func(currentMatch, msg, obs);
     } else {
-        // Error
-        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::BAD_JSON);
+
+        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, returnResult.error);
         std::vector<int> asker = {msg.clientID};
         for (IObserver* o : obs) {
             o->update(errorResponse, asker);

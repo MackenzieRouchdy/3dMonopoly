@@ -1,7 +1,9 @@
 #include "StatePlaying.hpp"
 #include "Code.hpp"
 
-bool StatePlaying::canExecute(int mainID, int subID) {
+returnExecute StatePlaying::canExecute(int mainID, int subID) {
+    
+    /*
     if (mainID == Codes::MainID::GAME && (subID == Codes::SubID::Game::DICE_ROLLED ||
         subID == Codes::SubID::Game::GOT_OUT_OF_JAIL ||
         subID == Codes::SubID::Game::USE_CARD ||
@@ -12,4 +14,6 @@ bool StatePlaying::canExecute(int mainID, int subID) {
         return true;
 
     return false;
+    */
+    
 }
