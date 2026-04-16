@@ -223,6 +223,8 @@ func update_money(client_id: int, delta: int) -> void:
 func action_lancer_des():
 	if not my_turn or des_deja_lances:
 		return
+		
+	bouton_roll_dice.hide()
 	Reseau.send_data({
 		"mainID" : 3, 
 		"subID" : 1,
@@ -267,6 +269,7 @@ func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
 	var case_data = GameData.PROPERTIES.get(property_id)
+	board.highlight_property(property_id,current_player_id)
 	if case_data and case_data.has("price"):
 		var prix = case_data["price"]
 		update_money(Global.my_client_id, -prix)
@@ -297,6 +300,8 @@ func action_construire_maison(property_id: int, totalHouses: int):
 func action_fin_tour():
 	if not my_turn or not des_deja_lances:
 		return
+		
+	end_turn_button.hide()
 	Reseau.send_data({
 		"mainID": 3,
 		"subID": 6,
@@ -323,6 +328,10 @@ func action_ready_next_turn():
 func _on_des_lances(data: Dictionary):
 	des_deja_lances = true
 	
+	#sécurtié ui
+	bouton_roll_dice.hide()
+	end_turn_button.hide()
+	
 	#var client_id: int = data.get("clientID", -1)
 	var d1: int = data.get("dice1", 0)
 	var d2: int = data.get("dice2", 0)
@@ -344,7 +353,6 @@ func _on_des_lances(data: Dictionary):
 	await board.move_pion(current_player_id, ancienne_pos, nouvelle_pos)
 	await get_tree().create_timer(1.0).timeout
 	_appliquer_effet_case(current_player_id, nouvelle_pos , data)
-	_update_ui()
 	
 func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 	var case_data = GameData.PROPERTIES.get(position, null)
@@ -373,11 +381,9 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 							if GameData.PROPERTIES.get(prop_id, {}).get("type") == "station":
 								nb_stations+=1
 								
-				board.highlight_property(position,proprietaire)
 				var loyer = get_rent(position,nb_maisons,nb_stations,d1+d2)
 				update_money(current_player_id, - loyer)
 				update_money(proprietaire,loyer)
-				board.clear_all_highlights()
 				#[UI] Maybe afficher un popup pour le loyer
 			else: 
 				print("DEBUG : Ta propriété, rien") 
@@ -390,7 +396,11 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 		"special":
 			_appliquer_effet_special(client_id, case_data)
 			await get_tree().create_timer(2.0).timeout
-	end_turn_button.show()
+	if my_turn:
+		if des_deja_lances:
+			end_turn_button.show()
+		else:
+			bouton_roll_dice.show()
 
 func _afficher_popup_achat(position : int, case_data: Dictionary):
 	propriete_en_cours=position
@@ -460,9 +470,13 @@ func _appliquer_carte(client_id: int, card_id:int):
 			Global.positions_joueurs[client_id] = 0
 			
 		"go_to_jail":
-			await board.play_prison_animation(current_player_id)
+			Global.etat_prison[client_id] = {"in_prison":true, "tours_restants":3}
 			Global.positions_joueurs[client_id] = 10
+			await board.play_prison_animation(client_id)
 			print("Joueur %d envoyé en prison !" % client_id)
+			
+			des_deja_lances=true
+			end_turn_button.show()
 			
 		"get_out_jail_free":
 			# Stocker que le joueur a la carte
@@ -471,7 +485,9 @@ func _appliquer_carte(client_id: int, card_id:int):
 func _appliquer_effet_special(client_id: int, case_data: Dictionary):
 	match case_data.get("effect", ""):
 		"collect_start":
-			pass  # serveur gère le +200
+			update_money(client_id, 200)
+			board.move_pion(current_player_id,Global.positions_joueurs.get(client_id, 0),0)
+			Global.positions_joueurs[client_id] = 0
 		"visit_jail":
 			pass  # rien
 		"free_parking":
