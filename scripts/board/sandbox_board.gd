@@ -98,8 +98,9 @@ func _spawn_all_pawns() -> void:
 		_followed_id = ids[0]
 
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
+	var nb_joueurs: int = max(Global.joueurs.size(), 1) # pour éviter le crash si on lance sans le server
 	var scene : PackedScene
-	match player_index % Global.joueurs.size():
+	match player_index % nb_joueurs:
 	#match player_index % 4:
 		0: scene = PION1_SCENE
 		1: scene = PION2_SCENE

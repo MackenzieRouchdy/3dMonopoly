@@ -16,6 +16,9 @@
 [node name="Main" type="Node3D" unique_id=531096083]
 script = ExtResource("1_0xm2m")
 
+[node name="TestSimulateur" type="Node" parent="." unique_id=479647109]
+script = ExtResource("12_dg77c")
+
 [node name="SandboxBoard" parent="." unique_id=1237468327 instance=ExtResource("1_ig7tw")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=80690366]
@@ -102,6 +105,3 @@ offset_top = 799.0
 offset_right = 1114.0
 offset_bottom = 980.0
 text = "OK"
-
-[node name="TestSimulateur" type="Node" parent="." unique_id=479647109]
-script = ExtResource("12_dg77c")

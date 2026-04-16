@@ -130,6 +130,7 @@ func _on_jeu_demarre() -> void:
 	match_id = Global.current_match_id
 	Global.positions_joueurs.clear()
 	money_labels.clear()
+	Global.maisons_proprietes.clear()
 
 	var labels = [label_money_p1, label_money_p2, label_money_p3, label_money_p4]
 	for i in range(Global.lobby_players.size()):
@@ -185,12 +186,35 @@ func _on_end_turn(client_id: int):
 	action_ready_next_turn()
 
 
-
+func get_rent(proprety_id: int, nb_maisons: int, nb_stations_owner:int, dice_total: int) -> int:
+	var case_data = GameData.PROPERTIES.get(proprety_id,null)
+	if case_data == null:
+		return 0
+	
+	match case_data.get("type", ""):
+		"property":
+			match nb_maisons:
+				0: return case_data.get("rent_base",0)
+				1: return case_data.get("rent_1h",0)
+				2: return case_data.get("rent_2h",0)
+				3: return case_data.get("rent_3h",0)
+				4: return case_data.get("rent_4h",0)
+				5: return case_data.get("rent_hotel",0)
+		"station":
+			match nb_stations_owner:
+				1: return case_data.get("rent_base", 25)
+				2: return case_data.get("rent_1station", 50)
+				3: return case_data.get("rent_2station", 100)
+				_: return case_data.get("rent_3station", 200)
+		"utility":
+			return case_data.get("rent_multiplier",10) * dice_total
+	return 0
 	
 #ACTIONS JOUEUR
 #Faudra brancher les boutons de la scène aux fonctions
 
 func update_money(client_id: int, delta: int) -> void:
+	print("DEBUG MONEY: Joueur ", client_id, " reçoit ", delta, " (Raison: ", get_stack(), ")")
 	var id= int(client_id)
 	if money_labels.has(id):
 		UiAnimationManager.animate_label(money_labels[id], delta)
@@ -326,18 +350,32 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 	
 	match case_data.get("type",""): #on fetch le type de la case pour le match
 		"property", "station" , "utility":
-			if my_turn:
-				var proprietaire = Global.proprietes_joueurs.get(position,-1)
-				if proprietaire == -1: 
-					#personne ne possède la propriété, on met le popup
+			var proprietaire = Global.proprietes_joueurs.get(position,-1)
+			if proprietaire == -1: 
+				#personne ne possède la propriété, on met le popup
+				if my_turn:
 					_afficher_popup_achat(position, case_data)
-					await get_tree().create_timer(2.0).timeout
-				else:
-					#la propriété est déjà achetée on affiche pas le popup
-					#[UI] Maybe afficher un popup pour le loyer 
-					pass
-			else:
-				pass #pas mon tour, pas de popup 
+				await get_tree().create_timer(2.0).timeout
+			elif proprietaire != client_id:
+				# Calcul loyer
+				var nb_maisons = Global.maisons_proprietes.get(position,0)
+				var d1 = data.get("dice1",0)
+				var d2 = data.get("dice2",0)
+				
+				# Compter les stations du propriétaire si c'est une station
+				var nb_stations = 0
+				if case_data.get("type") == "station":
+					for prop_id in Global.proprietes_joueurs:
+						if Global.proprietes_joueurs[prop_id] == proprietaire:
+							if GameData.PROPERTIES.get(prop_id, {}).get("type") == "station":
+								nb_stations+=1
+								
+				var loyer = get_rent(position,nb_maisons,nb_stations,d1+d2)
+				update_money(current_player_id, - loyer)
+				update_money(proprietaire,loyer)
+				#[UI] Maybe afficher un popup pour le loyer
+			else: 
+				print("DEBUG : Ta propriété, rien") 
 		"tax":
 			_afficher_popup_tax(client_id, case_data.effect)
 			await get_tree().create_timer(2.0).timeout
@@ -444,6 +482,10 @@ func _on_propriete_achetee(client_id: int, property_id: int):
 	
 func _on_maison_construite(data: Dictionary):
 	print("Maison construite : ", data)
+	var prop_id = data.get("propertyID", -1)
+	var total = data.get("totalHouses",0)
+	if prop_id != -1:
+		Global.maisons_proprietes[prop_id] = total
 	# [UI] Afficher une maison sur la case data["propertyID"]
 	
 func _on_hotel_construit(data: Dictionary):

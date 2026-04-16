@@ -1,72 +1,59 @@
-extends Node
 # TestSimulateur.gd
+extends Node
 
-@export var delai : float = 2.0
+@export var delai_moyen : float = 2.0
+@export var delai_long : float = 5.0 
 
 func _ready():
-	return
 	Global.my_client_id = 1
-	Global.joueurs = [1, 99, 54 , 55]
+	Global.joueurs = [1, 99]
 	Global.lobby_players = [
-		{"clientID": 1, "username": "AAAAAA"},
-		{"clientID": 99, "username": "DDDDDD"},
-		{"clientID": 54, "username": "BBBBBBB"},
-		{"clientID": 55, "username": "CCCCCC"}
+		{"clientID": 1,  "username": "AAAAAA"},
+		{"clientID": 99, "username": "DDDDDD"}
 	]
-	Global.positions_joueurs = {}
-	Global.proprietes_joueurs = {}
 	
-	await get_tree().create_timer(0.5).timeout
-	await _simuler_partie()
+	await get_tree().create_timer(1.0).timeout
+	await _simuler_partie_test_loyer()
 
-func _simuler_partie():
-	print("=== DEBUT SIMULATION ===")
+func _simuler_partie_test_loyer():
+	print("=== DÉBUT TEST LOYER (CIBLE : 30 M) ===")
 
-	# 1. GAME_STARTED
-	print("[SIM] GAME_STARTED")
-	Reseau.jeu_demarre.emit({
-		"matchID": 42,
-		"nombre_tour": 10,
-		"mapID": 1,
-		"moneyStart": 1500,
-		"currentClientID": 1
-	})
-	await get_tree().create_timer(delai).timeout
-
-	# 2. DICE_ROLLED joueur 1
-	print("[SIM] DICE_ROLLED joueur 1 (1+2=3)")
-	Reseau.des_lances.emit({ "dice1": 1, "dice2": 4, "card": -1 })
-	await _attendre_fin_deplacement()
-
-	# 3. END_TURN joueur 1
-	print("[SIM] END_TURN joueur 1")
-	Reseau.fin_tour.emit(1)
-	await get_tree().create_timer(delai).timeout
-
-	# 4. TURN_CHANGED -> joueur 99
-	print("[SIM] TURN_CHANGED -> joueur 99")
-	Reseau.tour_change.emit(99)
-	await get_tree().create_timer(delai).timeout
-
-	# 5. DICE_ROLLED joueur 99
-	print("[SIM] DICE_ROLLED joueur 99 (2+5=7)")
-	Reseau.des_lances.emit({ "dice1": 2, "dice2": 5, "card": 100 })
-	await _attendre_fin_deplacement()
-
-	# 6. END_TURN joueur 99
-	print("[SIM] END_TURN joueur 99")
-	Reseau.fin_tour.emit(99)
-	await get_tree().create_timer(delai).timeout
-
-	await get_tree().create_timer(2.0).timeout
-	# 7. TURN_CHANGED -> joueur 1
-	print("[SIM] TURN_CHANGED -> joueur 1")
+	# --- TOUR 1 : JOUEUR 1 ACHÈTE ---
+	print("\n[SIM] --- TOUR 1 : JOUEUR 1 ---")
 	Reseau.tour_change.emit(1)
+	await get_tree().create_timer(delai_moyen).timeout
+	
+	print("[SIM] J1 arrive sur la case 6")
+	Reseau.des_lances.emit({ "dice1": 1, "dice2": 5, "card": -1 })
+	await get_tree().create_timer(delai_long).timeout 
+	
+	print("[SIM] J1 achète la Rue de Vaugirard (ID 6)")
+	Reseau.propriete_achetee.emit(1, 6)
+	await get_tree().create_timer(delai_moyen).timeout
+	
+	Reseau.fin_tour.emit(1)
+	await get_tree().create_timer(delai_moyen).timeout
 
-	print("=== FIN SIMULATION ===")
+	# --- TOUR 2 : JOUEUR 99 ARRIVE ---
+	print("\n[SIM] --- TOUR 2 : JOUEUR 99 ---")
+	Reseau.tour_change.emit(99)
+	await get_tree().create_timer(delai_moyen).timeout
+	
+	# CRITIQUE : On construit LA MAISON AVANT qu'il ne lance les dés
+	print("[SIM] CONSTRUCTION D'UNE MAISON SUR LA CASE 6 (LOYER CENSÉ PASSER À 30)")
+	Reseau.maison_construite.emit({ "propertyID": 6, "totalHouses": 1 })
+	await get_tree().create_timer(delai_moyen).timeout # On laisse le temps au Global de se mettre à jour
+	
+	print("[SIM] J99 lance 2+4 -> Tombe sur la case 6 (avec 1 maison)")
+	Reseau.des_lances.emit({ "dice1": 2, "dice2": 4, "card": -1 })
+	
+	# --- VÉRIFICATION ATTENDUE DANS TES LOGS ---
+	# Ton script GameScene va appeler get_rent(6, 1, 0, 6)
+	# GameData dit pour l'ID 6 : rent_base = 6, rent_1h = 30.
+	# Tu devrais voir : "DEBUG MONEY: Joueur 99 reçoit -30"
+	# -------------------------------------------
 
-func _attendre_fin_deplacement() -> void:
-	# On attend que l'animation des dés + le déplacement soient terminés
-	# On poll jusqu'à ce que move_pion soit fini en attendant le signal
-	# La durée max couvre animation dés (~1.5s) + déplacement (~2s par case)
-	await get_tree().create_timer(delai * 3).timeout
+	await get_tree().create_timer(delai_long).timeout 
+	Reseau.fin_tour.emit(99)
+
+	print("\n=== FIN DU TEST LOYER ===")
