@@ -200,14 +200,7 @@ func move_pion_debug(from_sq: int, to_sq: int) -> void:
 	var first_id : int = _pawns.keys()[0]
 	await move_pion(first_id, from_sq, to_sq)
 
-func play_prison_animation(client_id: int = -1) -> void:
-	var pawn = _get_pawn(client_id)
-	if pawn == null:
-		return
-	var prison_pos : Vector3 = square_positions[10]
-	_prison_effect.play(pawn, prison_pos)
-	await _prison_effect.finished
-	pawn.current_square = 10
+
 
 func remove_prison_cage() -> void:
 	_prison_effect.remove_cage()

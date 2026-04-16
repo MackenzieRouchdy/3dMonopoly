@@ -155,7 +155,6 @@ func _on_tour_change(new_current_client_id: int) -> void:
 	current_player_id = new_current_client_id
 	my_turn = (current_player_id == Global.my_client_id)
 	des_deja_lances = false
-
 	var username = get_username(new_current_client_id)
 
 	if my_turn:
@@ -478,8 +477,13 @@ func _appliquer_effet_special(client_id: int, case_data: Dictionary):
 		"free_parking":
 			pass  # rien
 		"go_to_jail":
+			Global.etat_prison[client_id] = {"in_prison":true, "tours_restants":3}
 			Global.positions_joueurs[client_id] = 10
+			await board.play_prison_animation(client_id)
 			print("Joueur %d envoyé en prison !" % client_id)
+			
+			des_deja_lances=true
+			end_turn_button.show()
 
 func _on_propriete_achetee(client_id: int, property_id: int):
 	print("Joueur %d a acheté la propriété %d" % [client_id, property_id])
