@@ -26,6 +26,7 @@ func _simuler_partie_test_loyer():
 	print("[SIM] J1 arrive sur la case 6")
 	Reseau.des_lances.emit({ "dice1": 1, "dice2": 5, "card": -1 })
 	await get_tree().create_timer(delai_long).timeout 
+	await get_tree().create_timer(delai_moyen).timeout
 	
 	print("[SIM] J1 achète la Rue de Vaugirard (ID 6)")
 	Reseau.propriete_achetee.emit(1, 6)
@@ -41,7 +42,8 @@ func _simuler_partie_test_loyer():
 	
 	# CRITIQUE : On construit LA MAISON AVANT qu'il ne lance les dés
 	print("[SIM] CONSTRUCTION D'UNE MAISON SUR LA CASE 6 (LOYER CENSÉ PASSER À 30)")
-	Reseau.maison_construite.emit({ "propertyID": 6, "totalHouses": 1 })
+	
+	Reseau.maison_construite.emit({ "propertyID": 6, "totalHouses": 5 })
 	await get_tree().create_timer(delai_moyen).timeout # On laisse le temps au Global de se mettre à jour
 	
 	print("[SIM] J99 lance 2+4 -> Tombe sur la case 6 (avec 1 maison)")

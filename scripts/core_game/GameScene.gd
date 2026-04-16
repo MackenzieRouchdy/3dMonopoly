@@ -52,7 +52,7 @@ func _ready():
 	Reseau.des_lances.connect(_on_des_lances)
 	Reseau.propriete_achetee.connect(_on_propriete_achetee)
 	Reseau.maison_construite.connect(_on_maison_construite)
-	Reseau.hotel_construit.connect(_on_hotel_construit)
+	#Reseau.hotel_construit.connect(_on_hotel_construit)
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.joueur_en_faillite.connect(_on_joueur_en_faillite)
 	Reseau.jeu_termine.connect(_on_jeu_termine)
@@ -267,13 +267,17 @@ func _on_buy_button_clicked():
 func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
-	Reseau.send_data({
-		"mainID": 3,
-		"subID": 4,
-		"clientID": Global.my_client_id,
-		"data": {
-			"matchID": Global.current_match_id,
-			"propertyID": property_id
+	var case_data = GameData.PROPERTIES.get(property_id)
+	if case_data and case_data.has("price"):
+		var prix = case_data["price"]
+		update_money(Global.my_client_id, -prix)
+		Reseau.send_data({
+			"mainID": 3,
+			"subID": 4,
+			"clientID": Global.my_client_id,
+			"data": {
+				"matchID": Global.current_match_id,
+				"propertyID": property_id
 			}
 		})
 		
@@ -370,9 +374,11 @@ func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
 							if GameData.PROPERTIES.get(prop_id, {}).get("type") == "station":
 								nb_stations+=1
 								
+				board.highlight_property(position,proprietaire)
 				var loyer = get_rent(position,nb_maisons,nb_stations,d1+d2)
 				update_money(current_player_id, - loyer)
 				update_money(proprietaire,loyer)
+				board.clear_all_highlights()
 				#[UI] Maybe afficher un popup pour le loyer
 			else: 
 				print("DEBUG : Ta propriété, rien") 
@@ -486,11 +492,10 @@ func _on_maison_construite(data: Dictionary):
 	var total = data.get("totalHouses",0)
 	if prop_id != -1:
 		Global.maisons_proprietes[prop_id] = total
-	# [UI] Afficher une maison sur la case data["propertyID"]
-	
-func _on_hotel_construit(data: Dictionary):
-	print("Hôtel construit : ", data)
-	# [UI] Remplacer les maisons par un hôtel sur data["propertyID"]
+	if Global.maisons_proprietes[prop_id] >4:
+		board.place_buildings(prop_id,total,true,current_player_id)
+	else :
+		board.place_buildings(prop_id,total,false,current_player_id)
 	
 func _on_sorti_de_prison(client_id: int):
 	print("Joueur %d est sorti de prison" % client_id)
