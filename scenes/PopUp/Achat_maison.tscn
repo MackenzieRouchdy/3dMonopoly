@@ -2,9 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://cp07rb7r67bgi" path="res://ressource/logo/loyer_poup.png" id="1_i5yng"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_u8iax"]
+[ext_resource type="Texture2D" uid="uid://whjam8qmyctm" path="res://ressource/logo/minus_house.png" id="3_rqco0"]
+[ext_resource type="Texture2D" uid="uid://jhdoainkw7em" path="res://ressource/logo/housenumber_frame.png" id="4_cpdsb"]
+[ext_resource type="Texture2D" uid="uid://bf6x3x7a7aiig" path="res://ressource/logo/plus_house.png" id="5_iwk3b"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="6_jn1gb"]
+[ext_resource type="Texture2D" uid="uid://bk04jdjw1pow6" path="res://ressource/logo/buy_or_cancel_button.png" id="7_r03qi"]
 
 [node name="AchatMaison" type="Control" unique_id=1059735512]
-custom_minimum_size = Vector2(520, 300)
+custom_minimum_size = Vector2(520, 450)
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -41,7 +46,7 @@ theme_override_constants/margin_bottom = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1991372285]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 24
 
 [node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=573630627]
 custom_minimum_size = Vector2(0, 50)
@@ -90,27 +95,176 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
 theme_override_fonts/font = ExtResource("2_u8iax")
 theme_override_font_sizes/font_size = 24
-text = "Prix d’une maison : 100€"
+text = "Prix à Payer : 0 M"
 horizontal_alignment = 1
 
-[node name="Solde" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1892427016]
+[node name="HouseSelector" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1892427016]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="label" type="Label" parent="MarginContainer/VBoxContainer/Solde" unique_id=1417824894]
+[node name="MinusControl" type="Control" parent="MarginContainer/VBoxContainer/HouseSelector" unique_id=1017765963]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_u8iax")
-theme_override_font_sizes/font_size = 24
-text = "Solde :"
-horizontal_alignment = 1
+script = ExtResource("6_jn1gb")
 
-[node name="solde" type="Label" parent="MarginContainer/VBoxContainer/Solde" unique_id=1248021317]
+[node name="Minus" type="TextureButton" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=969495662]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_rqco0")
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=1420556404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HouseNumber" type="Control" parent="MarginContainer/VBoxContainer/HouseSelector" unique_id=1286616540]
+custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Frame" type="TextureRect" parent="MarginContainer/VBoxContainer/HouseSelector/HouseNumber" unique_id=1167255071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cpdsb")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HouseSelector/HouseNumber" unique_id=1245534214]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.0
+offset_top = -16.0
+offset_right = 7.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_u8iax")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PlusControl" type="Control" parent="MarginContainer/VBoxContainer/HouseSelector" unique_id=619934996]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+script = ExtResource("6_jn1gb")
+
+[node name="Plus" type="TextureButton" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=642058625]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_iwk3b")
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=26258000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1738170290]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="AcheterControl" type="Control" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=801862525]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+script = ExtResource("6_jn1gb")
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/VBoxContainer/AcheterControl" unique_id=2046726554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Acheter" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer/AcheterControl" unique_id=968275019]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_r03qi")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/AcheterControl" unique_id=1177122495]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -11.5
+offset_right = 30.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_u8iax")
 theme_override_font_sizes/font_size = 24
-text = "1500 M"
-horizontal_alignment = 1
+text = "Acheter"
+
+[node name="PasserControl" type="Control" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1052304601]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 2
+script = ExtResource("6_jn1gb")
+
+[node name="Button" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=1997708717]
+custom_minimum_size = Vector2(150, 70)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_r03qi")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=1507902140]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_u8iax")
+theme_override_font_sizes/font_size = 24
+text = "Passer"
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=790005078]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
