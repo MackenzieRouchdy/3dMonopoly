@@ -109,6 +109,15 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 script = ExtResource("6_jn1gb")
 
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=1420556404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Minus" type="TextureButton" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=969495662]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 1
@@ -118,15 +127,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_rqco0")
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=1420556404]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
 
 [node name="HouseNumber" type="Control" parent="MarginContainer/VBoxContainer/HouseSelector" unique_id=1286616540]
 custom_minimum_size = Vector2(200, 60)
@@ -163,6 +163,15 @@ custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 script = ExtResource("6_jn1gb")
 
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=26258000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Plus" type="TextureButton" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=642058625]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 1
@@ -172,15 +181,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("5_iwk3b")
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=26258000]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
 
 [node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1738170290]
 layout_mode = 2
