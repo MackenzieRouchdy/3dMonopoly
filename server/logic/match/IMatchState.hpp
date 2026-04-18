@@ -21,6 +21,6 @@ class IMatchState {
 private:
 
 public:
-    virtual returnExecute canExecute(const Match& match, int mainID, int subID) = 0;
+    virtual returnExecute canExecute(const Match& match,int clientID, int mainID, int subID) = 0;
     virtual ~IMatchState() = default;
 };

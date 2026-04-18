@@ -22,12 +22,30 @@ private:
     int currentPlayerID = -1;
     int lastDiceRoll = 0;  // somme du dernier lancer, utilisée par UtilityTile::getCurrentRent
 
+    
+
+    
+
 public:
     
+
+    enum class TurnPhase {
+        TURN_START,
+        JAIL_CHOICE,
+        BEFORE_ROLL,
+        AFTER_ROLL,
+        WAITING_NEXT_TURN
+    };
+
+    TurnPhase getTurnPhase() const;
+    void setTurnPhase(TurnPhase phase);
+
+    TurnPhase turnPhase;
+
     GameState();
     ~GameState() = default;
 
-    int getCurrentPlayerID();
+    int getCurrentPlayerID() const;
 
     Player& getPlayer(int id);
     IOwnableTile& getPropertyByIndex(int index);

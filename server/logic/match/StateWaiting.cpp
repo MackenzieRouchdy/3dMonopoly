@@ -38,7 +38,7 @@ Codes::ErrorCode StateWaiting::errorForGameCommand(int subID) {
     }
 }
 
-returnExecute StateWaiting::canExecute(const Match& match, int mainID, int subID) {
+returnExecute StateWaiting::canExecute(const Match& match, int clientID, int mainID, int subID) {
     if (mainID == Codes::MainID::LOBBY) {
         switch (subID) {
             case Codes::SubID::Lobby::JOIN_LOBBY:

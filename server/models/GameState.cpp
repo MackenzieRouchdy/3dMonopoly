@@ -163,7 +163,7 @@ std::vector<std::shared_ptr<ITile>>& GameState::getBoard() {
     return this->board;
 }
 
- int GameState::getCurrentPlayerID() {
+ int GameState::getCurrentPlayerID() const {
      return this->currentPlayerID;
  }
 
@@ -230,3 +230,11 @@ int GameState::getLastDiceRoll() const {
 
 
 
+void GameState::setTurnPhase(TurnPhase phase) {
+    turnPhase = phase;
+}
+
+
+GameState::TurnPhase GameState::getTurnPhase() const {
+    return this->turnPhase;
+}

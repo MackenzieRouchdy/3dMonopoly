@@ -24,11 +24,11 @@ void Match::setState(std::unique_ptr<IMatchState> newState) {
     state = std::move(newState);
 }
 
-IMatchState& Match::getState() {
+IMatchState& Match::getState() const {
     return *state;
 }
 
-GameState& Match::getGameState() {
+const GameState& Match::getGameState() const {
     return gameState;
 }
 
@@ -83,7 +83,7 @@ void Match::setPlayerReady(int clientID) {
     gameState.getPlayer(clientID).setIsReady();
 }
 
-int Match::getCurrentPlayerID() {
+int Match::getCurrentPlayerID() const {
     return gameState.getCurrentPlayerID();
 }
 

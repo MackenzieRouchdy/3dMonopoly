@@ -21,7 +21,7 @@ Codes::ErrorCode StateFinished::errorForGameCommand(int subID) {
     }
 }
 
-returnExecute StateFinished::canExecute(const Match& match, int mainID, int subID)  {
+returnExecute StateFinished::canExecute(const Match& match,int clientID, int mainID, int subID)  {
     if (mainID == Codes::MainID::GAME &&
         subID == Codes::SubID::Game::READY_NEXT_TURN) {
         return returnExecute::success();

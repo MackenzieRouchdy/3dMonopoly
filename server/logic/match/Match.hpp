@@ -28,8 +28,8 @@ public:
     Match(int matchId);
     ~Match();
     void setState(std::unique_ptr<IMatchState> newState);
-    IMatchState& getState();
-    GameState& getGameState();
+    IMatchState& getState() const;
+    const GameState& getGameState() const;
 
 
     // Lobby
@@ -45,7 +45,7 @@ public:
 
     // Game
     void setPlayerReady(int clientID);
-    int getCurrentPlayerID();
+    int getCurrentPlayerID() const;
     bool hasRolledDice(int clientID);
     bool isPlayerInJail(int clientID);
     void releasePlayerFromJail(int clientID);
