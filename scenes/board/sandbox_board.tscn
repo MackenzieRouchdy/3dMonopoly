@@ -24,5 +24,6 @@ script = ExtResource("3_wavt0")
 
 [node name="JailV1" type="MeshInstance3D" parent="." unique_id=178858725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.607425, 0, -19.361431)
+visible = false
 mesh = ExtResource("4_043x4")
 surface_material_override/0 = SubResource("StandardMaterial3D_vcxw5")

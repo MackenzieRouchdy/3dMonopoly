@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bur3ulqy3gba5" path="res://scenes/Menu/LobbyJoin.gd" id="1_vq83e"]
 [ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="2_mfqi5"]
+[ext_resource type="PackedScene" uid="uid://qujxncmpfu14" path="res://assets/models/board/Map1.tscn" id="2_nhxme"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
 [ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="3_rx3wp"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="4_nhxme"]
@@ -16,6 +17,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vq83e")
+
+[node name="classic_map" parent="." unique_id=1326918071 instance=ExtResource("2_nhxme")]
 
 [node name="MainPanel" type="Panel" parent="." unique_id=1470608403]
 custom_minimum_size = Vector2(680, 800)
@@ -32,6 +35,15 @@ offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_mfqi5")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel" unique_id=1532700625]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
 
 [node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=1670458355]
 layout_mode = 1
@@ -97,7 +109,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+color = Color(0, 0, 0, 0.13333334)
 
 [node name="JoinButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=276944087]
 custom_minimum_size = Vector2(550, 80)
