@@ -19,16 +19,10 @@ private:
 
     std::vector<IOwnableTile*> getPropertiesByColor(EColorGroup color);
 
-    int currentPlayerID = -1;
+    
     int lastDiceRoll = 0;  // somme du dernier lancer, utilisée par UtilityTile::getCurrentRent
 
-    
-
-    
-
 public:
-    
-
     enum class TurnPhase {
         TURN_START,
         JAIL_CHOICE,
@@ -37,6 +31,7 @@ public:
         WAITING_NEXT_TURN
     };
 
+    int currentPlayerID = -1;
     TurnPhase getTurnPhase() const;
     void setTurnPhase(TurnPhase phase);
 
@@ -47,8 +42,10 @@ public:
 
     int getCurrentPlayerID() const;
 
+    const Player& getPlayer(int id) const;
     Player& getPlayer(int id);
     IOwnableTile& getPropertyByIndex(int index);
+    IOwnableTile& getPropertyByIndex(int index) const;
     IOwnableTile& getPropertyByID(int propertyID);
     ITile& getTile(int index);
 
@@ -60,8 +57,11 @@ public:
     int getPlayerCount() const;
     void nextTurn();
 
+
     std::vector<Player>& getPlayers();
+    const std::vector<Player>& getPlayers() const;
     std::vector<std::shared_ptr<ITile>>& getBoard();
+    const std::vector<std::shared_ptr<ITile>>&  getBoard() const;
     std::vector<int>& getCards();
     std::vector<IOwnableTile*> getAllProperties();
 

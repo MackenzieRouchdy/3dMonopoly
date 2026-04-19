@@ -6,6 +6,7 @@
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
+#include "StreetTile.hpp"
 #include <iostream>
 
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
@@ -87,11 +88,11 @@ int Match::getCurrentPlayerID() const {
     return gameState.getCurrentPlayerID();
 }
 
-bool Match::hasRolledDice(int clientID) {
+bool Match::hasRolledDice(int clientID) const {
     return gameState.getPlayer(clientID).getHasRolledDice();
 }
 
-bool Match::isPlayerInJail(int clientID) {
+bool Match::isPlayerInJail(int clientID) const {
     return gameState.getPlayer(clientID).checkIfInJail();
 }
 
@@ -175,6 +176,10 @@ IOwnableTile& Match::getProperty(int propertyID) {
     return gameState.getPropertyByIndex(propertyID);
 }
 
+const IOwnableTile& Match::getProperty(int propertyID) const {
+    return gameState.getPropertyByIndex(propertyID);
+}
+
 bool Match::canBuyHouse(int propertyID) {
     int buyerID = gameState.getCurrentPlayerID();
     auto& tile = getProperty(propertyID);
@@ -213,7 +218,7 @@ void Match::setPropertyOwner(int propertyID, int clientID) {
     getProperty(propertyID).setOwnerId(clientID);
 }
 
-int Match::getPlayerMoney(int clientID) {
+int Match::getPlayerMoney(int clientID) const {
     return gameState.getPlayer(clientID).getMoney();
 }
 
@@ -276,3 +281,152 @@ int Match::getPropertyHouseCount(int propertyID) {
 void Match::setLastDiceRoll(int roll) {
     gameState.setLastDiceRoll(roll);
 }
+
+returnExecute Match::canRollDice(int playerId) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (gameState.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL ) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (hasRolledDice(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (hasPendingResolution()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    if (isPlayerInJail(playerId) && !canPlayerAttemptJailRoll(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+    }
+
+    return returnExecute::success();
+}
+
+bool Match::hasPlayer(int playerId) const
+{
+    const auto& players = gameState.getPlayers();
+
+    return std::any_of(players.begin(), players.end(),
+        [playerId](const Player& p) {
+            return p.getId() == playerId;
+        });
+}
+
+bool Match::isCurrentPlayer(int playerId) const
+{
+    return getCurrentPlayerID() == playerId;
+}
+
+bool Match::isPlayerActive(int playerId) const
+{
+    if (!hasPlayer(playerId)) {
+        return false;
+    }
+
+    const Player& player = gameState.getPlayer(playerId);
+    return !player.isBankrupt();
+}
+
+bool Match::isPlaying() const
+{
+    return dynamic_cast<StatePlaying*>(state.get()) != nullptr;
+}
+
+bool Match::hasPendingResolution() const
+{
+    GameState::TurnPhase phase = gameState.getTurnPhase();
+
+    return phase == GameState::TurnPhase::JAIL_CHOICE
+        || phase == GameState::TurnPhase::AFTER_ROLL
+        || phase == GameState::TurnPhase::WAITING_NEXT_TURN;
+}
+
+bool Match::isValidPropertyId(int propertyId) const
+{
+    if (propertyId < 0) {
+        return false;
+    }
+
+    const auto& board = gameState.getBoard();
+    return propertyId < static_cast<int>(board.size());
+}
+
+bool Match::playerOwnsProperty(int playerId, int propertyId) const
+{
+    if (!hasPlayer(playerId) || !isValidPropertyId(propertyId)) {
+        return false;
+    }
+
+    const IOwnableTile& property = getProperty(propertyId);
+    return property.getOwnerId() == playerId;
+}
+
+bool Match::playerOwnsFullColorGroup(int playerId, int propertyId) const
+{
+    if (!playerOwnsProperty(playerId, propertyId)) {
+        return false;
+    }
+
+    const auto& board = gameState.getBoard();
+    const auto& tile = board.at(propertyId);
+
+    const StreetTile* targetProperty = dynamic_cast<const StreetTile*>(tile.get());
+    if (targetProperty == nullptr) {
+        return false;
+    }
+
+    EColorGroup color = targetProperty->getColor();
+
+    for (size_t i = 0; i < board.size(); ++i) {
+        const auto& currentTile = board.at(i);
+        const StreetTile* street = dynamic_cast<const StreetTile*>(currentTile.get());
+
+        if (street != nullptr && street->getColor() == color) {
+            if (street->getOwnerId() != playerId) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+bool Match::canPlayerAfford(int playerId, int amount) const
+{
+    if (!hasPlayer(playerId)) {
+        return false;
+    }
+
+    return getPlayerMoney(playerId) >= amount;
+}
+
+bool Match::playerHasCard(int playerId, int cardId) const
+{
+    
+}
+
+bool Match::canPlayerAttemptJailRoll(int playerId) const
+{
+    
+}
+
+
+
+
+

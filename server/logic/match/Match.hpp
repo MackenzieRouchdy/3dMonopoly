@@ -3,6 +3,7 @@
 #include "GameState.hpp"
 #include "IMatchState.hpp"
 #include "IObserver.hpp"
+#include "EColorGroup.hpp"
 #include "json.hpp"
 #include <memory>
 #include <vector>
@@ -22,6 +23,7 @@ private:
     int moneyStart;
 
     IOwnableTile& getProperty(int propertyID);
+    const IOwnableTile& getProperty(int propertyID) const ;
 
 public:
     Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
@@ -46,8 +48,8 @@ public:
     // Game
     void setPlayerReady(int clientID);
     int getCurrentPlayerID() const;
-    bool hasRolledDice(int clientID);
-    bool isPlayerInJail(int clientID);
+    bool hasRolledDice(int clientID) const;
+    bool isPlayerInJail(int clientID) const;
     void releasePlayerFromJail(int clientID);
     void sendPlayerToJail(int clientID);
     int getDoubleCount(int clientID);
@@ -66,7 +68,7 @@ public:
     void addHouseToProperty(int propertyID);
     int getPropertyPrice(int propertyID);
     void setPropertyOwner(int prepertyID, int clientID);
-    int getPlayerMoney(int clientID);
+    int getPlayerMoney(int clientID) const;
     
     void giveGetOutOfJailCard(int clientID, int cardID);
     void setPlayerPosition(int clientID, int position);
@@ -79,4 +81,28 @@ public:
     int getMoneyStart();
     json getPlayersJSON();
     void setLastDiceRoll(int roll);
+
+    //validation
+    returnExecute canRollDice(int playerId) const;
+    returnExecute canBuyProperty(int playerId, int propertyId) const;
+    returnExecute canBuildHouse(int playerId, int propertyId) const;
+    returnExecute canUseCard(int playerId, int cardId, const nlohmann::json& data) const;
+    returnExecute canGetOutJail(int playerId, const nlohmann::json& data) const;
+    returnExecute canEndTurn(int playerId) const;
+    returnExecute canReadyNextTurn(int playerId) const;
+    returnExecute canExecute(int playerId, int mainID, int subID, const nlohmann::json& data) const;
+
+    //validation helper
+    bool hasPlayer(int playerId) const;
+    bool isCurrentPlayer(int playerId) const;
+    bool isPlayerActive(int playerId) const;
+    bool isPlaying() const;
+    bool hasPendingResolution() const;
+    bool isValidPropertyId(int propertyId) const;
+    bool isBuildableProperty(int propertyId) const;
+    bool playerOwnsProperty(int playerId, int propertyId) const;
+    bool playerOwnsFullColorGroup(int playerId, int propertyId) const;
+    bool canPlayerAfford(int playerId, int amount) const;
+    bool playerHasCard(int playerId, int cardId) const;
+    bool canPlayerAttemptJailRoll(int playerId) const;
 };
