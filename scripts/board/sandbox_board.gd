@@ -14,10 +14,10 @@ const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
 const PAWN_OFFSETS : Array = [
-	Vector3(-0.40, 0,  0.50),  # Joueur 0 — coin bas-gauche
-	Vector3( 0.15, 0,  0.50),  # Joueur 1 — coin bas-droite
-	Vector3(-0.40, 0, -0.20),  # Joueur 2 — coin haut-gauche
-	Vector3( 0.15, 0, -0.20),  # Joueur 3 — coin haut-droite
+	Vector3(0.10, 0,  0.50),  # Joueur 0 — coin bas-gauche
+	Vector3( 0.5, 0,  0.50),  # Joueur 1 — coin bas-droite
+	Vector3(0.10, 0, -0.20),  # Joueur 2 — coin haut-gauche
+	Vector3( 0.5, 0, -0.20),  # Joueur 3 — coin haut-droite
 ]
 
 var square_positions : Array[Vector3] = []
@@ -41,11 +41,12 @@ func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
 	_building_manager.init(square_positions)
+	Global.joueurs = [0, 1, 2, 3]  # ← ligne 3 à décommenter pour debug
 	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
-	#_build_debug_ui()
+	_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
@@ -100,8 +101,8 @@ func _spawn_all_pawns() -> void:
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	var nb_joueurs: int = max(Global.joueurs.size(), 1) # pour éviter le crash si on lance sans le server
 	var scene : PackedScene
-	match player_index % nb_joueurs:
-	#match player_index % 4:
+	#match player_index % nb_joueurs:
+	match player_index % 4:
 		0: scene = PION1_SCENE
 		1: scene = PION2_SCENE
 		2: scene = PION3_SCENE

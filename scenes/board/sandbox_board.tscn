@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cj8th0lkx3hsa" path="res://scripts/board/sandbox_board.gd" id="1_wvp6g"]
 [ext_resource type="Script" uid="uid://djiysemvgfqm1" path="res://scripts/board/camera_controller.gd" id="2_abhwx"]
-[ext_resource type="Script" path="res://scripts/board/building_manager.gd" id="3_wavt0"]
+[ext_resource type="Script" uid="uid://b08ad53b4elgo" path="res://scripts/board/building_manager.gd" id="3_wavt0"]
 [ext_resource type="ArrayMesh" uid="uid://c6mbpsobw1o13" path="res://design_raw/textures_sources/jail_v1.obj" id="4_043x4"]
 [ext_resource type="Texture2D" uid="uid://fib17f8mxus0" path="res://design_raw/textures_sources/15317860-image_xl.webp" id="5_1f7a2"]
 

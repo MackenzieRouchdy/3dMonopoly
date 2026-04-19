@@ -14,12 +14,16 @@ const HOTEL_COLOR : Color = Color(0.6, 0.05, 0.05)
 const HOUSE_FINAL_SCALE : Vector3 = Vector3(0.01, 0.01, 0.01)
 const HOTEL_FINAL_SCALE : Vector3 = Vector3(0.018, 0.018, 0.018)
 
+# Espacement entre les maisons sur une même case (axe parallèle au bandeau)
 const HOUSE_OFFSETS : Array = [
 	Vector3(-0.30, 0, 0),
 	Vector3(-0.10, 0, 0),
 	Vector3( 0.10, 0, 0),
 	Vector3( 0.30, 0, 0),
 ]
+
+# Distance du centre de la case vers le bandeau coloré (bord extérieur)
+const BAND_OFFSET : float = 0.35
 
 var _buildings        : Dictionary     = {}
 var _square_positions : Array[Vector3] = []
@@ -40,7 +44,8 @@ func update_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_c
 	var color    : Color   = _get_player_color(owner_client_id)
 
 	if has_hotel:
-		_spawn_building(property_id, base_pos, HOTEL_FINAL_SCALE, HOTEL_COLOR, true)
+		var offset := _get_band_offset(property_id)
+		_spawn_building(property_id, base_pos + offset, HOTEL_FINAL_SCALE, HOTEL_COLOR, true)
 	else:
 		for i in range(nb_houses):
 			var offset : Vector3 = _get_house_offset(property_id, i)
@@ -64,7 +69,6 @@ func _spawn_building(property_id: int, pos: Vector3, scale_v: Vector3, color: Co
 
 	add_child(node)
 
-	# Attendre un frame pour que le nœud soit bien initialisé
 	await get_tree().process_frame
 
 	node.global_position = pos
@@ -90,12 +94,25 @@ func _get_player_color(client_id: int) -> Color:
 			idx = 0
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
 
+## Retourne l'offset vers le bandeau coloré selon le côté de la case
+func _get_band_offset(property_id: int) -> Vector3:
+	match _get_side(property_id):
+		0: return Vector3(-0.25, 0, -BAND_OFFSET)   # Bas   → Z- (vers intérieur)
+		1: return Vector3( BAND_OFFSET, 0, 0)   # Gauche→ X+ (vers intérieur)
+		2: return Vector3(0, 0,  BAND_OFFSET)   # Haut  → Z+ (vers intérieur)
+		3: return Vector3(-BAND_OFFSET, 0, 0)   # Droite→ X- (vers intérieur)
+	return Vector3.ZERO
+
+## Retourne l'offset combiné : espacement entre maisons + vers bandeau
 func _get_house_offset(property_id: int, house_index: int) -> Vector3:
-	var raw : Vector3 = HOUSE_OFFSETS[house_index % HOUSE_OFFSETS.size()]
-	var side := _get_side(property_id)
+	var raw  : Vector3 = HOUSE_OFFSETS[house_index % HOUSE_OFFSETS.size()]
+	var side : int     = _get_side(property_id)
+	var band : Vector3 = _get_band_offset(property_id)
+
+	# Sur les côtés gauche/droite, l'axe d'espacement devient Z
 	if side == 1 or side == 3:
-		return Vector3(0, raw.y, raw.x)
-	return raw
+		return Vector3(0, raw.y, raw.x) + band
+	return raw + band
 
 func _get_side(sq: int) -> int:
 	if sq <= 10: return 0
