@@ -9,7 +9,7 @@ var _target_pos : Vector3 = Vector3.ZERO
 var _target_rot : Vector3 = Vector3.ZERO
 
 func _ready() -> void:
-	_target_pos = Vector3(0, global_height, 0)
+	_target_pos = Vector3(-3.3587, 20, 1.4656)
 	_target_rot = Vector3(-90, 0, 0)
 	position         = _target_pos
 	rotation_degrees = _target_rot
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 # ══════════════════════════════ API publique ═══════════════════════════════
 
 func set_global_view() -> void:
-	_target_pos = Vector3(0, global_height, 0)
+	_target_pos = Vector3(-3.3587, 20, 1.4656)
 	_target_rot = Vector3(-90, 0, 0)
 
 func focus_on_square(square_pos: Vector3, side: int) -> void:

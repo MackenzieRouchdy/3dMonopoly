@@ -61,12 +61,12 @@ func load_map(map_name: String) -> void:
 
 
 func setup_square_positions() -> void:
-	var board_size     := 10.947
+	var board_size     := 13
 	var square_spacing := board_size / 10.0
 	var offset         := board_size / 2.0
-	var ox             := 2.5770
-	var oz             := 0.3250
-	var y              := 4.4960
+	var ox             := -6.41
+	var oz             := 6.5
+	var y              := 4.8
 
 	for i in range(11):
 		square_positions.append(Vector3(offset - i * square_spacing + ox, y, offset + oz))
