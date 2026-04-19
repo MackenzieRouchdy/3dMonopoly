@@ -6,7 +6,7 @@ extends Camera3D
 
 # Paramètres de la caméra
 var camera_height: float = 5.0   # Hauteur au-dessus du pion
-var camera_distance: float = 5.0  # Distance derrière le pion
+var camera_distance: float = 7.0  # Distance derrière le pion
 var camera_tilt: float = -30.0   # Angle d'inclinaison
 
 # Suivi
@@ -18,9 +18,6 @@ var follow_speed: float = 3.0
 # Position et rotation cibles
 var target_position: Vector3 = Vector3.ZERO
 var target_rotation: Vector3 = Vector3.ZERO
-
-# Coins du plateau (où la caméra change d'angle)
-const CORNER_SQUARES = [0, 10, 20, 30]
 
 func _ready() -> void:
 	# Position initiale sur la case 0
@@ -67,7 +64,7 @@ func focus_on_square(square_id: int) -> void:
 	var square_pos = board.get_square_position(square_id)
 	
 	# Vérifier si c'est un coin → changer l'angle
-	if square_id in CORNER_SQUARES:
+	if square_id % 10 == 0:
 		update_camera_angle_at_corner(square_id)
 		print("🔄 Corner detected at square ", square_id, " - New angle: ", current_angle, "°")
 	

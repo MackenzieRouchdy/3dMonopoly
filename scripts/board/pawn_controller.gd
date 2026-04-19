@@ -9,14 +9,19 @@ var _square_positions : Array[Vector3] = []
 var current_square    : int     = 0
 var is_moving         : bool    = false
 var pawn_offset       : Vector3 = Vector3.ZERO
+var pawn_index   : int   = 0
+var _size_small  : float = 1.0
+var _size_big    : float = 1.0
 
-func init(square_positions: Array[Vector3]) -> void:
+func init(square_positions: Array[Vector3], small_size: float, big_size: float) -> void:
 	_square_positions = square_positions
+	_size_small = small_size
+	_size_big = big_size
 
 func _get_side(sq: int) -> int:
-	if sq <= 10: return 0
-	if sq <= 19: return 1
-	if sq <= 30: return 2
+	if sq < 10: return 0
+	if sq < 20: return 1
+	if sq < 30: return 2
 	return 3
 
 func _rotate_offset_for_side(offset: Vector3, side: int) -> Vector3:
@@ -27,22 +32,12 @@ func _rotate_offset_for_side(offset: Vector3, side: int) -> Vector3:
 		3: return Vector3( offset.z, 0.0, -offset.x)
 	return offset
 
-func _get_inward_offset(sq: int) -> Vector3:
-	match _get_side(sq):
-		0: return Vector3(-0.10, 0.0,  0.10)
-		1: return Vector3( 0.20, 0.0,  0.10)
-		2: return Vector3( 0.10, 0.0, -0.20)
-		3: return Vector3(-0.10, 0.0, -0.10)
-	return Vector3.ZERO
-
 func teleport_to(square_id: int) -> void:
 	if not _valid(square_id):
 		return
 	current_square = square_id
-	var side    : int     = _get_side(square_id)
-	var rotated : Vector3 = _rotate_offset_for_side(pawn_offset, side)
-	var inward  : Vector3 = _get_inward_offset(square_id)
-	global_position = _square_positions[square_id] + rotated + inward
+	var dynamic_offset = _get_dynamic_offset(square_id)
+	global_position = _square_positions[square_id] + dynamic_offset
 
 func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	if not _valid(from_sq) or not _valid(to_sq):
@@ -57,11 +52,9 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	var steps : int = (to_sq - from_sq + 40) % 40
 
 	for i in range(1, steps + 1):
-		var next_sq : int     = (from_sq + i) % 40
-		var side    : int     = _get_side(next_sq)
-		var rotated : Vector3 = _rotate_offset_for_side(pawn_offset, side)
-		var inward  : Vector3 = _get_inward_offset(next_sq)
-		var dest    : Vector3 = _square_positions[next_sq] + rotated + inward
+		var next_sq : int = (from_sq + i) % 40
+		var dynamic_offset = _get_dynamic_offset(next_sq)
+		var dest : Vector3 = _square_positions[next_sq] + dynamic_offset
 
 		# Rotation vers la prochaine case
 		var dir := dest - global_position
@@ -86,3 +79,31 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 
 func _valid(sq: int) -> bool:
 	return sq >= 0 and sq < _square_positions.size()
+
+func _get_dynamic_offset(sq: int) -> Vector3:
+	var largeur : float = _size_small
+	var hauteur : float = _size_big
+	
+	# Si c'est un coin (0, 10, 20, 30), on utilise le grand format pour la largeur aussi
+	if sq % 10 == 0:
+		largeur = _size_big
+
+	var mult_x : float = 0.0
+	var mult_z : float = 0.0
+	
+	match pawn_index:
+		0:
+			mult_x = 0.3
+			mult_z = 0.3
+		1:
+			mult_x = 0.3
+			mult_z = 0.7
+		2:
+			mult_x = 0.7
+			mult_z = 0.3
+		3:
+			mult_x = 0.7
+			mult_z = 0.7
+
+	var local_offset = Vector3(largeur * mult_x, 0.0, hauteur * mult_z)
+	return _rotate_offset_for_side(local_offset, _get_side(sq))

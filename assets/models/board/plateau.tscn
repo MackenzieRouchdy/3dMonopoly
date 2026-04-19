@@ -10,6 +10,5 @@ texture_filter = 0
 
 [node name="plateau_gen" unique_id=306472077 instance=ExtResource("1_obrha")]
 
-[node name="Plane" parent="." index="0" unique_id=872776393]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3930826, 2.2983375, 1.4656401)
+[node name="Plane" parent="." index="0" unique_id=762317049]
 surface_material_override/0 = SubResource("StandardMaterial3D_d45j4")

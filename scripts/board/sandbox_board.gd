@@ -13,14 +13,10 @@ const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd"
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 
-const PAWN_OFFSETS : Array = [
-	Vector3(0.10, 0,  0.50),  # Joueur 0 — coin bas-gauche
-	Vector3( 0.5, 0,  0.50),  # Joueur 1 — coin bas-droite
-	Vector3(0.10, 0, -0.20),  # Joueur 2 — coin haut-gauche
-	Vector3( 0.5, 0, -0.20),  # Joueur 3 — coin haut-droite
-]
-
 var square_positions : Array[Vector3] = []
+var height_cases     : float = 1.66
+var width_cases      : float = 1.007
+var height_land      : float = 0.356
 var _pawns         : Dictionary = {}
 var _pawn_indices  : Dictionary = {}
 var _pawn_cam_mode : bool       = false
@@ -40,7 +36,7 @@ var _spin_owner    : SpinBox = null
 func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
-	_building_manager.init(square_positions)
+	_building_manager.init(square_positions, width_cases, height_cases, height_land)
 	Global.joueurs = [0, 1, 2, 3]  # ← ligne 3 à décommenter pour debug
 	_spawn_all_pawns()
 	_spawn_prison_effect()
@@ -59,23 +55,27 @@ func load_map(map_name: String) -> void:
 	else:
 		push_warning("sandbox_board : carte introuvable : " + path)
 
-
 func setup_square_positions() -> void:
-	var board_size     := 13
-	var square_spacing := board_size / 10.0
-	var offset         := board_size / 2.0
-	var ox             := -6.41
-	var oz             := 6.5
-	var y              := 4.8
+	square_positions.clear()
 
-	for i in range(11):
-		square_positions.append(Vector3(offset - i * square_spacing + ox, y, offset + oz))
-	for i in range(1, 10):
-		square_positions.append(Vector3(-offset + ox, y, offset - i * square_spacing + oz))
-	for i in range(11):
-		square_positions.append(Vector3(-offset + i * square_spacing + ox, y, -offset + oz))
-	for i in range(1, 10):
-		square_positions.append(Vector3(offset + ox, y, -offset + i * square_spacing + oz))
+	var cases_node = find_child("Cases", true, false)
+
+	if cases_node == null:
+		push_error("ERREUR : Le node 'Cases' est introuvable")
+		return
+
+	# On lit les données directement depuis la carte
+	if "height_cases" in cases_node:
+		height_cases = cases_node.height_cases
+		width_cases = cases_node.width_cases
+		height_land = cases_node.height_land
+	else:
+		push_warning("Le node Cases n'a pas le script map_dimensions.gd")
+
+	var markers = cases_node.get_children()
+
+	for marker in markers:
+		square_positions.append(marker.global_position)
 
 func get_square_position(square_id: int) -> Vector3:
 	if square_id >= 0 and square_id < square_positions.size():
@@ -88,7 +88,6 @@ func get_square_side(square_id: int) -> int:
 	if square_id <= 30: return 2
 	return 3
 
-
 func _spawn_all_pawns() -> void:
 	print("spawn pawns, joueurs = ", Global.joueurs)
 	var ids : Array = Global.joueurs if Global.joueurs.size() > 0 else [0]
@@ -98,10 +97,9 @@ func _spawn_all_pawns() -> void:
 	if ids.size() > 0:
 		_followed_id = ids[0]
 
+
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
-	var nb_joueurs: int = max(Global.joueurs.size(), 1) # pour éviter le crash si on lance sans le server
 	var scene : PackedScene
-	#match player_index % nb_joueurs:
 	match player_index % 4:
 		0: scene = PION1_SCENE
 		1: scene = PION2_SCENE
@@ -117,8 +115,13 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 
 	var mesh := scene.instantiate()
 	wrapper.add_child(mesh)
+	
+	# On force le centrage du modèle 3D pour éviter tout décalage (bug du pion 0)
+	mesh.position = Vector3.ZERO
+	mesh.rotation = Vector3.ZERO
+	
 	var scales : Array = [
-		Vector3(0.22, 0.22, 0.22),  # Pion1 — réduit
+		Vector3(0.3,  0.3,  0.3 ),  # Pion1
 		Vector3(0.3,  0.3,  0.3 ),  # Pion2
 		Vector3(0.3,  0.3,  0.3 ),  # Pion3
 		Vector3(0.3,  0.3,  0.3 ),  # Pion4
@@ -129,8 +132,11 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 		_apply_tint(mesh, tint)
 
 	var pawn := wrapper as PawnController
-	pawn.init(square_positions)
-	pawn.pawn_offset = PAWN_OFFSETS[player_index % PAWN_OFFSETS.size()]
+	
+	# On envoie les données lues sur la map directement au pion
+	pawn.init(square_positions, width_cases, height_cases)
+	pawn.pawn_index = player_index % 4
+
 	pawn.teleport_to(0)
 
 	pawn.step_reached.connect(func(sq, cid=client_id): _on_pion_step(sq, cid))
