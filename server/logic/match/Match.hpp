@@ -63,7 +63,6 @@ public:
     void nextTurn();
     bool isEveryoneReadyForNextTurn();
     int getPropertyOwner(int propertyID);
-    bool canBuyHouse(int propertyID);
     int getHousePrice(int propertyID);
     void addHouseToProperty(int propertyID);
     int getPropertyPrice(int propertyID);
@@ -73,7 +72,7 @@ public:
     void giveGetOutOfJailCard(int clientID, int cardID);
     void setPlayerPosition(int clientID, int position);
     int getPropertyHouseCount(int clientID);
-    int getTurnsInJail(int clientID);
+    int getTurnsInJail(int clientID) const;
     void incrementDoubleCount(int clientID);
     int getPlayerPosition(int clientID);
     int getMapID();

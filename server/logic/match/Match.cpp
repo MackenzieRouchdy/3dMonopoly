@@ -180,20 +180,7 @@ const IOwnableTile& Match::getProperty(int propertyID) const {
     return gameState.getPropertyByIndex(propertyID);
 }
 
-bool Match::canBuyHouse(int propertyID) {
-    int buyerID = gameState.getCurrentPlayerID();
-    auto& tile = getProperty(propertyID);
 
-    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
-        bool ownerHasAllColours = gameState.ownerHasAllPropertyColors(buyerID, street->getColor());
-        bool hasFewerThan4Houses = street->getHouseCount() < 4;
-        bool playerHasEnoughMoney = gameState.getPlayer(buyerID).getMoney() >= street->getHousePrice();
-
-        return ownerHasAllColours && hasFewerThan4Houses && playerHasEnoughMoney;
-    }
-
-    return false;
-}   
 
 int Match::getHousePrice(int propertyID) {
     auto& tile = getProperty(propertyID);
@@ -250,7 +237,7 @@ json Match::getPlayersJSON() {
 }
 
 
-int Match::getTurnsInJail(int clientID) {
+int Match::getTurnsInJail(int clientID) const {
     return gameState.getPlayer(clientID).getJailTime();
 }
 
@@ -299,20 +286,22 @@ returnExecute Match::canRollDice(int playerId) const {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
     }
 
-    if (gameState.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL ) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
-
     if (hasRolledDice(playerId)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
     }
 
-    if (hasPendingResolution()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
+    if (isPlayerInJail(playerId)) {
+        if (gameState.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+        }
 
-    if (isPlayerInJail(playerId) && !canPlayerAttemptJailRoll(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+        if (!canPlayerAttemptJailRoll(playerId)) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+        }
+    } else {
+        if (gameState.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
+        }
     }
 
     return returnExecute::success();
@@ -346,15 +335,6 @@ bool Match::isPlayerActive(int playerId) const
 bool Match::isPlaying() const
 {
     return dynamic_cast<StatePlaying*>(state.get()) != nullptr;
-}
-
-bool Match::hasPendingResolution() const
-{
-    GameState::TurnPhase phase = gameState.getTurnPhase();
-
-    return phase == GameState::TurnPhase::JAIL_CHOICE
-        || phase == GameState::TurnPhase::AFTER_ROLL
-        || phase == GameState::TurnPhase::WAITING_NEXT_TURN;
 }
 
 bool Match::isValidPropertyId(int propertyId) const
@@ -423,9 +403,16 @@ bool Match::playerHasCard(int playerId, int cardId) const
 
 bool Match::canPlayerAttemptJailRoll(int playerId) const
 {
-    
-}
+    if (!hasPlayer(playerId)) {
+        return false;
+    }
 
+    if (!isPlayerInJail(playerId)) {
+        return false;
+    }
+
+    return getTurnsInJail(playerId) < 3;
+}
 
 
 
