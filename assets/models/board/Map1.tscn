@@ -4,10 +4,162 @@
 [ext_resource type="PackedScene" uid="uid://ddiiwpuvuwu3h" path="res://assets/models/board/plateau.tscn" id="2_yvngc"]
 [ext_resource type="Script" uid="uid://de8h0p41ok4xk" path="res://assets/models/board/map_dimensions.gd" id="3_gls3x"]
 
+[sub_resource type="Animation" id="Animation_gls3x"]
+resource_name = "Camera_Open"
+length = 12.4
+step = 0.02
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D2:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(-8.5, 0, 0, 1.5716667, 0, -9.045, 0, 0, 0, 0, -16.5, 0, 0, 0, 0, -18.5, 0, 0, 0, 0, -1.5, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D2:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(7.1, 0, 0, 1.5716667, 0, 7.126, 0, 0, 0, 0, 12.1, 0, 0, 0, 0, 7.1, 0, 0, 0, 0, 6.1, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D2:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(-17, 0, 0, 1.5716667, 0, -12.252, 0, 0, 0, 0, -6, 0, 0, 0, 0, 8, 0, 0, 0, 0, 14, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D2:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(-0.32637656, 0, 0, 1.5716667, 0, -0.045378562, 0, 0, 0, 0, -0.4904375, 0, 0, 0, 0, -0.4904375, 0, 0, 0, 0, -0.4904375, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.110659)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D2:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(3.1415927, 0, 0, 1.5716667, 0, 3.323107, 0, 0, 0, 0, 3.796091, 0, 0, 0, 0, 4.775221, 0, 0, 0, 0, 0.8779006, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.110659)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D2:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 1, 1, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 1.5716667, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.37, 5.63, 9, 12.110659)
+}
+
+[sub_resource type="Animation" id="Animation_fd0wt"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D2:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-8.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D2:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(7.1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D2:position:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-17, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D2:rotation:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-0.32637656, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera3D2:rotation:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3.1415927, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera3D2:rotation:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ek1l5"]
+_data = {
+&"Camera_Open": SubResource("Animation_gls3x"),
+&"RESET": SubResource("Animation_fd0wt")
+}
+
 [node name="classic_map" unique_id=1326918071 instance=ExtResource("1_rcs2m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034, 0, -12.972)
 
-[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="0" unique_id=739780352]
+[node name="Camera3D2" type="Camera3D" parent="." index="0" unique_id=1957926931]
+transform = Transform3D(-1, 2.8028873e-08, -8.2807745e-08, 0, 0.9472102, 0.32061294, 8.742278e-08, 0.32061294, -0.9472102, -8.5, 7.1, -17)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1170038219]
+libraries/ = SubResource("AnimationLibrary_ek1l5")
+
+[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=2051654538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.052399, 0.41571283, 5.994647)
 
 [node name="Boardlight" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="0" unique_id=1631535247]
@@ -73,19 +225,20 @@ spot_range = 24.966623
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309381, 5.3230176, 20.261553)
 light_energy = 5.74
 
-[node name="plateau_gen" parent="." index="1" unique_id=306472077 instance=ExtResource("2_yvngc")]
+[node name="plateau_gen" parent="." index="3" unique_id=306472077 instance=ExtResource("2_yvngc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.552744, 3.9328618, 6.4948525)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="2" unique_id=1728144468]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="4" unique_id=1728144468]
 transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.7071068, 0.5, -0.61237246, 0.61237246, -9.022499, 0.41571283, 5.994647)
 light_energy = 0.1
 
-[node name="Camera3D" type="Camera3D" parent="." index="3" unique_id=430311337]
+[node name="Camera3D" type="Camera3D" parent="." index="5" unique_id=430311337]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, -9.022499, 12.829506, 19.722427)
+visible = false
 
-[node name="boardRoot" type="Node3D" parent="." index="4" unique_id=591728428]
+[node name="boardRoot" type="Node3D" parent="." index="6" unique_id=591728428]
 
-[node name="Cases" type="Node3D" parent="." index="5" unique_id=995754712]
+[node name="Cases" type="Node3D" parent="." index="7" unique_id=995754712]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1657817, 3.9356027, 5.032803)
 script = ExtResource("3_gls3x")

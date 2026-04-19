@@ -4,6 +4,13 @@ extends Node3D
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
+
+
+
+
+
+
+
 const PION1_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PION2_SCENE : PackedScene = preload("res://design_raw/Pion2/Pion_2.tscn")
 const PION3_SCENE : PackedScene = preload("res://design_raw/Pion3/Pion_3.tscn")
@@ -32,7 +39,8 @@ var _spin_property : SpinBox = null
 var _spin_houses   : SpinBox = null
 var _spin_owner    : SpinBox = null
 
-
+var animation_player: AnimationPlayer = null
+var cinematic_camera: Camera3D = null
 func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
@@ -42,6 +50,29 @@ func _ready() -> void:
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
+	
+	await get_tree().process_frame   # Attendre que load_map() ait fini d'instancier Map1
+	
+	# Recherche des nodes après le chargement de la map
+	animation_player = find_child("AnimationPlayer", true, false)
+	cinematic_camera = find_child("Camera3D2", true, false)
+	
+	if animation_player and cinematic_camera:
+		print("🎬 AnimationPlayer et Camera trouvés → Lancement de l'animation...")
+		cinematic_camera.make_current()
+		
+		# Remplace "Camera_Open" par le nom EXACT de ton animation
+		animation_player.play("Camera_Open")
+		
+		await animation_player.animation_finished
+		
+		print("✅ Animation cinématique terminée")
+		_camera.make_current()           # Retour à la caméra principale
+	else:
+		push_error("❌ Impossible de trouver AnimationPlayer ou Camera3D2 dans Map1")
+		_camera.make_current()
+
+	_camera.make_current()
 	_build_debug_ui()
 
 
