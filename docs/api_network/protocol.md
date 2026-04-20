@@ -599,6 +599,91 @@ The client does **not** send a request for this. The server immediately assigns 
 }</code></pre>
       </td>
     </tr>
+    <tr>
+      <td><strong>Start Auction</strong></td>
+      <td><code>8</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 8,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": AUCTION_STARTED,
+    "payload": {
+      "property_id": int,
+      "starting_price": int,
+      "participants": [int, int, int] // All players
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Place Bid</strong></td>
+      <td><code>9</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 9,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+    "bid_amount": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLACE_BID,
+    "payload": {
+      "clientID": int,
+      "bid_amount": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Leave Auction</strong></td>
+      <td><code>10</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 10,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LEAVE_AUCTION,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
   </tbody>
 </table>
 
