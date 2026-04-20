@@ -19,6 +19,7 @@ const PAWN_SCRIPT               = preload("res://scripts/board/pawn_controller.g
 const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd")
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
+const DAY_NIGHT_SCRIPT          = preload("res://scripts/board/day_night_cycle.gd")
 
 var square_positions : Array[Vector3] = []
 var height_cases     : float = 1.66
@@ -32,6 +33,7 @@ var _followed_id   : int        = -1
 var _prison_effect = null
 var _go_effect     = null
 var _highlighter   = null
+var _day_night     = null
 
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
@@ -50,6 +52,7 @@ func _ready() -> void:
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
+	_spawn_day_night()
 	
 	await get_tree().process_frame   # Attendre que load_map() ait fini d'instancier Map1
 	
@@ -208,6 +211,25 @@ func _spawn_highlighter() -> void:
 	_highlighter = node
 	_highlighter.init(square_positions)
 
+
+func _spawn_day_night() -> void:
+	var node := Node.new()
+	node.set_script(DAY_NIGHT_SCRIPT)
+	node.name = "DayNightCycle"
+	add_child(node)
+	_day_night = node
+	# Trouver la lumière directionnelle dans la scène
+	var dir_light : DirectionalLight3D = find_child("DirectionalLight3D", true, false)
+	var env       : WorldEnvironment   = find_child("WorldEnvironment", true, false)
+	if dir_light:
+		_day_night.init(dir_light, env)
+	else:
+		push_warning("DayNightCycle : DirectionalLight3D introuvable")
+
+## Appelé par GameScene à chaque fin de tour
+func on_turn_end() -> void:
+	if _day_night:
+		await _day_night.on_turn_end()
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
@@ -418,6 +440,20 @@ func _build_debug_ui() -> void:
 	btn_hl_clear.focus_mode = Control.FOCUS_NONE
 	btn_hl_clear.pressed.connect(func(): clear_property_highlight(int(spin_hl.value)))
 	vbox.add_child(btn_hl_clear)
+
+	vbox.add_child(_make_separator("── Day/Night test ──"))
+
+	var btn_night := Button.new()
+	btn_night.text       = "🌙 Nuit"
+	btn_night.focus_mode = Control.FOCUS_NONE
+	btn_night.pressed.connect(func(): _day_night._transition_to_night())
+	vbox.add_child(btn_night)
+
+	var btn_day := Button.new()
+	btn_day.text       = "☀️ Jour"
+	btn_day.focus_mode = Control.FOCUS_NONE
+	btn_day.pressed.connect(func(): _day_night._transition_to_day())
+	vbox.add_child(btn_day)
 
 	vbox.add_child(_make_separator("── GO test ──"))
 
