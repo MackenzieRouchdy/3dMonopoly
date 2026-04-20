@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bu7umf4sk3cl"]
 
 [ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scripts/lobby/lobby_create.gd" id="1_3wi6f"]
-[ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="1_8qns7"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://454ysyrs5xro" path="res://ressource/logo/lobbycreate.png" id="3_p63lh"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
@@ -11,12 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://bx1tj4yle05k7" path="res://ressource/logo/turnschoice_button.png" id="8_3wi6f"]
 [ext_resource type="Texture2D" uid="uid://cbgiixh8fit4l" path="res://ressource/logo/creategame_button.png" id="8_p63lh"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdqq7"]
-texture = ExtResource("1_8qns7")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
+[sub_resource type="Gradient" id="Gradient_y55yl"]
+colors = PackedColorArray(0, 0, 0, 0.47058824, 0, 0, 0, 0.47058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3wi6f"]
+gradient = SubResource("Gradient_y55yl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kt053"]
+texture = SubResource("GradientTexture1D_3wi6f")
 
 [node name="CreateLobbyMenu" type="Control" unique_id=509163845]
 layout_mode = 3
@@ -35,13 +36,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -400.0
+offset_top = -530.0
+offset_right = 400.0
+offset_bottom = 547.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_wdqq7")
+theme_override_styles/panel = SubResource("StyleBoxTexture_kt053")
 
 [node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=2015475632]
 layout_mode = 1
@@ -684,15 +685,64 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -150.5
+offset_top = -33.0
+offset_right = 150.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 42
+text = "Créer la partie"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Leave" type="Control" parent="MainPanel/Content" unique_id=1287513482]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/Leave" unique_id=1790408261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Leave" type="TextureButton" parent="MainPanel/Content/Leave" unique_id=1330484244]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("8_p63lh")
+
+[node name="Label" type="Label" parent="MainPanel/Content/Leave" unique_id=189604251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -28.5
+offset_top = -33.0
 offset_right = 150.0
 offset_bottom = 28.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 42
-text = "Créer la partie"
+text = "Quitter"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/ilimite/ilimite_button" to="." method="_on_tours_button_pressed" binds= [-1]]
 [connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/20tours/20tours_button" to="." method="_on_tours_button_pressed" binds= [20]]
@@ -704,3 +754,4 @@ text = "Créer la partie"
 [connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent200/2000_button" to="." method="_on_money_button_pressed" binds= [2000]]
 [connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent3000/3000_button" to="." method="_on_money_button_pressed" binds= [3000]]
 [connection signal="pressed" from="MainPanel/Content/CreateButton/Create" to="." method="_on_create_lobby_pressed"]
+[connection signal="pressed" from="MainPanel/Content/Leave/Leave" to="." method="_on_leave_pressed"]

@@ -1,5 +1,5 @@
 extends Control
-
+@onready var profile_pseudo: Label = $MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/VBoxContainer/pseudo
 var animation_player: AnimationPlayer = null
 var cinematic_camera: Camera3D = null
 # Called when the node enters the scene tree for the first time.
@@ -10,6 +10,7 @@ func _ready() -> void:
 	cinematic_camera = find_child("Camera3D3", true, false)
 	$MainLayout/CenterContent/CreateLobbyMenu.hide()
 	$MainLayout/CenterContent/LobbyJoin.hide()
+	profile_pseudo.text = Global.my_username if not Global.my_username.is_empty() else "JoueurX"
 	if animation_player and cinematic_camera:
 		print("🎬 AnimationPlayer et Camera trouvés → Lancement de l'animation...")
 		cinematic_camera.make_current()

@@ -103,6 +103,9 @@ func _on_create_lobby_pressed() -> void:
 	
 	
 
+func _on_leave_pressed() -> void:
+	$".".hide()
+
 # ==================== RÉCEPTION DU SIGNAL ====================
 func _on_lobby_cree(match_id: int) -> void:
 	Global.current_match_id = match_id
