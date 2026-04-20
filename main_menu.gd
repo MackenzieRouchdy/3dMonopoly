@@ -1,22 +1,32 @@
 extends Control
 
-
+var animation_player: AnimationPlayer = null
+var cinematic_camera: Camera3D = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	
+	# Recherche des nodes après le chargement de la map
+	animation_player = find_child("AnimationPlayer2", true, false)
+	cinematic_camera = find_child("Camera3D3", true, false)
+	$MainLayout/CenterContent/CreateLobbyMenu.hide()
+	$MainLayout/CenterContent/LobbyJoin.hide()
+	if animation_player and cinematic_camera:
+		print("🎬 AnimationPlayer et Camera trouvés → Lancement de l'animation...")
+		cinematic_camera.make_current()
+		
+		# Remplace "Camera_Open" par le nom EXACT de ton animation
+		animation_player.play("Main_menu_turn")
+		
+		await animation_player.animation_finished
+		
+		print("✅ Animation cinématique terminée")
+
 
 
 
 func _on_create_button_pressed() -> void:
-	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyCreate.tscn")
-	if err != OK:
-		push_error("Erreur changement de scène : " + str(err))
+	$MainLayout/CenterContent/CreateLobbyMenu.show()
 
 
 func _on_join_button_pressed() -> void:
-	var err = get_tree().change_scene_to_file("res://scenes/Menu/Lobby_Join.tscn")
-	if err != OK:
-		push_error("Erreur changement de scène : " + str(err))
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	$MainLayout/CenterContent/LobbyJoin.show()
