@@ -214,7 +214,8 @@ func get_rent(proprety_id: int, nb_maisons: int, nb_stations_owner:int, dice_tot
 
 func update_money(client_id: int, delta: int) -> void:
 	print("DEBUG MONEY: Joueur ", client_id, " reçoit ", delta, " (Raison: ", get_stack(), ")")
-	var id= int(client_id)
+	var id: int  = int(client_id)
+	var amount: int = int(delta)
 	if money_labels.has(id):
 		UiAnimationManager.animate_label(money_labels[id], delta)
 	else:
@@ -268,20 +269,15 @@ func _on_buy_button_clicked():
 func action_acheter_propriete(property_id: int):
 	if not my_turn:
 		return
-	var case_data = GameData.PROPERTIES.get(property_id)
-	board.highlight_property(property_id,current_player_id)
-	if case_data and case_data.has("price"):
-		var prix = case_data["price"]
-		update_money(Global.my_client_id, -prix)
-		Reseau.send_data({
-			"mainID": 3,
-			"subID": 4,
-			"clientID": Global.my_client_id,
-			"data": {
-				"matchID": Global.current_match_id,
-				"propertyID": property_id
-			}
-		})
+	Reseau.send_data({
+		"mainID": 3,
+		"subID": 4,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": Global.current_match_id,
+			"propertyID": property_id
+		}
+	})
 		
 func action_construire_maison(property_id: int, totalHouses: int):
 	if not my_turn:
@@ -345,13 +341,20 @@ func _on_des_lances(data: Dictionary):
 
 	var ancienne_pos : int = Global.positions_joueurs.get(current_player_id, 0)
 	var nouvelle_pos : int = (ancienne_pos+total) % 40
+	
+	var passe_par_depart: bool = (ancienne_pos + total) >= 40 and nouvelle_pos != 0
+	
 	Global.positions_joueurs[current_player_id] = nouvelle_pos
 	
+
 	
 	print("positions actuelles : ", Global.positions_joueurs)
 	print("client_id=%d  ancienne=%d  nouvelle=%d" % [current_player_id, ancienne_pos, nouvelle_pos])
 	await board.move_pion(current_player_id, ancienne_pos, nouvelle_pos)
 	await get_tree().create_timer(1.0).timeout
+	if passe_par_depart:
+		update_money(current_player_id,200)
+	
 	_appliquer_effet_case(current_player_id, nouvelle_pos , data)
 	
 func _appliquer_effet_case(client_id: int, position : int, data : Dictionary):
@@ -466,7 +469,7 @@ func _appliquer_carte(client_id: int, card_id:int):
 		
 		"move_to_start":
 			update_money(client_id, 200)
-			board.move_pion(current_player_id,Global.positions_joueurs.get(client_id, 0),0)
+			board.move_pion(client_id,Global.positions_joueurs.get(client_id, 0),0)
 			Global.positions_joueurs[client_id] = 0
 			
 		"go_to_jail":
@@ -486,7 +489,7 @@ func _appliquer_effet_special(client_id: int, case_data: Dictionary):
 	match case_data.get("effect", ""):
 		"collect_start":
 			update_money(client_id, 200)
-			board.move_pion(current_player_id,Global.positions_joueurs.get(client_id, 0),0)
+			board.move_pion(client_id,Global.positions_joueurs.get(client_id, 0),0)
 			Global.positions_joueurs[client_id] = 0
 		"visit_jail":
 			pass  # rien
@@ -504,7 +507,11 @@ func _appliquer_effet_special(client_id: int, case_data: Dictionary):
 func _on_propriete_achetee(client_id: int, property_id: int):
 	print("Joueur %d a acheté la propriété %d" % [client_id, property_id])
 	Global.proprietes_joueurs[property_id] = client_id
-	# [UI] Mettre à jour la couleur de la case sur le plateau
+	board.highlight_property(property_id,client_id)
+	var case_data = GameData.PROPERTIES.get(property_id)
+	if case_data and case_data.has("price"):
+		var prix = case_data["price"]
+		update_money(client_id, -prix)
 	
 func _on_maison_construite(data: Dictionary):
 	print("Maison construite : ", data)
