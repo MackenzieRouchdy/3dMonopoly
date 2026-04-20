@@ -20,9 +20,20 @@ var propriete_en_cours : int = -1
 @onready var popup_community = $CanvasLayer/Control/CommunityCardPopup
 @onready var popup_taxe_luxe = $CanvasLayer/Control/TaxeLuxe
 @onready var popup_taxe_impot = $CanvasLayer/Control/TaxeImpot
+@onready var popup_prison =  $CanvasLayer/Control/ActionsPrison
 
 @onready var bouton_roll_dice = $CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ROLLDICE
 @onready var bouton_roll_dice_real = $CanvasLayer/Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ROLLDICE/BoutonRollDice
+
+@onready var bouton_roll_dice_prison = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/rolldice
+@onready var bouton_roll_dice_prison_real = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/rolldice/TextureButton
+
+@onready var bouton_pay_prison = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/pay
+@onready var bouton_pay_prison_real = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/pay/TextureButton
+
+@onready var bouton_card_prison = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card
+@onready var bouton_card_prison_real = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card/TextureButton
+
 
 @onready var label_money_p1 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/money
 @onready var label_money_p2 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/money
@@ -40,6 +51,8 @@ var money_labels : Dictionary = {} # {client_id: label}
 @onready var player3_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
 @onready var player4_name = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
 var _slot_labels : Array
+
+
 
 @onready var board = $SandboxBoard
 
@@ -65,6 +78,11 @@ func _ready():
 	
 	bouton_roll_dice_real.pressed.connect(action_lancer_des.bind())
 	end_turn_button_real.pressed.connect(action_fin_tour.bind())
+	
+	bouton_roll_dice_prison_real.pressed.connect(action_lancer_des.bind())
+	bouton_pay_prison_real.pressed.connect(action_get_out_of_jail.bind())
+	bouton_card_prison_real.pressed.connect(func(): 
+		action_use_a_card(Global.cartes_prison.get(Global.my_client_id, -1)))
 	
 	_slot_labels = [player1_name, player2_name, player3_name, player4_name]
 	for i in Global.lobby_players.size():
@@ -174,11 +192,35 @@ func _update_ui():
 	#a update quand on aura la scène
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
 	if my_turn:
-		bouton_roll_dice.show()
+		if is_in_prison(current_player_id):
+			_update_prison_ui()
+			popup_prison.show()
+		else:
+			bouton_roll_dice.show()
 	else :
 		bouton_roll_dice.hide()
 		end_turn_button.hide()
+		
+func _update_prison_ui():
+	var tours = get_tours_prison(Global.my_client_id)
+	var a_carte = Global.cartes_prison.get(Global.my_client_id,0) > 0
+	var dernier_tour = (tours <= 1)
 	
+	if not dernier_tour:
+		bouton_roll_dice_prison.show()
+		if a_carte:
+			bouton_card_prison.show()
+	else:
+		bouton_roll_dice_prison.hide()
+		bouton_card_prison.hide()
+		
+func is_in_prison(client_id: int) -> bool:
+	var etat = Global.etat_prison.get(client_id,{})
+	return etat.get("in_prison",false)
+	
+func get_tours_prison(client_id: int) -> int:
+	var etat = Global.etat_prison.get(client_id,{})
+	return etat.get("tours_restants",0)
 	
 func _on_end_turn(client_id: int):
 	print("Joueur %d a terminé son tour, envoi ready..." % client_id)
@@ -226,6 +268,7 @@ func action_lancer_des():
 		return
 		
 	bouton_roll_dice.hide()
+	popup_prison.hide()
 	Reseau.send_data({
 		"mainID" : 3, 
 		"subID" : 1,
@@ -235,9 +278,10 @@ func action_lancer_des():
 	})
 
 	
-func action_get_out_of_jail():
+func action_get_out_of_jail(): #payer 50 pour sortir de la prison
 	if not my_turn:
 		return
+	popup_prison.hide()
 	Reseau.send_data({
 		"mainID":3,
 		"subID" : 2,
@@ -251,6 +295,7 @@ func action_get_out_of_jail():
 func action_use_a_card(cardID: int):
 	if not my_turn:
 		return
+	popup_prison.hide()
 	Reseau.send_data({
 		"mainID":3,
 		"subID" :3,
@@ -338,7 +383,28 @@ func _on_des_lances(data: Dictionary):
 	#animation des dés, popup 
 	des_ui.show()
 	await des_ui.run_dice_animation(d1, d2)
-
+	
+	if is_in_prison(current_player_id):
+		if d1!=d2: #pas de double, reste en prison
+			var tours_restants = get_tours_prison(current_player_id) -1
+			if tours_restants <= 0:
+				#dernier tour - sortie forcée avec paiement
+				update_money(current_player_id, -50)
+				Global.etat_prison.erase(current_player_id)
+				print("Joueur %d sort de prison après 3 tours (paiement auto)" % current_player_id)
+			else: #maj les tours restants
+				Global.etat_prison[current_player_id]["tours_restants"] = tours_restants
+				des_deja_lances = true
+				if my_turn:
+					end_turn_button.show()
+				return #pas de déplacements
+		else:
+			#Double - sortie gratuite
+			Global.etat_prison.erase(current_player_id)
+			print("Joueur %d sort de prison par double" % current_player_id)
+			#continue un déplacement
+			
+	#Deplacement si sorti de prison ou normal
 	var ancienne_pos : int = Global.positions_joueurs.get(current_player_id, 0)
 	var nouvelle_pos : int = (ancienne_pos+total) % 40
 	
@@ -526,7 +592,9 @@ func _on_maison_construite(data: Dictionary):
 	
 func _on_sorti_de_prison(client_id: int):
 	print("Joueur %d est sorti de prison" % client_id)
-	# [UI] Déplacer le pion hors de la case Prison
+	Global.etat_prison.erase(client_id)
+	popup_prison.hide()
+
 	
 func _on_joueur_en_faillite(client_id: int):
 	print("Joueur %d est en faillite !" % client_id)

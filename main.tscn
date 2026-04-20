@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c2u43jdbj1s8i" path="res://scenes/PopUp/taxe_luxe.tscn" id="10_074og"]
 [ext_resource type="PackedScene" uid="uid://c2w2pjnxsoc7s" path="res://scenes/PopUp/taxe_impot.tscn" id="11_cegan"]
 [ext_resource type="Script" uid="uid://chlk8pw8bp000" path="res://scripts/test/TestSimulateur.gd" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://ckcfvsqxwo5gg" path="res://scenes/PopUp/Actions_prison.tscn" id="13_ycdy4"]
 
 [node name="Main" type="Node3D" unique_id=531096083]
 script = ExtResource("1_0xm2m")
@@ -105,3 +106,16 @@ offset_top = 799.0
 offset_right = 1114.0
 offset_bottom = 980.0
 text = "OK"
+
+[node name="ActionsPrison" parent="CanvasLayer/Control" unique_id=824236961 instance=ExtResource("13_ycdy4")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 48.000004
+anchor_bottom = 27.000002
+offset_left = 707.0
+offset_top = 260.0
+offset_right = -693.0001
+offset_bottom = -370.00012

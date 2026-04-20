@@ -27,3 +27,4 @@ var positions_joueurs := {}  # { client_id: position }
 var proprietes_joueurs: Dictionary = {}  # { property_id: client_id }
 var maisons_proprietes: Dictionary = {} #  { property_id: int } # 0-4 maisons, 5 = hotel
 var etat_prison: Dictionary = {} # {client_id : {"in_prison":bool, "tours_restants":int} 
+var cartes_prison: Dictionary = {} # {client_id : card_id}
