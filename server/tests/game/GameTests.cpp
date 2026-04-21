@@ -44,9 +44,9 @@ SUITE(PreciseGameLoopSuite) {
         int activePlayer = TestContext::id1;
         int passivePlayer = TestContext::id2;
         
-        if (TestContext::lastResponse1.contains("data") && TestContext::lastResponse1["data"].contains("payload") &&
-            TestContext::lastResponse1["data"]["payload"].contains("currentClientID")) {
-            activePlayer = TestContext::lastResponse1["data"]["payload"]["currentClientID"].get<int>();
+        if (TestContext::lastBroadcast1.contains("data") && TestContext::lastBroadcast1["data"].contains("payload") &&
+            TestContext::lastBroadcast1["data"]["payload"].contains("currentClientID")) {
+            activePlayer = TestContext::lastBroadcast1["data"]["payload"]["currentClientID"].get<int>();
             passivePlayer = (activePlayer == TestContext::id1) ? TestContext::id2 : TestContext::id1;
         }
 
@@ -88,7 +88,7 @@ SUITE(PreciseGameLoopSuite) {
         // ÉTAPE 2 : Traitement du lancer
         // ==========================================
         // Vérification de la réception du broadcast sur J2 (MainID 4, SubID 2, EventType DICE_ROLLED)
-        json broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
+        json broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastBroadcast2 : TestContext::lastBroadcast1;
         
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
         CHECK_EQUAL(Codes::SubID::Server_Push::EVENT_TYPE, broadcastResponse["subID"]);
@@ -124,7 +124,7 @@ SUITE(PreciseGameLoopSuite) {
             
             pollBoth(15, 50);
 
-            broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
+            broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastBroadcast2 : TestContext::lastBroadcast1;
             // Vérification Broadcast PROPERTY_BOUGHT
             CHECK_EQUAL(Codes::EventType::PROPERTY_BOUGHT, broadcastResponse["data"]["eventType"].get<int>());
             printf("[TEST] Broadcast PROPERTY_BOUGHT bien reçu par J1 et J2.\n");
@@ -158,7 +158,7 @@ SUITE(PreciseGameLoopSuite) {
         
         pollBoth(15, 50);
 
-        broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
+        broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastBroadcast2 : TestContext::lastBroadcast1;
         // Vérification du broadcast synchronisé pour annoncer la fin de tour
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
         CHECK_EQUAL(Codes::EventType::END_TURN, broadcastResponse["data"]["eventType"].get<int>());
@@ -188,7 +188,7 @@ SUITE(PreciseGameLoopSuite) {
         
         pollBoth(20, 50); 
         
-        broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastResponse2 : TestContext::lastResponse1;
+        broadcastResponse = (activePlayer == TestContext::id1) ? TestContext::lastBroadcast2 : TestContext::lastBroadcast1;
 
         // Vérification que le match state passe au prochain tour (Evenement global TURN_CHANGED)
         CHECK_EQUAL(Codes::MainID::SERVER_PUSH, broadcastResponse["mainID"]);
