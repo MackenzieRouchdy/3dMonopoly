@@ -13,6 +13,7 @@ const PRISON_SCRIPT             = preload("res://scripts/board/prison_effect.gd"
 const GO_SCRIPT                 = preload("res://scripts/board/go_effect.gd")
 const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highlighter.gd")
 const DAY_NIGHT_SCRIPT          = preload("res://scripts/board/day_night_cycle.gd")
+const RENT_HURT_SCRIPT          = preload("res://scripts/board/rent_hurt_effect.gd")
 
 var square_positions : Array[Vector3] = []
 var height_cases     : float = 1.66
@@ -27,6 +28,7 @@ var _prison_effect = null
 var _go_effect     = null
 var _highlighter   = null
 var _day_night     = null
+var _rent_hurt     = null
 
 var _spin_from     : SpinBox = null
 var _spin_to       : SpinBox = null
@@ -47,6 +49,7 @@ func _ready() -> void:
 	_spawn_go_effect()
 	_spawn_highlighter()
 	_spawn_day_night()  # ← ajouté ici
+	_spawn_rent_hurt()
 
 	await get_tree().process_frame   # Attendre que load_map() ait fini d'instancier Map1
 
@@ -66,7 +69,7 @@ func _ready() -> void:
 		_camera.make_current()
 
 	_camera.make_current()
-	#_build_debug_ui()
+	_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
@@ -204,6 +207,25 @@ func _spawn_day_night() -> void:
 		_day_night.init(dir_light, env)
 	else:
 		push_warning("DayNightCycle : DirectionalLight3D introuvable")
+
+func _spawn_rent_hurt() -> void:
+	var node := Node.new()
+	node.set_script(RENT_HURT_SCRIPT)
+	node.name = "RentHurtEffect"
+	add_child(node)
+	_rent_hurt = node
+
+## Déclenche l'animation hurt sur un joueur.
+## [param victim_id]  : client_id du joueur qui paie
+## [param owner_id]   : client_id du propriétaire (pour la direction knockback)
+func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
+	var pawn = _get_pawn(victim_id)
+	if pawn == null:
+		return
+	var owner_pos : Vector3 = pawn.global_position + Vector3(1, 0, 0)
+	if owner_id != -1 and _pawns.has(owner_id):
+		owner_pos = _pawns[owner_id].global_position
+	await _rent_hurt.play(pawn, owner_pos)
 
 func on_turn_end() -> void:
 	if _day_night:
@@ -418,6 +440,31 @@ func _build_debug_ui() -> void:
 	btn_hl_clear.focus_mode = Control.FOCUS_NONE
 	btn_hl_clear.pressed.connect(func(): clear_property_highlight(int(spin_hl.value)))
 	vbox.add_child(btn_hl_clear)
+
+	vbox.add_child(_make_separator("── Hurt test ──"))
+
+	var hbox_hurt := HBoxContainer.new()
+	vbox.add_child(hbox_hurt)
+	hbox_hurt.add_child(_make_label_ui("Victime : "))
+	var spin_hurt_victim := _make_spinbox(0, 3, 0)
+	hbox_hurt.add_child(spin_hurt_victim)
+
+	var hbox_hurt2 := HBoxContainer.new()
+	vbox.add_child(hbox_hurt2)
+	hbox_hurt2.add_child(_make_label_ui("Owner   : "))
+	var spin_hurt_owner := _make_spinbox(0, 3, 1)
+	hbox_hurt2.add_child(spin_hurt_owner)
+
+	var btn_hurt := Button.new()
+	btn_hurt.text       = "💥 Test Hurt"
+	btn_hurt.focus_mode = Control.FOCUS_NONE
+	btn_hurt.pressed.connect(func():
+		var ids : Array = Global.joueurs if Global.joueurs.size() > 0 else [0, 1, 2, 3]
+		var victim : int = ids[int(spin_hurt_victim.value) % ids.size()]
+		var owner  : int = ids[int(spin_hurt_owner.value)  % ids.size()]
+		play_rent_hurt(victim, owner)
+	)
+	vbox.add_child(btn_hurt)
 
 	vbox.add_child(_make_separator("── Day/Night test ──"))
 
