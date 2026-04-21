@@ -62,7 +62,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1695125513]
-custom_minimum_size = Vector2(500, 400)
+custom_minimum_size = Vector2(500, 450)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -79,7 +79,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 0.4509804)
 
 [node name="LoginPanel" type="Panel" parent="." unique_id=1386691945]
-custom_minimum_size = Vector2(500, 400)
+custom_minimum_size = Vector2(500, 450)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -114,18 +114,13 @@ theme_override_constants/margin_bottom = 40
 
 [node name="LoginVBox" type="VBoxContainer" parent="LoginPanel/LoginMargin" unique_id=1803259303]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="HeaderRow" type="HBoxContainer" parent="LoginPanel/LoginMargin/LoginVBox" unique_id=1209485867]
 layout_mode = 2
 theme_override_constants/separation = 16
-
-[node name="TextureRect" type="TextureRect" parent="LoginPanel/LoginMargin/LoginVBox/HeaderRow" unique_id=1065481883]
-custom_minimum_size = Vector2(80, 80)
-layout_mode = 2
-size_flags_horizontal = 4
-stretch_mode = 5
+alignment = 1
 
 [node name="TitleLabel" type="Label" parent="LoginPanel/LoginMargin/LoginVBox/HeaderRow" unique_id=2035464903]
 layout_mode = 2
@@ -134,6 +129,13 @@ theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_font_sizes/font_size = 56
 text = "CONNEXION"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Error" type="Label" parent="LoginPanel/LoginMargin/LoginVBox" unique_id=1691695719]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_font_sizes/font_size = 15
 
 [node name="PseudoEdit" type="LineEdit" parent="LoginPanel/LoginMargin/LoginVBox" unique_id=176969213]
 unique_name_in_owner = true

@@ -2,9 +2,15 @@ extends Control
 
 @onready var username_input = %PseudoEdit
 @onready var password_input = %PasswordEdit
-
+@onready var error_label: Label = get_node_or_null("../../Error")
 func _ready():
 	Reseau.login_reussi.connect(_on_login_confirme)
+	Reseau.login_echec.connect(_on_login_echec)
+	if error_label:
+		error_label.text = ""
+	
+
+
 
 
 
@@ -44,6 +50,8 @@ func _on_login_confirme():
 		push_error("Erreur changement de scène : " + str(err))
 	
 
+func _on_login_echec():
+	error_label.text= "NOM D'UTILISATEUR OU MOT DE PASSE INVALIDE"
 
 
 

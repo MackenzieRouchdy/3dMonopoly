@@ -8,6 +8,9 @@ var _was_connected := false
 # --- Signaux Authentification ---
 signal login_reussi
 signal register_reussi
+signal login_echec
+signal register_echec
+
 
 # --- Signaux Lobby ---
 signal lobby_cree(match_id: int)
@@ -134,6 +137,7 @@ func _handle_auth(subID: int, erreur: bool, data: Dictionary):
 				login_reussi.emit()
 			else:
 				print("Erreur login : ", data.get("messageErreur", "Inconnue"))
+				login_echec.emit()
 
 		2: # LOGOUT
 			print("Déconnecté du serveur.")
@@ -143,7 +147,7 @@ func _handle_auth(subID: int, erreur: bool, data: Dictionary):
 				register_reussi.emit()
 			else:
 				print("Erreur inscription : ", data.get("messageErreur", "Inconnue"))
-
+				register_echec.emit()
 
 func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 	match subID:
