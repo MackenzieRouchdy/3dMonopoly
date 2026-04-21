@@ -2,76 +2,96 @@
 extends Node3D
 
 const PLAYER_COLORS : Array = [
-	Color(0.9, 0.15, 0.15),   # Joueur 0 — Rouge
-	Color(0.15, 0.35, 0.9),   # Joueur 1 — Bleu
-	Color(0.15, 0.75, 0.25),  # Joueur 2 — Vert
-	Color(0.95, 0.80, 0.10),  # Joueur 3 — Jaune
+	Color(0.9, 0.15, 0.15, 0.45),
+	Color(0.15, 0.35, 0.9,  0.45),
+	Color(0.15, 0.75, 0.25, 0.45),
+	Color(0.95, 0.80, 0.10, 0.45),
 ]
 
-@export var light_energy  : float = 8.0   ## Intensité du projecteur
-@export var spot_height   : float = 5.0   ## Hauteur du projecteur au-dessus de la case
-@export var spot_angle    : float = 20.0  ## Angle du cône (degrés)
-@export var fade_duration : float = 0.8   ## Durée du fade-in
+@export var quad_height_offset : float = 0.05
+@export var fade_duration      : float = 0.5
+@export var size_multiplier    : float = 0.85
 
-var _lights           : Dictionary     = {}  # { property_id: SpotLight3D }
-var _square_positions : Array[Vector3] = []
-
-
-func init(square_positions: Array[Vector3]) -> void:
-	_square_positions = square_positions
+var _quads            : Dictionary     = {}
+var _width_cases      : float          = 1.007
+var _height_cases     : float          = 1.66
+var _actual_positions : Array[Vector3] = []
 
 
-# ════════════════════════════ API publique ═════════════════════════════════
+func init(square_positions: Array[Vector3], width: float = 1.007, height: float = 1.66) -> void:
+	_width_cases      = width
+	_height_cases     = height
+	_actual_positions = square_positions
+	print("PropertyHighlighter init: ", _actual_positions.size(), " positions")
+
 
 func highlight_property(property_id: int, owner_client_id: int) -> void:
-	if property_id < 0 or property_id >= _square_positions.size():
+	if property_id < 0 or property_id >= _actual_positions.size():
+		push_warning("highlight_property: property_id %d invalide, size=%d" % [property_id, _actual_positions.size()])
 		return
 
 	clear_property(property_id)
 
-	var color := _get_player_color(owner_client_id)
-	var pos   := _square_positions[property_id]
+	var color : Color   = _get_player_color(owner_client_id)
+	var pos   : Vector3 = _actual_positions[property_id]
+	var side  : int     = _get_side(property_id)
 
-	var light := SpotLight3D.new()
-	light.light_color      = color
-	light.light_energy     = 0.0           # démarre à 0 pour le fade-in
-	light.spot_range       = spot_height + 2.0
-	light.spot_angle       = spot_angle
-	light.spot_attenuation = 0.5
-	light.global_position  = pos + Vector3(0, spot_height, 0)
-	light.rotation_degrees = Vector3(-90, 0, 0)  # pointe vers le bas
-	add_child(light)
+	print("Quad pour case %d → pos=%s" % [property_id, pos])
 
-	_lights[property_id] = light
+	var mi   := MeshInstance3D.new()
+	var mesh := PlaneMesh.new()
 
-	# Fade-in progressif
+	# Coins (0, 10, 20, 30) = carrés, autres = rectangles
+	var is_corner : bool = (property_id % 10 == 0)
+	if is_corner:
+		mesh.size = Vector2(_height_cases * size_multiplier, _height_cases * size_multiplier)
+	elif side == 0 or side == 2:
+		mesh.size = Vector2(_width_cases * size_multiplier, _height_cases * size_multiplier)
+	else:
+		mesh.size = Vector2(_height_cases * size_multiplier, _width_cases * size_multiplier)
+
+	mi.mesh = mesh
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color     = Color(color.r, color.g, color.b, 0.0)
+	mat.transparency     = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode     = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode        = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = mat
+
+	# top_level = true : ignore les transforms du parent → position absolue garantie
+	mi.top_level = true
+	add_child(mi)
+	mi.global_position = pos + Vector3(0, quad_height_offset, 0)
+	print("Quad global_position après set = ", mi.global_position)
+	_quads[property_id] = mi
+
 	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(light, "light_energy", light_energy, fade_duration)
+	tw.tween_property(mat, "albedo_color:a", color.a, fade_duration)
 
 func clear_property(property_id: int) -> void:
-	if not _lights.has(property_id):
+	if not _quads.has(property_id):
 		return
-	var light = _lights[property_id]
-	if not is_instance_valid(light):
-		_lights.erase(property_id)
+	var mi = _quads[property_id]
+	if not is_instance_valid(mi):
+		_quads.erase(property_id)
 		return
-
-	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(light, "light_energy", 0.0, fade_duration * 0.5)
-	await tw.finished
-	if is_instance_valid(light):
-		light.queue_free()
-	_lights.erase(property_id)
+	var mat = mi.material_override
+	if mat:
+		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.tween_property(mat, "albedo_color:a", 0.0, fade_duration * 0.5)
+		await tw.finished
+	if is_instance_valid(mi):
+		mi.queue_free()
+	_quads.erase(property_id)
 
 func clear_all() -> void:
-	for pid in _lights.keys():
+	for pid in _quads.keys():
 		clear_property(pid)
 
 func update_owner(property_id: int, new_owner_client_id: int) -> void:
 	highlight_property(property_id, new_owner_client_id)
 
-
-# ════════════════════════════ Privé ═══════════════════════════════════════
 
 func _get_player_color(client_id: int) -> Color:
 	var idx : int = 0
@@ -80,3 +100,9 @@ func _get_player_color(client_id: int) -> Color:
 		if idx < 0:
 			idx = 0
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
+
+func _get_side(sq: int) -> int:
+	if sq <= 10: return 0
+	if sq <= 19: return 1
+	if sq <= 30: return 2
+	return 3

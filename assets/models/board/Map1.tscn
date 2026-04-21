@@ -154,12 +154,12 @@ _data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034, 0, -12.972)
 
 [node name="Camera3D2" type="Camera3D" parent="." index="0" unique_id=1957926931]
-transform = Transform3D(-1, 2.8028873e-08, -8.2807745e-08, 0, 0.9472102, 0.32061294, 8.742278e-08, 0.32061294, -0.9472102, -8.5, 7.1, -17)
+transform = Transform3D(-1, 2.8028872e-08, -8.2807745e-08, 0, 0.94721013, 0.32061294, 8.742278e-08, 0.32061294, -0.94721013, -8.5, 7.1, -17)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1170038219]
 libraries/ = SubResource("AnimationLibrary_ek1l5")
 
-[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=2051654538]
+[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=124540459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.052399, 0.41571283, 5.994647)
 
 [node name="Boardlight" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="0" unique_id=1631535247]

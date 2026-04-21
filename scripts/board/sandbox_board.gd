@@ -41,17 +41,18 @@ var cinematic_camera: Camera3D = null
 
 func _ready() -> void:
 	load_map(Global.current_map_name)
+
+	await get_tree().process_frame  # Attendre que load_map() ait fini d'instancier Map1
+
 	setup_square_positions()
 	_building_manager.init(square_positions, width_cases, height_cases, height_land)
-	Global.joueurs = [0, 1, 2, 3]  # ← ligne 3 à décommenter pour debug
+	Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
 	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
-	_spawn_day_night()  # ← ajouté ici
+	_spawn_day_night()
 	_spawn_rent_hurt()
-
-	await get_tree().process_frame   # Attendre que load_map() ait fini d'instancier Map1
 
 	# Recherche des nodes après le chargement de la map
 	animation_player = find_child("AnimationPlayer", true, false)
@@ -90,13 +91,14 @@ func setup_square_positions() -> void:
 		return
 	if "height_cases" in cases_node:
 		height_cases = cases_node.height_cases
-		width_cases = cases_node.width_cases
-		height_land = cases_node.height_land
+		width_cases  = cases_node.width_cases
+		height_land  = cases_node.height_land
 	else:
 		push_warning("Le node Cases n'a pas le script map_dimensions.gd")
 	var markers = cases_node.get_children()
 	for marker in markers:
 		square_positions.append(marker.global_position)
+		print("Marker ", marker.name, " global_pos = ", marker.global_position)
 
 func get_square_position(square_id: int) -> Vector3:
 	if square_id >= 0 and square_id < square_positions.size():
@@ -193,7 +195,7 @@ func _spawn_highlighter() -> void:
 	node.name = "PropertyHighlighter"
 	add_child(node)
 	_highlighter = node
-	_highlighter.init(square_positions)
+	_highlighter.init(square_positions, width_cases, height_cases)
 
 func _spawn_day_night() -> void:
 	var node := Node.new()
@@ -214,18 +216,6 @@ func _spawn_rent_hurt() -> void:
 	node.name = "RentHurtEffect"
 	add_child(node)
 	_rent_hurt = node
-
-## Déclenche l'animation hurt sur un joueur.
-## [param victim_id]  : client_id du joueur qui paie
-## [param owner_id]   : client_id du propriétaire (pour la direction knockback)
-func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
-	var pawn = _get_pawn(victim_id)
-	if pawn == null:
-		return
-	var owner_pos : Vector3 = pawn.global_position + Vector3(1, 0, 0)
-	if owner_id != -1 and _pawns.has(owner_id):
-		owner_pos = _pawns[owner_id].global_position
-	await _rent_hurt.play(pawn, owner_pos)
 
 func on_turn_end() -> void:
 	if _day_night:
@@ -292,6 +282,15 @@ func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_cl
 
 func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
+
+func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
+	var pawn = _get_pawn(victim_id)
+	if pawn == null:
+		return
+	var owner_pos : Vector3 = pawn.global_position + Vector3(1, 0, 0)
+	if owner_id != -1 and _pawns.has(owner_id):
+		owner_pos = _pawns[owner_id].global_position
+	await _rent_hurt.play(pawn, owner_pos)
 
 
 func _on_pion_step(sq: int, client_id: int) -> void:
@@ -526,7 +525,7 @@ func _input(event: InputEvent) -> void:
 		var ray_origin = cam.project_ray_origin(event.position)
 		var ray_dir    = cam.project_ray_normal(event.position)
 		if ray_dir.y != 0:
-			var t = (4.5 - ray_origin.y) / ray_dir.y
+			var t = (3.936 - ray_origin.y) / ray_dir.y
 			if t > 0:
 				var hit = ray_origin + ray_dir * t
 				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
