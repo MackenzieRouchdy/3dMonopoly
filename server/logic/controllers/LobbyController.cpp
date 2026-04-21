@@ -13,11 +13,19 @@
 LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs) {
     handlers.resize(10, nullptr);
 
+<<<<<<< HEAD
     handlers[Codes::SubID::Lobby::CREATE_LOBBY] = &Monopoly::Lobby::CmdCreateLobby::run;
     handlers[Codes::SubID::Lobby::LEAVE_LOBBY] = &Monopoly::Lobby::CmdLeaveLobby::run;
     handlers[Codes::SubID::Lobby::JOIN_LOBBY] = &Monopoly::Lobby::CmdJoinLobby::run;
     handlers[Codes::SubID::Lobby::READY] = &Monopoly::Lobby::CmdReady::run;
     handlers[Codes::SubID::Lobby::START_GAME] = &Monopoly::Lobby::CmdStartGame::run;
+=======
+    handlers[1] = &Monopoly::Lobby::CmdCreateLobby::run;
+    handlers[2] = &Monopoly::Lobby::CmdJoinLobby::run;
+    handlers[3] = &Monopoly::Lobby::CmdLeaveLobby::run;
+    handlers[4] = &Monopoly::Lobby::CmdReady::run;
+    handlers[5] = &Monopoly::Lobby::CmdStartGame::run;
+>>>>>>> f31dc9d (fix: swap JOIN_LOBBY and LEAVE_LOBBY subIDs in LobbyController)
 }
 
 void LobbyController::handler(const Message& msg) {
@@ -34,10 +42,25 @@ void LobbyController::handler(const Message& msg) {
 
     MatchManager* mm = MatchManager::getInstance();
 
+<<<<<<< HEAD
     if (msg.subID == Codes::SubID::Lobby::CREATE_LOBBY) {
         auto check = canCreateLobby(msg);   // controller-level validation
         if (!check.ok) {
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, check.error);
+=======
+    if (msg.subID == 1) {
+        func(nullptr, msg, obs);
+    } else if (msg.subID == 2) {
+        func(mm->getMatchByMatchID(msg.data["matchID"]), msg, obs);
+    } else {
+        Match* currentMatch = mm->getMatchByClientID(msg.clientID);
+
+        if (currentMatch != nullptr) {
+            func(currentMatch, msg, obs);
+        } else {
+            // Error
+            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::LOBBY_NOT_FOUND);
+>>>>>>> f31dc9d (fix: swap JOIN_LOBBY and LEAVE_LOBBY subIDs in LobbyController)
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);
