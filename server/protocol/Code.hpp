@@ -28,8 +28,8 @@ namespace Codes {
             enum {
                 NONE = 0,
                 CREATE_LOBBY = 1,
-                JOIN_LOBBY = 2,
-                LEAVE_LOBBY = 3,
+                LEAVE_LOBBY = 2,
+                JOIN_LOBBY = 3,
                 READY = 4,
                 START_GAME = 5
             };
