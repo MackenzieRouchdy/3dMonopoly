@@ -33,6 +33,20 @@ public:
     IMatchState& getState() const;
     const GameState& getGameState() const;
 
+#ifdef TEST_MODE
+    static void setForcedCard(int cardID) {
+        forcedCardID    = cardID;
+        hasForcedCard   = true;
+    }
+    static void clearForcedCard() {
+        hasForcedCard = false;
+    }
+private:
+    static int  forcedCardID;
+    static bool hasForcedCard;
+public:
+#endif
+
 
     // Lobby
     void removePlayer(int clientID);

@@ -5,10 +5,30 @@
 
 namespace Monopoly::Game {
 
+#ifdef TEST_MODE
+    int  CmdRollDice::forcedD1      = 1;
+    int  CmdRollDice::forcedD2      = 1;
+    bool CmdRollDice::hasForcedDice = false;
+#endif
+
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
+
+#ifdef TEST_MODE
+            int d1, d2;
+            if (hasForcedDice) {
+                d1 = forcedD1;
+                d2 = forcedD2;
+                hasForcedDice = false; // consommé après usage
+            } else {
+                d1 = (std::rand() % 6) + 1;
+                d2 = (std::rand() % 6) + 1;
+            }
+#else
             int d1 = (std::rand() % 6) + 1;
             int d2 = (std::rand() % 6) + 1;
+#endif
+
             int cardID = -1;
 
             GameState::TurnPhase nextPhase =

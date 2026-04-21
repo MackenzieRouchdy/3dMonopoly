@@ -124,6 +124,9 @@ if(TEST_SOURCES)
         Threads::Threads
     )
 
+    # Active le mode test : dés truqués, hooks de test, etc.
+    target_compile_definitions(MonopolyTests PRIVATE TEST_MODE)
+
     # Alias pour compiler uniquement les tests avec 'make test'
     add_custom_target(test DEPENDS MonopolyTests)
 

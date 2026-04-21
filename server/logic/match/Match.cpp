@@ -8,6 +8,12 @@
 #include "GameState.hpp"
 #include <iostream>
 
+#ifdef TEST_MODE
+int  Match::forcedCardID  = -1;
+bool Match::hasForcedCard = false;
+#endif
+
+
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
     : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
@@ -169,6 +175,12 @@ int Match::calculateRent(int position) {
 }
 
 int Match::randomCard(ETileType tileType) {
+#ifdef TEST_MODE
+    if (hasForcedCard) {
+        hasForcedCard = false;
+        return forcedCardID;
+    }
+#endif
     // 32 cartes en monopoly en total
     if (tileType == ETileType::CHANCE) {
         int index = rand() % 5; 
