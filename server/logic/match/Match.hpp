@@ -74,7 +74,7 @@ public:
     int getPropertyHouseCount(int clientID);
     int getTurnsInJail(int clientID) const;
     void incrementDoubleCount(int clientID);
-    int getPlayerPosition(int clientID);
+    int getPlayerPosition(int clientID) const;
     int getMapID();
     int getNumberTurn();
     int getMoneyStart();
@@ -104,4 +104,7 @@ public:
     bool canPlayerAfford(int playerId, int amount) const;
     bool playerHasCard(int playerId, int cardId) const;
     bool canPlayerAttemptJailRoll(int playerId) const;
+    bool respectsEvenBuildingRule(int propertyId) const;
+    bool isPlayerOnProperty(int playerId, int propertyId) const;
+    bool isValidCardId(int cardId) const;
 };

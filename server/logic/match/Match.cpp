@@ -6,7 +6,6 @@
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
-#include "StreetTile.hpp"
 #include <iostream>
 
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
@@ -180,8 +179,6 @@ const IOwnableTile& Match::getProperty(int propertyID) const {
     return gameState.getPropertyByIndex(propertyID);
 }
 
-
-
 int Match::getHousePrice(int propertyID) {
     auto& tile = getProperty(propertyID);
     if (auto street = dynamic_cast<StreetTile*>(&tile)) {
@@ -236,12 +233,11 @@ json Match::getPlayersJSON() {
     return data;
 }
 
-
 int Match::getTurnsInJail(int clientID) const {
     return gameState.getPlayer(clientID).getJailTime();
 }
 
-int Match::getPlayerPosition(int clientID) {
+int Match::getPlayerPosition(int clientID) const {
     return gameState.getPlayer(clientID).getPosition();
 }
 
@@ -302,6 +298,269 @@ returnExecute Match::canRollDice(int playerId) const {
         if (gameState.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL) {
             return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
         }
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canBuildHouse(int playerId, int propertyId) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!isValidPropertyId(propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (gameState.getTurnPhase() != GameState::TurnPhase::BUILD_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    const IOwnableTile& property = getProperty(propertyId);
+    const StreetTile* street = dynamic_cast<const StreetTile*>(&property);
+
+    if (street == nullptr) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!playerOwnsProperty(playerId, propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!playerOwnsFullColorGroup(playerId, propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (street->getHouseCount() >= 5) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!respectsEvenBuildingRule(propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!canPlayerAfford(playerId, street->getHousePrice())) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canBuyProperty(int playerId, int propertyId) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!isValidPropertyId(propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!isPlayerOnProperty(playerId, propertyId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (gameState.getTurnPhase() != GameState::TurnPhase::PROPERTY_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    const auto& board = gameState.getBoard();
+    const auto& tile = board.at(propertyId);
+
+    const IOwnableTile* ownable = dynamic_cast<const IOwnableTile*>(tile.get());
+    if (ownable == nullptr) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (ownable->getOwnerId() != -1) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    if (!canPlayerAfford(playerId, ownable->getPrice())) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canEndTurn(int playerId) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    GameState::TurnPhase phase = gameState.getTurnPhase();
+
+    if (phase == GameState::TurnPhase::BEFORE_ROLL) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (phase == GameState::TurnPhase::JAIL_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (phase == GameState::TurnPhase::PROPERTY_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    if (phase == GameState::TurnPhase::CARD_CHOICE) {
+    return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canGetOutJail(int playerId, const json& data) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (!isPlayerInJail(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (gameState.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    if (!data.contains("method") || !data["method"].is_string()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    }
+
+    std::string method = data["method"];
+
+    if (method == "pay") {
+        constexpr int jailFee = 50;
+
+        if (!canPlayerAfford(playerId, jailFee)) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+        }
+
+        return returnExecute::success();
+    }
+
+    if (method == "card") {
+        if (!data.contains("cardId") || !data["cardId"].is_number_integer()) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+        }
+
+        int cardId = data["cardId"];
+
+        if (!playerHasCard(playerId, cardId)) {
+            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+        }
+
+        return returnExecute::success();
+    }
+
+    return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+}
+
+returnExecute Match::canReadyNextTurn(int playerId) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    if (gameState.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    const Player& player = gameState.getPlayer(playerId);
+    if (player.checkIsReady()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canUseCard(int playerId, int cardId, const json& data) const {
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    if (!isPlaying()) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    if (!isPlayerActive(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    // Optional: if cards are turn-restricted
+    if (!isCurrentPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    // Phase check
+    auto phase = gameState.getTurnPhase();
+
+    if (phase != GameState::TurnPhase::CARD_CHOICE &&
+        phase != GameState::TurnPhase::JAIL_CHOICE) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    // Card existence
+    if (!isValidCardId(cardId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+    }
+
+    // Player must have the card
+    if (!playerHasCard(playerId, cardId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
     }
 
     return returnExecute::success();
@@ -398,7 +657,12 @@ bool Match::canPlayerAfford(int playerId, int amount) const
 
 bool Match::playerHasCard(int playerId, int cardId) const
 {
-    
+    if (!hasPlayer(playerId)) {
+        return false;
+    }
+
+    const Player& player = gameState.getPlayer(playerId);
+    return std::find(player.cards.begin(), player.cards.end(), cardId) != player.cards.end();
 }
 
 bool Match::canPlayerAttemptJailRoll(int playerId) const
@@ -414,6 +678,45 @@ bool Match::canPlayerAttemptJailRoll(int playerId) const
     return getTurnsInJail(playerId) < 3;
 }
 
+bool Match::respectsEvenBuildingRule(int propertyId) const {
+    if (!isValidPropertyId(propertyId)) {
+        return false;
+    }
 
+    const auto& board = gameState.getBoard();
+    const StreetTile* targetStreet = dynamic_cast<const StreetTile*>(board.at(propertyId).get());
+
+    if (targetStreet == nullptr) {
+        return false;
+    }
+
+    EColorGroup color = targetStreet->getColor();
+    int targetHouseCount = targetStreet->getHouseCount();
+
+    for (const auto& tile : board) {
+        const StreetTile* street = dynamic_cast<const StreetTile*>(tile.get());
+
+        if (street != nullptr && street->getColor() == color) {
+            if (street->getHouseCount() < targetHouseCount) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+bool Match::isPlayerOnProperty(int playerId, int propertyId) const {
+    if (!hasPlayer(playerId) || !isValidPropertyId(propertyId)) {
+        return false;
+    }
+
+    return getPlayerPosition(playerId) == propertyId;
+}
+
+bool Match::isValidCardId(int cardId) const {
+    const auto& cards = gameState.getCards();
+    return cardId >= 0 && cardId < static_cast<int>(cards.size());
+}
 
 

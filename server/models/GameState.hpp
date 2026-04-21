@@ -28,7 +28,11 @@ public:
         JAIL_CHOICE,
         BEFORE_ROLL,
         AFTER_ROLL,
-        WAITING_NEXT_TURN
+        WAITING_NEXT_TURN,
+        PROPERTY_CHOICE,
+        BUILD_CHOICE,
+        WAITING_NEXT_TURN_READY, 
+        CARD_CHOICE
     };
 
     int currentPlayerID = -1;
@@ -62,7 +66,7 @@ public:
     const std::vector<Player>& getPlayers() const;
     std::vector<std::shared_ptr<ITile>>& getBoard();
     const std::vector<std::shared_ptr<ITile>>&  getBoard() const;
-    std::vector<int>& getCards();
+    const std::vector<int>& getCards() const;
     std::vector<IOwnableTile*> getAllProperties();
 
     json toJSON() const;

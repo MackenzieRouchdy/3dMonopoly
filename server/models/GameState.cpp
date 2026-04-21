@@ -197,7 +197,7 @@ const std::vector<std::shared_ptr<ITile>>& GameState::getBoard() const {
      return this->currentPlayerID;
  }
 
- std::vector<int>& GameState::getCards() {
+ const std::vector<int>& GameState::getCards() const {
     return this->cards;
  }
 
