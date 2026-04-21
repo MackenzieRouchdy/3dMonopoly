@@ -44,6 +44,7 @@ public:
     void resetDoubleCount();
     bool getIsEliminated() const;
     int getMoney() const;
+    bool isBankrupt() const;
 
     // ─── Nouveaux getters/setters ─────────────────────────────────────
     int getPosition() const;      // retourne la position sur le plateau (0-39)

@@ -19,6 +19,8 @@ private:
     MatchManager(const MatchManager&) = delete;
     MatchManager& operator=(const MatchManager&) = delete;
 
+    
+
 public:
     static MatchManager* getInstance();
 

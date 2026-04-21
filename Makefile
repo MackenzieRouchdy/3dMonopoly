@@ -32,7 +32,7 @@ build: all
 
 run: server
 	openssl req -newkey rsa:2048 -nodes -keyout server.key -x509 -days 365 -out server.crt -subj "/C=FR/ST=GrandEst/L=Strasbourg/O=Monopoly/CN=localhost" || true
-	LSAN_OPTIONS=suppressions=$PWD/asan.supp DB_HOST=localhost ./build/MonopolyServer
+	LSAN_OPTIONS=suppressions=$(CURDIR)/asan.supp DB_HOST=localhost DB_PORT=5433 ./build/MonopolyServer
 
 clean:
 	rm -rf build

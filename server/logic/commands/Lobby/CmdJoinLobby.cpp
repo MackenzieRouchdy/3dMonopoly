@@ -31,11 +31,13 @@ namespace Monopoly::Lobby {
                 {"clientID", msg.clientID},
                 {"username", msg.data["username"]}
             };
-            responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::LOBBY_PLAYER_JOINED, payload);
+            responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::LOBBY_PLAYER_JOINED, payload);
             
             joinSuccess = true;
 
         } catch (const std::exception& e) {
+            std::cout << "EXCEPTION JOIN LOBBY: " << e.what() << std::endl;
+
             // Response
             response = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
         }

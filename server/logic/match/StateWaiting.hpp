@@ -1,10 +1,12 @@
 #pragma once
 
 #include "IMatchState.hpp"
-#include "ICommand.hpp"
 
 class StateWaiting : public IMatchState {
+private:
+    Codes::ErrorCode errorForLobbyCommand(int subID);
+    Codes::ErrorCode errorForGameCommand(int subID);
 public:
-    bool canExecute(ICommand* cmd);
+    returnExecute canExecute(const Match& match, const Message& msg);
 
 };

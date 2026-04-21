@@ -5,43 +5,54 @@
 namespace Monopoly::Game {
 
     void CmdUseCard::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
-        try {
-            // Get the card ID from the message
-            int cardID = msg.data.at("cardID");
+    try {
+        int cardID = msg.data.at("cardID");
 
-            // Validate turn
-            if (match->getCurrentPlayerID() != msg.clientID) {
-                throw std::runtime_error("NOT_YOUR_TURN");
-            }
+        routeCardEffect(match, msg.clientID, cardID);
+        match->removePlayerCard(msg.clientID, cardID);
 
-            // Apply the card's specific effect using the router
-            routeCardEffect(match, msg.clientID, cardID);
+        if (match->isPlayerInJail(msg.clientID)) {
+            match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
+        } else {
+            match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
+        }
 
-            // Broadcast message (Server Push)
-            json payload = {
-                {"clientID", msg.clientID},
-                {"cardID", cardID},
-                {"newBalance", match->getPlayerMoney(msg.clientID)},
-                {"newPosition", match->getPlayerPosition(msg.clientID)},
-                {"inJail", match->isPlayerInJail(msg.clientID)}
-            };
-            json responseServerPush = MessageBuilder::buildServerPush(Codes::SubID::EventType::USE_CARD, payload);
+        match->refreshMatchState();
 
-            // Broadcast to everyone
-            std::vector<int> allPlayers = match->getAllClientID();
-            for (IObserver* o : obs) {
-                o->update(responseServerPush, allPlayers);
-            }
+        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
-        } catch (const std::exception& e) {
-            // Error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_USE_CARD);
-            std::vector<int> asker = {msg.clientID};
-            for (IObserver* o : obs) {
-                o->update(errorResponse, asker);
-            }
+        json payload = {
+            {"clientID", msg.clientID},
+            {"cardID", cardID},
+            {"newBalance", match->getPlayerMoney(msg.clientID)},
+            {"newPosition", match->getPlayerPosition(msg.clientID)},
+            {"inJail", match->isPlayerInJail(msg.clientID)}
+        };
+        json responseServerPush =
+            MessageBuilder::buildServerPush(Codes::EventType::USE_CARD, payload);
+
+        std::vector<int> asker = {msg.clientID};
+        std::vector<int> allPlayers = match->getAllClientID();
+
+        for (IObserver* o : obs) {
+            o->update(response, asker);
+            o->update(responseServerPush, allPlayers);
+        }
+
+    } catch (const std::exception& e) {
+        std::cout << "EXCEPTION USE CARD: " << e.what() << std::endl;
+
+        json errorResponse = MessageBuilder::buildError(
+            msg.mainID,
+            msg.subID,
+            Codes::ErrorCode::CANNOT_USE_CARD
+        );
+        std::vector<int> asker = {msg.clientID};
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
         }
     }
+}
     
     void CmdUseCard::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdUseCard cmd;
@@ -50,14 +61,12 @@ namespace Monopoly::Game {
 
     void CmdUseCard::routeCardEffect(Match* match, int clientID, int cardID) {
         switch (cardID) {
-            // CHANCE CARDS
             case 100: effectMoveToStart(match, clientID); break;
             case 101: effectReceiveMoney(match, clientID, 200); break;
             case 102: effectPayMoney(match, clientID, 150); break;
             case 103: effectGetOutJailFree(match, clientID, cardID); break;
             case 104: effectGoToJail(match, clientID); break;
 
-            // COMMUNITY CHEST CARDS
             case 200: effectReceiveMoney(match, clientID, 100); break;
             case 201: effectReceiveMoney(match, clientID, 100); break;
             case 202: effectPayMoney(match, clientID, 50); break;

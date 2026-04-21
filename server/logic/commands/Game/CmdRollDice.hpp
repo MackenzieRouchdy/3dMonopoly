@@ -14,7 +14,7 @@ namespace Monopoly::Game {
     
     private: 
         static void applyCardEffect(Match* match, int clientID, int cardID);
-        static void applyConsequences(Match* match, int clientID, int d1, int d2, int* outCardID);
+        static GameState::TurnPhase applyConsequences(Match* match, int clientID, int d1, int d2, int* outCardID);
         static void runTests(Match* match, const Message& msg);
     };
 }

@@ -49,10 +49,14 @@ pqxx::connection& DatabaseManager::getConnection() {
     const char* env_host = std::getenv("DB_HOST");
     std::string host = env_host ? env_host : "localhost";
 
+    const char* env_port = std::getenv("DB_PORT");
+    std::string port = env_port ? env_port : "5432";
+
+    std::string conn_str = "dbname=monopoly3d user=monopoly password=monopoly_l3S6 host=" + host + " port=" + port;
+    std::cout << "[DB] Connecting with: " << conn_str << std::endl;
+
     // Utiliser "new" pour éviter le crash double-free d'ASAN à la fermeture
-    static pqxx::connection* conn = new pqxx::connection(
-        "dbname=monopoly3d user=monopoly password=monopoly_l3S6 host=" + host + " port=5432"
-    );
+    static pqxx::connection* conn = new pqxx::connection(conn_str);
     return *conn;
 }
 

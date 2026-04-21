@@ -73,7 +73,7 @@ SUITE(MonopolyLobbyTests) {
         // MainID 4 (EVENT), SubID 2 (LOBBY_PLAYER_JOINED)
         CHECK_EQUAL(4, TestContext::lastResponse1["mainID"]);
         CHECK_EQUAL(2, TestContext::lastResponse1["subID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::LOBBY_PLAYER_JOINED, TestContext::lastResponse1["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::LOBBY_PLAYER_JOINED, TestContext::lastResponse1["data"]["eventType"].get<int>());
         
         // Vérification du payload de l'event
         CHECK_EQUAL(TestContext::id2, TestContext::lastResponse1["data"]["payload"]["clientID"].get<int>());
@@ -99,7 +99,7 @@ SUITE(MonopolyLobbyTests) {
 
         // Vérification broadcast READY pour Client 1
         CHECK_EQUAL(4, TestContext::lastResponse2["mainID"]); // Reçu par Client 2
-        CHECK_EQUAL(Codes::SubID::EventType::ET_READY, TestContext::lastResponse2["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::ET_READY, TestContext::lastResponse2["data"]["eventType"].get<int>());
         CHECK_EQUAL(TestContext::id1, TestContext::lastResponse2["data"]["payload"]["clientID"].get<int>());
 
         // --- ÉTAPE 2 : CLIENT 2 SE MET PRÊT ---
@@ -118,7 +118,7 @@ SUITE(MonopolyLobbyTests) {
 
         // Vérification broadcast READY pour Client 2 reçu par Client 1
         CHECK_EQUAL(4, TestContext::lastResponse1["mainID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::ET_READY, TestContext::lastResponse1["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::ET_READY, TestContext::lastResponse1["data"]["eventType"].get<int>());
         CHECK_EQUAL(TestContext::id2, TestContext::lastResponse1["data"]["payload"]["clientID"].get<int>());
 
         // --- ÉTAPE 3 : LES DEUX ENVOIENT LE SIGNAL DE LANCEMENT (START) ---
@@ -145,7 +145,7 @@ SUITE(MonopolyLobbyTests) {
 
         // On vérifie que le jeu a commencé (MainID 4, Event TURN_CHANGED)
         CHECK_EQUAL(4, TestContext::lastResponse1["mainID"]);
-        CHECK_EQUAL(Codes::SubID::EventType::TURN_CHANGED, TestContext::lastResponse1["data"]["eventType"].get<int>());
+        CHECK_EQUAL(Codes::EventType::TURN_CHANGED, TestContext::lastResponse1["data"]["eventType"].get<int>());
         
         int currentTurnID = TestContext::lastResponse1["data"]["payload"]["currentClientID"].get<int>();
         CHECK(currentTurnID == TestContext::id1 || currentTurnID == TestContext::id2);

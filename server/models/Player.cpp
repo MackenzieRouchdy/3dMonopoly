@@ -111,3 +111,7 @@ void Player::setPosition(int pos) {
 int Player::getJailTime() const {
     return this->jailTime;
 }
+
+bool Player::isBankrupt() const {
+    return this->money < 0;
+}

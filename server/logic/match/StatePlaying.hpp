@@ -1,9 +1,14 @@
 #pragma once
 
 #include "IMatchState.hpp"
-#include "ICommand.hpp"
 
 class StatePlaying : public IMatchState {
+private:
+    Codes::ErrorCode errorForGameCommand(int subID);
+
+    returnExecute canExecuteJailChoice(int subID);
+    returnExecute canExecuteBeforeRoll(int subID);
+    returnExecute canExecuteAfterRoll(int subID);
 public:
-    bool canExecute(ICommand* cmd);
+    returnExecute canExecute(const Match& match, const Message& msg);
 };

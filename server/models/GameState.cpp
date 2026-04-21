@@ -61,7 +61,22 @@ GameState::GameState() {
     cards = {100, 101, 102, 103, 104, 200, 201, 202, 203, 204};
 }
 
-Player& GameState::getPlayer(int clientID)  {
+const Player& GameState::getPlayer(int clientID) const {
+    int size = getPlayerCount();
+    if (size != 0) { 
+        for (int i = 0; i < size; i++) {
+            const Player& p = players.at(i);
+            if (clientID == p.getId()) {
+                return p;
+            }
+        }
+    }
+    throw std::runtime_error("Joueur pas trouvé");
+}
+
+//overload
+
+Player& GameState::getPlayer(int clientID) {
     int size = getPlayerCount();
     if (size != 0) { 
         for (int i = 0; i < size; i++) {
@@ -75,6 +90,14 @@ Player& GameState::getPlayer(int clientID)  {
 }
 
 IOwnableTile& GameState::getPropertyByIndex(int index) {
+    auto t = board.at(index);
+    if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
+        return *p;
+    }
+    throw std::runtime_error("La case n'est pas une propriete");
+}
+
+IOwnableTile& GameState::getPropertyByIndex(int index) const {
     auto t = board.at(index);
     if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
         return *p;
@@ -155,19 +178,26 @@ bool GameState::ownerHasAllPropertyColors(int ownerId, EColorGroup color)  {
     return true;
  }
 
- std::vector<Player>& GameState::getPlayers() {
+std::vector<Player>& GameState::getPlayers() {
+    return players;
+}
+
+ const std::vector<Player>& GameState::getPlayers() const {
     return players;
  }
 
 std::vector<std::shared_ptr<ITile>>& GameState::getBoard() {
     return this->board;
 }
+const std::vector<std::shared_ptr<ITile>>& GameState::getBoard() const {
+    return this->board;
+}
 
- int GameState::getCurrentPlayerID() {
+ int GameState::getCurrentPlayerID() const {
      return this->currentPlayerID;
  }
 
- std::vector<int>& GameState::getCards() {
+ const std::vector<int>& GameState::getCards() const {
     return this->cards;
  }
 
@@ -230,3 +260,11 @@ int GameState::getLastDiceRoll() const {
 
 
 
+void GameState::setTurnPhase(TurnPhase phase) {
+    turnPhase = phase;
+}
+
+
+GameState::TurnPhase GameState::getTurnPhase() const {
+    return this->turnPhase;
+}
