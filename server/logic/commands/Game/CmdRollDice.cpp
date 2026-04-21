@@ -130,7 +130,7 @@ namespace Monopoly::Game {
             *outCardID = match->randomCard(tileType);
             applyCardEffect(match, clientID, *outCardID);
             match->setRolledDice(clientID, true);
-            return GameState::TurnPhase::CARD_CHOICE;
+            return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
         }
 
         if (tileType == ETileType::GO_TO_JAIL) {
@@ -149,7 +149,7 @@ namespace Monopoly::Game {
             int ownerID = match->getPropertyOwner(newPos);
 
             if (ownerID == -1) {
-                return GameState::TurnPhase::PROPERTY_CHOICE;
+                return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
             }
 
             if (ownerID != clientID) {
@@ -161,7 +161,7 @@ namespace Monopoly::Game {
 
         if (!isDouble) {
             match->setRolledDice(clientID, true);
-            return GameState::TurnPhase::BUILD_CHOICE;
+            return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
         }
 
         return GameState::TurnPhase::BEFORE_ROLL;

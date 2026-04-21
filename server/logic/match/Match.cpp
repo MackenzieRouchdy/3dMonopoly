@@ -483,9 +483,9 @@ returnExecute Match::canEndTurn(int playerId) const {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
     }
 
-    if (phase == GameState::TurnPhase::CARD_CHOICE) {
-    return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
+    // if (phase == GameState::TurnPhase::CARD_CHOICE) {
+    //     return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
+    // }
 
     return returnExecute::success();
 }

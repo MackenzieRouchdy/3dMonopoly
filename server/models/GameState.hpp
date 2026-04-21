@@ -31,8 +31,7 @@ public:
         WAITING_NEXT_TURN,
         PROPERTY_CHOICE,
         BUILD_CHOICE,
-        WAITING_NEXT_TURN_READY, 
-        CARD_CHOICE
+        WAITING_NEXT_TURN_READY
     };
 
     int currentPlayerID = -1;
