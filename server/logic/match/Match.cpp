@@ -594,7 +594,7 @@ returnExecute Match::canUseCard(int playerId, int cardId, const json& data) cons
     // Phase check
     auto phase = gameState.getTurnPhase();
 
-    if (phase != GameState::TurnPhase::CARD_CHOICE &&
+    if (//phase != GameState::TurnPhase::CARD_CHOICE &&
         phase != GameState::TurnPhase::JAIL_CHOICE) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
     }
