@@ -859,14 +859,6 @@ returnExecute Match::canStartGame(int playerId) const
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
     }
 
-    if (!hasMinimumPlayersToStart()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
-    }
-
-    if (!allPlayersReadyToStart()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
-    }
-
     return returnExecute::success();
 }
 
