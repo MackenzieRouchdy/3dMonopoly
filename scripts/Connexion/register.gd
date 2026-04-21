@@ -5,7 +5,6 @@ extends Control
 @onready var error_label: Label = get_node_or_null("../../Error")
 
 func _ready():
-	Reseau.register_reussi.connect(_on_register_confirme)
 	Reseau.register_echec.connect(_on_register_echec)
 	if error_label:
 		error_label.text= ""
@@ -36,12 +35,7 @@ func _on_btn_create_account_pressed():
 	# 3. Envoi via le Singleton Reseau
 	Reseau.send_data(request_data)
 
-func _on_register_confirme():
 
-	print("Mon ID : ", Global.my_client_id)
-	var err = get_tree().change_scene_to_file("res://main_menu_v2.tscn")
-	if err != OK:
-		push_error("Erreur changement de scène : " + str(err))
 	
 	
 func _on_register_echec():

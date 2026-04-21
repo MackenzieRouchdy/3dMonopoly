@@ -11,7 +11,6 @@ signal register_reussi
 signal login_echec
 signal register_echec
 
-
 # --- Signaux Lobby ---
 signal lobby_cree(match_id: int)
 signal lobby_rejoint(lobby_data: Dictionary)

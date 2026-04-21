@@ -4,6 +4,7 @@ extends Node
 @export var delai_intro : float = 12.0 
 
 func _ready():
+	return
 	print("🚀 [SIM] Initialisation du test avec structure complète...")
 	_lancer_test_propriete()
 

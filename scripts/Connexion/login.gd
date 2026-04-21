@@ -6,6 +6,8 @@ extends Control
 func _ready():
 	Reseau.login_reussi.connect(_on_login_confirme)
 	Reseau.login_echec.connect(_on_login_echec)
+	Reseau.register_reussi.connect(_on_join_button_pressed)
+
 	if error_label:
 		error_label.text = ""
 	
