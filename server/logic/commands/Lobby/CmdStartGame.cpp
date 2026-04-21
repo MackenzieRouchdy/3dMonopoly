@@ -20,6 +20,7 @@ namespace Monopoly::Lobby {
                 match->start();
 
                 match->nextTurn();
+                match->beginTurn();
 
                 // Build the broadcast message (Server Push)
                 json payload = {

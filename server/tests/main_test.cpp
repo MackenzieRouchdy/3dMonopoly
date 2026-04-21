@@ -46,6 +46,7 @@ int main() {
     
     res += runner.RunTestsIf(UnitTest::Test::GetTestList(), "MonopolyServerTests", UnitTest::True(), 0);
     res += runner.RunTestsIf(UnitTest::Test::GetTestList(), "ThreadedLobbySuite", UnitTest::True(), 0);
+    res += runner.RunTestsIf(UnitTest::Test::GetTestList(), "ThreadedGameSuite", UnitTest::True(), 0);
     
     // We don't join threads so process can exit cleanly
     networkThread.detach();

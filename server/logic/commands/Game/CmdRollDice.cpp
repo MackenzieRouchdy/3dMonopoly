@@ -6,9 +6,8 @@
 namespace Monopoly::Game {
 
 #ifdef TEST_MODE
-    int  CmdRollDice::forcedD1      = 1;
-    int  CmdRollDice::forcedD2      = 1;
-    bool CmdRollDice::hasForcedDice = false;
+    std::map<int, std::pair<int,int>> CmdRollDice::forcedDiceMap;
+    std::mutex CmdRollDice::diceMtx;
 #endif
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
@@ -16,13 +15,17 @@ namespace Monopoly::Game {
 
 #ifdef TEST_MODE
             int d1, d2;
-            if (hasForcedDice) {
-                d1 = forcedD1;
-                d2 = forcedD2;
-                hasForcedDice = false; // consommé après usage
-            } else {
-                d1 = (std::rand() % 6) + 1;
-                d2 = (std::rand() % 6) + 1;
+            {
+                std::lock_guard<std::mutex> lock(diceMtx);
+                auto it = forcedDiceMap.find(msg.clientID);
+                if (it != forcedDiceMap.end()) {
+                    d1 = it->second.first;
+                    d2 = it->second.second;
+                    forcedDiceMap.erase(it);
+                } else {
+                    d1 = (std::rand() % 6) + 1;
+                    d2 = (std::rand() % 6) + 1;
+                }
             }
 #else
             int d1 = (std::rand() % 6) + 1;

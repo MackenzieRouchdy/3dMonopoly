@@ -78,6 +78,9 @@ target_link_libraries(monopoly_lib PUBLIC
     OpenSSL::Crypto
 )
 
+# Active TEST_MODE pour la lib aussi (les hooks dés/cartes sont dans le code serveur)
+target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
+
 # --- 4) EXÉCUTABLE SERVEUR ---
 add_executable(MonopolyServer server/main.cpp)
 target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
@@ -106,6 +109,7 @@ if(TEST_SOURCES)
         ${CMAKE_SOURCE_DIR}/server/logic/controllers
         ${CMAKE_SOURCE_DIR}/server/logic/match
         ${CMAKE_SOURCE_DIR}/server/tests/
+        ${CMAKE_SOURCE_DIR}/server/tests/game/
         ${CMAKE_SOURCE_DIR}/server/libs
         "/usr/include/UnitTest++"
     )

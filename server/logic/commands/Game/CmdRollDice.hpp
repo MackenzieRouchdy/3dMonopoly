@@ -5,6 +5,12 @@
 #include "IObserver.hpp"
 #include "ICommand.hpp"
 
+#ifdef TEST_MODE
+#include <map>
+#include <utility>
+#include <mutex>
+#endif
+
 namespace Monopoly::Game {
     class CmdRollDice : public ICommand {
     public:
@@ -12,22 +18,25 @@ namespace Monopoly::Game {
         static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
 
 #ifdef TEST_MODE
-        static void setForcedDice(int d1, int d2) {
-            forcedD1      = d1;
-            forcedD2      = d2;
-            hasForcedDice = true;
+        // Force le prochain lancer du joueur 'clientID' à (d1, d2)
+        static void setForcedDice(int clientID, int d1, int d2) {
+            std::lock_guard<std::mutex> lock(diceMtx);
+            forcedDiceMap[clientID] = {d1, d2};
         }
-        static void clearForcedDice() {
-            hasForcedDice = false;
+        static void clearForcedDice(int clientID) {
+            std::lock_guard<std::mutex> lock(diceMtx);
+            forcedDiceMap.erase(clientID);
         }
+        static void clearAllForcedDice() {
+            std::lock_guard<std::mutex> lock(diceMtx);
+            forcedDiceMap.clear();
+        }
+    private:
+        static std::map<int, std::pair<int,int>> forcedDiceMap;
+        static std::mutex diceMtx;
 #endif
 
     private:
-#ifdef TEST_MODE
-        static int  forcedD1;
-        static int  forcedD2;
-        static bool hasForcedDice;
-#endif
         static void applyCardEffect(Match* match, int clientID, int cardID);
         static GameState::TurnPhase applyConsequences(Match* match, int clientID, int d1, int d2, int* outCardID);
     };
