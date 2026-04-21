@@ -9,11 +9,6 @@ namespace Monopoly::Lobby {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
         try {
-
-            for (Player p : match->getGameState().getPlayers()) {
-                std::cout << p.getId() << " is ready: " << p.checkIsReady() << std::endl;
-            }
-
             // Mark the current player as "Ready"
             match->setPlayerReady(msg.clientID);
 
@@ -21,23 +16,15 @@ namespace Monopoly::Lobby {
 
             // Check if ALL players are ready
             if (match->areAllPlayersReady()) {
-                std::cout << "All players are ready" << std::endl;
                 // Start the game (update the state inside the Match object)
                 match->start();
 
-                std::cout << "Game started" << std::endl;
-
                 match->nextTurn();
-
-                std::cout << "Turn changed" << std::endl;
 
                 // Build the broadcast message (Server Push)
                 json payload = {
                     {"currentClientID", match->getCurrentPlayerID()}
                 };
-
-                std::cout << "Payload: " << payload << std::endl;
-
                 // Get all players in the match
                 responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
                 std::vector<int> allPlayers = match->getAllClientID();

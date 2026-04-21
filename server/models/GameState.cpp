@@ -6,7 +6,7 @@
 #include "StandardTile.hpp"
 #include "EColorGroup.hpp"
 
-GameState::GameState() {
+GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.clear();
     board.reserve(40);
 

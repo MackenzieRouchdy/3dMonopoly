@@ -86,7 +86,6 @@ void Match::start() {
     }
 
     setState(std::make_unique<StatePlaying>());
-    //beginTurn();
 }
 
 void Match::resetAllPlayersReady() {
