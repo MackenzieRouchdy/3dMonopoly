@@ -5,51 +5,48 @@
 
 namespace Monopoly::Game {
     void CmdBuyProprety::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
-        try {
-            //Get the property ID the player wants to upgrade
-            int propertyID = msg.data.at("propertyID");
+    try {
+        int propertyID = msg.data.at("propertyID");
+        int propertyPrice = match->getPropertyPrice(propertyID);
 
-            // Does the player have enough money?
-            int propertyPrice = match->getPropertyPrice(propertyID);
-            if (match->getPlayerMoney(msg.clientID) < propertyPrice) {
-                throw std::runtime_error("INSUFFICIENT_FUNDS");
-            }
+        match->removePlayerMoney(msg.clientID, propertyPrice);
+        match->setPropertyOwner(propertyID, msg.clientID);
+        match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
 
-            // Apply Consequences
-            
-            // Deduct the money from the player's balance
-            match->removePlayerMoney(msg.clientID, propertyPrice);
-            
-            // Set the player as the new owner of the property
-            match->setPropertyOwner(propertyID, msg.clientID);
+        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
-            // Build the Broadcast message (Server Push)
-            json payload = {
-                {"clientID", msg.clientID},
-                {"propertyID", propertyID},
-                {"newBalance", match->getPlayerMoney(msg.clientID)}
-            };
-            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::PROPERTY_BOUGHT, payload);
+        json payload = {
+            {"clientID", msg.clientID},
+            {"propertyID", propertyID},
+            {"newBalance", match->getPlayerMoney(msg.clientID)}
+        };
+        json responseServerPush =
+            MessageBuilder::buildServerPush(Codes::EventType::PROPERTY_BOUGHT, payload);
 
-            // Broadcast the visual update to everyone in the game
-            std::vector<int> allPlayers = match->getAllClientID();
-            for (IObserver* o : obs) {
-                o->update(responseServerPush, allPlayers);
-            }
+        std::vector<int> asker = {msg.clientID};
+        std::vector<int> allPlayers = match->getAllClientID();
 
-        } catch (const std::exception& e) {
-            std::cout << "EXCEPTION BUY PROPERTY: " << e.what() << std::endl;
+        for (IObserver* o : obs) {
+            o->update(response, asker);
+            o->update(responseServerPush, allPlayers);
+        }
 
-            // If there is an error
-            json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-            std::vector<int> asker = {msg.clientID};
-            
-            for (IObserver* o : obs) {
-                o->update(errorResponse, asker);
-            }
+    } catch (const std::exception& e) {
+        std::cout << "EXCEPTION BUY PROPERTY: " << e.what() << std::endl;
+
+        json errorResponse = MessageBuilder::buildError(
+            msg.mainID,
+            msg.subID,
+            Codes::ErrorCode::CANNOT_BUY_PROPERTY
+        );
+        std::vector<int> asker = {msg.clientID};
+
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
         }
     }
-    
+}
+
     void CmdBuyProprety::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdBuyProprety cmd;
         cmd.execute(match, msg, obs);

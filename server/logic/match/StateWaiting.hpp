@@ -7,6 +7,6 @@ private:
     Codes::ErrorCode errorForLobbyCommand(int subID);
     Codes::ErrorCode errorForGameCommand(int subID);
 public:
-    returnExecute canExecute(const Match& match, int clientID, int mainID, int subID);
+    returnExecute canExecute(const Match& match, const Message& msg);
 
 };

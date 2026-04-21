@@ -17,7 +17,17 @@ Match::Match(int matchId, int ownerId, std::string username, int mapID, int numb
 Match::~Match() {}
 
 void Match::removePlayer(int clientID) {
+    bool wasOwner = isOwner(clientID);
+
     gameState.removePlayer(clientID);
+
+    if (wasOwner) {
+        const auto& players = gameState.getPlayers();
+
+        if (!players.empty()) {
+            clientOwnerId = players.front().getId();
+        }
+    }
 }
 
 void Match::setState(std::unique_ptr<IMatchState> newState) {
@@ -29,6 +39,10 @@ IMatchState& Match::getState() const {
 }
 
 const GameState& Match::getGameState() const {
+    return gameState;
+}
+
+GameState& Match::getGameState() {
     return gameState;
 }
 
@@ -72,6 +86,27 @@ void Match::start() {
     }
 
     setState(std::make_unique<StatePlaying>());
+    beginTurn();
+}
+
+void Match::resetAllPlayersReady() {
+    for (auto& p : gameState.getPlayers()) {
+        p.setNotReady(); // or setIsReady(false)
+    }
+}
+
+void Match::removePlayerCard(int playerId, int cardId) {
+    if (!hasPlayer(playerId)) {
+        return;
+    }
+
+    Player& player = gameState.getPlayer(playerId);
+    auto& cards = player.cards;
+
+    auto it = std::find(cards.begin(), cards.end(), cardId);
+    if (it != cards.end()) {
+        cards.erase(it);
+    }
 }
 
 bool Match::addPlayer(int clientID, std::string username) {
@@ -719,4 +754,159 @@ bool Match::isValidCardId(int cardId) const {
     return cardId >= 0 && cardId < static_cast<int>(cards.size());
 }
 
+bool Match::isWaiting() const
+{
+    return dynamic_cast<StateWaiting*>(state.get()) != nullptr;
+}
 
+bool Match::playerIsInLobby(int playerId) const
+{
+    return hasPlayer(playerId);
+}
+
+bool Match::isOwner(int playerId) const
+{
+    return clientOwnerId == playerId;
+}
+// a changer
+bool Match::isLobbyFull() const
+{
+    return gameState.getPlayers().size() >= 4;
+}
+
+bool Match::hasMinimumPlayersToStart() const
+{
+    return gameState.getPlayers().size() >= 2;
+}
+
+bool Match::allPlayersReadyToStart() const
+{
+    const auto& players = gameState.getPlayers();
+
+    if (players.empty()) {
+        return false;
+    }
+
+    for (const Player& p : players) {
+        if (!p.checkIsReady()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void Match::setOwner(int playerId)
+{
+    clientOwnerId = playerId;
+}
+
+returnExecute Match::canJoinLobby(int playerId, const json& data) const
+{
+    if (!isWaiting()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
+    }
+
+    if (playerIsInLobby(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
+    }
+
+    if (isLobbyFull()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canLeaveLobby(int playerId) const
+{
+    if (!isWaiting()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
+    }
+
+    if (!playerIsInLobby(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canReadyLobby(int playerId) const
+{
+    if (!isWaiting()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
+    }
+
+    if (!playerIsInLobby(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
+    }
+
+    const Player& player = gameState.getPlayer(playerId);
+    if (player.checkIsReady()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute Match::canStartGame(int playerId) const
+{
+    if (!isWaiting()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    if (!hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    if (!isOwner(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    if (!hasMinimumPlayersToStart()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    if (!allPlayersReadyToStart()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    return returnExecute::success();
+}
+
+//phases
+
+void Match::setTurnPhase(GameState::TurnPhase phase) {
+    gameState.setTurnPhase(phase);
+}
+
+void Match::beginTurn() {
+    int current = getCurrentPlayerID();
+    setRolledDice(current, false);
+    resetDoubleCount(current);
+
+    if (isPlayerInJail(current)) {
+        setTurnPhase(GameState::TurnPhase::JAIL_CHOICE);
+    } else {
+        setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+    }
+}
+
+bool Match::isGameFinishedCondition() const {
+    const auto& players = gameState.getPlayers();
+
+    int activePlayers = 0;
+    for (const Player& player : players) {
+        if (!player.isBankrupt()) {
+            ++activePlayers;
+        }
+    }
+
+    return activePlayers <= 1;
+}
+
+void Match::refreshMatchState() {
+    if (isGameFinishedCondition()) {
+        setState(std::make_unique<StateFinished>());
+    }
+}

@@ -1,4 +1,6 @@
 #include "StateWaiting.hpp"
+#include "Match.hpp"
+#include "Message.hpp"
 
 Codes::ErrorCode StateWaiting::errorForLobbyCommand(int subID) {
     switch (subID) {
@@ -38,22 +40,28 @@ Codes::ErrorCode StateWaiting::errorForGameCommand(int subID) {
     }
 }
 
-returnExecute StateWaiting::canExecute(const Match& match, int clientID, int mainID, int subID) {
-    if (mainID == Codes::MainID::LOBBY) {
-        switch (subID) {
+returnExecute StateWaiting::canExecute(const Match& match, const Message& msg) {
+    if (msg.mainID == Codes::MainID::LOBBY) {
+        switch (msg.subID) {
             case Codes::SubID::Lobby::JOIN_LOBBY:
+                return match.canJoinLobby(msg.clientID, msg.data);
+
             case Codes::SubID::Lobby::LEAVE_LOBBY:
+                return match.canLeaveLobby(msg.clientID);
+
             case Codes::SubID::Lobby::READY:
+                return match.canReadyLobby(msg.clientID);
+
             case Codes::SubID::Lobby::START_GAME:
-                return returnExecute::success();
+                return match.canStartGame(msg.clientID);
 
             default:
-                return returnExecute::failure(errorForLobbyCommand(subID));
+                return returnExecute::failure(errorForLobbyCommand(msg.subID));
         }
     }
 
-    if (mainID == Codes::MainID::GAME) {
-        return returnExecute::failure(errorForGameCommand(subID));
+    if (msg.mainID == Codes::MainID::GAME) {
+        return returnExecute::failure(errorForGameCommand(msg.subID));
     }
 
     return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);

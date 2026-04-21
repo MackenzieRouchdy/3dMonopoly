@@ -1,6 +1,7 @@
 #pragma once
 
 #include "IController.hpp"
+#include "IMatchState.hpp"
 
 class Match;
 struct Message;
@@ -17,4 +18,8 @@ public:
     LobbyController(std::vector<IObserver*> obs);
 
     void handler(const Message& msg) override;
+    returnExecute canCreateLobby(const Message& msg) const;
 };
+
+
+

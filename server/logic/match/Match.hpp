@@ -8,7 +8,7 @@
 #include <memory>
 #include <vector>
 #include <string>
-
+#include <StateFinished.hpp>
 using json = nlohmann::json;
 
 class Match {
@@ -68,6 +68,7 @@ public:
     int getPropertyPrice(int propertyID);
     void setPropertyOwner(int prepertyID, int clientID);
     int getPlayerMoney(int clientID) const;
+    void resetAllPlayersReady();   
     
     void giveGetOutOfJailCard(int clientID, int cardID);
     void setPlayerPosition(int clientID, int position);
@@ -80,6 +81,8 @@ public:
     int getMoneyStart();
     json getPlayersJSON();
     void setLastDiceRoll(int roll);
+    GameState& getGameState();
+    void removePlayerCard(int playerId, int cardId);
 
     //validation
     returnExecute canRollDice(int playerId) const;
@@ -107,4 +110,28 @@ public:
     bool respectsEvenBuildingRule(int propertyId) const;
     bool isPlayerOnProperty(int playerId, int propertyId) const;
     bool isValidCardId(int cardId) const;
+
+    //lobby
+    returnExecute canJoinLobby(int playerId, const json& data) const;
+    returnExecute canLeaveLobby(int playerId) const;
+    returnExecute canReadyLobby(int playerId) const;
+    returnExecute canStartGame(int playerId) const;
+
+    //lobby helpers
+    bool isWaiting() const;
+    bool playerIsInLobby(int playerId) const;
+    bool isOwner(int playerId) const;
+    bool isLobbyFull() const;
+    bool hasMinimumPlayersToStart() const;
+    bool allPlayersReadyToStart() const;
+    void setOwner(int playerId);
+    bool transferOwnerIfNeeded(int leavingPlayerId);
+
+    //playing phases
+    void beginTurn();
+    void setTurnPhase(GameState::TurnPhase phase);
+    void refreshMatchState();
+    bool isGameFinishedCondition() const;
+    
+
 };

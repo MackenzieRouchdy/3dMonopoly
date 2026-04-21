@@ -10,5 +10,5 @@ private:
     returnExecute canExecuteBeforeRoll(int subID);
     returnExecute canExecuteAfterRoll(int subID);
 public:
-    returnExecute canExecute(const Match& match, int clientID, int mainID, int subID);
+    returnExecute canExecute(const Match& match, const Message& msg);
 };

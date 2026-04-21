@@ -32,17 +32,33 @@ void GameController::handler(const Message& msg) {
     }
 
     commandFunc func = handlers[msg.subID];
+    if (func == nullptr) {
+    std::cerr << "GameController: no handler for subID " << msg.subID << "\n";
+    return;
+    }
 
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
-    returnResult = currentMatch->getState().canExecute(*currentMatch, msg.clientID, msg.mainID, msg.subID);
+    if (currentMatch == nullptr) {
+        json errorResponse = MessageBuilder::buildError(
+            msg.mainID, msg.subID, Codes::ErrorCode::UNKNOWN_ERROR
+        );
+        std::vector<int> asker = {msg.clientID};
+        for (IObserver* o : obs) {
+            o->update(errorResponse, asker);
+        }
+        return;
+    }
 
-    if (currentMatch != nullptr && (returnResult.ok)) {
+    returnExecute returnResult = currentMatch->getState().canExecute(*currentMatch, msg);
+
+    if (returnResult.ok) {
         func(currentMatch, msg, obs);
     } else {
-
-        json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, returnResult.error);
+        json errorResponse = MessageBuilder::buildError(
+            msg.mainID, msg.subID, returnResult.error
+        );
         std::vector<int> asker = {msg.clientID};
         for (IObserver* o : obs) {
             o->update(errorResponse, asker);

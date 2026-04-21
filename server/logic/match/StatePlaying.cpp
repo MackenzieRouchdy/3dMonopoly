@@ -1,6 +1,7 @@
 #include "StatePlaying.hpp"
 #include "Match.hpp"
-#include "GameState.hpp"
+#include "Message.hpp"
+#include "Code.hpp"
 
 Codes::ErrorCode StatePlaying::errorForGameCommand(int subID) {
     switch (subID) {
@@ -23,72 +24,47 @@ Codes::ErrorCode StatePlaying::errorForGameCommand(int subID) {
     }
 }
 
-returnExecute StatePlaying::canExecuteJailChoice(int subID) {
-    switch (subID) {
-        case Codes::SubID::Game::GOT_OUT_OF_JAIL:
-        case Codes::SubID::Game::USE_CARD:
-            return returnExecute::success();
-        default:
-            return returnExecute::failure(errorForGameCommand(subID));
-    }
-}
-
-returnExecute StatePlaying::canExecuteBeforeRoll(int subID) {
-    switch (subID) {
-        case Codes::SubID::Game::DICE_ROLLED:
-        case Codes::SubID::Game::USE_CARD:
-            return returnExecute::success();
-        default:
-            return returnExecute::failure(errorForGameCommand(subID));
-    }
-}
-
-returnExecute StatePlaying::canExecuteAfterRoll(int subID) {
-    switch (subID) {
-        case Codes::SubID::Game::PROPERTY_BOUGHT:
-        case Codes::SubID::Game::HOUSE_BUILT:
-        case Codes::SubID::Game::USE_CARD:
-        case Codes::SubID::Game::END_TURN:
-            return returnExecute::success();
-        default:
-            return returnExecute::failure(errorForGameCommand(subID));
-    }
-}
-
-returnExecute StatePlaying::canExecute(const Match& match, int clientID, int mainID, int subID) {
-    if (mainID != Codes::MainID::GAME) {
+returnExecute StatePlaying::canExecute(const Match& match, const Message& msg) {
+    if (msg.mainID != Codes::MainID::GAME) {
         return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
     }
 
-    auto phase = match.getGameState().getTurnPhase();
+    switch (msg.subID) {
+        case Codes::SubID::Game::DICE_ROLLED:
+            return match.canRollDice(msg.clientID);
 
-    if (subID == Codes::SubID::Game::READY_NEXT_TURN) {
-        if (phase == GameState::TurnPhase::WAITING_NEXT_TURN) {
-            return returnExecute::success();
+        case Codes::SubID::Game::GOT_OUT_OF_JAIL:
+            return match.canGetOutJail(msg.clientID, msg.data);
+
+        case Codes::SubID::Game::USE_CARD: {
+            if (!msg.data.contains("cardID") || !msg.data["cardID"].is_number_integer()) {
+                return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
+            }
+            int cardID = msg.data["cardID"];
+            return match.canUseCard(msg.clientID, cardID, msg.data);
         }
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
 
-    if (match.getCurrentPlayerID() != clientID) {
-        return returnExecute::failure(errorForGameCommand(subID));
-    }
+        case Codes::SubID::Game::PROPERTY_BOUGHT: {
+            if (!msg.data.contains("propertyID") || !msg.data["propertyID"].is_number_integer()) {
+                return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
+            }
+            int propertyID = msg.data["propertyID"];
+            return match.canBuyProperty(msg.clientID, propertyID);
+        }
 
-    switch (phase) {
-        case GameState::TurnPhase::JAIL_CHOICE:
-            return canExecuteJailChoice(subID);
+        case Codes::SubID::Game::HOUSE_BUILT: {
+            if (!msg.data.contains("propertyID") || !msg.data["propertyID"].is_number_integer()) {
+                return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+            }
+            int propertyID = msg.data["propertyID"];
+            return match.canBuildHouse(msg.clientID, propertyID);
+        }
 
-        case GameState::TurnPhase::BEFORE_ROLL:
-            return canExecuteBeforeRoll(subID);
+        case Codes::SubID::Game::END_TURN:
+            return match.canEndTurn(msg.clientID);
 
-        case GameState::TurnPhase::AFTER_ROLL:
-            return canExecuteAfterRoll(subID);
-
-        case GameState::TurnPhase::WAITING_NEXT_TURN:
-            return returnExecute::failure(errorForGameCommand(subID));
-
-        case GameState::TurnPhase::TURN_START:
-            
-            return returnExecute::failure(errorForGameCommand(subID));
+        case Codes::SubID::Game::READY_NEXT_TURN:
+            return match.canReadyNextTurn(msg.clientID);
 
         default:
             return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);

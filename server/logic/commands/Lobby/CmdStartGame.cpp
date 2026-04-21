@@ -5,22 +5,16 @@
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         json responseServerPush;
+        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
         try {
-            // Check if there are enough players (e.g., minimum 2)
-            if (match->getAllClientID().size() < 2) {
-                throw std::runtime_error("NOT_ENOUGH_PLAYERS");
-            }
             
             // Mark the current player as "Ready"
-            match->setPlayerReady(msg.clientID);
+            //match->setPlayerReady(msg.clientID);
 
             // Check if ALL players are ready
-            if (match->areAllPlayersReady()) {
                 // Start the game (update the state inside the Match object)
                 match->start();
-
-                match->nextTurn();
 
                 // Build the broadcast message (Server Push)
                 json payload = {
@@ -31,9 +25,10 @@ namespace Monopoly::Lobby {
                 responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
                 std::vector<int> allPlayers = match->getAllClientID();
                 for (IObserver* o : obs) {
+                    o->update(response, {msg.clientID});
                     o->update(responseServerPush, allPlayers);
                 }
-            }
+            
 
         } catch (const std::exception& e) {
             std::cout << "EXCEPTION START GAME: " << e.what() << std::endl;

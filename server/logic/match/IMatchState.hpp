@@ -1,6 +1,7 @@
 #pragma once
 #include "Code.hpp"
 #include <optional>
+#include "Message.hpp"
 
 
 class Match;
@@ -21,6 +22,6 @@ class IMatchState {
 private:
 
 public:
-    virtual returnExecute canExecute(const Match& match,int clientID, int mainID, int subID) = 0;
+    virtual returnExecute canExecute(const Match& match, const Message& msg) = 0;
     virtual ~IMatchState() = default;
 };

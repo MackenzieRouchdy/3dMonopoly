@@ -1,4 +1,6 @@
 #include "StateFinished.hpp"
+#include "Match.hpp"
+#include "Message.hpp"
 
 Codes::ErrorCode StateFinished::errorForGameCommand(int subID) {
     switch (subID) {
@@ -21,12 +23,14 @@ Codes::ErrorCode StateFinished::errorForGameCommand(int subID) {
     }
 }
 
-returnExecute StateFinished::canExecute(const Match& match,int clientID, int mainID, int subID)  {
-    if (mainID == Codes::MainID::GAME &&
-        subID == Codes::SubID::Game::READY_NEXT_TURN) {
-        return returnExecute::success();
+returnExecute StateFinished::canExecute(const Match& match, const Message& msg) {
+    if (msg.mainID != Codes::MainID::GAME) {
+        return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
     }
 
-    return returnExecute::failure(errorForGameCommand(subID));
-}
+    if (msg.subID == Codes::SubID::Game::READY_NEXT_TURN) {
+        return match.canReadyNextTurn(msg.clientID);
+    }
 
+    return returnExecute::failure(errorForGameCommand(msg.subID));
+}

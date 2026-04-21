@@ -11,7 +11,7 @@ using commandFunc = void(*)(Match*, const Message&, std::vector<IObserver*>);
 class GameController : public IController {
 private:
     std::vector<commandFunc> handlers;
-    returnExecute returnResult;
+    
 
 public:
     GameController(std::vector<IObserver*> obs); 
