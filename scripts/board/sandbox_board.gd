@@ -4,13 +4,6 @@ extends Node3D
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
-
-
-
-
-
-
-
 const PION1_SCENE : PackedScene = preload("res://design_raw/3d_models/Pion1/Pion1.tscn")
 const PION2_SCENE : PackedScene = preload("res://design_raw/Pion2/Pion_2.tscn")
 const PION3_SCENE : PackedScene = preload("res://design_raw/Pion3/Pion_3.tscn")
@@ -43,6 +36,7 @@ var _spin_owner    : SpinBox = null
 
 var animation_player: AnimationPlayer = null
 var cinematic_camera: Camera3D = null
+
 func _ready() -> void:
 	load_map(Global.current_map_name)
 	setup_square_positions()
@@ -52,31 +46,27 @@ func _ready() -> void:
 	_spawn_prison_effect()
 	_spawn_go_effect()
 	_spawn_highlighter()
-	_spawn_day_night()
-	
+	_spawn_day_night()  # ← ajouté ici
+
 	await get_tree().process_frame   # Attendre que load_map() ait fini d'instancier Map1
-	
+
 	# Recherche des nodes après le chargement de la map
 	animation_player = find_child("AnimationPlayer", true, false)
 	cinematic_camera = find_child("Camera3D2", true, false)
-	
+
 	if animation_player and cinematic_camera:
 		print("🎬 AnimationPlayer et Camera trouvés → Lancement de l'animation...")
 		cinematic_camera.make_current()
-		
-		# Remplace "Camera_Open" par le nom EXACT de ton animation
 		animation_player.play("Camera_Open")
-		
 		await animation_player.animation_finished
-		
 		print("✅ Animation cinématique terminée")
-		_camera.make_current()           # Retour à la caméra principale
+		_camera.make_current()
 	else:
 		push_error("❌ Impossible de trouver AnimationPlayer ou Camera3D2 dans Map1")
 		_camera.make_current()
 
 	_camera.make_current()
-	_build_debug_ui()
+	#_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
@@ -91,23 +81,17 @@ func load_map(map_name: String) -> void:
 
 func setup_square_positions() -> void:
 	square_positions.clear()
-
 	var cases_node = find_child("Cases", true, false)
-
 	if cases_node == null:
 		push_error("ERREUR : Le node 'Cases' est introuvable")
 		return
-
-	# On lit les données directement depuis la carte
 	if "height_cases" in cases_node:
 		height_cases = cases_node.height_cases
 		width_cases = cases_node.width_cases
 		height_land = cases_node.height_land
 	else:
 		push_warning("Le node Cases n'a pas le script map_dimensions.gd")
-
 	var markers = cases_node.get_children()
-
 	for marker in markers:
 		square_positions.append(marker.global_position)
 
@@ -122,6 +106,7 @@ func get_square_side(square_id: int) -> int:
 	if square_id <= 30: return 2
 	return 3
 
+
 func _spawn_all_pawns() -> void:
 	print("spawn pawns, joueurs = ", Global.joueurs)
 	var ids : Array = Global.joueurs if Global.joueurs.size() > 0 else [0]
@@ -130,7 +115,6 @@ func _spawn_all_pawns() -> void:
 		_spawn_pawn_for(client_id, i)
 	if ids.size() > 0:
 		_followed_id = ids[0]
-
 
 func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 	var scene : PackedScene
@@ -149,16 +133,14 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 
 	var mesh := scene.instantiate()
 	wrapper.add_child(mesh)
-	
-	# On force le centrage du modèle 3D pour éviter tout décalage (bug du pion 0)
 	mesh.position = Vector3.ZERO
 	mesh.rotation = Vector3.ZERO
-	
+
 	var scales : Array = [
-		Vector3(0.3,  0.3,  0.3 ),  # Pion1
-		Vector3(0.3,  0.3,  0.3 ),  # Pion2
-		Vector3(0.3,  0.3,  0.3 ),  # Pion3
-		Vector3(0.3,  0.3,  0.3 ),  # Pion4
+		Vector3(0.3, 0.3, 0.3),
+		Vector3(0.3, 0.3, 0.3),
+		Vector3(0.3, 0.3, 0.3),
+		Vector3(0.3, 0.3, 0.3),
 	]
 	mesh.scale = scales[player_index % scales.size()]
 
@@ -166,11 +148,8 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 		_apply_tint(mesh, tint)
 
 	var pawn := wrapper as PawnController
-	
-	# On envoie les données lues sur la map directement au pion
 	pawn.init(square_positions, width_cases, height_cases)
 	pawn.pawn_index = player_index % 4
-
 	pawn.teleport_to(0)
 
 	pawn.step_reached.connect(func(sq, cid=client_id): _on_pion_step(sq, cid))
@@ -195,6 +174,8 @@ func _spawn_prison_effect() -> void:
 	node.name = "PrisonEffect"
 	add_child(node)
 	_prison_effect = node
+	var dir_light : DirectionalLight3D = find_child("DirectionalLight3D", true, false)
+	_prison_effect.init(_camera, dir_light)
 
 func _spawn_go_effect() -> void:
 	var node := Node3D.new()
@@ -211,14 +192,12 @@ func _spawn_highlighter() -> void:
 	_highlighter = node
 	_highlighter.init(square_positions)
 
-
 func _spawn_day_night() -> void:
 	var node := Node.new()
 	node.set_script(DAY_NIGHT_SCRIPT)
 	node.name = "DayNightCycle"
 	add_child(node)
 	_day_night = node
-	# Trouver la lumière directionnelle dans la scène
 	var dir_light : DirectionalLight3D = find_child("DirectionalLight3D", true, false)
 	var env       : WorldEnvironment   = find_child("WorldEnvironment", true, false)
 	if dir_light:
@@ -226,10 +205,10 @@ func _spawn_day_night() -> void:
 	else:
 		push_warning("DayNightCycle : DirectionalLight3D introuvable")
 
-## Appelé par GameScene à chaque fin de tour
 func on_turn_end() -> void:
 	if _day_night:
 		await _day_night.on_turn_end()
+
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
@@ -247,7 +226,6 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 		push_warning("move_pion: client_id %d inconnu" % client_id)
 		return
 	var pawn = _pawns[client_id]
-	# Mettre à jour le pion suivi par la caméra
 	_followed_id = client_id
 	if not _pawn_cam_mode:
 		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
