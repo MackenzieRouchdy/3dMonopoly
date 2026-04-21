@@ -14,10 +14,10 @@ tracks/0/path = NodePath("../Camera3D3:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 8.411433, 12.856668, 16.055445, 18.614555, 21.4, 28.7, 35.933334, 43.366665, 61),
+"times": PackedFloat32Array(0, 8.411433, 12.866667, 16.055445, 18.614555, 21.4, 28.7, 35.933334, 43.366665, 61),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-6, 24, -5), Vector3(-6, 8, -5), Vector3(-20, 8, -5), Vector3(-20.331, 8, -11.693), Vector3(-19, 8, -15), Vector3(-17.064, 8, -17.29), Vector3(-10, 8, -21), Vector3(-10, 8, -14), Vector3(-6.3, 2, -22), Vector3(-5.3, 11, -6)]
+"values": [Vector3(-6, 24, -5), Vector3(-6, 8, -5), Vector3(-20, 9, -5), Vector3(-20.331, 10, -11.693), Vector3(-19, 10, -15), Vector3(-17.064, 10, -17.29), Vector3(-10, 10, -21), Vector3(-10, 8, -14), Vector3(-6.3, 4, -22.4), Vector3(-5.3, 13, -6)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -75,10 +75,109 @@ root_node = NodePath("../The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133")
 libraries/ = SubResource("AnimationLibrary_j3b7y")
 
 [node name="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" parent="." index="2" unique_id=1878321272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8167853, -1.3869634, -6.844908)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.817, 0.416, -6.845)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="0" unique_id=1010621907]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2.5021634, 9.34888, -14.2829075)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="1" unique_id=490242301]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.4991479, 9.34888, -14.2829075)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="2" unique_id=870385631]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 12.02923, 8.119886, -9.68136)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="3" unique_id=699399080]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 15.669477, 8.311295, -1.9817214)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="4" unique_id=2109273353]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 15.6250725, 8.311295, 1.7681966)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="5" unique_id=511081173]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 14.383886, 8.311295, 9.056528)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="6" unique_id=745720261]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 7.847928, 8.311295, 13.654005)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="7" unique_id=1787029368]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.91309834, 8.311295, 14.38991)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="8" unique_id=1834803389]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.9224, 8.311295, 14.38991)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="9" unique_id=1392885758]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -9.333153, 8.311295, 11.800405)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="10" unique_id=862643765]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -11.850502, 8.311295, 10.037954)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="11" unique_id=2074379687]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -15.20553, 8.311295, 2.2464566)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="12" unique_id=1428540506]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -15.20553, 8.311295, -2.999516)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="13" unique_id=545352156]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.550673, 8.10716, -8.815224)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="14" unique_id=1150077004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -6.9129004, 8.10716, -13.064529)
+light_color = Color(0, 1, 0.58431375, 1)
+light_energy = 1.02
+light_indirect_energy = 0.0
+
+[node name="Boardlight" type="SpotLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="15" unique_id=765471092]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.06448269, 10.344795, 0.5922549)
+light_color = Color(0.9109561, 0.8503563, 0.66019803, 1)
+light_energy = 11.692
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+spot_range = 30.814854
+spot_angle = 78.56
 
 [node name="plateau_gen" parent="." index="3" unique_id=306472077 instance=ExtResource("2_gmstj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3237925, 1.1147547, -6.3552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.324, 2.929492, -6.355)
 
 [node name="Cases" type="Node3D" parent="." index="4" unique_id=243240508]
 unique_name_in_owner = true
