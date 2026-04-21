@@ -1,6 +1,7 @@
 #include "CmdStartGame.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include "Player.hpp"
 
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
@@ -8,6 +9,11 @@ namespace Monopoly::Lobby {
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
         try {
+
+            for (Player p : match->getGameState().getPlayers()) {
+                std::cout << p.getId() << " is ready: " << p.checkIsReady() << std::endl;
+            }
+
             // Mark the current player as "Ready"
             match->setPlayerReady(msg.clientID);
 
