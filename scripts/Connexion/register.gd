@@ -18,7 +18,8 @@ func _on_btn_create_account_pressed():
 		print("Erreur locale : Le pseudo est vide !")
 		# if error_label: error_label.text = "Le pseudo est obligatoire"
 		return
-		
+	Global.my_username = username
+
 	# 2. Construction du JSON selon le protocole #NET-01 (MainID 1, SubID 3)
 	var request_data = {
 		"mainID": 1,
@@ -36,6 +37,7 @@ func _on_btn_create_account_pressed():
 	Reseau.send_data(request_data)
 
 func _on_register_confirme():
+
 	print("Mon ID : ", Global.my_client_id)
 	var err = get_tree().change_scene_to_file("res://main_menu_v2.tscn")
 	if err != OK:
