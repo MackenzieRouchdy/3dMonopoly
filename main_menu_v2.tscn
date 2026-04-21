@@ -20,7 +20,6 @@ theme = ExtResource("1_g13we")
 script = ExtResource("7_4f8ya")
 
 [node name="Map2_JungleTemple" parent="." unique_id=1548937370 instance=ExtResource("3_yisah")]
-visible = false
 
 [node name="TopBar" type="Control" parent="." unique_id=496096829]
 layout_mode = 1
