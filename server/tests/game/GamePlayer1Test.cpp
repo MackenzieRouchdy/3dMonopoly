@@ -132,13 +132,32 @@ static void p1WaitTurnChanged() {
     Player1Context::messages.clear();
 }
 
-// Attend le prochain tour (P2 fait son tour) — P1 ne fait que poll
+// Attend le prochain tour — envoie auto READY_NEXT_TURN quand la phase l'exige
 static void p1WaitForMyTurn(MatchManager* mm, int mID) {
-    // Poll until it's my turn
-    p1Poll(80, 50, [&]() {
+    bool sentReady = false;
+    p1Poll(120, 50, [&]() {
         Match* m = mm->getMatchByMatchID(mID);
-        return m && m->getCurrentPlayerID() == Player1Context::id &&
-               m->getGameState().getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL;
+        if (!m) return false;
+
+        // Si c'est déjà mon tour, terminé
+        if (m->getCurrentPlayerID() == Player1Context::id &&
+            m->getGameState().getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL) {
+            return true;
+        }
+
+        // Si on attend READY et qu'on n'a pas encore envoyé, le faire
+        if (!sentReady &&
+            m->getGameState().getTurnPhase() == GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+            json msg = {
+                {"mainID", 3}, {"subID", 7},
+                {"clientID", Player1Context::id},
+                {"data", json::object()}
+            };
+            Player1Context::c->send(Player1Context::h, msg.dump(), websocketpp::frame::opcode::text);
+            sentReady = true;
+        }
+
+        return false;
     });
     // Drain messages
     for (int i = 0; i < 10; i++) {
@@ -246,12 +265,7 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
     // TOUR 4 — P2 joue, P1 attend
     // ═══════════════════════════════════════════════════════════════════════
     // P1 attend l'événement TURN_CHANGED qui signifie c'est son tour
-    // Mais P1 est en prison → phase = JAIL_CHOICE
-    p1Poll(80, 50, [&]() {
-        return match->getCurrentPlayerID() == Player1Context::id;
-    });
-    for (int i = 0; i < 10; i++) { Player1Context::c->poll(); std::this_thread::sleep_for(std::chrono::milliseconds(30)); }
-    Player1Context::messages.clear();
+    p1WaitForMyTurn(mm, mID);
 
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 5 — P1 en prison : lancer non-double → reste en prison
@@ -273,9 +287,7 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 6 — P2 joue, P1 attend
     // ═══════════════════════════════════════════════════════════════════════
-    p1Poll(80, 50, [&]() { return match->getCurrentPlayerID() == Player1Context::id; });
-    for (int i = 0; i < 10; i++) { Player1Context::c->poll(); std::this_thread::sleep_for(std::chrono::milliseconds(30)); }
-    Player1Context::messages.clear();
+    p1WaitForMyTurn(mm, mID);
 
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 7 — P1 en prison : lancer DOUBLE → sort et se déplace
@@ -327,9 +339,7 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 8 — P2, P1 attend
     // ═══════════════════════════════════════════════════════════════════════
-    p1Poll(80, 50, [&]() { return match->getCurrentPlayerID() == Player1Context::id; });
-    for (int i = 0; i < 10; i++) { Player1Context::c->poll(); std::this_thread::sleep_for(std::chrono::milliseconds(30)); }
-    Player1Context::messages.clear();
+    p1WaitForMyTurn(mm, mID);
 
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 9 — P1 : atterrir sur une propriété de P2 → payer le loyer
@@ -387,9 +397,7 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 10 — P2, P1 attend
     // ═══════════════════════════════════════════════════════════════════════
-    p1Poll(80, 50, [&]() { return match->getCurrentPlayerID() == Player1Context::id; });
-    for (int i = 0; i < 10; i++) { Player1Context::c->poll(); std::this_thread::sleep_for(std::chrono::milliseconds(30)); }
-    Player1Context::messages.clear();
+    p1WaitForMyTurn(mm, mID);
 
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 11 — P1 : atterrir sur case Go_To_Jail (30)
@@ -428,9 +436,7 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 12 — P2, P1 attend
     // ═══════════════════════════════════════════════════════════════════════
-    p1Poll(80, 50, [&]() { return match->getCurrentPlayerID() == Player1Context::id; });
-    for (int i = 0; i < 10; i++) { Player1Context::c->poll(); std::this_thread::sleep_for(std::chrono::milliseconds(30)); }
-    Player1Context::messages.clear();
+    p1WaitForMyTurn(mm, mID);
 
     // ═══════════════════════════════════════════════════════════════════════
     // TOUR 13 — P1 en prison : payer 50€ pour sortir

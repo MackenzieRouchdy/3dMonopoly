@@ -5,9 +5,6 @@
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-
-            match->setPlayerReady(msg.clientID);
-
             json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
             json payload = {
