@@ -54,8 +54,8 @@ script = ExtResource("2_pbboa")
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 0
 offset_right = 520.0
-offset_bottom = 380.0
-color = Color(1, 1, 1, 0)
+offset_bottom = 445.0
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.627451)
 
 [node name="Banderole_color" type="ColorRect" parent="." unique_id=86701763]
 custom_minimum_size = Vector2(0, 50)
