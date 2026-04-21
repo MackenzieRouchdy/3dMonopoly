@@ -26,8 +26,10 @@ func _ready() -> void:
 
 
 func _on_create_button_pressed() -> void:
+	$MainLayout/CenterContent/LobbyJoin.hide()
 	$MainLayout/CenterContent/CreateLobbyMenu.show()
-
+	
 
 func _on_join_button_pressed() -> void:
+	$MainLayout/CenterContent/CreateLobbyMenu.hide()
 	$MainLayout/CenterContent/LobbyJoin.show()
