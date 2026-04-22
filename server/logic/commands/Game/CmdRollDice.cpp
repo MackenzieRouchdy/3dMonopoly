@@ -156,6 +156,16 @@ namespace Monopoly::Game {
             return GameState::TurnPhase::WAITING_NEXT_TURN;
         }
 
+        else if (tileType == ETileType::TAX) {
+            match->removePlayerMoney(clientID, 200);
+            match->setRolledDice(clientID, true);
+
+            if (isDouble) {
+                return GameState::TurnPhase::BEFORE_ROLL;
+            }
+            return GameState::TurnPhase::WAITING_NEXT_TURN;
+        }
+
         else {
             *outCardID = newPos;
             int ownerID = match->getPropertyOwner(newPos);
