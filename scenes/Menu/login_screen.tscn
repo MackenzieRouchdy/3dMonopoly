@@ -1,54 +1,42 @@
 [gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
 
 [ext_resource type="Texture2D" uid="uid://dp6l56oy01i7v" path="res://design_raw/ui_ux/Backgroundlogin.png" id="1_6qx5y"]
-[ext_resource type="Texture2D" uid="uid://bjpdf5i1m7cot" path="res://ressource/panel-border-031.png" id="1_wplbs"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
 [ext_resource type="Texture2D" uid="uid://61ch3aykpnf3" path="res://design_raw/ui_ux/496x456.png" id="2_q788x"]
-[ext_resource type="Texture2D" uid="uid://c6b0d12yyx5ko" path="res://ressource/panel-border-027.png" id="3_np7ol"]
+[ext_resource type="Texture2D" uid="uid://dbl6htar1xri5" path="res://design_raw/ui_ux/400x64.png" id="4_6qx5y"]
 [ext_resource type="Script" uid="uid://cef7gyxdpbx31" path="res://scripts/Connexion/login.gd" id="4_g270c"]
 [ext_resource type="Script" uid="uid://b6mjqexj5eiuh" path="res://scripts/Connexion/register.gd" id="5_np7ol"]
+[ext_resource type="Texture2D" uid="uid://budskypd5y4y3" path="res://design_raw/ui_ux/200x72.png" id="5_q788x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7xvqn"]
 texture = ExtResource("2_q788x")
 modulate_color = Color(1, 0.84313726, 0, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pajja"]
-texture = ExtResource("3_np7ol")
+texture = ExtResource("4_6qx5y")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwvec"]
-texture = ExtResource("1_wplbs")
+texture = ExtResource("5_q788x")
 texture_margin_left = 20.0
 texture_margin_top = 20.0
 texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_np7ol"]
-texture = ExtResource("3_np7ol")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
-modulate_color = Color(1, 0.84313726, 0, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6qx5y"]
+texture = ExtResource("5_q788x")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3u8nt"]
-texture = ExtResource("1_wplbs")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
-modulate_color = Color(0.83137256, 0.6862745, 0.21568628, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q788x"]
+texture = ExtResource("5_q788x")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g270c"]
-texture = ExtResource("3_np7ol")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
-modulate_color = Color(1, 0.84313726, 0, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxi1f"]
+texture = ExtResource("5_q788x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57ur2"]
+texture = ExtResource("5_q788x")
 
 [node name="Control" type="Control" unique_id=949147591]
 layout_mode = 3
@@ -121,7 +109,7 @@ alignment = 1
 
 [node name="TitleLabel" type="Label" parent="LoginPanel/LoginVBox/HeaderRow" unique_id=1282695262]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84313726, 0, 1)
+theme_override_colors/font_color = Color(0.26666668, 1, 0, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_font_sizes/font_size = 56
 text = "CONNEXION"
@@ -129,7 +117,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Error" type="Label" parent="LoginPanel/LoginVBox" unique_id=619760566]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_font_sizes/font_size = 15
@@ -176,8 +166,8 @@ size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_np7ol")
-theme_override_styles/hover = SubResource("StyleBoxTexture_3u8nt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6qx5y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q788x")
 text = "SE CONNECTER"
 script = ExtResource("4_g270c")
 
@@ -187,8 +177,8 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_g270c")
-theme_override_styles/hover = SubResource("StyleBoxTexture_3u8nt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sxi1f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57ur2")
 text = "CREATION COMPTE"
 script = ExtResource("5_np7ol")
 
