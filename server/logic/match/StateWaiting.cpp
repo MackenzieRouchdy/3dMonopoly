@@ -99,8 +99,7 @@ returnExecute StateWaiting::canReadyLobby(const Match& match, int playerId) cons
 returnExecute StateWaiting::canStartGame(const Match& match, int playerId) const
 {
     if (!match.hasPlayer(playerId) ||
-        !match.hasMinimumPlayersToStart() ||
-        !match.areAllPlayersReady()) {
+        !match.hasMinimumPlayersToStart()) {
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
     }
 
