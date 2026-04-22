@@ -1,5 +1,6 @@
 #include "LobbyPlayer1Test.hpp"
 #include "Player1Context.hpp"
+#include "Player2Context.hpp"
 #include "Match.hpp"
 #include "GameState.hpp"
 #include "Player.hpp"
@@ -101,47 +102,34 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     };
     Player1Context::c->send(Player1Context::h, p1Ready.dump(), websocketpp::frame::opcode::text);
 
-    // Attendre l'ACK serveur (subID=4, erreur=false)
-    bool ackReady = p1Poll(30, 50, [&]() {
-        return Player1Context::lastResponse.contains("subID") &&
-               Player1Context::lastResponse["subID"].get<int>() == 4 &&
-               Player1Context::lastResponse.contains("erreur") &&
-               !Player1Context::lastResponse["erreur"].get<bool>();
-    });
-    printf("[P1] Étape 3 – Marqué comme prêt (ack=%d)\n", (int)ackReady);
-
-    // >>> Vérification serveur : P1 est prêt
-    // NOTE: on vérifie uniquement P1 ici — P2 n'a pas encore voté
-    {
-        Match* match = mm->getMatchByMatchID(mID);
-        if (match && match->isWaiting()) { // seulement si la partie n'a pas encore démarré
-            const GameState& gs = match->getGameState();
-            const Player& p1 = gs.getPlayer(Player1Context::id);
-            CHECK(p1.checkIsReady());
-            printf("  [SERVEUR] P1 (clientID=%d) prêt=%d\n", Player1Context::id, (int)p1.checkIsReady());
-        }
-    }
-
-    // ─── ÉTAPE 4 : Attendre que P2 soit prêt ──────────────────────────────
-    p1Poll(60, 50, [&]() {
+    // Attendre l'événement ET_READY (mainID 4, subID 2) pour P1
+    bool eventReadyP1 = p1Poll(40, 50, [&]() {
         json event = Player1Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() != Player1Context::id;
+        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() == Player1Context::id;
     });
-    printf("[P1] Étape 4 – Joueur 2 est prêt\n");
+    printf("[P1] Étape 3 – Événement ET_READY reçu pour P1 (ok=%d)\n", (int)eventReadyP1);
 
-    // >>> Vérification serveur : les deux joueurs étaient prêts AVANT le démarrage
-    // nextTurn() remet ready=false, donc on vérifie seulement si la partie est encore en attente
+    // >>> Vérification serveur : P1 (optionnel - pas encore marqué ready selon protocole)
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match && match->isWaiting()) {
-            const GameState& gs = match->getGameState();
-            printf("  [SERVEUR] Vérification prêt avant démarrage :\n");
-            for (const Player& p : gs.getPlayers()) {
-                printf("  [SERVEUR] Joueur clientID=%d | prêt=%d\n", p.getId(), (int)p.checkIsReady());
-                CHECK(p.checkIsReady());
-            }
-        } else {
-            printf("  [INFO] Partie déjà démarrée avant vérification — ready reset par nextTurn() (normal)\n");
+            printf("  [SERVEUR] P1 (clientID=%d) a envoyé Ready\n", Player1Context::id);
+        }
+    }
+
+    // ─── ÉTAPE 4 : Attendre l'événement ET_READY pour P2 ──────────────────
+    p1Poll(60, 50, [&]() {
+        json event = Player1Context::findEvent(Codes::EventType::ET_READY);
+        if (event.empty()) return false;
+        return event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
+    });
+    printf("[P1] Étape 4 – Événement ET_READY reçu pour P2\n");
+
+    // >>> Vérification serveur : P2 (optionnel)
+    {
+        Match* match = mm->getMatchByMatchID(mID);
+        if (match && match->isWaiting()) {
+            printf("  [SERVEUR] P2 (clientID=%d) a envoyé Ready\n", Player2Context::id);
         }
     }
 

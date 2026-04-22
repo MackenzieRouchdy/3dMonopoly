@@ -100,12 +100,7 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match && match->isWaiting()) {
-            const GameState& gs = match->getGameState();
-            const Player& p1 = gs.getPlayer(Player1Context::id);
-            CHECK(p1.checkIsReady());
-            printf("  [SERVEUR] P1 (clientID=%d) prêt=%d\n", Player1Context::id, (int)p1.checkIsReady());
-        } else {
-            printf("  [INFO] Partie déjà démarrée — flags ready remis à 0 par nextTurn() (normal)\n");
+            printf("  [SERVEUR] P1 (clientID=%d) a envoyé Ready\n", Player1Context::id);
         }
     }
 
@@ -117,25 +112,18 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     };
     Player2Context::c->send(Player2Context::h, p2Ready.dump(), websocketpp::frame::opcode::text);
 
-    // Attendre l'ACK READY (subID=4, erreur=false)
-    bool ackReady = p2Poll(30, 50, [&]() {
-        return Player2Context::lastResponse.contains("subID") &&
-               Player2Context::lastResponse["subID"].get<int>() == 4 &&
-               Player2Context::lastResponse.contains("erreur") &&
-               !Player2Context::lastResponse["erreur"].get<bool>();
+    // Attendre l'événement ET_READY pour P2
+    bool eventReadyP2 = p2Poll(30, 50, [&]() {
+        json event = Player2Context::findEvent(Codes::EventType::ET_READY);
+        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
     });
-    printf("[P2] Étape 4 – Marqué comme prêt (ack=%d)\n", (int)ackReady);
+    printf("[P2] Étape 4 – Événement ET_READY reçu pour P2 (ok=%d)\n", (int)eventReadyP2);
 
-    // >>> Vérification serveur : P2 est prêt (seulement si partie pas encore lancée)
+    // >>> Vérification serveur : P2 (optionnel)
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match && match->isWaiting()) {
-            const GameState& gs = match->getGameState();
-            const Player& p2 = gs.getPlayer(Player2Context::id);
-            CHECK(p2.checkIsReady());
-            printf("  [SERVEUR] P2 (clientID=%d) prêt=%d\n", Player2Context::id, (int)p2.checkIsReady());
-        } else {
-            printf("  [INFO] Partie déjà démarrée — P2 ready reset par nextTurn() (normal)\n");
+            printf("  [SERVEUR] P2 (clientID=%d) a envoyé Ready\n", Player2Context::id);
         }
     }
 

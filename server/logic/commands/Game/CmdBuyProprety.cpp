@@ -11,7 +11,12 @@ namespace Monopoly::Game {
 
         match->removePlayerMoney(msg.clientID, propertyPrice);
         match->setPropertyOwner(propertyID, msg.clientID);
-        match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
+        
+        if (match->getDoubleCount(msg.clientID) > 0) {
+            match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+        } else {
+            match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
+        }
 
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 

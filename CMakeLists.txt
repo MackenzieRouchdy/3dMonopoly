@@ -33,12 +33,31 @@ else()
 endif()
 
 # ASAN & DEBUG : Détection des fuites mémoire et erreurs de segmentation
-# Attention: Assure-toi que la libasan est installée dans ton Dockerfile (ex: apt-get install libasan5)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
+option(USE_ASAN "Activer AddressSanitizer (ralentit la compilation)" ON)
+if(USE_ASAN)
+    message(STATUS "AddressSanitizer activé.")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
+else()
+    message(STATUS "AddressSanitizer désactivé pour plus de rapidité.")
+endif()
 
 # On ignore les alertes de dépréciation OpenSSL 3.0
 add_definitions(-Wno-deprecated-declarations)
+
+# --- 2.5) PRECOMPILED HEADERS (PCH) ---
+# Accélère massivement la compilation en ne parsant qu'une seule fois les gros headers
+set(PCH_HEADERS
+    "server/libs/json/json.hpp"
+    <vector>
+    <string>
+    <memory>
+    <iostream>
+    <thread>
+    <mutex>
+    <map>
+    <algorithm>
+)
 
 # --- 3) LIBRAIRIE INTERNE (monopoly_lib) ---
 file(GLOB_RECURSE LIB_SOURCES 
@@ -51,6 +70,7 @@ file(GLOB_RECURSE LIB_SOURCES
 )
 
 add_library(monopoly_lib STATIC ${LIB_SOURCES})
+target_precompile_headers(monopoly_lib PRIVATE ${PCH_HEADERS})
 
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
@@ -94,6 +114,7 @@ file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/server/tests/*.cpp")
 if(TEST_SOURCES)
     message(STATUS "Tests trouvés : ${TEST_SOURCES}")
     add_executable(MonopolyTests ${TEST_SOURCES})
+    target_precompile_headers(MonopolyTests PRIVATE ${PCH_HEADERS})
 
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core

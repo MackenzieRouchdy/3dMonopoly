@@ -21,8 +21,10 @@ namespace Monopoly::Game {
                 if (it != forcedDiceMap.end()) {
                     d1 = it->second.first;
                     d2 = it->second.second;
+                    printf("[SERVER DEBUG] Forced dice for client %d: %d, %d\n", msg.clientID, d1, d2);
                     forcedDiceMap.erase(it);
                 } else {
+                    printf("[SERVER DEBUG] No forced dice for client %d, rolling random\n", msg.clientID);
                     d1 = (std::rand() % 6) + 1;
                     d2 = (std::rand() % 6) + 1;
                 }
@@ -149,7 +151,7 @@ namespace Monopoly::Game {
             int ownerID = match->getPropertyOwner(newPos);
 
             if (ownerID == -1) {
-                return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+                return GameState::TurnPhase::PROPERTY_CHOICE;
             }
 
             if (ownerID != clientID) {
