@@ -28,9 +28,5 @@ returnExecute StateFinished::canExecute(const Match& match, const Message& msg) 
         return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
     }
 
-    if (msg.subID == Codes::SubID::Game::READY_NEXT_TURN) {
-        return match.canReadyNextTurn(msg.clientID);
-    }
-
     return returnExecute::failure(errorForGameCommand(msg.subID));
 }

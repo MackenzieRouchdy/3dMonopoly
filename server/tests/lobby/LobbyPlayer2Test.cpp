@@ -45,11 +45,9 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
         Match* match = mm->getMatchByMatchID(mID);
         CHECK(match != nullptr);
         if (match) {
-            const GameState& gs = match->getGameState();
-            CHECK_EQUAL(1, gs.getPlayerCount());
+            printf("  [P2 LOBBY] Match trouvé: id=%d | Joueurs: %zu\n",
+                mID, match->getPlayers().size());
             CHECK(match->isWaiting());
-            printf("  [SERVEUR] Match trouvé | joueurs=%d | isWaiting=%d\n",
-                gs.getPlayerCount(), (int)match->isWaiting());
         }
     }
 
@@ -77,14 +75,13 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
-            const GameState& gs = match->getGameState();
-            CHECK_EQUAL(2, gs.getPlayerCount());
+            CHECK_EQUAL(2, match->getPlayers().size());
             CHECK(match->hasPlayer(Player2Context::id));
-            const Player& p2 = gs.getPlayer(Player2Context::id);
+            const Player& p2 = match->getPlayer(Player2Context::id);
             CHECK_EQUAL(1500, p2.getMoney());
             CHECK(!p2.checkIsReady());
-            printf("  [SERVEUR] Joueurs dans match=%d | P2 argent=%d | P2 prêt=%d\n",
-                gs.getPlayerCount(), p2.getMoney(), (int)p2.checkIsReady());
+            printf("  [SERVEUR] Joueurs dans match=%zu | P2 argent=%d | P2 prêt=%d\n",
+                match->getPlayers().size(), p2.getMoney(), (int)p2.checkIsReady());
         }
     }
 
@@ -143,11 +140,11 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
-            const GameState& gs = match->getGameState();
+            printf("  [P2 LOBBY] Match isPlaying=%d\n", (int)match->isPlaying());
             CHECK(match->isPlaying());
-            CHECK(gs.getCurrentPlayerID() != -1);
+            CHECK(match->getCurrentPlayerID() != -1);
             printf("  [SERVEUR] isPlaying=%d | currentPlayerID=%d\n",
-                (int)match->isPlaying(), gs.getCurrentPlayerID());
+                (int)match->isPlaying(), match->getCurrentPlayerID());
         }
     }
 

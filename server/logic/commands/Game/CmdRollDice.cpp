@@ -1,6 +1,7 @@
 #include "CmdRollDice.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include "Player.hpp"
 #include <iostream>
 
 namespace Monopoly::Game {
@@ -156,7 +157,7 @@ namespace Monopoly::Game {
                 return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
             }
 
-            if (ownerID != clientID) {
+            if (ownerID != -1 && ownerID != clientID) {
                 int rent = match->calculateRent(newPos);
                 match->removePlayerMoney(clientID, rent);
                 match->addPlayerMoney(ownerID, rent);

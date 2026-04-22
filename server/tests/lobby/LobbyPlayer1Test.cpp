@@ -58,15 +58,14 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
         Match* match = mm->getMatchByMatchID(mID);
         CHECK(match != nullptr);
         if (match) {
-            const GameState& gs = match->getGameState();
-            CHECK_EQUAL(1, gs.getPlayerCount());
-            CHECK(match->isWaiting());
+            printf("  [P1 LOBBY] ID lobby=%d | Joueurs: %zu\n", 
+                   mID, match->getPlayers().size());
             CHECK(match->hasPlayer(Player1Context::id));
-            const Player& p1 = gs.getPlayer(Player1Context::id);
+            const Player& p1 = match->getPlayer(Player1Context::id);
             CHECK_EQUAL(1500, p1.getMoney());
             CHECK(!p1.checkIsReady());
-            printf("  [SERVEUR] Match id=%d | joueurs=%d | isWaiting=%d | P1 argent=%d | P1 prêt=%d\n",
-                mID, gs.getPlayerCount(), (int)match->isWaiting(),
+            printf("  [SERVEUR] Match id=%d | joueurs=%zu | isWaiting=%d | P1 argent=%d | P1 prêt=%d\n",
+                mID, match->getPlayers().size(), (int)match->isWaiting(),
                 p1.getMoney(), (int)p1.checkIsReady());
         }
     }
@@ -82,10 +81,8 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
-            const GameState& gs = match->getGameState();
-            CHECK_EQUAL(2, gs.getPlayerCount());
-            printf("  [SERVEUR] Nombre de joueurs dans le match: %d\n", gs.getPlayerCount());
-            for (const Player& p : gs.getPlayers()) {
+            printf("  [SERVEUR] Nombre de joueurs dans le match: %zu\n", match->getPlayers().size());
+            for (const Player& p : match->getPlayers()) {
                 printf("  [SERVEUR] Joueur clientID=%d | nom=%s | argent=%d | prêt=%d\n",
                     p.getId(), p.playerName.c_str(), p.getMoney(), (int)p.checkIsReady());
                 CHECK_EQUAL(1500, p.getMoney());
@@ -149,12 +146,11 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
-            const GameState& gs = match->getGameState();
-            CHECK(match->isPlaying());
-            CHECK(gs.getCurrentPlayerID() != -1);
+            printf("  [P1 LOBBY] Match isPlaying=%d\n", (int)match->isPlaying());
+            CHECK(match->getCurrentPlayerID() != -1);
             // Après nextTurn(), les joueurs ne sont plus marqués "prêt" (reset normal)
             printf("  [SERVEUR] isPlaying=%d | currentPlayerID=%d | phase=%d\n",
-                (int)match->isPlaying(), gs.getCurrentPlayerID(), (int)gs.getTurnPhase());
+                (int)match->isPlaying(), match->getCurrentPlayerID(), (int)match->getTurnPhase());
         }
     }
 

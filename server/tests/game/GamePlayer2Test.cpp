@@ -97,8 +97,8 @@ static void p2WaitForMyTurn(MatchManager* mm, int mID) {
             int currentID = turnEvent["data"]["currentClientID"].get<int>();
             if (currentID == Player2Context::id) {
                 if (m->getCurrentPlayerID() == Player2Context::id &&
-                    (m->getGameState().getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL ||
-                     m->getGameState().getTurnPhase() == GameState::TurnPhase::JAIL_CHOICE)) {
+                    (m->getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL ||
+                     m->getTurnPhase() == GameState::TurnPhase::JAIL_CHOICE)) {
                     return true;
                 }
             }
@@ -106,7 +106,7 @@ static void p2WaitForMyTurn(MatchManager* mm, int mID) {
 
         if (!sentReady &&
             m->getCurrentPlayerID() != Player2Context::id &&
-            m->getGameState().getTurnPhase() == GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+            m->getTurnPhase() == GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
             printf("  [P2 AUTO] Envoi READY_NEXT_TURN (phase detected)\n");
             json msg = {
                 {"mainID", 3}, {"subID", 7},
@@ -117,7 +117,7 @@ static void p2WaitForMyTurn(MatchManager* mm, int mID) {
             sentReady = true;
         }
 
-        if (sentReady && m->getGameState().getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+        if (sentReady && m->getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
             sentReady = false;
         }
 
@@ -206,7 +206,7 @@ void runPlayer2GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
         p2BuyProperty(25);
         Monopoly::Game::CmdRollDice::setForcedDice(Player2Context::id, 5, 4);
         p2RollDice();
-        if (match->getGameState().getTurnPhase() == GameState::TurnPhase::PROPERTY_CHOICE) {
+        if (match->getTurnPhase() == GameState::TurnPhase::PROPERTY_CHOICE) {
             p2BuyProperty(match->getPlayerPosition(Player2Context::id));
         }
         p2EndTurn();

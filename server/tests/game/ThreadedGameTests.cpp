@@ -105,9 +105,8 @@ SUITE(ThreadedGameSuite) {
         CHECK(match != nullptr);
         if (match) {
             CHECK(match->isPlaying());
-            const GameState& gs = match->getGameState();
             printf("  [FINAL] isPlaying=%d | currentPlayerID=%d\n",
-                (int)match->isPlaying(), gs.getCurrentPlayerID());
+                (int)match->isPlaying(), match->getCurrentPlayerID());
 
             // Compter les propriétés de chaque joueur
             int p1Props = 0, p2Props = 0;

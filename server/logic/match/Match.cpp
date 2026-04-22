@@ -48,8 +48,24 @@ const GameState& Match::getGameState() const {
     return gameState;
 }
 
-GameState& Match::getGameState() {
-    return gameState;
+const Player& Match::getPlayer(int clientID) const {
+    return gameState.getPlayer(clientID);
+}
+
+Player& Match::getPlayer(int clientID) {
+    return gameState.getPlayer(clientID);
+}
+
+GameState::TurnPhase Match::getTurnPhase() const {
+    return gameState.getTurnPhase();
+}
+
+const std::vector<Player>& Match::getPlayers() const {
+    return gameState.getPlayers();
+}
+
+const std::vector<std::shared_ptr<ITile>>& Match::getBoard() const {
+    return gameState.getBoard();
 }
 
 std::vector<int> Match::getAllClientID() {
@@ -71,9 +87,9 @@ void Match::setPlayerReadyForNextTurn(int clientID) {
     gameState.getPlayer(clientID).setIsReady();
 }
 
-bool Match::areAllPlayersReady() {
-    std::vector<Player>& playerList = gameState.getPlayers();
-    for (int i = 0; i < playerList.size(); i++) {
+bool Match::areAllPlayersReady() const {
+    const std::vector<Player>& playerList = gameState.getPlayers();
+    for (int i = 0; i < (int)playerList.size(); i++) {
         if (!playerList.at(i).checkIsReady()) {
             return false;
         }
@@ -82,7 +98,7 @@ bool Match::areAllPlayersReady() {
     return true;
 }
 
-int Match::getOwnerID() {
+int Match::getOwnerID() const {
     return this->clientOwnerId;
 }
 
@@ -143,7 +159,7 @@ void Match::sendPlayerToJail(int clientID) {
     gameState.getPlayer(clientID).placeInJail();
 }
 
-int Match::getDoubleCount(int clientID) {
+int Match::getDoubleCount(int clientID) const {
     return gameState.getPlayer(clientID).getDoubleCount();    
 }
 
@@ -160,7 +176,7 @@ void Match::addPlayerMoney(int clientID, int amount) {
     gameState.getPlayer(clientID).addMoney(amount);
 }
 
-ETileType Match::getETileType(int position) {
+ETileType Match::getETileType(int position) const {
     return gameState.getBoard().at(position)->getType();
 }
 
@@ -201,8 +217,8 @@ void Match::nextTurn() {
     gameState.nextTurn();
 }
 
-bool Match::isEveryoneReadyForNextTurn() {
-    std::vector<Player>& players = gameState.getPlayers();
+bool Match::isEveryoneReadyForNextTurn() const {
+    const std::vector<Player>& players = gameState.getPlayers();
     int size = players.size();
 
     for (int i = 0; i < size; i++) {
@@ -213,7 +229,7 @@ bool Match::isEveryoneReadyForNextTurn() {
     return true;
 }
 
-int Match::getPropertyOwner(int propertyID) {
+int Match::getPropertyOwner(int propertyID) const {
     return getProperty(propertyID).getOwnerId();
 }
 
@@ -225,9 +241,9 @@ const IOwnableTile& Match::getProperty(int propertyID) const {
     return gameState.getPropertyByIndex(propertyID);
 }
 
-int Match::getHousePrice(int propertyID) {
-    auto& tile = getProperty(propertyID);
-    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+int Match::getHousePrice(int propertyID) const {
+    const auto& tile = getProperty(propertyID);
+    if (auto street = dynamic_cast<const StreetTile*>(&tile)) {
         return street->getHousePrice();
     }
     return 0;
@@ -240,7 +256,7 @@ void Match::addHouseToProperty(int propertyID) {
     }
 }
 
-int Match::getPropertyPrice(int propertyID) {
+int Match::getPropertyPrice(int propertyID) const {
     return getProperty(propertyID).getPrice();
 }
 
@@ -253,19 +269,19 @@ int Match::getPlayerMoney(int clientID) const {
 }
 
 // TO FINISH
-int Match::getMapID() {
+int Match::getMapID() const {
     return mapID;
 }
 
-int Match::getNumberTurn() {
+int Match::getNumberTurn() const {
     return numberTurn;
 }
 
-int Match::getMoneyStart() {
+int Match::getMoneyStart() const {
     return moneyStart;
 }
 
-json Match::getPlayersJSON() {
+json Match::getPlayersJSON() const {
     json data = json::array();
 
     for (const Player& p : gameState.getPlayers()) {
@@ -299,9 +315,9 @@ void Match::giveGetOutOfJailCard(int clientID, int cardID) {
     gameState.getPlayer(clientID).cards.push_back(cardID);
 }
 
-int Match::getPropertyHouseCount(int propertyID) {
-    auto& tile = getProperty(propertyID);
-    if (auto street = dynamic_cast<StreetTile*>(&tile)) {
+int Match::getPropertyHouseCount(int propertyID) const {
+    const auto& tile = getProperty(propertyID);
+    if (auto street = dynamic_cast<const StreetTile*>(&tile)) {
         return street->getHouseCount();
     }
     return 0;
@@ -311,311 +327,11 @@ void Match::setLastDiceRoll(int roll) {
     gameState.setLastDiceRoll(roll);
 }
 
-returnExecute Match::canRollDice(int playerId) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
 
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
-
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
-
-    if (hasRolledDice(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-    }
-
-    if (isPlayerInJail(playerId)) {
-        if (gameState.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-        }
-
-        if (!canPlayerAttemptJailRoll(playerId)) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-        }
-    } else {
-        if (gameState.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
-        }
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canBuildHouse(int playerId, int propertyId) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!isValidPropertyId(propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (gameState.getTurnPhase() != GameState::TurnPhase::BUILD_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    const IOwnableTile& property = getProperty(propertyId);
-    const StreetTile* street = dynamic_cast<const StreetTile*>(&property);
-
-    if (street == nullptr) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!playerOwnsProperty(playerId, propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!playerOwnsFullColorGroup(playerId, propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (street->getHouseCount() >= 5) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!respectsEvenBuildingRule(propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    if (!canPlayerAfford(playerId, street->getHousePrice())) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canBuyProperty(int playerId, int propertyId) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!isValidPropertyId(propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!isPlayerOnProperty(playerId, propertyId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (gameState.getTurnPhase() != GameState::TurnPhase::PROPERTY_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    const auto& board = gameState.getBoard();
-    const auto& tile = board.at(propertyId);
-
-    const IOwnableTile* ownable = dynamic_cast<const IOwnableTile*>(tile.get());
-    if (ownable == nullptr) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (ownable->getOwnerId() != -1) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    if (!canPlayerAfford(playerId, ownable->getPrice())) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_PROPERTY);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canEndTurn(int playerId) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    GameState::TurnPhase phase = gameState.getTurnPhase();
-
-    if (phase == GameState::TurnPhase::BEFORE_ROLL) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    if (phase == GameState::TurnPhase::JAIL_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    if (phase == GameState::TurnPhase::PROPERTY_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    }
-
-    // if (phase == GameState::TurnPhase::CARD_CHOICE) {
-    //     return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    // }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canGetOutJail(int playerId, const json& data) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (!isPlayerInJail(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (gameState.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    if (!data.contains("method") || !data["method"].is_string()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-    }
-
-    std::string method = data["method"];
-
-    if (method == "pay") {
-        constexpr int jailFee = 50;
-
-        if (!canPlayerAfford(playerId, jailFee)) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-        }
-
-        return returnExecute::success();
-    }
-
-    if (method == "card") {
-        if (!data.contains("cardId") || !data["cardId"].is_number_integer()) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-        }
-
-        int cardId = data["cardId"];
-
-        if (!playerHasCard(playerId, cardId)) {
-            return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-        }
-
-        return returnExecute::success();
-    }
-
-    return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
-}
-
-returnExecute Match::canReadyNextTurn(int playerId) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
-
-    if (gameState.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
-
-    const Player& player = gameState.getPlayer(playerId);
-    if (player.checkIsReady()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canUseCard(int playerId, int cardId, const json& data) const {
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    if (!isPlaying()) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    if (!isPlayerActive(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    // Optional: if cards are turn-restricted
-    if (!isCurrentPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    // Phase check
-    auto phase = gameState.getTurnPhase();
-
-    if (//phase != GameState::TurnPhase::CARD_CHOICE &&
-        phase != GameState::TurnPhase::JAIL_CHOICE) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    // Card existence
-    if (!isValidCardId(cardId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    // Player must have the card
-    if (!playerHasCard(playerId, cardId)) {
-        return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);
-    }
-
-    return returnExecute::success();
-}
 
 bool Match::hasPlayer(int playerId) const
 {
     const auto& players = gameState.getPlayers();
-
     return std::any_of(players.begin(), players.end(),
         [playerId](const Player& p) {
             return p.getId() == playerId;
@@ -790,87 +506,9 @@ bool Match::hasMinimumPlayersToStart() const
     return gameState.getPlayers().size() >= 2;
 }
 
-bool Match::allPlayersReadyToStart() const
-{
-    const auto& players = gameState.getPlayers();
-
-    if (players.empty()) {
-        return false;
-    }
-
-    for (const Player& p : players) {
-        if (!p.checkIsReady()) {
-            return false;
-        }
-    }
-
-    return true;
-}
-
 void Match::setOwner(int playerId)
 {
     clientOwnerId = playerId;
-}
-
-returnExecute Match::canJoinLobby(int playerId, const json& data) const
-{
-    if (!isWaiting()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
-    }
-
-    if (playerIsInLobby(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
-    }
-
-    if (isLobbyFull()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canLeaveLobby(int playerId) const
-{
-    if (!isWaiting()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
-    }
-
-    if (!playerIsInLobby(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canReadyLobby(int playerId) const
-{
-    if (!isWaiting()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
-    }
-
-    if (!playerIsInLobby(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
-    }
-
-    const Player& player = gameState.getPlayer(playerId);
-    if (player.checkIsReady()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
-    }
-
-    return returnExecute::success();
-}
-
-returnExecute Match::canStartGame(int playerId) const
-{
-    if (!isWaiting()) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
-    }
-
-    if (!hasPlayer(playerId)) {
-        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
-    }
-
-    return returnExecute::success();
 }
 
 //phases

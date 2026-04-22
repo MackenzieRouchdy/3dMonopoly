@@ -9,6 +9,8 @@
 #include <vector>
 #include <string>
 #include <StateFinished.hpp>
+#include <algorithm>
+
 using json = nlohmann::json;
 
 class Match {
@@ -27,11 +29,7 @@ private:
 
 public:
     Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
-    Match(int matchId);
     ~Match();
-    void setState(std::unique_ptr<IMatchState> newState);
-    IMatchState& getState() const;
-    const GameState& getGameState() const;
 
 #ifdef TEST_MODE
     static void setForcedCard(int cardID) {
@@ -47,68 +45,35 @@ private:
 public:
 #endif
 
-
-    // Lobby
+    // Lobby Actions
     void removePlayer(int clientID);
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReadyForNextTurn(int clientID);
-    bool areAllPlayersReady();
-    int getOwnerID();
     void start();
     bool addPlayer(int clientID, std::string username);
+    bool transferOwnerIfNeeded(int leavingPlayerId);
 
-
-    // Game
+    // Game Actions
     void setPlayerReady(int clientID);
-    int getCurrentPlayerID() const;
-    bool hasRolledDice(int clientID) const;
-    bool isPlayerInJail(int clientID) const;
     void releasePlayerFromJail(int clientID);
     void sendPlayerToJail(int clientID);
-    int getDoubleCount(int clientID);
     void resetDoubleCount(int clientID);
     void addPlayerMoney(int clientID, int money);
-    enum ETileType getETileType(int clientID);
     int calculateRent(int position);
     int randomCard(enum ETileType t);
     void setRolledDice(int clientID, bool state);
     void incrementTurnsInJail(int clientID);
     void nextTurn();
-    bool isEveryoneReadyForNextTurn();
-    int getPropertyOwner(int propertyID);
-    int getHousePrice(int propertyID);
     void addHouseToProperty(int propertyID);
-    int getPropertyPrice(int propertyID);
-    void setPropertyOwner(int prepertyID, int clientID);
-    int getPlayerMoney(int clientID) const;
     void resetAllPlayersReady();   
-    
     void giveGetOutOfJailCard(int clientID, int cardID);
-    void setPlayerPosition(int clientID, int position);
-    int getPropertyHouseCount(int clientID);
-    int getTurnsInJail(int clientID) const;
     void incrementDoubleCount(int clientID);
-    int getPlayerPosition(int clientID) const;
-    int getMapID();
-    int getNumberTurn();
-    int getMoneyStart();
-    json getPlayersJSON();
-    void setLastDiceRoll(int roll);
-    GameState& getGameState();
     void removePlayerCard(int playerId, int cardId);
+    void beginTurn();
+    void refreshMatchState();
 
-    //validation
-    returnExecute canRollDice(int playerId) const;
-    returnExecute canBuyProperty(int playerId, int propertyId) const;
-    returnExecute canBuildHouse(int playerId, int propertyId) const;
-    returnExecute canUseCard(int playerId, int cardId, const nlohmann::json& data) const;
-    returnExecute canGetOutJail(int playerId, const nlohmann::json& data) const;
-    returnExecute canEndTurn(int playerId) const;
-    returnExecute canReadyNextTurn(int playerId) const;
-    returnExecute canExecute(int playerId, int mainID, int subID, const nlohmann::json& data) const;
-
-    //validation helper
+    // Validation & Helpers
     bool hasPlayer(int playerId) const;
     bool isCurrentPlayer(int playerId) const;
     bool isPlayerActive(int playerId) const;
@@ -124,28 +89,46 @@ public:
     bool respectsEvenBuildingRule(int propertyId) const;
     bool isPlayerOnProperty(int playerId, int propertyId) const;
     bool isValidCardId(int cardId) const;
-
-    //lobby
-    returnExecute canJoinLobby(int playerId, const json& data) const;
-    returnExecute canLeaveLobby(int playerId) const;
-    returnExecute canReadyLobby(int playerId) const;
-    returnExecute canStartGame(int playerId) const;
-
-    //lobby helpers
     bool isWaiting() const;
     bool playerIsInLobby(int playerId) const;
     bool isOwner(int playerId) const;
     bool isLobbyFull() const;
     bool hasMinimumPlayersToStart() const;
-    bool allPlayersReadyToStart() const;
-    void setOwner(int playerId);
-    bool transferOwnerIfNeeded(int leavingPlayerId);
-
-    //playing phases
-    void beginTurn();
-    void setTurnPhase(GameState::TurnPhase phase);
-    void refreshMatchState();
+    bool areAllPlayersReady() const;
+    bool isEveryoneReadyForNextTurn() const;
+    bool hasRolledDice(int clientID) const;
+    bool isPlayerInJail(int clientID) const;
     bool isGameFinishedCondition() const;
-    
 
+    // Getters
+    IMatchState& getState() const;
+    const GameState& getGameState() const;
+    int getOwnerID() const;
+    int getCurrentPlayerID() const;
+    int getDoubleCount(int clientID) const;
+    enum ETileType getETileType(int position) const;
+    int getPropertyOwner(int propertyID) const;
+    int getHousePrice(int propertyID) const;
+    int getPropertyPrice(int propertyID) const;
+    int getPlayerMoney(int clientID) const;
+    int getPropertyHouseCount(int propertyID) const;
+    int getTurnsInJail(int clientID) const;
+    int getPlayerPosition(int clientID) const;
+    int getMapID() const;
+    int getNumberTurn() const;
+    int getMoneyStart() const;
+    json getPlayersJSON() const;
+    const Player& getPlayer(int clientID) const;
+    Player& getPlayer(int clientID);
+    GameState::TurnPhase getTurnPhase() const;
+    const std::vector<Player>& getPlayers() const;
+    const std::vector<std::shared_ptr<ITile>>& getBoard() const;
+
+    // Setters
+    void setState(std::unique_ptr<IMatchState> newState);
+    void setPropertyOwner(int propertyID, int clientID);
+    void setPlayerPosition(int clientID, int position);
+    void setLastDiceRoll(int roll);
+    void setOwner(int playerId);
+    void setTurnPhase(GameState::TurnPhase phase);
 };

@@ -63,29 +63,25 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
 
 const Player& GameState::getPlayer(int clientID) const {
     int size = getPlayerCount();
-    if (size != 0) { 
-        for (int i = 0; i < size; i++) {
-            const Player& p = players.at(i);
-            if (clientID == p.getId()) {
-                return p;
-            }
+    for (int i = 0; i < size; i++) {
+        const Player& p = players.at(i);
+        if (clientID == p.getId()) {
+            return p;
         }
     }
+
     throw std::runtime_error("Joueur pas trouvé");
 }
 
-//overload
-
 Player& GameState::getPlayer(int clientID) {
     int size = getPlayerCount();
-    if (size != 0) { 
-        for (int i = 0; i < size; i++) {
-            Player& p = players.at(i);
-            if (clientID == p.getId()) {
-                return p;
-            }
+    for (int i = 0; i < size; i++) {
+        Player& p = players.at(i);
+        if (clientID == p.getId()) {
+            return p;
         }
     }
+    
     throw std::runtime_error("Joueur pas trouvé");
 }
 

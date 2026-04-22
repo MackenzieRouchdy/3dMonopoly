@@ -117,8 +117,8 @@ static void p1WaitForMyTurn(MatchManager* mm, int mID) {
             int currentID = turnEvent["data"]["currentClientID"].get<int>();
             if (currentID == Player1Context::id) {
                 if (m->getCurrentPlayerID() == Player1Context::id &&
-                    (m->getGameState().getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL ||
-                     m->getGameState().getTurnPhase() == GameState::TurnPhase::JAIL_CHOICE)) {
+                    (m->getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL ||
+                     m->getTurnPhase() == GameState::TurnPhase::JAIL_CHOICE)) {
                     return true;
                 }
             }
@@ -126,7 +126,7 @@ static void p1WaitForMyTurn(MatchManager* mm, int mID) {
 
         if (!sentReady &&
             m->getCurrentPlayerID() != Player1Context::id &&
-            m->getGameState().getTurnPhase() == GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+            m->getTurnPhase() == GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
             printf("  [P1 AUTO] Envoi READY_NEXT_TURN (phase detected)\n");
             json msg = {
                 {"mainID", 3}, {"subID", 7},
@@ -137,7 +137,7 @@ static void p1WaitForMyTurn(MatchManager* mm, int mID) {
             sentReady = true;
         }
 
-        if (sentReady && m->getGameState().getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+        if (sentReady && m->getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
             sentReady = false;
         }
 
@@ -209,10 +209,10 @@ void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm) {
         Monopoly::Game::CmdRollDice::setForcedDice(Player1Context::id, 3, 3);
         p1RollDice();
         p1BuyProperty(16);
-        if (match->getGameState().getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL) {
+        if (match->getTurnPhase() == GameState::TurnPhase::BEFORE_ROLL) {
             Monopoly::Game::CmdRollDice::setForcedDice(Player1Context::id, 2, 1);
             p1RollDice();
-            if (match->getGameState().getTurnPhase() == GameState::TurnPhase::PROPERTY_CHOICE) {
+            if (match->getTurnPhase() == GameState::TurnPhase::PROPERTY_CHOICE) {
                 p1BuyProperty(match->getPlayerPosition(Player1Context::id));
             }
         }

@@ -1,6 +1,7 @@
 #include "CmdReady.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include <iostream>
 
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
@@ -22,8 +23,6 @@ namespace Monopoly::Lobby {
             }
 
         } catch (const std::exception& e) {
-            std::cout << "EXCEPTION READY: " << e.what() << std::endl;
-
             json errorResponse = MessageBuilder::buildError(
                 msg.mainID,
                 msg.subID,
