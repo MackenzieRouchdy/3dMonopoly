@@ -148,7 +148,9 @@ namespace Monopoly::Game {
             int ownerID = match->getPropertyOwner(newPos);
 
             if (ownerID == -1) {
-                return GameState::TurnPhase::PROPERTY_CHOICE;
+                // Après l'implémentation des enchere mettre 
+                // return GameState::TurnPhase::PROPERTY_CHOICE;
+                return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
             }
 
             if (ownerID != clientID) {
