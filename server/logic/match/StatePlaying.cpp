@@ -149,15 +149,9 @@ returnExecute StatePlaying::canEndTurn(const Match& match, int playerId) const {
     if (!match.hasPlayer(playerId) ||
         !match.isPlayerActive(playerId) ||
         !match.isCurrentPlayer(playerId) ||
-        phase == GameState::TurnPhase::BEFORE_ROLL ||
-        phase == GameState::TurnPhase::JAIL_CHOICE ||
-        phase == GameState::TurnPhase::PROPERTY_CHOICE) {
+        phase == GameState::TurnPhase::JAIL_CHOICE) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
     }
-
-    // if (phase == GameState::TurnPhase::CARD_CHOICE) {
-    //     return returnExecute::failure(Codes::ErrorCode::CANNOT_END_TURN);
-    // }
 
     return returnExecute::success();
 }
@@ -168,24 +162,11 @@ returnExecute StatePlaying::canGetOutJail(const Match& match, int playerId, cons
         !match.isCurrentPlayer(playerId) ||
         !match.isPlayerInJail(playerId) ||
         match.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE ||
-        !data.contains("method") || !data["method"].is_string()) {
+        !match.canPlayerAfford(playerId, 50)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
     }
 
-    std::string method = data["method"];
-
-    if (method == "pay") {
-        if (match.canPlayerAfford(playerId, 50)) {
-            return returnExecute::success();
-        }
-    } else if (method == "card") {
-        if (data.contains("cardId") && data.at("cardId").is_number_integer() && 
-            match.playerHasCard(playerId, data.at("cardId"))) {
-            return returnExecute::success();
-        }
-    }
-
-    return returnExecute::failure(Codes::ErrorCode::CANNOT_GET_OUT_JAIL);
+    return returnExecute::success();
 }
 
 returnExecute StatePlaying::canReadyNextTurn(const Match& match, int playerId) const {

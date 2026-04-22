@@ -87,8 +87,9 @@ namespace Monopoly::Game {
         Match* match, int clientID, int d1, int d2, int* outCardID) {
 
         bool isDouble = (d1 == d2);
+        bool wasInJail = match->isPlayerInJail(clientID);
 
-        if (match->isPlayerInJail(clientID)) {
+        if (wasInJail) {
             match->incrementTurnsInJail(clientID);
 
             if (isDouble) {
@@ -99,20 +100,20 @@ namespace Monopoly::Game {
                     match->releasePlayerFromJail(clientID);
                 } else {
                     match->setRolledDice(clientID, true);
-                    return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+                    return GameState::TurnPhase::WAITING_NEXT_TURN;
                 }
             }
         }
 
-        if (isDouble) {
+        if (isDouble && !wasInJail) {
             match->incrementDoubleCount(clientID);
             if (match->getDoubleCount(clientID) == 3) {
                 match->sendPlayerToJail(clientID);
                 match->resetDoubleCount(clientID);
                 match->setRolledDice(clientID, true);
-                return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+                return GameState::TurnPhase::WAITING_NEXT_TURN;
             }
-        } else {
+        } else if (!isDouble) {
             match->resetDoubleCount(clientID);
         }
 
@@ -131,42 +132,51 @@ namespace Monopoly::Game {
         if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             *outCardID = match->randomCard(tileType);
             applyCardEffect(match, clientID, *outCardID);
+            if (isDouble) {
+                return GameState::TurnPhase::BEFORE_ROLL;
+            }
             match->setRolledDice(clientID, true);
-            return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+            return GameState::TurnPhase::WAITING_NEXT_TURN;
         }
 
-        if (tileType == ETileType::GO_TO_JAIL) {
+        else if (tileType == ETileType::GO_TO_JAIL) {
             *outCardID = 10;
             match->sendPlayerToJail(clientID);
             match->resetDoubleCount(clientID);
             match->setRolledDice(clientID, true);
-            return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+            return GameState::TurnPhase::WAITING_NEXT_TURN;
         }
 
-        if (tileType == ETileType::PROPERTY ||
-            tileType == ETileType::RAILROAD ||
-            tileType == ETileType::UTILITY || 
-            tileType == ETileType::JAIL) {
+        else if (tileType == ETileType::FREE_PARKING || tileType == ETileType::GO || tileType == ETileType::JAIL) {
+            if (isDouble) {
+                return GameState::TurnPhase::BEFORE_ROLL;
+            }
+            match->setRolledDice(clientID, true);
+            return GameState::TurnPhase::WAITING_NEXT_TURN;
+        }
 
+        else {
             *outCardID = newPos;
             int ownerID = match->getPropertyOwner(newPos);
 
-            if (ownerID == -1 && !isDouble) {
-                // Après l'implémentation des enchere mettre 
-                // return GameState::TurnPhase::PROPERTY_CHOICE;
-                return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+            if (ownerID == -1) {
+                return GameState::TurnPhase::PROPERTY_CHOICE;
             }
 
-            if (ownerID != -1 && ownerID != clientID) {
+            if (ownerID != clientID) {
                 int rent = match->calculateRent(newPos);
                 match->removePlayerMoney(clientID, rent);
                 match->addPlayerMoney(ownerID, rent);
             }
+
+            if (ownerID == clientID && match->playerOwnsFullColorGroup(clientID, newPos)) {
+                return GameState::TurnPhase::BUILD_CHOICE;
+            }
         }
 
-        if (!isDouble) {
+        if (!isDouble || wasInJail) {
             match->setRolledDice(clientID, true);
-            return GameState::TurnPhase::WAITING_NEXT_TURN_READY;
+            return GameState::TurnPhase::WAITING_NEXT_TURN;
         }
 
         return GameState::TurnPhase::BEFORE_ROLL;
@@ -174,40 +184,40 @@ namespace Monopoly::Game {
 
     void CmdRollDice::applyCardEffect(Match* match, int clientID, int cardID) {
         switch (cardID) {
-            case 100:
-                match->setPlayerPosition(clientID, 0);
-                match->addPlayerMoney(clientID, 200);
-                break;
-            case 101:
-                match->addPlayerMoney(clientID, 200);
-                break;
-            case 102:
-                match->removePlayerMoney(clientID, 150);
-                break;
-            case 103:
-                match->giveGetOutOfJailCard(clientID, cardID);
-                break;
-            case 104:
-                match->sendPlayerToJail(clientID);
-                match->setRolledDice(clientID, true);
-                break;
-            case 200:
-                match->addPlayerMoney(clientID, 100);
-                break;
-            case 201:
-                match->addPlayerMoney(clientID, 100);
-                break;
-            case 202:
-                match->removePlayerMoney(clientID, 50);
-                break;
-            case 203:
-                match->giveGetOutOfJailCard(clientID, cardID);
-                break;
-            case 204:
-                match->removePlayerMoney(clientID, 15);
-                break;
-            default:
-                break;
+        case 100:
+            match->setPlayerPosition(clientID, 0);
+            match->addPlayerMoney(clientID, 200);
+            break;
+        case 101:
+            match->addPlayerMoney(clientID, 200);
+            break;
+        case 102:
+            match->removePlayerMoney(clientID, 150);
+            break;
+        case 103:
+            match->giveGetOutOfJailCard(clientID, cardID);
+            break;
+        case 104:
+            match->sendPlayerToJail(clientID);
+            match->setRolledDice(clientID, true);
+            break;
+        case 200:
+            match->addPlayerMoney(clientID, 100);
+            break;
+        case 201:
+            match->addPlayerMoney(clientID, 100);
+            break;
+        case 202:
+            match->removePlayerMoney(clientID, 50);
+            break;
+        case 203:
+            match->giveGetOutOfJailCard(clientID, cardID);
+            break;
+        case 204:
+            match->removePlayerMoney(clientID, 15);
+            break;
+        default:
+            break;
         }
     }
 

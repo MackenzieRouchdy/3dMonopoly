@@ -27,7 +27,6 @@ public:
         TURN_START,
         JAIL_CHOICE,
         BEFORE_ROLL,
-        AFTER_ROLL,
         WAITING_NEXT_TURN,
         PROPERTY_CHOICE,
         BUILD_CHOICE,

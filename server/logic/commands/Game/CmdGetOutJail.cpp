@@ -5,20 +5,9 @@
 namespace Monopoly::Game {
     void CmdGetOutJail::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            std::string method = msg.data.at("method");
-
-            // Apply consequences
-            if (method == "pay") {
-                match->removePlayerMoney(msg.clientID, 50);
-            } else if (method == "card") {
-                int cardID = msg.data.at("cardId");
-                match->removePlayerCard(msg.clientID, cardID);
-            }
-
+            match->removePlayerMoney(msg.clientID, 50);
             match->releasePlayerFromJail(msg.clientID);
             match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
-
-            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
             json payload = {
                 {"clientID", msg.clientID}
@@ -26,11 +15,9 @@ namespace Monopoly::Game {
             json responseServerPush =
                 MessageBuilder::buildServerPush(Codes::EventType::GOT_OUT_OF_JAIL, payload);
 
-            std::vector<int> asker = {msg.clientID};
             std::vector<int> allPlayers = match->getAllClientID();
 
             for (IObserver* o : obs) {
-                o->update(response, asker);
                 o->update(responseServerPush, allPlayers);
             }
 

@@ -8,18 +8,10 @@ namespace Monopoly::Game {
     try {
         int cardID = msg.data.at("cardID");
 
+        match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+
         routeCardEffect(match, msg.clientID, cardID);
         match->removePlayerCard(msg.clientID, cardID);
-
-        if (match->isPlayerInJail(msg.clientID)) {
-            match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
-        } else {
-            match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
-        }
-
-        match->refreshMatchState();
-
-        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
         json payload = {
             {"clientID", msg.clientID},
@@ -31,11 +23,8 @@ namespace Monopoly::Game {
         json responseServerPush =
             MessageBuilder::buildServerPush(Codes::EventType::USE_CARD, payload);
 
-        std::vector<int> asker = {msg.clientID};
         std::vector<int> allPlayers = match->getAllClientID();
-
         for (IObserver* o : obs) {
-            o->update(response, asker);
             o->update(responseServerPush, allPlayers);
         }
 
@@ -61,20 +50,20 @@ namespace Monopoly::Game {
 
     void CmdUseCard::routeCardEffect(Match* match, int clientID, int cardID) {
         switch (cardID) {
-            case 100: effectMoveToStart(match, clientID); break;
-            case 101: effectReceiveMoney(match, clientID, 200); break;
-            case 102: effectPayMoney(match, clientID, 150); break;
-            case 103: effectGetOutJailFree(match, clientID, cardID); break;
-            case 104: effectGoToJail(match, clientID); break;
+        case 100: effectMoveToStart(match, clientID); break;
+        case 101: effectReceiveMoney(match, clientID, 200); break;
+        case 102: effectPayMoney(match, clientID, 150); break;
+        case 103: effectGetOutJailFree(match, clientID, cardID); break;
+        case 104: effectGoToJail(match, clientID); break;
 
-            case 200: effectReceiveMoney(match, clientID, 100); break;
-            case 201: effectReceiveMoney(match, clientID, 100); break;
-            case 202: effectPayMoney(match, clientID, 50); break;
-            case 203: effectGetOutJailFree(match, clientID, cardID); break;
-            case 204: effectPayMoney(match, clientID, 15); break;
+        case 200: effectReceiveMoney(match, clientID, 100); break;
+        case 201: effectReceiveMoney(match, clientID, 100); break;
+        case 202: effectPayMoney(match, clientID, 50); break;
+        case 203: effectGetOutJailFree(match, clientID, cardID); break;
+        case 204: effectPayMoney(match, clientID, 15); break;
 
-            default:
-                throw std::runtime_error("UNKNOWN_CARD_ID");
+        default:
+            throw std::runtime_error("UNKNOWN_CARD_ID");
         }
     }
 
