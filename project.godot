@@ -21,6 +21,7 @@ Global="*uid://2yd8wjn2ny51"
 Reseau="*uid://b43pmbimkoj7h"
 GameData="*uid://dl3i3cdibam0w"
 UiAnimationManager="*uid://u8gh4vl00y87"
+SoundManager="*uid://bk6i7fqqj27ll"
 
 [display]
 
