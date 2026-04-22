@@ -12,6 +12,8 @@ namespace Monopoly::Game {
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
+            // Initialize Random Number Generator
+            std::srand(std::time(nullptr));
 
 #ifdef TEST_MODE
             int d1, d2;
