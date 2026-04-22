@@ -83,13 +83,16 @@ returnExecute StatePlaying::canRollDice(const Match& match, int playerId) const 
         return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
     }
 
+    GameState::TurnPhase phase = match.getTurnPhase();
     if (match.isPlayerInJail(playerId)) {
-        if (match.getTurnPhase() != GameState::TurnPhase::JAIL_CHOICE ||
+        if (phase != GameState::TurnPhase::JAIL_CHOICE ||
             !match.canPlayerAttemptJailRoll(playerId)) {
             return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
         }
     } else {
-        if (match.getTurnPhase() != GameState::TurnPhase::BEFORE_ROLL) {
+        if (phase != GameState::TurnPhase::BEFORE_ROLL &&
+            phase != GameState::TurnPhase::BUILD_CHOICE &&
+            phase != GameState::TurnPhase::PROPERTY_CHOICE) {
             return returnExecute::failure(Codes::ErrorCode::CANNOT_ROLL_DICE);
         }
     }
