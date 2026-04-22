@@ -144,7 +144,8 @@ namespace Monopoly::Game {
 
         if (tileType == ETileType::PROPERTY ||
             tileType == ETileType::RAILROAD ||
-            tileType == ETileType::UTILITY) {
+            tileType == ETileType::UTILITY || 
+            tileType == ETileType::JAIL) {
 
             *outCardID = newPos;
             int ownerID = match->getPropertyOwner(newPos);
