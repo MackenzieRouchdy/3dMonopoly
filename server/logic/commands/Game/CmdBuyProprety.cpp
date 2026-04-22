@@ -11,7 +11,12 @@ namespace Monopoly::Game {
 
         match->removePlayerMoney(msg.clientID, propertyPrice);
         match->setPropertyOwner(propertyID, msg.clientID);
-        match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
+
+        if (match->getPlayerHasRolledDouble(msg.clientID)) {
+            match->setTurnPhase(GameState::TurnPhase::PROPERTY_CHOICE);
+        } else {
+            match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
+        }
 
         json payload = {
             {"clientID", msg.clientID},

@@ -94,6 +94,7 @@ public:
     bool isPlayerInJail(int clientID) const;
     bool isGameFinishedCondition() const;
     bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
+    bool getPlayerHasRolledDouble(int clientID) const;
 
     // Getters
     IMatchState& getState() const;

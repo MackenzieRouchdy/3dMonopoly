@@ -509,3 +509,7 @@ void Match::refreshMatchState() {
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
     return gameState.ownerHasAllPropertyColors(playerId, color);
 }
+
+bool Match::getPlayerHasRolledDouble(int clientID) const {
+    return getDoubleCount(clientID) > 0;
+}
