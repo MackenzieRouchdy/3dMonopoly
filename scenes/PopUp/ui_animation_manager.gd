@@ -6,6 +6,8 @@ extends Node
 @export var gain_color: Color = Color(0.3, 1.0, 0.4)
 @export var loss_color: Color = Color(1.0, 0.35, 0.35)
 
+
+
 var floating_container: CanvasLayer
 
 func _ready():

@@ -69,4 +69,16 @@ func set_selected(selected: bool) -> void:
 		hover_color if button.is_hovered() else normal_color
 	)
 
+
+func _on_button_leave_pressed()-> void:
+	$"../../../../QuitterPannel".show()
 	
+
+
+
+func _on_camera_pressed()-> void:
+	Global.is_global_view = !Global.is_global_view
+	if(Global.is_global_view):
+		Global.request_camera_global_view.emit()
+	else:
+		Global.request_camera_pion_view.emit()

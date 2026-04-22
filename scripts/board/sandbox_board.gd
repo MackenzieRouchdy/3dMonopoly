@@ -53,6 +53,8 @@ func _ready() -> void:
 	_spawn_highlighter()
 	_spawn_day_night()
 	_spawn_rent_hurt()
+	Global.request_camera_global_view.connect(camera_vue_globale)
+	Global.request_camera_pion_view.connect(camera_vue_pion)
 
 	# Recherche des nodes après le chargement de la map
 	animation_player = find_child("AnimationPlayer", true, false)
