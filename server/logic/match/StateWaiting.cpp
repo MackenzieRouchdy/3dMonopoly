@@ -71,7 +71,7 @@ returnExecute StateWaiting::canExecute(const Match& match, const Message& msg) {
 
 returnExecute StateWaiting::canJoinLobby(const Match& match, int playerId, const nlohmann::json& data) const
 {
-    if (match.playerIsInLobby(playerId) || match.isLobbyFull()) {
+    if (match.hasPlayer(playerId) || match.isLobbyFull()) {
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
     }
 
@@ -80,7 +80,7 @@ returnExecute StateWaiting::canJoinLobby(const Match& match, int playerId, const
 
 returnExecute StateWaiting::canLeaveLobby(const Match& match, int playerId) const
 {
-    if (!match.playerIsInLobby(playerId)) {
+    if (!match.hasPlayer(playerId)) {
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
     }
 
@@ -89,7 +89,7 @@ returnExecute StateWaiting::canLeaveLobby(const Match& match, int playerId) cons
 
 returnExecute StateWaiting::canReadyLobby(const Match& match, int playerId) const
 {
-    if (!match.playerIsInLobby(playerId) || match.getPlayer(playerId).checkIsReady()) {
+    if (!match.hasPlayer(playerId) || match.getPlayer(playerId).checkIsReady()) {
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
     }
 

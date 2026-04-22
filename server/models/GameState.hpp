@@ -5,6 +5,7 @@
 #include "EColorGroup.hpp"
 #include <vector>
 #include <string>
+#include <memory>
 
 class Player;
 class IOwnableTile;
@@ -12,16 +13,6 @@ class IOwnableTile;
 using json = nlohmann::json;
 
 class GameState {
-private:
-    std::vector<Player> players; 
-    std::vector<std::shared_ptr<ITile>> board;
-    std::vector<int> cards;
-
-    std::vector<IOwnableTile*> getPropertiesByColor(EColorGroup color);
-
-    
-    int lastDiceRoll = 0;  // somme du dernier lancer, utilisée par UtilityTile::getCurrentRent
-
 public:
     enum class TurnPhase {
         TURN_START,
@@ -33,42 +24,48 @@ public:
         WAITING_NEXT_TURN_READY
     };
 
-    int currentPlayerID = -1;
-    TurnPhase getTurnPhase() const;
-    void setTurnPhase(TurnPhase phase);
-
+private:
+    std::vector<Player> players; 
+    std::vector<std::shared_ptr<ITile>> board;
+    std::vector<int> cards;
+    
     TurnPhase turnPhase;
+    int currentPlayerID = -1;
+    int lastDiceRoll = 0;
 
+    std::vector<IOwnableTile*> getPropertiesByColor(EColorGroup color) const;
+
+public:
     GameState();
     ~GameState() = default;
 
-    int getCurrentPlayerID() const;
-
-    const Player& getPlayer(int id) const;
-    Player& getPlayer(int id);
-    IOwnableTile& getPropertyByIndex(int index);
-    IOwnableTile& getPropertyByIndex(int index) const;
-    IOwnableTile& getPropertyByID(int propertyID);
-    ITile& getTile(int index);
-
-    bool ownerHasAllPropertyColors(int playerId,  EColorGroup color);
-
+    void nextTurn();
     void addPlayer(int clientID, const std::string& name, int initialMoney);
     void removePlayer(int clientID);
-    
-    int getPlayerCount() const;
-    void nextTurn();
-
-
-    std::vector<Player>& getPlayers();
-    const std::vector<Player>& getPlayers() const;
-    std::vector<std::shared_ptr<ITile>>& getBoard();
-    const std::vector<std::shared_ptr<ITile>>&  getBoard() const;
-    const std::vector<int>& getCards() const;
-    std::vector<IOwnableTile*> getAllProperties();
-
+    bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
+    void setLastDiceRoll(int roll);
     json toJSON() const;
 
-    void setLastDiceRoll(int roll);
-    int  getLastDiceRoll() const;
+    // Getters
+    TurnPhase getTurnPhase() const;
+    int getCurrentPlayerID() const;
+    int getPlayerCount() const;
+    Player& getPlayer(int id);
+    const Player& getPlayer(int id) const;
+    std::vector<Player>& getPlayers();
+    const std::vector<Player>& getPlayers() const;
+    ITile& getTile(int index);
+    const ITile& getTile(int index) const;
+    IOwnableTile& getPropertyByID(int index);
+    const IOwnableTile& getPropertyByID(int index) const;
+    const std::vector<IOwnableTile*> getAllProperties() const;
+    int getLastDiceRoll() const;
+    const std::vector<int>& getCards() const;
+    std::vector<std::shared_ptr<ITile>>& getBoard();
+    const std::vector<std::shared_ptr<ITile>>& getBoard() const;
+
+    // Setters
+    void setTurnPhase(TurnPhase phase);
+    void setCurrentPlayerID(int id);
+    
 };

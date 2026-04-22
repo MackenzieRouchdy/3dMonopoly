@@ -5,6 +5,9 @@
 #include "UtilityTile.hpp"
 #include "StandardTile.hpp"
 #include "EColorGroup.hpp"
+#include <algorithm>
+#include <stdexcept>
+#include <iostream>
 
 GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.clear();
@@ -61,41 +64,27 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     cards = {100, 101, 102, 103, 104, 200, 201, 202, 203, 204};
 }
 
-const Player& GameState::getPlayer(int clientID) const {
-    int size = getPlayerCount();
-    for (int i = 0; i < size; i++) {
-        const Player& p = players.at(i);
-        if (clientID == p.getId()) {
-            return p;
+void GameState::nextTurn() {
+    if (players.empty()) return;
+    for (auto& p : players) {
+        p.setNotReady();
+        p.setHasRolledDice(false);
+    }
+    int currentIdx = -1;
+    for (int i = 0; i < (int)players.size(); i++) {
+        if (players[i].getId() == currentPlayerID) {
+            currentIdx = i;
+            break;
         }
     }
-
-    throw std::runtime_error("Joueur pas trouvé");
-}
-
-Player& GameState::getPlayer(int clientID) {
-    int size = getPlayerCount();
-    for (int i = 0; i < size; i++) {
-        Player& p = players.at(i);
-        if (clientID == p.getId()) {
-            return p;
+    for (int i = 1; i <= (int)players.size(); i++) {
+        int nextIdx = (currentIdx + i) % players.size();
+        if (!players[nextIdx].getIsEliminated()) {
+            currentPlayerID = players[nextIdx].getId();
+            return;
         }
     }
-    
-    throw std::runtime_error("Joueur pas trouvé");
-}
-
-IOwnableTile& GameState::getPropertyByIndex(int index) const {
-    auto t = board.at(index);
-    if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
-        return *p;
-    }
-    throw std::runtime_error("La case n'est pas une propriete");
-}
-
-ITile& GameState::getTile(int index) {
-    if (index < 0 || index >= (int)board.size()) throw std::out_of_range("Index invalide");
-    return *board.at(index);
+    currentPlayerID = -1;
 }
 
 void GameState::addPlayer(int clientID, const std::string& name, int initialMoney) {
@@ -104,151 +93,97 @@ void GameState::addPlayer(int clientID, const std::string& name, int initialMone
     players.emplace_back(p);
 }
 
-int GameState::getPlayerCount() const {
-    return static_cast<int>(players.size());
-}
-
-void GameState::nextTurn() {
-    if (players.empty()) return;
-
-    // Réinitialisation globale
-    for (auto& p : players) {
-        p.setNotReady();
-        p.setHasRolledDice(false);
-    }
-
-    // Trouver l'index du joueur actuel (ou -1 si début)
-    int currentIdx = -1;
-    for (int i = 0; i < (int)players.size(); i++) {
-        if (players[i].getId() == currentPlayerID) currentIdx = i;
-    }
-
-    // Trouver le prochain joueur non éliminé
-    for (int i = 1; i <= (int)players.size(); i++) {
-        int nextIdx = (currentIdx + i) % players.size();
-        if (!players[nextIdx].getIsEliminated()) {
-            currentPlayerID = players[nextIdx].getId();
-            return;
-        }
-    }
-    // Aucun joueur actif : fin de partie
-    currentPlayerID = -1;
-}
-
-std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) {
-    std::vector<IOwnableTile*> result;
-    for (auto& t : board) {
-        if (auto street = std::dynamic_pointer_cast<StreetTile>(t)) {
-            if (street->getColor() == color) {
-                result.push_back(street.get());
-            }
-        }
-    }
-    return result;
-}
-
-bool GameState::ownerHasAllPropertyColors(int ownerId, EColorGroup color)  {
-    std::vector<IOwnableTile*> neededEProperties = getPropertiesByColor(color);
-
-    if (neededEProperties.empty()) {
-        return false;
-    }
-
-    for (int i = 0; i < (int)neededEProperties.size(); i++) {
-        if(neededEProperties.at(i)->getOwnerId() != ownerId) {
-            return false;
-        }
-    }
-    return true;
- }
-
-std::vector<Player>& GameState::getPlayers() {
-    return players;
-}
-
- const std::vector<Player>& GameState::getPlayers() const {
-    return players;
- }
-
-std::vector<std::shared_ptr<ITile>>& GameState::getBoard() {
-    return this->board;
-}
-const std::vector<std::shared_ptr<ITile>>& GameState::getBoard() const {
-    return this->board;
-}
-
- int GameState::getCurrentPlayerID() const {
-     return this->currentPlayerID;
- }
-
- const std::vector<int>& GameState::getCards() const {
-    return this->cards;
- }
-
-std::vector<IOwnableTile*> GameState::getAllProperties() {
-    std::vector<IOwnableTile*> result;
-    for (auto& t : board) {
-        if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
-            result.push_back(p.get());
-        }
-    }
-    return result;
-}
-
 void GameState::removePlayer(int clientID) {
     bool wasCurrentPlayer = (clientID == currentPlayerID);
-
-    players.erase(
-        std::remove_if(players.begin(), players.end(),
-            [clientID](const Player& p) {
-                return p.getId() == clientID;
-            }),
-        players.end()
-    );
-
-    // Si le joueur supprimé était le joueur actif, passer au suivant
-    if (wasCurrentPlayer) {
-        nextTurn();
-    }
+    players.erase(std::remove_if(players.begin(), players.end(), [clientID](const Player& p) { return p.getId() == clientID; }), players.end());
+    if (wasCurrentPlayer) nextTurn();
 }
+
+bool GameState::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
+    std::vector<IOwnableTile*> neededEProperties = getPropertiesByColor(color);
+    if (neededEProperties.empty()) return false;
+    for (auto* property : neededEProperties) {
+        if (property->getOwnerId() != playerId) return false;
+    }
+    return true;
+}
+
+void GameState::setLastDiceRoll(int roll) { lastDiceRoll = roll; }
 
 json GameState::toJSON() const {
     json result;
-
     result["currentPlayerID"] = currentPlayerID;
-
     json playersJSON = json::array();
-    for (int i = 0; i < (int)players.size(); i++) {
-        const Player& p = players.at(i);
-        json playerJSON = {
-            {"id",       p.getId()},
-            {"name",     p.playerName},
-            {"money",    p.getMoney()},
-            {"position", p.getPosition()},
-            {"inJail",   p.checkIfInJail()},
-            {"isReady",  p.checkIsReady()}
-        };
+    for (const auto& p : players) {
+        json playerJSON = {{"id", p.getId()}, {"name", p.playerName}, {"money", p.getMoney()}, {"position", p.getPosition()}, {"inJail", p.checkIfInJail()}, {"isReady", p.checkIsReady()}};
         playersJSON.push_back(playerJSON);
     }
     result["players"] = playersJSON;
-
     return result;
 }
-void GameState::setLastDiceRoll(int roll) {
-    lastDiceRoll = roll;
+
+// Getters
+GameState::TurnPhase GameState::getTurnPhase() const { return turnPhase; }
+int GameState::getCurrentPlayerID() const { return currentPlayerID; }
+int GameState::getPlayerCount() const { return static_cast<int>(players.size()); }
+
+Player& GameState::getPlayer(int id) {
+    for (auto& p : players) { if (p.getId() == id) return p; }
+    throw std::runtime_error("Joueur non trouvé : " + std::to_string(id));
 }
 
-int GameState::getLastDiceRoll() const {
-    return lastDiceRoll;
+const Player& GameState::getPlayer(int id) const {
+    for (const auto& p : players) { if (p.getId() == id) return p; }
+    throw std::runtime_error("Joueur non trouvé : " + std::to_string(id));
 }
 
+std::vector<Player>& GameState::getPlayers() { return players; }
+const std::vector<Player>& GameState::getPlayers() const { return players; }
 
-
-void GameState::setTurnPhase(TurnPhase phase) {
-    turnPhase = phase;
+ITile& GameState::getTile(int index) {
+    if (index < 0 || index >= (int)board.size()) throw std::out_of_range("Index de case invalide");
+    return *board.at(index);
 }
 
+const ITile& GameState::getTile(int index) const {
+    if (index < 0 || index >= (int)board.size()) throw std::out_of_range("Index de case invalide");
+    return *board.at(index);
+}
 
-GameState::TurnPhase GameState::getTurnPhase() const {
-    return this->turnPhase;
+IOwnableTile& GameState::getPropertyByID(int index) {
+    auto t = board.at(index);
+    if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) return *p;
+    throw std::runtime_error("La case d'index " + std::to_string(index) + " n'est pas une propriété");
+}
+
+const IOwnableTile& GameState::getPropertyByID(int index) const {
+    auto t = board.at(index);
+    if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) return *p;
+    throw std::runtime_error("La case d'index " + std::to_string(index) + " n'est pas une propriété");
+}
+
+const std::vector<IOwnableTile*> GameState::getAllProperties() const {
+    std::vector<IOwnableTile*> result;
+    for (auto& t : board) { if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) result.push_back(p.get()); }
+    return result;
+}
+
+int GameState::getLastDiceRoll() const { return lastDiceRoll; }
+const std::vector<int>& GameState::getCards() const { return cards; }
+std::vector<std::shared_ptr<ITile>>& GameState::getBoard() { return board; }
+const std::vector<std::shared_ptr<ITile>>& GameState::getBoard() const { return board; }
+
+// Setters
+void GameState::setTurnPhase(TurnPhase phase) { turnPhase = phase; }
+void GameState::setCurrentPlayerID(int id) { currentPlayerID = id; }
+
+// Private Helpers
+std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) const {
+    std::vector<IOwnableTile*> result;
+    for (const auto& t : board) {
+        if (auto street = std::dynamic_pointer_cast<StreetTile>(t)) {
+            if (street->getColor() == color) result.push_back(street.get());
+        }
+    }
+    return result;
 }

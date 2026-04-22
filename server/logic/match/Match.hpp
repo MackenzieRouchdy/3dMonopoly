@@ -49,13 +49,11 @@ public:
     void removePlayer(int clientID);
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
-    void setPlayerReadyForNextTurn(int clientID);
+    void setPlayerReady(int clientID);
     void start();
     bool addPlayer(int clientID, std::string username);
-    bool transferOwnerIfNeeded(int leavingPlayerId);
 
     // Game Actions
-    void setPlayerReady(int clientID);
     void releasePlayerFromJail(int clientID);
     void sendPlayerToJail(int clientID);
     void resetDoubleCount(int clientID);
@@ -78,9 +76,7 @@ public:
     bool isCurrentPlayer(int playerId) const;
     bool isPlayerActive(int playerId) const;
     bool isPlaying() const;
-    bool hasPendingResolution() const;
     bool isValidPropertyId(int propertyId) const;
-    bool isBuildableProperty(int propertyId) const;
     bool playerOwnsProperty(int playerId, int propertyId) const;
     bool playerOwnsFullColorGroup(int playerId, int propertyId) const;
     bool canPlayerAfford(int playerId, int amount) const;
@@ -90,15 +86,14 @@ public:
     bool isPlayerOnProperty(int playerId, int propertyId) const;
     bool isValidCardId(int cardId) const;
     bool isWaiting() const;
-    bool playerIsInLobby(int playerId) const;
     bool isOwner(int playerId) const;
     bool isLobbyFull() const;
     bool hasMinimumPlayersToStart() const;
     bool areAllPlayersReady() const;
-    bool isEveryoneReadyForNextTurn() const;
     bool hasRolledDice(int clientID) const;
     bool isPlayerInJail(int clientID) const;
     bool isGameFinishedCondition() const;
+    bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
 
     // Getters
     IMatchState& getState() const;

@@ -83,7 +83,7 @@ void Match::removePlayerMoney(int clientID, int money) {
     gameState.getPlayer(clientID).removeMoney(money);
 }
 
-void Match::setPlayerReadyForNextTurn(int clientID) {
+void Match::setPlayerReady(int clientID) {
     gameState.getPlayer(clientID).setIsReady();
 }
 
@@ -135,10 +135,6 @@ bool Match::addPlayer(int clientID, std::string username) {
     return true;
 }
 
-void Match::setPlayerReady(int clientID) {
-    gameState.getPlayer(clientID).setIsReady();
-}
-
 int Match::getCurrentPlayerID() const {
     return gameState.getCurrentPlayerID();
 }
@@ -176,7 +172,7 @@ void Match::addPlayerMoney(int clientID, int amount) {
     gameState.getPlayer(clientID).addMoney(amount);
 }
 
-ETileType Match::getETileType(int position) const {
+enum ETileType Match::getETileType(int position) const {
     return gameState.getBoard().at(position)->getType();
 }
 
@@ -217,28 +213,16 @@ void Match::nextTurn() {
     gameState.nextTurn();
 }
 
-bool Match::isEveryoneReadyForNextTurn() const {
-    const std::vector<Player>& players = gameState.getPlayers();
-    int size = players.size();
-
-    for (int i = 0; i < size; i++) {
-        if(!players.at(i).checkIsReady()) {
-            return false;
-        }
-    }
-    return true;
-}
-
 int Match::getPropertyOwner(int propertyID) const {
     return getProperty(propertyID).getOwnerId();
 }
 
 IOwnableTile& Match::getProperty(int propertyID) {
-    return gameState.getPropertyByIndex(propertyID);
+    return gameState.getPropertyByID(propertyID);
 }
 
 const IOwnableTile& Match::getProperty(int propertyID) const {
-    return gameState.getPropertyByIndex(propertyID);
+    return gameState.getPropertyByID(propertyID);
 }
 
 int Match::getHousePrice(int propertyID) const {
@@ -380,32 +364,11 @@ bool Match::playerOwnsProperty(int playerId, int propertyId) const
 
 bool Match::playerOwnsFullColorGroup(int playerId, int propertyId) const
 {
-    if (!playerOwnsProperty(playerId, propertyId)) {
-        return false;
+    const auto& property = getProperty(propertyId);
+    if (auto street = dynamic_cast<const StreetTile*>(&property)) {
+        return ownerHasAllPropertyColors(playerId, street->getColor());
     }
-
-    const auto& board = gameState.getBoard();
-    const auto& tile = board.at(propertyId);
-
-    const StreetTile* targetProperty = dynamic_cast<const StreetTile*>(tile.get());
-    if (targetProperty == nullptr) {
-        return false;
-    }
-
-    EColorGroup color = targetProperty->getColor();
-
-    for (size_t i = 0; i < board.size(); ++i) {
-        const auto& currentTile = board.at(i);
-        const StreetTile* street = dynamic_cast<const StreetTile*>(currentTile.get());
-
-        if (street != nullptr && street->getColor() == color) {
-            if (street->getOwnerId() != playerId) {
-                return false;
-            }
-        }
-    }
-
-    return true;
+    return false;
 }
 
 bool Match::canPlayerAfford(int playerId, int amount) const
@@ -486,11 +449,6 @@ bool Match::isWaiting() const
     return dynamic_cast<StateWaiting*>(state.get()) != nullptr;
 }
 
-bool Match::playerIsInLobby(int playerId) const
-{
-    return hasPlayer(playerId);
-}
-
 bool Match::isOwner(int playerId) const
 {
     return clientOwnerId == playerId;
@@ -546,4 +504,8 @@ void Match::refreshMatchState() {
     if (isGameFinishedCondition()) {
         setState(std::make_unique<StateFinished>());
     }
+}
+
+bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
+    return gameState.ownerHasAllPropertyColors(playerId, color);
 }
