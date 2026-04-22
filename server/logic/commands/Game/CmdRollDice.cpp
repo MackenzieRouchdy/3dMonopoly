@@ -158,11 +158,11 @@ namespace Monopoly::Game {
 
         else if (tileType == ETileType::TAX) {
             match->removePlayerMoney(clientID, 200);
-            match->setRolledDice(clientID, true);
 
             if (isDouble) {
                 return GameState::TurnPhase::BEFORE_ROLL;
             }
+            match->setRolledDice(clientID, true);
             return GameState::TurnPhase::WAITING_NEXT_TURN;
         }
 
