@@ -42,8 +42,6 @@ namespace Monopoly::Game {
             match->setTurnPhase(nextPhase);
             match->refreshMatchState();
 
-            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
-
             json payload = {
                 {"clientID", msg.clientID},
                 {"dice1", d1},
@@ -58,7 +56,6 @@ namespace Monopoly::Game {
             std::vector<int> allPlayers = match->getAllClientID();
 
             for (IObserver* o : obs) {
-                o->update(response, asker);
                 o->update(responseServerPush, allPlayers);
             }
 
