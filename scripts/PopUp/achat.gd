@@ -42,7 +42,7 @@ func _ready() -> void:
 	hide()                    # On cache au démarrage
 	
 	# === TEST AUTOMATIQUE - Décommente celui que tu veux tester ===
-	#show_property(39)     # Propriété classique (Rue de la Paix)
+	show_property(5)     # Propriété classique (Rue de la Paix)
 	#show_property(12)        # Gare Montparnasse (pour tester les gares)
 
 func _on_btn_acheter_pressed():
