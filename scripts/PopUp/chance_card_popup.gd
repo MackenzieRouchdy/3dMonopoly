@@ -25,7 +25,7 @@ func show_card(card_id: int) -> void:
 	
 	# Optionnel : changer la couleur du titre selon le type
 	if card.type == "positive":
-		title_label.modulate = Color(1.0, 0.9, 0.2)   # jaune doré
+		title_label.modulate = Color(0.0, 0.902, 0.2, 1.0)   # jaune doré
 	elif card.type == "negative":
 		title_label.modulate = Color(0.9, 0.2, 0.2)   # rouge
 	else:
@@ -73,5 +73,5 @@ func show_card(card_id: int) -> void:
 # ────────────────────────────────────────
 # Test automatique (à supprimer ou commenter en production)
 func _ready() -> void:
-	hide()
+	return
 	show_card(100)   # Test avec la première carte Caisse de Communauté
