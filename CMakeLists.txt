@@ -42,6 +42,12 @@ else()
     message(STATUS "AddressSanitizer désactivé pour plus de rapidité.")
 endif()
 
+# TEST_MODE : Active les dés truqués et hooks de test (désactivé par défaut)
+option(USE_TEST_MODE "Activer le mode TEST_MODE (dés truqués, etc.)" OFF)
+if(USE_TEST_MODE)
+    message(STATUS "Mode TEST_MODE activé (DANGER: dés truqués activés !)")
+endif()
+
 # On ignore les alertes de dépréciation OpenSSL 3.0
 add_definitions(-Wno-deprecated-declarations)
 
@@ -98,8 +104,10 @@ target_link_libraries(monopoly_lib PUBLIC
     OpenSSL::Crypto
 )
 
-# Active TEST_MODE pour la lib aussi (les hooks dés/cartes sont dans le code serveur)
-target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
+# Active TEST_MODE si l'option est cochée
+if(USE_TEST_MODE)
+    target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
+endif()
 
 # --- 4) EXÉCUTABLE SERVEUR ---
 add_executable(MonopolyServer server/main.cpp)

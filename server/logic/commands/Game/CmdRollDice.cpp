@@ -99,6 +99,7 @@ namespace Monopoly::Game {
                     match->removePlayerMoney(clientID, 50);
                     match->releasePlayerFromJail(clientID);
                 } else {
+                    *outCardID = 10;
                     match->setRolledDice(clientID, true);
                     return GameState::TurnPhase::WAITING_NEXT_TURN;
                 }

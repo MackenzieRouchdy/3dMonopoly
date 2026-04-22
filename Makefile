@@ -27,10 +27,10 @@ server:
 	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) && make server -j$(JOBS)
 
 test:
-	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) && make test -j$(JOBS)
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) -DUSE_TEST_MODE=ON && make test -j$(JOBS)
 
 tests:
-	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) && make MonopolyTests -j$(JOBS)
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) -DUSE_TEST_MODE=ON && make MonopolyTests -j$(JOBS)
 	cd build && ./MonopolyTests
 
 build: all

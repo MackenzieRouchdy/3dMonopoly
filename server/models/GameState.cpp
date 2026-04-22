@@ -85,24 +85,12 @@ Player& GameState::getPlayer(int clientID) {
     throw std::runtime_error("Joueur pas trouvé");
 }
 
-IOwnableTile& GameState::getPropertyByIndex(int index) {
-    auto t = board.at(index);
-    if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
-        return *p;
-    }
-    throw std::runtime_error("La case n'est pas une propriete");
-}
-
 IOwnableTile& GameState::getPropertyByIndex(int index) const {
     auto t = board.at(index);
     if (auto p = std::dynamic_pointer_cast<IOwnableTile>(t)) {
         return *p;
     }
     throw std::runtime_error("La case n'est pas une propriete");
-}
-
-IOwnableTile& GameState::getPropertyByID(int propertyID) {
-    return getPropertyByIndex(propertyID);
 }
 
 ITile& GameState::getTile(int index) {
