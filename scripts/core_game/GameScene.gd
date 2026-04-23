@@ -40,8 +40,6 @@ func _ready():
 	Reseau.maison_construite.connect(_on_maison_construite)
 	
 	_on_jeu_demarre()
-	ReseauManager.ready_next_turn()
-
 # --- Initialisation du plateau ---
 func _on_jeu_demarre():
 	for p in Global.lobby_players:
