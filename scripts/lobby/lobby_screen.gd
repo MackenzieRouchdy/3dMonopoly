@@ -164,6 +164,16 @@ func _on_joueur_ready(client_id_float) -> void:
 		var err = get_tree().change_scene_to_file("res://main.tscn")
 		if err != OK:
 			push_error("❌ Erreur changement de scène : " + str(err))
+		var request = {
+			"mainID": 2,
+			"subID": 5,
+			"clientID": Global.my_client_id,
+			"data": {
+				"matchID": Global.current_match_id
+			}
+		}
+		Reseau.send_data(request)
+
 # ====================== BOUTON READY ======================
 func _on_rdy_button_pressed() -> void:
 	var request = {
