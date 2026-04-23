@@ -39,7 +39,7 @@ func _ready() -> void:
 	Reseau.joueur_rejoint_lobby.connect(_on_joueur_rejoint_lobby)
 	Reseau.joueur_quitte_lobby.connect(_on_joueur_quitte_lobby)
 	Reseau.joueur_ready.connect(_on_joueur_ready)
-	Reseau.tour_change.connect(_start_game)          # ← NOUVEAU
+		  # ← NOUVEAU
 	
 	rdy_button.pressed.connect(_on_rdy_button_pressed)
 
@@ -158,18 +158,11 @@ func _on_joueur_ready(client_id_float) -> void:
 	if are_all_players_ready():
 		print("🚀 LANCEMENT DE LA PARTIE...")
 		_populate_global_joueurs()
-
-		
+		var err = get_tree().change_scene_to_file("res://main.tscn")
+		if err != OK:
+			push_error("❌ Erreur changement de scène : " + str(err))
 		await get_tree().create_timer(0.8).timeout
-		var request = {
-			"mainID": 2,
-			"subID": 5,
-			"clientID": Global.my_client_id,
-			"data": {
-				"matchID": Global.current_match_id
-			}
-		}
-		Reseau.send_data(request)
+
 
 
 # ====================== BOUTON READY ======================
@@ -191,10 +184,6 @@ func _on_rdy_button_pressed() -> void:
 
 
 
-func _start_game(new_id: int) ->void:
-	var err = get_tree().change_scene_to_file("res://main.tscn")
-	if err != OK:
-		push_error("❌ Erreur changement de scène : " + str(err))
 	
 
 

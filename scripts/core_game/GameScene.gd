@@ -50,6 +50,15 @@ func _on_jeu_demarre():
 			Global.positions_joueurs[id] = 0
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
 	_refresh_ui_state()
+	var request = {
+			"mainID": 2,
+			"subID": 5,
+			"clientID": Global.my_client_id,
+			"data": {
+				"matchID": Global.current_match_id
+			}
+		}
+	Reseau.send_data(request)
 
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
