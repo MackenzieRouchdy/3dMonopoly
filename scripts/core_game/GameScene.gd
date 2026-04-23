@@ -165,7 +165,7 @@ func _analyser_case(pos: int, dice_sum: int):
 			ui.show_popup(nom_taxe)
 			var montant = -200 if pos == 4 else -100
 			ui.update_money(current_player_id, montant)
-			await ui.popups[nom_taxe].visibility_changed
+			await ui.popup_finished
 		
 		MonopolyLogic.CaseType.GO_TO_JAIL:
 			await _teleport_jail()

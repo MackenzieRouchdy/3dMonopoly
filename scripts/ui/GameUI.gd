@@ -6,7 +6,7 @@ signal end_turn_pressed
 signal buy_decision_received(accepted: bool)
 signal jail_pay_pressed
 signal jail_card_pressed
-
+signal popup_finished
 # Références aux popups
 @onready var popups = {
 	"achat": $Control/BuyPropertyPopup,
@@ -80,11 +80,22 @@ func set_controls(can_roll: bool, can_end: bool):
 	btn_containers.end.visible = can_end
 
 func show_popup(type: String, data = null):
+	if not popups.has(type):
+		return
+		
 	if type == "achat":
 		popups.achat.show_property(data)
 	elif type in ["chance", "community"]:
 		popups[type].show_card(data)
+	
 	popups[type].show()
+
+	# LOGIQUE AUTO-HIDE :
+	# Si c'est une taxe ou une carte, on attend 4s puis on cache
+	if type != "achat" and type != "prison":
+		await get_tree().create_timer(4.0).timeout
+		popups[type].hide()
+		popup_finished.emit() # On prévient que le temps est écoulé
 
 func hide_all_popups():
 	for p in popups.values():
