@@ -144,7 +144,7 @@ func _analyser_case(pos: int, dice_sum: int):
 			if owner == -1:
 				if my_turn:
 					ui.show_popup("achat", pos)
-					await ui.popups.achat.visibility_changed
+					var accepted = await ui.popups.achat.choice_made
 			elif owner != current_player_id:
 				var houses = Global.maisons_proprietes.get(pos, 0)
 				var rent = MonopolyLogic.get_rent(pos, houses, dice_sum, owner)
