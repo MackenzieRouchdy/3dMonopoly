@@ -144,7 +144,13 @@ func _analyser_case(pos: int, dice_sum: int):
 			if owner == -1:
 				if my_turn:
 					ui.show_popup("achat", pos)
-					var accepted = await ui.popups.achat.choice_made
+					var accepted = await ui.buy_decision_received
+					if accepted:
+					# On lance l'action réseau
+						ReseauManager.buy_property(pos)
+						print("Achat validé, requête envoyée au serveur.")
+					else:
+						print("Le joueur a refusé l'achat.")
 			elif owner != current_player_id:
 				var houses = Global.maisons_proprietes.get(pos, 0)
 				var rent = MonopolyLogic.get_rent(pos, houses, dice_sum, owner)

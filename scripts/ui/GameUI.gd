@@ -6,6 +6,7 @@ signal end_turn_pressed
 signal buy_confirmed(property_id)
 signal jail_pay_pressed
 signal jail_card_pressed
+signal buy_decision_received(accepted: bool)
 
 # Références aux popups
 @onready var popups = {
@@ -40,8 +41,13 @@ func _ready():
 	btn_containers.jail_pay.get_node("TextureButton").pressed.connect(func(): jail_pay_pressed.emit())
 	btn_containers.jail_card.get_node("TextureButton").pressed.connect(func(): jail_card_pressed.emit())
 	popups.achat.achat_confirme.connect(func(id): buy_confirmed.emit(id))
-
+	popups.achat.choice_made.connect(_on_buy_choice_received)
 # Associe chaque joueur à son label d'argent
+
+
+func _on_buy_choice_received(accepted: bool):
+	buy_decision_received.emit(accepted)
+	
 func setup_money_labels(players: Array, labels: Array):
 	money_labels.clear()
 	for i in range(players.size()):
