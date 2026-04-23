@@ -34,6 +34,7 @@ var propriete_en_cours : int = -1
 @onready var bouton_card_prison = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card
 @onready var bouton_card_prison_real = $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card/TextureButton
 
+@onready var label_tours_restants_prison =  $CanvasLayer/Control/ActionsPrison/MarginContainer/VBoxContainer/turns
 
 @onready var label_money_p1 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/money
 @onready var label_money_p2 = $/root/Main/CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/money
@@ -172,7 +173,7 @@ func get_username(client_id: int) -> String:
 func _on_tour_change(new_current_client_id: int) -> void:
 	current_player_id = new_current_client_id
 	my_turn = (current_player_id == Global.my_client_id)
-	des_deja_lances = false
+
 	var username = get_username(new_current_client_id)
 
 	if my_turn:
@@ -183,19 +184,22 @@ func _on_tour_change(new_current_client_id: int) -> void:
 		text_change_turn.text = "Tour de " + username
 
 	text_change_turn.show()
-	_update_ui()
+	
 
 	await get_tree().create_timer(2.0).timeout
+	des_deja_lances = false
 	text_change_turn.hide()
+	_update_ui()
 	
 func _update_ui():
 	#a update quand on aura la scène
 	#ex griser le bouton lancer les dés, permettre ou non l'affichage du bouton acheter etc
+	end_turn_button.hide()
 	if my_turn:
 		if is_in_prison(current_player_id):
 			_update_prison_ui()
 			popup_prison.show()
-		else:
+		elif not des_deja_lances:
 			bouton_roll_dice.show()
 	else :
 		bouton_roll_dice.hide()
@@ -206,10 +210,14 @@ func _update_prison_ui():
 	var a_carte = Global.cartes_prison.get(Global.my_client_id,0) > 0
 	var dernier_tour = (tours <= 1)
 	
+	label_tours_restants_prison.text = "Tours restants : " + str(tours) 
+	
 	if not dernier_tour:
 		bouton_roll_dice_prison.show()
 		if a_carte:
 			bouton_card_prison.show()
+		else:
+			bouton_card_prison.hide()
 	else:
 		bouton_roll_dice_prison.hide()
 		bouton_card_prison.hide()
@@ -264,11 +272,12 @@ func update_money(client_id: int, delta: int) -> void:
 		print("ERREUR : client_id %d pas trouvé dans money_labels" % client_id)
 
 func action_lancer_des():
+	popup_prison.hide()
 	if not my_turn or des_deja_lances:
 		return
 		
 	bouton_roll_dice.hide()
-	popup_prison.hide()
+	
 	Reseau.send_data({
 		"mainID" : 3, 
 		"subID" : 1,
@@ -548,7 +557,7 @@ func _appliquer_carte(client_id: int, card_id:int):
 			end_turn_button.show()
 			
 		"get_out_jail_free":
-			# Stocker que le joueur a la carte
+			Global.cartes_prison[client_id] = 1
 			print("Joueur %d a une carte sortie de prison" % client_id)
 	
 func _appliquer_effet_special(client_id: int, case_data: Dictionary):
@@ -594,6 +603,8 @@ func _on_sorti_de_prison(client_id: int):
 	print("Joueur %d est sorti de prison" % client_id)
 	Global.etat_prison.erase(client_id)
 	popup_prison.hide()
+	if my_turn:
+		bouton_roll_dice.show()
 
 	
 func _on_joueur_en_faillite(client_id: int):

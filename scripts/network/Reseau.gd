@@ -33,6 +33,7 @@ signal hotel_construit(data: Dictionary)
 signal sorti_de_prison(client_id: int)
 signal joueur_en_faillite(client_id: int)
 signal jeu_termine(winner_id: int)
+signal carte_utilisee(client_id: int, card_id: int)
 
 # --- Signaux Server Push (Snapshot) ---
 signal snapshot_recu(state: Dictionary)
@@ -255,6 +256,9 @@ func _handle_event(event_type: int, payload: Dictionary):
 		#"GOT_OUT_OF_JAIL"
 		8:
 			sorti_de_prison.emit(payload.get("clientID", -1))
+			
+		9: # USE_CARD
+			carte_utilisee.emit(payload.get("clientID", -1), payload.get("cardID", -1))
 
 		# --- Fin de partie ---
 		#"PLAYER_BANKRUPT" # a implementer coté serveur
