@@ -39,7 +39,7 @@ func _ready() -> void:
 	Reseau.joueur_rejoint_lobby.connect(_on_joueur_rejoint_lobby)
 	Reseau.joueur_quitte_lobby.connect(_on_joueur_quitte_lobby)
 	Reseau.joueur_ready.connect(_on_joueur_ready)
-	Reseau.partie_demarree.connect(_start_game)          # ← NOUVEAU
+	Reseau.tour_change.connect(_start_game)          # ← NOUVEAU
 	
 	rdy_button.pressed.connect(_on_rdy_button_pressed)
 
