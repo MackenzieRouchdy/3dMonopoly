@@ -10,23 +10,24 @@ const PLAYER_COLORS : Array = [
 
 @export var quad_height_offset : float = 0.05
 @export var fade_duration      : float = 0.5
-@export var size_multiplier    : float = 0.85
 
 var _quads            : Dictionary     = {}
 var _width_cases      : float          = 1.007
 var _height_cases     : float          = 1.66
+var _height_land      : float          = 0.356
 var _actual_positions : Array[Vector3] = []
 
 
-func init(square_positions: Array[Vector3], width: float = 1.007, height: float = 1.66) -> void:
+func init(square_positions: Array[Vector3], width: float = 1.007, height: float = 1.66,height_land : float = 0.356) -> void:
 	_width_cases      = width
 	_height_cases     = height
+	_height_land      = height_land
 	_actual_positions = square_positions
 	print("PropertyHighlighter init: ", _actual_positions.size(), " positions")
 
 
 func highlight_property(property_id: int, owner_client_id: int) -> void:
-	if property_id < 0 or property_id >= _actual_positions.size():
+	if property_id < 0 or property_id >= _actual_positions.size() or property_id % 10 == 0:
 		push_warning("highlight_property: property_id %d invalide, size=%d" % [property_id, _actual_positions.size()])
 		return
 
@@ -41,14 +42,23 @@ func highlight_property(property_id: int, owner_client_id: int) -> void:
 	var mi   := MeshInstance3D.new()
 	var mesh := PlaneMesh.new()
 
-	# Coins (0, 10, 20, 30) = carrés, autres = rectangles
-	var is_corner : bool = (property_id % 10 == 0)
-	if is_corner:
-		mesh.size = Vector2(_height_cases * size_multiplier, _height_cases * size_multiplier)
-	elif side == 0 or side == 2:
-		mesh.size = Vector2(_width_cases * size_multiplier, _height_cases * size_multiplier)
+	if side == 0 or side == 2:
+		mesh.size = Vector2(_width_cases, _height_cases)
 	else:
-		mesh.size = Vector2(_height_cases * size_multiplier, _width_cases * size_multiplier)
+		mesh.size = Vector2(_height_cases, _width_cases)
+		
+	if side == 0:
+		pos.x += (_width_cases) / 2
+		pos.z += (_height_cases) / 2
+	elif side == 1:
+		pos.z += (_width_cases) / 2
+		pos.x -= (_height_cases) / 2
+	elif side == 2:
+		pos.x -= (_width_cases) / 2
+		pos.z -= (_height_cases) / 2
+	else: # side == 3
+		pos.z -= (_width_cases) / 2
+		pos.x += (_height_cases) / 2
 
 	mi.mesh = mesh
 
@@ -59,7 +69,7 @@ func highlight_property(property_id: int, owner_client_id: int) -> void:
 	mat.cull_mode        = BaseMaterial3D.CULL_DISABLED
 	mi.material_override = mat
 
-	# top_level = true : ignore les transforms du parent → position absolue garantie
+	# top_level = true : ignore les transforms du parent -> position absolue garantie
 	mi.top_level = true
 	add_child(mi)
 	mi.global_position = pos + Vector3(0, quad_height_offset, 0)
@@ -102,7 +112,7 @@ func _get_player_color(client_id: int) -> Color:
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
 
 func _get_side(sq: int) -> int:
-	if sq <= 10: return 0
-	if sq <= 19: return 1
-	if sq <= 30: return 2
+	if sq < 10: return 0
+	if sq < 19: return 1
+	if sq < 30: return 2
 	return 3
