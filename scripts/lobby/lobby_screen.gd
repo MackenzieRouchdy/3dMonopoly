@@ -161,7 +161,6 @@ func _on_joueur_ready(client_id_float) -> void:
 		var err = get_tree().change_scene_to_file("res://main.tscn")
 		if err != OK:
 			push_error("❌ Erreur changement de scène : " + str(err))
-		await get_tree().create_timer(0.8).timeout
 
 
 
