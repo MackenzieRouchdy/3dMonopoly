@@ -191,7 +191,7 @@ func _on_rdy_button_pressed() -> void:
 
 
 
-func _start_game() ->void:
+func _start_game(new_id: int) ->void:
 	var err = get_tree().change_scene_to_file("res://main.tscn")
 	if err != OK:
 		push_error("❌ Erreur changement de scène : " + str(err))
