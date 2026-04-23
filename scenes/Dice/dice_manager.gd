@@ -20,6 +20,7 @@ func run_dice_animation(val1: int, val2: int):
 	# Lancement des animations de chute et roll
 	die1.start_rolling()
 	die2.start_rolling()
+	SoundManager.play_dice(val1,val2)
 	
 	# Attente de la fin de l'animation (ajustée à ton timer de chute)
 	await get_tree().create_timer(1.5).timeout

@@ -6,7 +6,7 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().create_timer(11.0).timeout
 	await _init_client_id()
-	return
+	
 	#mettre une des fonctions run scenario à la place du return pour test
 
 # ─── Init ───────────────────────────────────────────────────

@@ -20,7 +20,6 @@ func _on_join_button_pressed():
 	var username = username_input.text.strip_edges()
 	var password = password_input.text 
 	Global.my_username = username
-
 	if username == "":
 		print("Erreur locale : Le pseudo est vide !")
 		# if error_label: error_label.text = "Le pseudo est obligatoire"
