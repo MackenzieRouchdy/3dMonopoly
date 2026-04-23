@@ -41,7 +41,7 @@ func _ready():
 	
 	_on_jeu_demarre()
 	#ReseauManager.ready_next_turn()
-func _fin_tour()->void:
+func _fin_tour(_player_id)->void:
 	ReseauManager.ready_next_turn
 	return 
 # --- Initialisation du plateau ---
