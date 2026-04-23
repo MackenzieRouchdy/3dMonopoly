@@ -121,7 +121,7 @@ func _on_des_lances(payload: Dictionary):
 		ui.update_money(current_player_id, Global.loyer_go)
 	
 	# Résolution de la case (carte ou action)
-	if card_id != -1:
+	if card_id >40:
 		await _afficher_carte(card_id)
 	else:
 		await _analyser_case(move.new_pos, d1 + d2)
