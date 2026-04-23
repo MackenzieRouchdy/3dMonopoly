@@ -12,12 +12,55 @@ const SOUNDS = {
 		preload("res://assets/sounds/game/dice_stop.mp3"),
 	"dice_double": 
 		preload("res://assets/sounds/game/dice_double.mp3"),
-	#
+	#FAIT
 	## Déplacement
 	"step": 
 		preload("res://assets/sounds/game/step.mp3"),
 	"step_final": 
-		preload("res://assets/sounds/game/step_final.mp3")
+		preload("res://assets/sounds/game/step_final.mp3"),
+	#FAiT
+	
+	
+	## CASE
+	"card_flip": preload("res://assets/sounds/game/card-flip.mp3"),
+	#FAIT
+	
+	"train": preload("res://assets/sounds/game/bt-train-whistle.mp3"),
+	
+	"coffre": preload("res://assets/sounds/game/Drawer_open.wav.mp3"),
+	#FAiT
+	"prison": preload("res://assets/sounds/game/prison.mp3"),
+	#FAIT
+	"compagnie_eau": preload("res://assets/sounds/game/water-splash-9.mp3"),
+	
+	"buy": preload("res://assets/sounds/game/buy_1.mp3"),
+	#FAIT
+	"dont_buy": preload("res://assets/sounds/game/Enchanting_Table_enchant2.ogg.mp3"),
+	#FAIT
+	
+	"victory": preload("res://assets/sounds/game/victory_6.mp3"),
+	
+	"defeat": preload("res://assets/sounds/game/defeat.mp3"),
+	
+	"money_gain": preload("res://assets/sounds/game/kaching-sound-fx.mp3"),
+	
+	"money_loose": preload("res://assets/sounds/game/Player_hurt3.ogg.mp3"),
+	
+	"day_start": preload("res://assets/sounds/game/dragon-studio-rooster-crowing-364473.mp3"),
+	
+	"night_start": preload("res://assets/sounds/game/felix_quinol-cricket-sound-113945.mp3"),
+	
+	"explosion" : preload("res://assets/sounds/game/Explosion3.ogg.mp3"),
+	
+	## MENU X MUSIQUE
+	
+	"music": preload("res://assets/sounds/music/Minecraft.ogg.mp3"),
+	
+	"clique": preload("res://assets/sounds/ui/Click_stereo.ogg.mp3"),
+	
+	"clique2": preload("res://assets/sounds/ui/snd_sys_confirm.wav"),
+	
+	"clique_negatif": preload("res://assets/sounds/ui/error-notification.mp3"),
 }
 #
 ## ====================== FONCTIONS DE JEU ======================
@@ -59,8 +102,44 @@ func play_step(steps: int) -> void:
 	# 1. Joue le son "step" plusieurs fois (une fois par case parcourue)
 	for i in range(steps - 1):           # steps - 1 fois le son normal
 		play("step", -8.0, 0.95 + randf() * 0.15)   # petite variation de pitch
-		await get_tree().create_timer(0.14).timeout   # délai entre chaque pas (~ rapide)
+		await get_tree().create_timer(0.3).timeout   # délai entre chaque pas (~ rapide)
 	
 	# 2. Joue le son final "step_final" sur la dernière case
-	await get_tree().create_timer(0.14).timeout
+	await get_tree().create_timer(0.3).timeout
 	play("step_final", -7.0, 1.0)
+
+func play_carte_flip() -> void:
+	play("card_flip",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_train()->void:
+	play("train",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_coffre()->void:
+	play("coffre",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_prison()->void:
+	play("prison",-8.0, 0.95 + randf() * 0.15)
+
+func play_eau()->void:
+	play("compagnie_eau",-8.0, 0.95 + randf() * 0.15)
+
+func play_buy()->void:
+	play("buy",-8.0, 0.95 + randf() * 0.15)
+	
+func play_dontbuy()->void:
+	play("dont_buy",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_clique()->void:
+	play("clique",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_clique2()->void:
+	play("clique2",-8.0, 0.95 + randf() * 0.15)
+
+
+func play_clique_negatif()->void:
+	play("clique_negatif",-8.0, 0.95 + randf() * 0.15)

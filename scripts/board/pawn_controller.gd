@@ -50,7 +50,7 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	teleport_to(from_sq)
 
 	var steps : int = (to_sq - from_sq + 40) % 40
-
+	SoundManager.play_step(steps)
 	for i in range(1, steps + 1):
 		var next_sq : int = (from_sq + i) % 40
 		var dynamic_offset = _get_dynamic_offset(next_sq)

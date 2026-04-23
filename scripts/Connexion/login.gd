@@ -19,6 +19,7 @@ func _ready():
 func _on_join_button_pressed():
 	var username = username_input.text.strip_edges()
 	var password = password_input.text 
+	SoundManager.play_clique()
 	Global.my_username = username
 	if username == "":
 		print("Erreur locale : Le pseudo est vide !")
@@ -53,7 +54,7 @@ func _on_login_confirme():
 
 func _on_login_echec():
 	error_label.text= "NOM D'UTILISATEUR OU MOT DE PASSE INVALIDE"
-
+	SoundManager.play_clique_negatif()
 
 
 func _on_btn_create_account_pressed() -> void:

@@ -46,10 +46,12 @@ func _ready() -> void:
 	#show_property(12)        # Gare Montparnasse (pour tester les gares)
 
 func _on_btn_acheter_pressed():
+	SoundManager.play_buy()
 	choice_made.emit(true)
 	hide()
 
 func _on_btn_deny_pressed():
+	SoundManager.play_dontbuy()
 	choice_made.emit(false)
 	hide()
 

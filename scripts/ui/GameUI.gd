@@ -85,8 +85,12 @@ func show_popup(type: String, data = null):
 		
 	if type == "achat":
 		popups.achat.show_property(data)
-	elif type in ["chance", "community"]:
+	elif type  == "chance":
 		popups[type].show_card(data)
+	elif type == "community":
+		SoundManager.play_coffre()
+		popups[type].show_card(data)
+		
 	
 	popups[type].show()
 

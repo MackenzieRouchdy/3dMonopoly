@@ -13,6 +13,7 @@ func _ready() -> void:
 
 # ==================== BOUTON REJOINDRE ====================
 func _on_join_button_pressed() -> void:
+	SoundManager.play_clique()
 	var code_text = code_line_edit.text.strip_edges()
 	
 	if code_text == "" or not code_text.is_valid_int():
@@ -64,4 +65,5 @@ func _on_lobby_rejoint(lobby_data: Dictionary) -> void:
 
 # ==================== BOUTON RETOUR ====================
 func _on_back_button_pressed() -> void:
+	SoundManager.play_clique_negatif()
 	$".".hide()

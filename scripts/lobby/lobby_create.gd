@@ -35,9 +35,11 @@ func _ready() -> void:
 
 # ==================== FONCTIONS APPELÉES PAR LES SIGNAUX ====================
 func _on_tours_button_pressed(tours: int) -> void:
+	SoundManager.play_clique()
 	update_tours_selection(tours)
 
 func _on_money_button_pressed(amount: int) -> void:
+	SoundManager.play_clique()
 	update_money_selection(amount)
 
 func _on_close_pressed() -> void:
@@ -80,6 +82,7 @@ func _reset_all_money() -> void:
 # ==================== ENVOI DE LA REQUÊTE ====================
 func _on_create_lobby_pressed() -> void:
 	# number_turn est déjà un int (-1 ou le nombre de tours)
+	SoundManager.play_clique()
 	var number_turn = selected_tours
 	print(selected_money)
 	print(selected_tours)
@@ -104,6 +107,7 @@ func _on_create_lobby_pressed() -> void:
 	
 
 func _on_leave_pressed() -> void:
+	SoundManager.play_clique_negatif()
 	$".".hide()
 
 # ==================== RÉCEPTION DU SIGNAL ====================

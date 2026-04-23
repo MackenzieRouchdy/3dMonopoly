@@ -43,6 +43,7 @@ func show_card(card_id: int) -> void:
 	tween.tween_property(self, "scale", Vector2(1.0, 1.0), 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	
 	await tween.finished
+	SoundManager.play_carte_flip()
 	await get_tree().create_timer(0.4).timeout
 	
 	# Flip (retournement de la carte)
@@ -74,4 +75,4 @@ func show_card(card_id: int) -> void:
 # Test automatique (à supprimer ou commenter en production)
 func _ready() -> void:
 	return
-	show_card(201)   # Test avec la première carte Caisse de Communauté
+	#show_card(201)   # Test avec la première carte Caisse de Communauté

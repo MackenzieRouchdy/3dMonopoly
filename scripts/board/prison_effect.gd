@@ -77,6 +77,7 @@ func play(pawn_node: Node3D, prison_pos: Vector3) -> void:
 	await get_tree().create_timer(siren_duration * 0.4).timeout
 
 	if _cage_node == null:
+		SoundManager.play_prison()
 		_spawn_cage(prison_pos)
 
 	# Attendre que la cage touche le sol
@@ -132,9 +133,9 @@ func _start_siren(pos: Vector3) -> void:
 	_light_red.visible         = false
 	add_child(_light_red)
 
-	if ResourceLoader.exists("res://ressource/sounds/siren.ogg"):
+	if ResourceLoader.exists("res://assets/sounds/game/siren.mp3"):
 		var audio := AudioStreamPlayer3D.new()
-		audio.stream    = load("res://ressource/sounds/siren.ogg")
+		audio.stream    = load("res://assets/sounds/game/siren.mp3")
 		audio.autoplay  = true
 		audio.max_db    = 6.0
 		audio.unit_size = 5.0

@@ -10,6 +10,7 @@ func _ready():
 		error_label.text= ""
 
 func _on_btn_create_account_pressed():
+	SoundManager.play_clique()
 	var username = username_input.text.strip_edges()
 	var password = password_input.text 
 
@@ -40,3 +41,4 @@ func _on_btn_create_account_pressed():
 	
 func _on_register_echec():
 	error_label.text= "NOM D UTILISATEUR DÉJÀ UTILISÉ"
+	SoundManager.play_clique_negatif()
