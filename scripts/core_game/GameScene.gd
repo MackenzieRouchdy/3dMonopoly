@@ -26,7 +26,6 @@ func _ready():
 	ui.roll_dice_pressed.connect(ReseauManager.roll_dice)
 	ui.end_turn_pressed.connect(ReseauManager.end_turn)
 	ui.jail_pay_pressed.connect(ReseauManager.pay_jail)
-	ui.buy_confirmed.connect(ReseauManager.buy_property)
 	ui.jail_card_pressed.connect(func():
 		var card_id = Global.cartes_prison.get(Global.my_client_id, -1)
 		ReseauManager.use_jail_card(card_id)
