@@ -37,10 +37,13 @@ func _ready():
 	Reseau.propriete_achetee.connect(_on_propriete_achetee)
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.maison_construite.connect(_on_maison_construite)
+	Reseau.fin_tour.connect(_fin_tour)
 	
 	_on_jeu_demarre()
 	#ReseauManager.ready_next_turn()
-
+func _fin_tour()->void:
+	ReseauManager.ready_next_turn
+	return 
 # --- Initialisation du plateau ---
 func _on_jeu_demarre():
 	for p in Global.lobby_players:
