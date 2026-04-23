@@ -1,8 +1,6 @@
-
 #include <fstream>
 #include <stdexcept>
-#include <../libs/json/json.hpp>
-
+#include "json.hpp"
 #include "ServerConfig.hpp"
 
 using json = nlohmann::json;

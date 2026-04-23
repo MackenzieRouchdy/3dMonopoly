@@ -18,7 +18,6 @@ namespace Monopoly::Game {
         static void run(Match* match, const Message& msg, std::vector<IObserver*> obs);
 
 #ifdef TEST_MODE
-        // Force le prochain lancer du joueur 'clientID' à (d1, d2)
         static void setForcedDice(int clientID, int d1, int d2) {
             std::lock_guard<std::mutex> lock(diceMtx);
             forcedDiceMap[clientID] = {d1, d2};

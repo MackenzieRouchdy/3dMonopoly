@@ -7,7 +7,6 @@
 #include "EColorGroup.hpp"
 #include <algorithm>
 #include <stdexcept>
-#include <iostream>
 
 GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.clear();

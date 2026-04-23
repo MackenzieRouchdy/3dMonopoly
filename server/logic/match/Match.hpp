@@ -9,7 +9,6 @@
 #include <vector>
 #include <string>
 #include <StateFinished.hpp>
-#include <algorithm>
 
 using json = nlohmann::json;
 
