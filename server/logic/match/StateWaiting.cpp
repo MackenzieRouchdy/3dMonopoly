@@ -89,7 +89,7 @@ returnExecute StateWaiting::canLeaveLobby(const Match& match, int playerId) cons
 
 returnExecute StateWaiting::canReadyLobby(const Match& match, int playerId) const
 {
-    if (!match.hasPlayer(playerId) || match.getPlayer(playerId).checkIsReady()) {
+    if (!match.hasPlayer(playerId)) {
         return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
     }
 
