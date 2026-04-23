@@ -225,11 +225,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=96027892]
+[node name="P1_Name" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=96027892]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Player 1"
 
-[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=690859571]
+[node name="P1_Money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=690859571]
+unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
 
@@ -289,11 +291,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1905401119]
+[node name="P2_Name" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1905401119]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Player 1"
 
-[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1685668391]
+[node name="P2_Money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1685668391]
+unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
 
@@ -352,11 +356,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=24726546]
+[node name="P3_Name" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=24726546]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Player 1"
 
-[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1513105374]
+[node name="P3_Money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1513105374]
+unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
 
@@ -415,11 +421,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1379438603]
+[node name="P4_Name" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1379438603]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Player 1"
 
-[node name="money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1180107602]
+[node name="P4_Money" type="Label" parent="LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1180107602]
+unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
 

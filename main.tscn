@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://2d8vo7ppnuds" path="res://scenes/board/sandbox_board.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bwu7s2k6wgdmt" path="res://ingame_hud.tscn" id="3_efxa6"]
 [ext_resource type="Script" uid="uid://bfhkrgm350uoh" path="res://scripts/HUD/ingame_hud.gd" id="4_dg77c"]
+[ext_resource type="Script" uid="uid://dfbrhibqse4fu" path="res://scripts/ui/GameUI.gd" id="4_w48qg"]
 [ext_resource type="PackedScene" uid="uid://bvyomdpcutofy" path="res://scenes/Dice/dice_manager.tscn" id="5_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://11y5av0brdb1" path="res://scenes/PopUp/achat.tscn" id="6_w48qg"]
 [ext_resource type="PackedScene" uid="uid://01ei3shr7o0g" path="res://scenes/PopUp/Commu_card_popup.tscn" id="7_vivmo"]
@@ -23,6 +24,7 @@ script = ExtResource("12_dg77c")
 [node name="SandboxBoard" parent="." unique_id=1237468327 instance=ExtResource("1_ig7tw")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=80690366]
+script = ExtResource("4_w48qg")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1284472602]
 layout_mode = 3

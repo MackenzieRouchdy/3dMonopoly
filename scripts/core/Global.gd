@@ -17,7 +17,9 @@ var lobby_players: Array = []
 #nom de la map à load
 var number_turn: int = 999
 var current_map_name: String = "Map1" # Valeur par défaut pour éviter les crashs
-var argent_depart: int = 1500
+var START_BONUS: int = 1500
+
+var loyer_go: int = 200
 
 var is_host : bool = false
 

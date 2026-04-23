@@ -6,7 +6,8 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().create_timer(11.0).timeout
 	await _init_client_id()
-	run_scenario_prison_adversaire()
+	return
+	#mettre une des fonctions run scenario à la place du return pour test
 
 # ─── Init ───────────────────────────────────────────────────
 
@@ -82,14 +83,14 @@ func run_scenario_tour_normal():
 	await _simulate(_tour_change(me))
 	await get_tree().create_timer(2.5).timeout
 
-	await _simulate(_dice_rolled(me, 3, 4, 101))
+	await _simulate(_dice_rolled(me, 3, 4, 104))
 	await get_tree().create_timer(6.0).timeout
 
 	await _simulate(_end_turn(me))
 	await get_tree().create_timer(1.0).timeout
 
-	await _simulate(_tour_change(me))
-	await get_tree().create_timer(2.5).timeout
+	#await _simulate(_tour_change(me))
+	#await get_tree().create_timer(2.5).timeout
 	print("=== FIN scénario tour normal ===")
 
 func run_scenario_achat_propriete():
@@ -258,7 +259,7 @@ func run_scenario_deux_joueurs():
 	# Mon tour
 	await _simulate(_tour_change(me))
 	await get_tree().create_timer(2.5).timeout
-	await _simulate(_dice_rolled(me, 3, 4))
+	await _simulate(_dice_rolled(me, 3, 4,102))
 	await get_tree().create_timer(6.0).timeout
 	await _simulate(_end_turn(me))
 	await get_tree().create_timer(1.0).timeout
@@ -267,7 +268,7 @@ func run_scenario_deux_joueurs():
 	print("-- Tour joueur 2 --")
 	await _simulate(_tour_change(autre))
 	await get_tree().create_timer(2.5).timeout
-	await _simulate(_dice_rolled(autre, 2, 5))
+	await _simulate(_dice_rolled(autre, 2, 5,102))
 	await get_tree().create_timer(6.0).timeout
 	await _simulate(_end_turn(autre))
 	await get_tree().create_timer(1.0).timeout
