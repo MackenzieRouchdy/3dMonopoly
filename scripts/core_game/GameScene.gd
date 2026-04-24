@@ -211,6 +211,8 @@ func _appliquer_effet_carte(data: Dictionary):
 # --- Achat d'une propriété (broadcast serveur) ---
 func _on_propriete_achetee(client_id: int, prop_id: int):
 	Global.proprietes_joueurs[prop_id] = client_id
+	var prop = GameData.PROPERTIES.get(prop_id)
+	ui.update_money(client_id,-prop.get("price"))
 	board.highlight_property(prop_id, client_id)
 	ui.hide_all_popups()
 	_refresh_ui_state()
