@@ -139,9 +139,12 @@ func _on_des_lances(payload: Dictionary):
 # --- Analyse de la case après déplacement ---
 func _analyser_case(pos: int, dice_sum: int):
 	var type_case = MonopolyLogic.resolve_case_type(pos)
-	
+	if pos == 12:
+		SoundManager.play_eau()
 	match type_case:
 		MonopolyLogic.CaseType.PROPERTY, MonopolyLogic.CaseType.STATION, MonopolyLogic.CaseType.UTILITY:
+			if type_case == MonopolyLogic.CaseType.STATION:
+				SoundManager.play_train()
 			var owner = Global.proprietes_joueurs.get(pos, -1)
 			if owner == -1:
 				if my_turn:

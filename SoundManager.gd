@@ -8,14 +8,17 @@ const SOUNDS = {
 	## Dés
 	"dice_roll": 
 		preload("res://assets/sounds/game/dice_roll.mp3"),
+		#FAIT
 	"dice_stop": 
 		preload("res://assets/sounds/game/dice_stop.mp3"),
+		#FAIT
 	"dice_double": 
 		preload("res://assets/sounds/game/dice_double.mp3"),
 	#FAIT
 	## Déplacement
 	"step": 
 		preload("res://assets/sounds/game/step.mp3"),
+	#FAIT
 	"step_final": 
 		preload("res://assets/sounds/game/step_final.mp3"),
 	#FAiT
@@ -26,7 +29,7 @@ const SOUNDS = {
 	#FAIT
 	
 	"train": preload("res://assets/sounds/game/bt-train-whistle.mp3"),
-	
+	#FAIT
 	"coffre": preload("res://assets/sounds/game/Drawer_open.wav.mp3"),
 	#FAiT
 	"prison": preload("res://assets/sounds/game/prison.mp3"),
