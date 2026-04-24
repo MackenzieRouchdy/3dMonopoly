@@ -35,7 +35,7 @@ const SOUNDS = {
 	"prison": preload("res://assets/sounds/game/prison.mp3"),
 	#FAIT
 	"compagnie_eau": preload("res://assets/sounds/game/water-splash-9.mp3"),
-	
+	#FAIT
 	"buy": preload("res://assets/sounds/game/buy_1.mp3"),
 	#FAIT
 	"dont_buy": preload("res://assets/sounds/game/Enchanting_Table_enchant2.ogg.mp3"),

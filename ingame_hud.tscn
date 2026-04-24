@@ -749,5 +749,8 @@ theme_override_font_sizes/font_size = 24
 text = "RESTER"
 
 [connection signal="pressed" from="TopBar/MarginContainer/3Buttons/ExitControl/Exit" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_leave_pressed"]
+[connection signal="pressed" from="TopBar/MarginContainer/3Buttons/InfoControl/Info" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_info"]
+[connection signal="pressed" from="TopBar/MarginContainer/3Buttons/SettingsControl/Settings" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_settings"]
 [connection signal="pressed" from="BottomPanel/MargeBasDroite/CameraControl/Camera" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_camera_pressed"]
+[connection signal="pressed" from="QuitterPannel/MarginContainer/HBoxContainer/Quitter/Quitter" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_quitterbutton_pressed"]
 [connection signal="pressed" from="QuitterPannel/MarginContainer/HBoxContainer/Rester/Rester" to="QuitterPannel" method="_on_rester_pressed"]

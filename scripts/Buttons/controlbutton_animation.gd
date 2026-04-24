@@ -71,14 +71,26 @@ func set_selected(selected: bool) -> void:
 
 
 func _on_button_leave_pressed()-> void:
+	SoundManager.play_clique()
 	$"../../../../QuitterPannel".show()
 	
+func _on_button_info()-> void:
+	SoundManager.play_clique()
 
+
+func _on_button_settings()-> void:
+	SoundManager.play_clique()
 
 
 func _on_camera_pressed()-> void:
+	SoundManager.play_clique()
 	Global.is_global_view = !Global.is_global_view
 	if(Global.is_global_view):
 		Global.request_camera_global_view.emit()
 	else:
 		Global.request_camera_pion_view.emit()
+
+
+func _on_quitterbutton_pressed() -> void:
+	SoundManager.play_clique_negatif()
+	pass # Replace with function body.
