@@ -64,7 +64,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout" unique_id=862521531]
-custom_minimum_size = Vector2(460, 0)
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 
