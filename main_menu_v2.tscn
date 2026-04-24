@@ -2,12 +2,15 @@
 
 [ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_g13we"]
 [ext_resource type="PackedScene" uid="uid://bq13w7x85bvh5" path="res://assets/models/board/Map2.tscn" id="3_yisah"]
+[ext_resource type="Texture2D" uid="uid://r8pnrm8y4gsm" path="res://design_raw/ui_ux/464x1080.png" id="4_vylsh"]
 [ext_resource type="Texture2D" uid="uid://d1n5po2md7nv6" path="res://design_raw/textures_sources/1.png" id="4_yisah"]
-[ext_resource type="Texture2D" uid="uid://dqggkdit31mcw" path="res://ressource/logo/inventory_test.png" id="5_yisah"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="6_sjmkj"]
+[ext_resource type="Texture2D" uid="uid://d14dax68tt7gx" path="res://design_raw/ui_ux/412x96.png" id="5_4f8ya"]
 [ext_resource type="Script" uid="uid://bwjyf2mn8pdj2" path="res://main_menu.gd" id="7_4f8ya"]
 [ext_resource type="PackedScene" uid="uid://bu7umf4sk3cl" path="res://scenes/Menu/LobbyCreate.tscn" id="9_vylsh"]
 [ext_resource type="PackedScene" uid="uid://b8qcf5j6cpmrn" path="res://scenes/Menu/Lobby_Join.tscn" id="10_p3oxi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p3oxi"]
+texture = ExtResource("4_vylsh")
 
 [node name="MainMenu_revamp" type="Control" unique_id=960664423]
 layout_mode = 3
@@ -66,10 +69,11 @@ layout_mode = 2
 color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 
 [node name="LeftPanel" type="Panel" parent="MainLayout/ColorRect" unique_id=1088534096]
-custom_minimum_size = Vector2(460, 0)
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 0
 offset_right = 460.0
 offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_p3oxi")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainLayout/ColorRect/LeftPanel" unique_id=1433560854]
 layout_mode = 1
@@ -80,12 +84,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_g13we")
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer" unique_id=280278925]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 50
 
 [node name="Profile" type="HBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=160662186]
@@ -97,38 +102,78 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("4_yisah")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile" unique_id=1167118405]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="pseudo" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/VBoxContainer" unique_id=2128694875]
+[node name="pseudo" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile" unique_id=2128694875]
 layout_mode = 2
 text = "PSEUDO"
 
-[node name="Button" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1442109021]
+[node name="Control" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1994137289]
+custom_minimum_size = Vector2(412, 96)
 layout_mode = 2
-size_flags_horizontal = 4
-icon = ExtResource("5_yisah")
+size_flags_horizontal = 0
 
-[node name="Label" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=2096837260]
-layout_mode = 2
-text = "Inventory"
-horizontal_alignment = 1
+[node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control" unique_id=791706957]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
-[node name="CreateGameButton" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=886088298]
+[node name="CreateGameButton" type="TextureButton" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control" unique_id=1062209341]
 custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("6_sjmkj")
-theme_override_font_sizes/font_size = 28
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_4f8ya")
+
+[node name="Label" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control" unique_id=1349281061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "CREER UNE PARTIE"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="JoinGameButton" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1146197978]
-custom_minimum_size = Vector2(0, 96)
+[node name="Control2" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=912706255]
+custom_minimum_size = Vector2(412, 96)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("6_sjmkj")
-theme_override_font_sizes/font_size = 28
+
+[node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2" unique_id=1242787270]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="JoinGameButton" type="TextureButton" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2" unique_id=2146382102]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("5_4f8ya")
+
+[node name="Label" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2" unique_id=224511438]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "REJOINDRE UNE PARTIE"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CenterContent" type="Control" parent="MainLayout" unique_id=1783561093]
 layout_mode = 2
@@ -142,5 +187,5 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/CreateGameButton" to="." method="_on_create_button_pressed"]
-[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/JoinGameButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control/CreateGameButton" to="." method="_on_create_button_pressed"]
+[connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2/JoinGameButton" to="." method="_on_join_button_pressed"]
