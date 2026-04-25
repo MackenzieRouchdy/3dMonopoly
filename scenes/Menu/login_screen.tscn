@@ -132,6 +132,7 @@ size_flags_horizontal = 4
 theme_override_colors/font_placeholder_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
 theme_override_colors/caret_color = Color(1, 0.84313726, 0, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxTexture_pajja")
 placeholder_text = "PSEUDO"
 alignment = 1
