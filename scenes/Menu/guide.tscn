@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://gcn1h5d0xd4d"]
+
+[ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="1_2j1c2"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_7sexd"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_7rq0y"]
+[ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
+
+[node name="Guide" type="Control" unique_id=112582406]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="Panel" parent="." unique_id=756840392]
+clip_children = 1
+custom_minimum_size = Vector2(1000, 800)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -400.0
+offset_right = 275.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wg128")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel" unique_id=1974364386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=519204490]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2j1c2")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=729878463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainPanel/MarginContainer" unique_id=1271520215]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer" unique_id=85898145]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 64
+
+[node name="TitleLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=481747132]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 42
+text = "GUIDE"
+
+[node name="Creation" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1501534911]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Crée une partie en choisissant le nombre de tours, l’argent de départ et la map. Une fois le lobby créé, partage le code avec tes amis pour qu’ils puissent rejoindre la partie."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Join" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1184983217]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Pour rejoindre une partie, entre le code du lobby. Quand tous les joueurs sont présents, clique sur PRÊT. La partie commence lorsque tout le monde est prêt."
+autowrap_mode = 2
+
+[node name="info_hud" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1670273972]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Pendant la partie, les informations des joueurs sont affichées en haut à gauche : pseudo et argent actuel. En haut à droite, tu peux ouvrir le guide, les paramètres ou quitter la partie."
+autowrap_mode = 2
+
+[node name="turn" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=379339294]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Quand c’est ton tour, un message apparaît à l’écran. Clique sur le bouton des dés pour jouer. Le résultat des dés s’affiche ensuite dans un popup, puis ton pion avance automatiquement."
+autowrap_mode = 1
+
+[node name="loyer" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=123674136]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Si tu tombes sur une case disponible, un popup te permet de l’acheter ou de passer. Si la case appartient déjà à un autre joueur, le loyer est payé automatiquement et un popup t’indique le montant."
+autowrap_mode = 2
+
+[node name="carte" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=771141402]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Certaines cases déclenchent des actions spéciales, comme les cartes Chance, les cartes Communauté, les taxes ou la prison. Lis simplement le popup affiché pour comprendre ce qu’il se passe."
+autowrap_mode = 2
+
+[node name="maison" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=742847203]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Si tu possèdes toutes les propriétés d’un même groupe de couleur, tu peux les améliorer avec des maisons puis un hôtel. Un popup te permet de choisir les améliorations disponibles."
+autowrap_mode = 2
+
+[node name="maison2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=275111197]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Depuis le menu paramètres, tu peux modifier le volume de la musique, le volume des effets sonores et activer ou désactiver le plein écran."
+autowrap_mode = 1
+
+[node name="BackControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=481200194]
+custom_minimum_size = Vector2(550, 80)
+layout_mode = 2
+script = ExtResource("3_7rq0y")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=1577518472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=207482829]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_5kshn")
+stretch_mode = 0
+
+[node name="Back" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=1119748818]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -16.0
+offset_right = 40.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "QUITTER"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdvx88nay0hda"
-path="res://.godot/imported/slider_tick.png-68f0fba01035a4bf02feec8b74d59318.ctex"
+uid="uid://7dlyauvr4yw4"
+path="res://.godot/imported/lobby_create.png-8fe11f539bd59b10a025bddb3f2eb38f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ressource/logo/slider_tick.png"
-dest_files=["res://.godot/imported/slider_tick.png-68f0fba01035a4bf02feec8b74d59318.ctex"]
+source_file="res://ressource/logo/lobby_create.png"
+dest_files=["res://.godot/imported/lobby_create.png-8fe11f539bd59b10a025bddb3f2eb38f.ctex"]
 
 [params]
 
