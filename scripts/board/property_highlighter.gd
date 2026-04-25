@@ -42,23 +42,37 @@ func highlight_property(property_id: int, owner_client_id: int) -> void:
 	var mi   := MeshInstance3D.new()
 	var mesh := PlaneMesh.new()
 
-	if side == 0 or side == 2:
-		mesh.size = Vector2(_width_cases, _height_cases)
+	# Identifier si la case est spéciale (Gares et Compagnies)
+	var is_special = property_id in [5, 12, 15, 25, 28, 35]
+
+	# Dimensions et décalages
+	var current_height = _height_cases if is_special else (_height_cases - _height_land)
+	var offset_h = _height_cases if is_special else (_height_cases + _height_land)
+
+	# Définir la taille du mesh (side % 2 == 0 correspond à side 0 ou 2)
+	if side % 2 == 0:
+		mesh.size = Vector2(_width_cases, current_height)
 	else:
-		mesh.size = Vector2(_height_cases, _width_cases)
-		
-	if side == 0:
-		pos.x += (_width_cases) / 2
-		pos.z += (_height_cases) / 2
-	elif side == 1:
-		pos.z += (_width_cases) / 2
-		pos.x -= (_height_cases) / 2
-	elif side == 2:
-		pos.x -= (_width_cases) / 2
-		pos.z -= (_height_cases) / 2
-	else: # side == 3
-		pos.z -= (_width_cases) / 2
-		pos.x += (_height_cases) / 2
+		mesh.size = Vector2(current_height, _width_cases)
+
+	# Position
+	var w_half = _width_cases / 2.0
+	var h_half = offset_h / 2.0
+
+	# Appliquer les modifications de position
+	match side:
+		0:
+			pos.x += w_half
+			pos.z += h_half
+		1:
+			pos.x -= h_half
+			pos.z += w_half
+		2:
+			pos.x -= w_half
+			pos.z -= h_half
+		3:
+			pos.x += h_half
+			pos.z -= w_half
 
 	mi.mesh = mesh
 
