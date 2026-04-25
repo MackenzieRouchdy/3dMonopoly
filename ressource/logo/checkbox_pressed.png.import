@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://khhxe617rgkm"
-path="res://.godot/imported/slidertest.png-8b1a2531ef9093f1963bec02fb59fe54.ctex"
+uid="uid://ncw4t7we1lh0"
+path="res://.godot/imported/checkbox_pressed.png-049ece3fda34d04314024508d964e8a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ressource/logo/slidertest.png"
-dest_files=["res://.godot/imported/slidertest.png-8b1a2531ef9093f1963bec02fb59fe54.ctex"]
+source_file="res://ressource/logo/checkbox_pressed.png"
+dest_files=["res://.godot/imported/checkbox_pressed.png-049ece3fda34d04314024508d964e8a6.ctex"]
 
 [params]
 
