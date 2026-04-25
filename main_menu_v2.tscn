@@ -184,6 +184,7 @@ text = "PSEUDO"
 custom_minimum_size = Vector2(412, 96)
 layout_mode = 2
 size_flags_horizontal = 0
+script = ExtResource("4_etfdo")
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control" unique_id=791706957]
 layout_mode = 1
@@ -218,6 +219,7 @@ vertical_alignment = 1
 [node name="Control2" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=912706255]
 custom_minimum_size = Vector2(412, 96)
 layout_mode = 2
+script = ExtResource("4_etfdo")
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2" unique_id=1242787270]
 layout_mode = 1
