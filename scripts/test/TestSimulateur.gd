@@ -6,7 +6,7 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().create_timer(11.0).timeout
 	await _init_client_id()
-	await run_scenario_construction_test_ui()
+	await run_scenario_passage_go_puis_tax()
 	#mettre une des fonctions run scenario à la place du return pour test
 
 # ─── Init ───────────────────────────────────────────────────
@@ -493,3 +493,19 @@ func run_scenario_construction_test_ui():
 	await get_tree().create_timer(2.0).timeout
 	await _simulate(_end_turn(me))
 	print("=== DEBUG UI MAISONS END ===")
+	
+func run_scenario_passage_go_puis_tax():
+	print("=== SCÉNARIO : Passage Go + Taxe ===")
+	var me = Global.my_client_id
+
+	await _simulate(_tour_change(me))
+	await get_tree().create_timer(2.5).timeout
+
+	Global.positions_joueurs[me] = 38
+	await _simulate(_dice_rolled(me, 3, 3))  # 38 + 6 = 44 -> case 4 avec passage Go
+	await get_tree().create_timer(6.0).timeout
+
+	await _simulate(_end_turn(me))
+	await get_tree().create_timer(1.0).timeout
+	print("=== FIN scénario passage Go + Taxe ===")
+	

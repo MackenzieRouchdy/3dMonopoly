@@ -32,6 +32,8 @@ signal popup_finished
 	
 }
 
+
+
 @onready var label_turn = $Control/HUD/Text_change_turn
 @onready var dice_ui = $Control/DiceManager
 @onready var prison_turns_label = $Control/ActionsPrison/MarginContainer/VBoxContainer/turns
@@ -71,6 +73,8 @@ func setup_money_labels(players: Array, labels: Array):
 		var id = int(raw_id)
 		if id != -1 and i < labels.size():
 			money_labels[id] = labels[i]
+			
+
 
 func update_money(client_id: int, delta: int):
 	print("UPDATE MONEY: Joueur ", client_id, " change de ", delta)

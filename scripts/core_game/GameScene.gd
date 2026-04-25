@@ -11,6 +11,15 @@ extends Node3D
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/P4_Money
 ]
 
+@onready var player_containers = [
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4
+]
+
+
+
 # --- État local du tour ---
 var my_turn : bool = false
 var current_player_id : int = -1
@@ -50,6 +59,11 @@ func _on_jeu_demarre():
 		var id = p.get("clientID", -1)
 		if id != -1:
 			Global.positions_joueurs[id] = 0
+	
+	var nb_joueurs = Global.lobby_players.size()
+	for i in range(player_containers.size()):
+		player_containers[i].visible = (i < nb_joueurs)
+	
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
 	_refresh_ui_state()
 	var request = {
@@ -120,7 +134,8 @@ func _on_des_lances(payload: Dictionary):
 	
 	# Passage par la case Départ
 	if move.passed_start:
-		ui.update_money(current_player_id, Global.loyer_go)
+		await ui.update_money(current_player_id, Global.loyer_go)
+		await get_tree().create_timer(1).timeout
 	
 	# Résolution de la case (carte ou action)
 	if card_id >40:
@@ -145,7 +160,6 @@ func _analyser_case(pos: int, dice_sum: int):
 		MonopolyLogic.CaseType.PROPERTY, MonopolyLogic.CaseType.STATION, MonopolyLogic.CaseType.UTILITY:
 			if type_case == MonopolyLogic.CaseType.STATION:
 				SoundManager.play_train()
-			@warning_ignore("shadowed_variable_base_class")
 			var owner = Global.proprietes_joueurs.get(pos, -1)
 			if owner == -1:
 				if my_turn:
@@ -247,6 +261,7 @@ func _on_maison_construite(payload: Dictionary):
 # --- Sortie de prison (signal serveur) ---
 func _on_sorti_de_prison(client_id: int):
 	# Si le joueur concerné est en plein lancer, on retarde l'effacement
+	ui.update_money(client_id,-50)
 	if des_en_cours and client_id == current_player_id:
 		pending_prison_clear = true
 	else:
