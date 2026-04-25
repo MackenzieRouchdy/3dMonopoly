@@ -66,6 +66,7 @@ theme_override_constants/separation = 32
 alignment = 2
 
 [node name="vide" type="Control" parent="MainPanel/TitleBar" unique_id=904623700]
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="Title" type="Label" parent="MainPanel/TitleBar" unique_id=1138345694]
@@ -73,7 +74,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 42
-text = "Créer une partie"
+text = "CREER UNE PARTIE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -101,7 +102,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 32
-text = "Carte du plateau"
+text = "CARTE DU PLATEAU"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -199,7 +200,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 32
-text = "Nombre de tours"
+text = "NOMBRE DE TOURS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -454,7 +455,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("2_jquy8")
 theme_override_font_sizes/font_size = 32
-text = "Argent de départ"
+text = "ARGENT DE DEPART"
 horizontal_alignment = 1
 
 [node name="ArgentContainer" type="HBoxContainer" parent="MainPanel/Content/ArgentSection" unique_id=546563048]
@@ -692,8 +693,8 @@ offset_bottom = 34.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
-theme_override_font_sizes/font_size = 42
-text = "Créer la partie"
+theme_override_font_sizes/font_size = 32
+text = "CREER LA PARTIE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -739,8 +740,8 @@ offset_bottom = 28.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_jquy8")
-theme_override_font_sizes/font_size = 42
-text = "Quitter"
+theme_override_font_sizes/font_size = 32
+text = "QUITTER"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -28,15 +28,15 @@ script = ExtResource("7_4f8ya")
 
 [node name="Map2_JungleTemple" parent="." unique_id=1548937370 instance=ExtResource("3_yisah")]
 
-[node name="TopBar2" type="Control" parent="." unique_id=1771870372]
+[node name="TopBar" type="Control" parent="." unique_id=1771870372]
+custom_minimum_size = Vector2(0, 500)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 100.0
 grow_horizontal = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="TopBar2" unique_id=1173346644]
+[node name="MarginContainer" type="MarginContainer" parent="TopBar" unique_id=1173346644]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -48,18 +48,18 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="3Buttons" type="HBoxContainer" parent="TopBar2/MarginContainer" unique_id=1941529710]
+[node name="3Buttons" type="HBoxContainer" parent="TopBar/MarginContainer" unique_id=1941529710]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 24
 alignment = 2
 
-[node name="ExitControl" type="Control" parent="TopBar2/MarginContainer/3Buttons" unique_id=1815341146]
+[node name="ExitControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1815341146]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("4_etfdo")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar2/MarginContainer/3Buttons/ExitControl" unique_id=430081589]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=430081589]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Exit" type="TextureButton" parent="TopBar2/MarginContainer/3Buttons/ExitControl" unique_id=7086937]
+[node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=7086937]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -79,12 +79,12 @@ grow_vertical = 2
 texture_normal = ExtResource("5_h4t81")
 stretch_mode = 0
 
-[node name="InfoControl" type="Control" parent="TopBar2/MarginContainer/3Buttons" unique_id=1537725102]
+[node name="InfoControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1537725102]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("4_etfdo")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar2/MarginContainer/3Buttons/InfoControl" unique_id=905897519]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=905897519]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,7 +93,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Info" type="TextureButton" parent="TopBar2/MarginContainer/3Buttons/InfoControl" unique_id=697252569]
+[node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=697252569]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -104,12 +104,12 @@ grow_vertical = 2
 texture_normal = ExtResource("6_ya6h1")
 stretch_mode = 0
 
-[node name="SettingsControl" type="Control" parent="TopBar2/MarginContainer/3Buttons" unique_id=922153017]
+[node name="SettingsControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=922153017]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("4_etfdo")
 
-[node name="ColorRect" type="ColorRect" parent="TopBar2/MarginContainer/3Buttons/SettingsControl" unique_id=68735909]
+[node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=68735909]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,7 +118,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
-[node name="Settings" type="TextureButton" parent="TopBar2/MarginContainer/3Buttons/SettingsControl" unique_id=1116636666]
+[node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=1116636666]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
 anchors_preset = 15
@@ -263,8 +263,8 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="TopBar2/MarginContainer/3Buttons/ExitControl/Exit" to="TopBar2/MarginContainer/3Buttons/ExitControl" method="_on_button_leave_pressed"]
-[connection signal="pressed" from="TopBar2/MarginContainer/3Buttons/InfoControl/Info" to="TopBar2/MarginContainer/3Buttons/ExitControl" method="_on_button_info"]
-[connection signal="pressed" from="TopBar2/MarginContainer/3Buttons/SettingsControl/Settings" to="TopBar2/MarginContainer/3Buttons/ExitControl" method="_on_button_settings"]
+[connection signal="pressed" from="TopBar/MarginContainer/3Buttons/ExitControl/Exit" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_leave_pressed"]
+[connection signal="pressed" from="TopBar/MarginContainer/3Buttons/InfoControl/Info" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_info"]
+[connection signal="pressed" from="TopBar/MarginContainer/3Buttons/SettingsControl/Settings" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_settings"]
 [connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control/CreateGameButton" to="." method="_on_create_button_pressed"]
 [connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Control2/JoinGameButton" to="." method="_on_join_button_pressed"]
