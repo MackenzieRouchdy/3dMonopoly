@@ -3,6 +3,7 @@ extends Node
 # TestSimulator.gd
 
 func _ready():
+	return
 	await get_tree().process_frame
 	await get_tree().create_timer(11.0).timeout
 	await _init_client_id()
