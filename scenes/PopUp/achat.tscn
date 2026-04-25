@@ -297,7 +297,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Acheter"
+text = "ACHETER"
 
 [node name="PasserControl" type="Control" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=1472686985]
 custom_minimum_size = Vector2(150, 70)
@@ -329,7 +329,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Passer"
+text = "PASSER"
 
 [node name="ColorRect" type="ColorRect" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/PasserControl" unique_id=796351457]
 layout_mode = 1
@@ -357,6 +357,7 @@ theme_override_fonts/font = ExtResource("3_48iiv")
 text = "Hôtel : 50 M"
 
 [node name="BuyGarePopup" type="Panel" parent="." unique_id=86316808]
+visible = false
 custom_minimum_size = Vector2(520, 450)
 layout_mode = 1
 anchors_preset = 8
@@ -570,7 +571,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Acheter"
+text = "ACHETER"
 
 [node name="PasserControl" type="Control" parent="BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=107296090]
 custom_minimum_size = Vector2(150, 70)
@@ -611,7 +612,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Passer"
+text = "PASSER"
 
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyGarePopup/MarginContainer/VBoxContainer" unique_id=622523509]
 layout_mode = 2
@@ -809,7 +810,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Acheter"
+text = "ACHETER"
 
 [node name="PasserControl" type="Control" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=780648810]
 custom_minimum_size = Vector2(150, 70)
@@ -850,7 +851,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Passer"
+text = "PASSER"
 
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer" unique_id=1476884441]
 layout_mode = 2
@@ -916,7 +917,7 @@ alignment = 1
 
 [node name="Nom" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/Header" unique_id=1617752378]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 30
 text = "COMPAGNIE DE DISTRIBUTION
@@ -1047,7 +1048,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Acheter"
+text = "ACHETER"
 
 [node name="PasserControl" type="Control" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer" unique_id=692467589]
 custom_minimum_size = Vector2(150, 70)
@@ -1088,7 +1089,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_48iiv")
 theme_override_font_sizes/font_size = 24
-text = "Passer"
+text = "PASSER"
 
 [node name="HouseHotelPrice" type="HBoxContainer" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer" unique_id=1913999261]
 layout_mode = 2
