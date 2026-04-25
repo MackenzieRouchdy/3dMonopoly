@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dfbrhibqse4fu" path="res://scripts/ui/GameUI.gd" id="4_w48qg"]
 [ext_resource type="PackedScene" uid="uid://bvyomdpcutofy" path="res://scenes/Dice/dice_manager.tscn" id="5_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://11y5av0brdb1" path="res://scenes/PopUp/achat.tscn" id="6_w48qg"]
+[ext_resource type="PackedScene" uid="uid://i14k7mpg8lgc" path="res://scenes/PopUp/Achat_maison.tscn" id="7_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://01ei3shr7o0g" path="res://scenes/PopUp/Commu_card_popup.tscn" id="7_vivmo"]
 [ext_resource type="Script" uid="uid://b8dvkxgqtfow3" path="res://scripts/PopUp/community_card_popup.gd" id="8_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://bg71mr2wb61d6" path="res://scenes/PopUp/chance_card_popup.tscn" id="9_yaehf"]
@@ -42,6 +43,19 @@ offset_bottom = -0.00012207031
 grow_horizontal = 1
 grow_vertical = 1
 script = ExtResource("4_dg77c")
+
+[node name="AchatMaison" parent="CanvasLayer/Control" unique_id=1059735512 instance=ExtResource("7_2cqfq")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 48.154003
+anchor_bottom = 27.145
+offset_left = 717.0
+offset_top = 274.0
+offset_right = -689.16016
+offset_bottom = -361.80005
 
 [node name="DiceManager" parent="CanvasLayer/Control" unique_id=921236750 instance=ExtResource("5_ycdy4")]
 visible = false

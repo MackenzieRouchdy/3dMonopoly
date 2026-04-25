@@ -3,11 +3,10 @@ extends Node
 # TestSimulator.gd
 
 func _ready():
-	return
 	await get_tree().process_frame
 	await get_tree().create_timer(11.0).timeout
 	await _init_client_id()
-	
+	await run_scenario_construction_test_ui()
 	#mettre une des fonctions run scenario à la place du return pour test
 
 # ─── Init ───────────────────────────────────────────────────
@@ -54,6 +53,20 @@ func _push_event(event_type: int, payload: Dictionary) -> Dictionary:
 		"data": {
 			"eventType": event_type,
 			"payload": payload
+		}
+	}
+func _house_built_event(client_id: int, prop_id: int, total: int) -> Dictionary:
+	return {
+		"mainID": 4,
+		"subID": 2,
+		"erreur": false,
+		"data": {
+			"eventType": 7, # L'ID 7 correspond à HOUSE_BUILT dans ton Reseau.gd
+			"payload": {
+				"clientID": client_id,
+				"propertyID": prop_id,
+				"totalHouses": total
+			}
 		}
 	}
 
@@ -398,3 +411,85 @@ func run_scenario_prison_adversaire():
 	await _simulate(_end_turn(autre))
 	await get_tree().create_timer(1.0).timeout
 	print("=== FIN scénario prison adversaire ===")
+
+func run_scenario_construction_complete():
+	print("=== DÉBUT : Scénario Construction même case ===")
+	var me = Global.my_client_id
+
+	# --- TOUR 1 : Arrivée et Achat ---
+	await _simulate(_tour_change(me))
+	Global.positions_joueurs[me] = 0
+	await _simulate(_dice_rolled(me, 1, 0)) # On avance sur la case 1
+	await get_tree().create_timer(4.0).timeout
+
+	# On simule que l'achat est validé par le serveur
+	await _simulate(_property_bought(me, 1))
+	# Important : On met à jour l'état local pour que le jeu sache qu'on est proprio
+	Global.proprietes_joueurs[1] = me 
+	
+	await _simulate(_end_turn(me))
+	await get_tree().create_timer(1.5).timeout
+
+	# --- TOUR 2 : On reste sur place et on construit ---
+	print("--- Nouveau tour : On construit sur la case 1 ---")
+	await _simulate(_tour_change(me))
+	
+	# On simule un lancer qui nous laisse sur place
+	await _simulate(_dice_rolled(me, 0, 0))
+	Global.positions_joueurs[me] = 1 
+	await get_tree().create_timer(1.0).timeout
+
+	# ACTION : On simule l'arrivée du message "3 maisons construites"
+	# Cela va déclencher _on_maison_construite dans Main.gd
+	print("Simulation : Réception serveur -> 3 maisons au total")
+	await _simulate(_house_built_event(me, 1, 3))
+	
+	await get_tree().create_timer(3.0).timeout
+
+	# ACTION : On simule le passage à l'hôtel (5 unités)
+	print("Simulation : Réception serveur -> Passage à l'Hôtel")
+	await _simulate(_house_built_event(me, 1, 5))
+
+	await get_tree().create_timer(3.0).timeout
+	await _simulate(_end_turn(me))
+	print("=== FIN : Scénario Construction ===")
+	
+func run_scenario_construction_test_ui():
+	print("=== DEBUG UI MAISONS START ===")
+	var me = Global.my_client_id
+	var game_scene = get_tree().get_root().get_node("Main")
+
+	# --- TOUR 1 : ACHAT ---
+	await _simulate(_tour_change(me))
+	Global.positions_joueurs[me] = 0
+	# On simule un dé de 1 pour aller sur la case 1
+	await _simulate(_dice_rolled(me, 1, 0)) 
+	
+	# ATTENTION : On attend que le pion finisse de bouger
+	await get_tree().create_timer(4.0).timeout 
+	
+	await _simulate(_property_bought(me, 1))
+	Global.proprietes_joueurs[1] = me
+	await _simulate(_end_turn(me))
+	await get_tree().create_timer(1.0).timeout
+
+	# --- TOUR 2 : TEST POPUP ---
+	await _simulate(_tour_change(me))
+	# On simule un lancer de 0 pour rester sur la case 1
+	await _simulate(_dice_rolled(me, 0, 0))
+	await get_tree().create_timer(1.0).timeout
+
+	print("FORCE OUVERTURE POPUP")
+	game_scene.ui.show_popup_maison(1)
+	
+	# Le simulateur s'arrête ici tant que tu n'as pas cliqué sur "Acheter"
+	await game_scene.ui.popups.achat_maison.visibility_changed
+	
+	print("CLIC DÉTECTÉ - Envoi construction au manager...")
+	# On simule la réponse du serveur (ID 7 = HOUSE_BUILT)
+	# On met 4 maisons pour bien les voir
+	await _simulate(_house_built_event(me, 1, 4))
+	
+	await get_tree().create_timer(2.0).timeout
+	await _simulate(_end_turn(me))
+	print("=== DEBUG UI MAISONS END ===")

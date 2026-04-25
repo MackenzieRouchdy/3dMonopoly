@@ -145,6 +145,7 @@ func _analyser_case(pos: int, dice_sum: int):
 		MonopolyLogic.CaseType.PROPERTY, MonopolyLogic.CaseType.STATION, MonopolyLogic.CaseType.UTILITY:
 			if type_case == MonopolyLogic.CaseType.STATION:
 				SoundManager.play_train()
+			@warning_ignore("shadowed_variable_base_class")
 			var owner = Global.proprietes_joueurs.get(pos, -1)
 			if owner == -1:
 				if my_turn:
@@ -162,6 +163,8 @@ func _analyser_case(pos: int, dice_sum: int):
 				ui.update_money(current_player_id, -rent)
 				ui.update_money(owner, rent)
 				await get_tree().create_timer(1.5).timeout
+			else:
+				ui.show_popup_maison(pos)
 		
 		MonopolyLogic.CaseType.TAX:
 			var nom_taxe = "taxe_impot" if pos == 4 else "taxe_luxe"
@@ -217,13 +220,29 @@ func _on_propriete_achetee(client_id: int, prop_id: int):
 	ui.hide_all_popups()
 	_refresh_ui_state()
 
-# --- Construction de maison / hôtel ---
+# --- Construction de maison / hôtel (Confirmé par le serveur) ---
 func _on_maison_construite(payload: Dictionary):
-	var prop_id = payload.get("propertyID", -1)
-	var total = payload.get("totalHouses", 0)
+	var prop_id = int(payload.get("propertyID", -1))
+	var client_id = int(payload.get("clientID", -1))
+	var total = int(payload.get("totalHouses", 0)) # Le nouveau total envoyé par le serveur
+
+	var ancien_total = Global.maisons_proprietes.get(prop_id, 0)
+	var nb_ajoutees = total - ancien_total
+	
 	Global.maisons_proprietes[prop_id] = total
-	var owner = Global.proprietes_joueurs.get(prop_id, -1)
-	board.place_buildings(prop_id, total, total > 4, owner)
+	var prop_data = GameData.PROPERTIES.get(prop_id, {})
+	print(prop_data)
+	var cost_per_unit = prop_data.get("house_cost", 0)
+	print("cost_per_unit:", cost_per_unit)
+	ui.update_money(client_id, -(cost_per_unit * nb_ajoutees))
+	
+	var has_hotel = (total >= 5)
+	
+	board.place_buildings(prop_id, total, has_hotel, client_id)
+	
+	if client_id == Global.my_client_id:
+		ui.hide_all_popups()
+		_refresh_ui_state()
 
 # --- Sortie de prison (signal serveur) ---
 func _on_sorti_de_prison(client_id: int):

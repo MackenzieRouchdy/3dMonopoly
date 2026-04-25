@@ -104,7 +104,7 @@ func _get_band_offset(property_id: int) -> Vector3:
 
 ## Retourne l'offset combiné : espacement entre maisons + vers bandeau
 func _get_house_offset(property_id: int, house_index: int, nb_houses : int) -> Vector3:
-	print("%d", ((house_index + 1.0)/(nb_houses + 1.0)))
+	#print("%d", ((house_index + 1.0)/(nb_houses + 1.0)))
 	var x_offset = ((house_index + 1.0)/(nb_houses + 1.0)) * _size_small
 	var z_offset = _height_land/2
 

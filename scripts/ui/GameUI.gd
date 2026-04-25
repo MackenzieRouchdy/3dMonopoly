@@ -14,7 +14,8 @@ signal popup_finished
 	"chance": $Control/ChanceCardPopup,
 	"community": $Control/CommunityCardPopup,
 	"taxe_impot": $Control/TaxeImpot,
-	"taxe_luxe": $Control/TaxeLuxe
+	"taxe_luxe": $Control/TaxeLuxe,
+	"achat_maison" : $Control/AchatMaison
 }
 
 # Références aux conteneurs de boutons
@@ -23,13 +24,22 @@ signal popup_finished
 	"end": $Control/HUD/BottomPanel/Marge/BoutonsBasEcran/ENDTURN,
 	"jail_roll": $Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/rolldice,
 	"jail_pay": $Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/pay,
-	"jail_card": $Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card
+	"jail_card": $Control/ActionsPrison/MarginContainer/VBoxContainer/VBoxContainer/card,
+	"maison_up" : $Control/AchatMaison/MarginContainer/VBoxContainer/HouseSelector/PlusControl/Plus,
+	"maison_down" :  $Control/AchatMaison/MarginContainer/VBoxContainer/HouseSelector/MinusControl/Minus,
+	"maison_buy" : $Control/AchatMaison/MarginContainer/VBoxContainer/VBoxContainer/AcheterControl/Acheter,
+	"maison_pass" :  $Control/AchatMaison/MarginContainer/VBoxContainer/VBoxContainer/PasserControl/Button
+	
 }
 
 @onready var label_turn = $Control/HUD/Text_change_turn
 @onready var dice_ui = $Control/DiceManager
 @onready var prison_turns_label = $Control/ActionsPrison/MarginContainer/VBoxContainer/turns
 
+@onready var label_nom_maison = $Control/AchatMaison/MarginContainer/VBoxContainer/Header/Nom
+@onready var nb_maisons_current = $Control/AchatMaison/MarginContainer/VBoxContainer/Owner/owner
+@onready var nb_maisons_to_buy = $Control/AchatMaison/MarginContainer/VBoxContainer/HouseSelector/HouseNumber/Label
+@onready var prix_maisons_to_buy = $Control/AchatMaison/MarginContainer/VBoxContainer/PriceBlock/BuyPrice
 var money_labels : Dictionary = {}
 
 func _ready():
@@ -39,6 +49,10 @@ func _ready():
 	btn_containers.jail_roll.get_node("TextureButton").pressed.connect(func(): roll_dice_pressed.emit())
 	btn_containers.jail_pay.get_node("TextureButton").pressed.connect(func(): jail_pay_pressed.emit())
 	btn_containers.jail_card.get_node("TextureButton").pressed.connect(func(): jail_card_pressed.emit())
+	btn_containers.maison_up.pressed.connect(_on_maison_up)
+	btn_containers.maison_down.pressed.connect(_on_maison_down)
+	btn_containers.maison_buy.pressed.connect(_on_maison_buy)
+	btn_containers.maison_pass.pressed.connect(func(): popups.achat_maison.hide())
 	
 	# 2. Connexion du popup d'achat (achat.gd)
 	# On branche uniquement le signal 'choice_made' qui existe dans ton script
@@ -59,6 +73,7 @@ func setup_money_labels(players: Array, labels: Array):
 			money_labels[id] = labels[i]
 
 func update_money(client_id: int, delta: int):
+	print("UPDATE MONEY: Joueur ", client_id, " change de ", delta)
 	var id_key = int(client_id)
 	if money_labels.has(id_key):
 		UiAnimationManager.animate_label(money_labels[id_key], delta)
@@ -104,3 +119,43 @@ func show_popup(type: String, data = null):
 func hide_all_popups():
 	for p in popups.values():
 		p.hide()
+		
+var _maison_property_id: int = -1
+var _maison_compteur: int = 0
+var _maisons_actuelles: int = 0
+var _current_prop_house_price = 0
+
+func show_popup_maison(prop_id: int):
+	_maison_property_id = prop_id
+	_maisons_actuelles = Global.maisons_proprietes.get(prop_id, 0)
+	_maison_compteur = 0
+	var prop = GameData.PROPERTIES.get(prop_id, {})
+	label_nom_maison.text = prop.get("name", "???")
+	_current_prop_house_price = prop.get("house_cost",0)
+	_refresh_maison_ui()
+	popups.achat_maison.show()
+
+func _refresh_maison_ui():
+	nb_maisons_current.text = str(_maisons_actuelles) + " → " + str(_maisons_actuelles + _maison_compteur)
+	nb_maisons_to_buy.text= str(_maison_compteur)
+	prix_maisons_to_buy.text = "Prix à Payer :" + str(_maison_compteur*_current_prop_house_price) +"M" 
+	btn_containers.maison_up.disabled = (_maisons_actuelles + _maison_compteur >= 5)
+	btn_containers.maison_down.disabled = (_maison_compteur <= 0)
+	btn_containers.maison_buy.disabled = (_maison_compteur <= 0)
+
+func _on_maison_up():
+	if _maisons_actuelles + _maison_compteur < 5:
+		_maison_compteur += 1
+		_refresh_maison_ui()
+
+func _on_maison_down():
+	if _maison_compteur > 0:
+		_maison_compteur -= 1
+		_refresh_maison_ui()
+
+func _on_maison_buy():
+	if _maison_compteur <= 0:
+		return
+
+	ReseauManager.build_house(_maison_property_id, _maison_compteur)
+	popups.achat_maison.hide()

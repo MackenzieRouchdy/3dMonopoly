@@ -29,3 +29,4 @@ static func use_jail_card(card_id: int): _send_action(SubID.USE_CARD, {"cardID":
 static func buy_property(prop_id: int): _send_action(SubID.BUY_PROPERTY, {"propertyID": prop_id})
 static func end_turn(): _send_action(SubID.END_TURN)
 static func ready_next_turn(): _send_action(SubID.READY_NEXT_TURN)
+static func build_house(prop_id: int, total_houses: int): _send_action(SubID.BUILD_HOUSE,{"propertyID": prop_id, "totalHouses":total_houses})
