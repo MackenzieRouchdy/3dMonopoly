@@ -258,10 +258,18 @@ size_flags_horizontal = 3
 [node name="CreateLobbyMenu" parent="MainLayout/CenterContent" unique_id=509163845 instance=ExtResource("9_vylsh")]
 visible = false
 layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.0
+offset_right = 1082.0
+grow_horizontal = 1
 
 [node name="LobbyJoin" parent="MainLayout/CenterContent" unique_id=473474588 instance=ExtResource("10_p3oxi")]
 visible = false
 layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.0
+offset_right = 1117.0
+grow_horizontal = 1
 
 [connection signal="pressed" from="TopBar/MarginContainer/3Buttons/ExitControl/Exit" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_leave_pressed"]
 [connection signal="pressed" from="TopBar/MarginContainer/3Buttons/InfoControl/Info" to="TopBar/MarginContainer/3Buttons/ExitControl" method="_on_button_info"]
