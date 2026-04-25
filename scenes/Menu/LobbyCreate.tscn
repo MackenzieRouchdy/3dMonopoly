@@ -4,9 +4,9 @@
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://454ysyrs5xro" path="res://ressource/logo/lobbycreate.png" id="3_p63lh"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
-[ext_resource type="Texture2D" uid="uid://bqx816o7c4uov" path="res://ressource/logo/leftarrow.png" id="6_p63lh"]
+[ext_resource type="Texture2D" uid="uid://ddgv20jxgjbw4" path="res://ressource/logo/leftarrow.png" id="6_p63lh"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="7_3wi6f"]
-[ext_resource type="Texture2D" uid="uid://jsdrrjl78g4y" path="res://ressource/logo/rightarrow.png" id="7_y55yl"]
+[ext_resource type="Texture2D" uid="uid://cn1eepy8gvxc3" path="res://ressource/logo/rightarrow.png" id="7_y55yl"]
 [ext_resource type="Texture2D" uid="uid://bx1tj4yle05k7" path="res://ressource/logo/turnschoice_button.png" id="8_3wi6f"]
 [ext_resource type="Texture2D" uid="uid://cbgiixh8fit4l" path="res://ressource/logo/creategame_button.png" id="8_p63lh"]
 
