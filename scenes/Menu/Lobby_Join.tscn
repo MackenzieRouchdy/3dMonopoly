@@ -75,8 +75,8 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_y2kgw")
-theme_override_font_sizes/font_size = 32
-text = "Rejoindre un lobby"
+theme_override_font_sizes/font_size = 42
+text = "REJOINDRE UN LOBBY"
 
 [node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=1810183361]
 layout_mode = 2
@@ -86,7 +86,7 @@ size_flags_horizontal = 4
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_y2kgw")
 theme_override_font_sizes/font_size = 24
-text = "Code du lobby :"
+text = "CODE DU LOBBY :"
 
 [node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/Content/CodeSection" unique_id=1824570636]
 custom_minimum_size = Vector2(300, 60)
@@ -139,7 +139,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_y2kgw")
 theme_override_font_sizes/font_size = 32
-text = "Join"
+text = "REJOINDRE"
 
 [node name="BackControl" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=183627660]
 custom_minimum_size = Vector2(550, 80)
@@ -180,7 +180,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_y2kgw")
 theme_override_font_sizes/font_size = 32
-text = "Back"
+text = "QUITTER"
 
 [connection signal="pressed" from="MainPanel/MarginContainer/Content/JoinControl/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="MainPanel/MarginContainer/Content/BackControl/BackButton" to="." method="_on_back_button_pressed"]
