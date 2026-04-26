@@ -75,6 +75,12 @@ func _on_jeu_demarre():
 			}
 		}
 	Reseau.send_data(request)
+	
+func get_username(client_id: int) -> String:
+	for player in Global.lobby_players:
+		if player.get("clientID") == client_id:
+			return player.get("username", "Joueur inconnu")
+	return "Joueur " + str(client_id) 
 
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
@@ -83,7 +89,10 @@ func _on_tour_change(new_id: int):
 	des_deja_lances = false
 	vient_de_sortir_prison = false
 	des_en_cours = false
-	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(new_id))
+	var username = get_username(new_id)
+
+
+	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
 	_refresh_ui_state()
 
 # --- Lancer de dés (reçu du serveur) ---

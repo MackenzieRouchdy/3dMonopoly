@@ -20,6 +20,15 @@ offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1122442538]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
 [node name="Frame" type="TextureRect" parent="." unique_id=2102438057]
 layout_mode = 1
 anchors_preset = 15
