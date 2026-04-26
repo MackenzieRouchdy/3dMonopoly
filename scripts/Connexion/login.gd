@@ -22,8 +22,13 @@ func _on_join_button_pressed():
 	SoundManager.play_clique()
 	Global.my_username = username
 	if username == "":
+		error_label.text= "NOM D'UTILISATEUR VIDE"
+		SoundManager.play_clique_negatif()
 		print("Erreur locale : Le pseudo est vide !")
 		# if error_label: error_label.text = "Le pseudo est obligatoire"
+	if password == "":
+		error_label.text= "MOT DE PASSE VIDE"
+		SoundManager.play_clique_negatif()
 		return
 		
 	# 2. Construction du JSON selon le protocole #NET-01 (MainID 1, SubID 1)

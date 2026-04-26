@@ -16,8 +16,14 @@ func _on_btn_create_account_pressed():
 
 	if username == "":
 		print("Erreur locale : Le pseudo est vide !")
+		error_label.text= "NOM D'UTILISATEUR VIDE"
+		SoundManager.play_clique_negatif()
 		# if error_label: error_label.text = "Le pseudo est obligatoire"
 		return
+	if password == "":
+		error_label.text= "MOT DE PASSE VIDE"
+		SoundManager.play_clique_negatif()
+		
 	Global.my_username = username
 
 	# 2. Construction du JSON selon le protocole #NET-01 (MainID 1, SubID 3)

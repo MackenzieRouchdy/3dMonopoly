@@ -180,7 +180,7 @@ theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_sxi1f")
 theme_override_styles/hover = SubResource("StyleBoxTexture_57ur2")
-text = "CREATION COMPTE"
+text = "CREER LE COMPTE"
 script = ExtResource("5_np7ol")
 
 [connection signal="pressed" from="LoginPanel/LoginVBox/ButtonsRow/BtnConnect" to="LoginPanel/LoginVBox/ButtonsRow/BtnConnect" method="_on_join_button_pressed"]
