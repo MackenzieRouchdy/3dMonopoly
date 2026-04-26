@@ -473,6 +473,7 @@ theme_override_font_sizes/font_size = 24
 text = "RESTER"
 
 [node name="Settings" parent="MainLayout/CenterContent" unique_id=1712903750 instance=ExtResource("18_lssi4")]
+visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/ExitControl/Exit" to="." method="_on_leave_pressed"]
