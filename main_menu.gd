@@ -35,3 +35,13 @@ func _on_join_button_pressed() -> void:
 	SoundManager.play_clique()
 	$MainLayout/CenterContent/CreateLobbyMenu.hide()
 	$MainLayout/CenterContent/LobbyJoin.show()
+
+
+func _on_leave_pressed()-> void:
+	SoundManager.play_clique()
+	$MainLayout/CenterContent/QuitterPannel.show()
+
+
+func _on_settings_pressed()-> void:
+	SoundManager.play_clique()
+	$MainLayout/CenterContent/Settings.show()
