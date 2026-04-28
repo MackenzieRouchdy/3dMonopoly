@@ -158,6 +158,7 @@ func _on_joueur_ready(client_id_float) -> void:
 	if are_all_players_ready():
 		print("🚀 LANCEMENT DE LA PARTIE...")
 		_populate_global_joueurs()
+		print(Global.joueurs)
 		var err = get_tree().change_scene_to_file("res://main.tscn")
 		if err != OK:
 			push_error("❌ Erreur changement de scène : " + str(err))
