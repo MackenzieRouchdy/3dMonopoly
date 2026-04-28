@@ -187,7 +187,8 @@ func _analyser_case(pos: int, dice_sum: int):
 				ui.update_money(owner, rent)
 				await get_tree().create_timer(1.5).timeout
 			else:
-				ui.show_popup_maison(pos)
+				if my_turn:
+					ui.show_popup_maison(pos)
 		
 		MonopolyLogic.CaseType.TAX:
 			var nom_taxe = "taxe_impot" if pos == 4 else "taxe_luxe"
