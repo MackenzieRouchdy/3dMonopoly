@@ -302,6 +302,7 @@ text = "Player 1"
 unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
+script = ExtResource("9_7dkb5")
 
 [node name="Player3" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=1305959368]
 custom_minimum_size = Vector2(0, 128)
@@ -367,6 +368,7 @@ text = "Player 1"
 unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
+script = ExtResource("9_7dkb5")
 
 [node name="Player4" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=1308948653]
 custom_minimum_size = Vector2(0, 128)
@@ -432,6 +434,7 @@ text = "Player 1"
 unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
+script = ExtResource("9_7dkb5")
 
 [node name="BottomPanel" type="Panel" parent="." unique_id=2680471]
 custom_minimum_size = Vector2(0, 220)
