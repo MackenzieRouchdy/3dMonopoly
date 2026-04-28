@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bwu7s2k6wgdmt"]
 
-[ext_resource type="Theme" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
+[ext_resource type="Theme" uid="uid://bayyv3mdeb7uh" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
 [ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="1_ddald"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
 [ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
+[ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://d3n6uif8sr5uo" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
@@ -234,6 +235,7 @@ text = "Player 1"
 unique_name_in_owner = true
 layout_mode = 2
 text = "$1500"
+script = ExtResource("9_7dkb5")
 
 [node name="Player2" type="Control" parent="LeftPanel/Margin/PlayersContainer" unique_id=445923657]
 custom_minimum_size = Vector2(0, 128)
