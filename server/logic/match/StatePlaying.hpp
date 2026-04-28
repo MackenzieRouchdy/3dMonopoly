@@ -16,7 +16,7 @@ public:
     //validation
     returnExecute canRollDice(const Match& match, int playerId) const;
     returnExecute canBuyProperty(const Match& match, int playerId, int propertyId) const;
-    returnExecute canBuildHouse(const Match& match, int playerId, int propertyId) const;
+    returnExecute canBuildHouse(const Match& match, int playerId, int propertyId, int totalHouses) const;
     returnExecute canUseCard(const Match& match, int playerId, int cardId, const nlohmann::json& data) const;
     returnExecute canGetOutJail(const Match& match, int playerId, const nlohmann::json& data) const;
     returnExecute canEndTurn(const Match& match, int playerId) const;

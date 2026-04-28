@@ -179,7 +179,7 @@ namespace Monopoly::Game {
                 match->addPlayerMoney(ownerID, rent);
             }
 
-            if (ownerID == clientID && match->playerOwnsFullColorGroup(clientID, newPos)) {
+            if (ownerID == clientID /*&& match->playerOwnsFullColorGroup(clientID, newPos)*/) {
                 return GameState::TurnPhase::BUILD_CHOICE;
             }
         }

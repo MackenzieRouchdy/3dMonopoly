@@ -61,7 +61,7 @@ returnExecute StatePlaying::canExecute(const Match& match, const Message& msg) {
                 return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
             }
             int propertyID = msg.data["propertyID"];
-            return canBuildHouse(match, msg.clientID, propertyID);
+            return canBuildHouse(match, msg.clientID, propertyID, msg.data.at("totalHouses"));
         }
 
         case Codes::SubID::Game::END_TURN:
@@ -100,7 +100,7 @@ returnExecute StatePlaying::canRollDice(const Match& match, int playerId) const 
     return returnExecute::success();
 }
 
-returnExecute StatePlaying::canBuildHouse(const Match& match, int playerId, int propertyId) const {
+returnExecute StatePlaying::canBuildHouse(const Match& match, int playerId, int propertyId, int totalHouses) const {
     if (!match.hasPlayer(playerId) ||
         !match.isPlayerActive(playerId) ||
         !match.isCurrentPlayer(playerId) ||
@@ -116,9 +116,9 @@ returnExecute StatePlaying::canBuildHouse(const Match& match, int playerId, int 
     if (street == nullptr ||
         !match.playerOwnsProperty(playerId, propertyId) ||
         //!match.playerOwnsFullColorGroup(playerId, propertyId) ||
-        street->getHouseCount() >= 5 ||
+        (street->getHouseCount() + totalHouses) > 5 ||
         //!match.respectsEvenBuildingRule(propertyId) ||
-        !match.canPlayerAfford(playerId, street->getHousePrice())) {
+        !match.canPlayerAfford(playerId, street->getHousePrice() * totalHouses)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
 
