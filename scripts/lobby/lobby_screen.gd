@@ -70,7 +70,7 @@ func _populate_global_joueurs() -> void:
 	for player in Global.lobby_players:
 		var client_id = player.get("clientID", -1)
 		if client_id != -1:
-			Global.joueurs.append(client_id)
+			Global.joueurs.append(int(client_id))
 	
 	print("📋 Global.joueurs rempli avec ", Global.joueurs.size(), " joueurs : ", Global.joueurs)
 # ====================== VUE INITIALE ======================

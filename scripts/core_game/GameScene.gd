@@ -248,7 +248,7 @@ func _on_propriete_achetee(client_id: int, prop_id: int):
 func _on_maison_construite(payload: Dictionary):
 	var prop_id = int(payload.get("propertyID", -1))
 	var client_id = int(payload.get("clientID", -1))
-	var total = int(payload.get("housesCount", 0)) # Le nouveau total envoyé par le serveur
+	var total = int(payload.get("totalHouses", 0)) # Le nouveau total envoyé par le serveur
 
 	var ancien_total = Global.maisons_proprietes.get(prop_id, 0)
 	var nb_ajoutees = total - ancien_total
