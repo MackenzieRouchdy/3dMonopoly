@@ -115,9 +115,9 @@ returnExecute StatePlaying::canBuildHouse(const Match& match, int playerId, int 
 
     if (street == nullptr ||
         !match.playerOwnsProperty(playerId, propertyId) ||
-        !match.playerOwnsFullColorGroup(playerId, propertyId) ||
+        //!match.playerOwnsFullColorGroup(playerId, propertyId) ||
         street->getHouseCount() >= 5 ||
-        !match.respectsEvenBuildingRule(propertyId) ||
+        //!match.respectsEvenBuildingRule(propertyId) ||
         !match.canPlayerAfford(playerId, street->getHousePrice())) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
@@ -188,7 +188,7 @@ returnExecute StatePlaying::canUseCard(const Match& match, int playerId, int car
     if (!match.hasPlayer(playerId) ||
         !match.isPlayerActive(playerId) ||
         !match.isCurrentPlayer(playerId) ||
-        phase != GameState::TurnPhase::JAIL_CHOICE ||
+        //phase != GameState::TurnPhase::JAIL_CHOICE ||
         !match.isValidCardId(cardId) ||
         !match.playerHasCard(playerId, cardId)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_USE_CARD);

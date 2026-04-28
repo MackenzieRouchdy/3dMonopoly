@@ -230,10 +230,10 @@ int Match::getHousePrice(int propertyID) const {
     return 0;
 }
 
-void Match::addHouseToProperty(int propertyID) {
+void Match::addHouseToProperty(int propertyID, int totalHouses) {
     auto& tile = getProperty(propertyID);
     if (auto street = dynamic_cast<StreetTile*>(&tile)) {
-        street->incrementHouseCount();
+        street->incrementHouseCount(totalHouses);
     }
 }
 

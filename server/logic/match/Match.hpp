@@ -62,7 +62,7 @@ public:
     void setRolledDice(int clientID, bool state);
     void incrementTurnsInJail(int clientID);
     void nextTurn();
-    void addHouseToProperty(int propertyID);
+    void addHouseToProperty(int propertyID, int totalHouses);
     void resetAllPlayersReady();   
     void giveGetOutOfJailCard(int clientID, int cardID);
     void incrementDoubleCount(int clientID);

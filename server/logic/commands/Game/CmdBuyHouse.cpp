@@ -10,13 +10,13 @@ namespace Monopoly::Game {
 
             // Apply consequences
             match->removePlayerMoney(msg.clientID, housePrice);
-            match->addHouseToProperty(propertyID);
+            match->addHouseToProperty(propertyID, msg.data.at("totalHouses"));
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
 
             json payload = {
                 {"clientID", msg.clientID},
                 {"propertyID", propertyID},
-                {"housesCount", match->getPropertyHouseCount(propertyID)},
+                {"totalHouses", msg.data.at("totalHouses")},
                 {"newBalance", match->getPlayerMoney(msg.clientID)}
             };
             json responseServerPush =
