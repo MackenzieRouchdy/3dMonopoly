@@ -4,6 +4,7 @@
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
+#include <algorithm>
 
 #ifdef TEST_MODE
 int  Match::forcedCardID  = -1;

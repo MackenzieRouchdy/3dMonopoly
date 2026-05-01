@@ -15,10 +15,6 @@ namespace Monopoly::Game {
     private:
         static void routeCardEffect(Match* match, int clientID, int cardID);
 
-        static void effectMoveToStart(Match* match, int clientID);
-        static void effectReceiveMoney(Match* match, int clientID, int amount);
-        static void effectPayMoney(Match* match, int clientID, int amount);
         static void effectGetOutJailFree(Match* match, int clientID, int cardID);
-        static void effectGoToJail(Match* match, int clientID);
     };
 }
