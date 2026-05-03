@@ -29,9 +29,11 @@ script = ExtResource("4_w48qg")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1284472602]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HUD" parent="CanvasLayer/Control" unique_id=678458745 instance=ExtResource("3_efxa6")]
 layout_mode = 1
@@ -47,72 +49,51 @@ script = ExtResource("4_dg77c")
 [node name="AchatMaison" parent="CanvasLayer/Control" unique_id=1059735512 instance=ExtResource("7_2cqfq")]
 visible = false
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 48.154003
-anchor_bottom = 27.145
-offset_left = 717.0
-offset_top = 274.0
-offset_right = -689.16016
-offset_bottom = -361.80005
+offset_top = -225.0
+offset_bottom = 225.0
 
 [node name="DiceManager" parent="CanvasLayer/Control" unique_id=921236750 instance=ExtResource("5_ycdy4")]
 visible = false
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 47.984
-anchor_bottom = 26.855
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
 
 [node name="BuyPropertyPopup" parent="CanvasLayer/Control" unique_id=717188841 instance=ExtResource("6_w48qg")]
 visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 702.0
-offset_top = 346.0
-offset_right = 1222.0
-offset_bottom = 726.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 1
+offset_left = -260.0
+offset_top = -225.0
+offset_right = 260.0
+offset_bottom = 225.0
 
 [node name="CommunityCardPopup" parent="CanvasLayer/Control" unique_id=1622542625 instance=ExtResource("7_vivmo")]
 visible = false
 layout_mode = 1
-offset_left = 937.0
-offset_top = 529.0
-offset_right = 937.0
-offset_bottom = 529.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 script = ExtResource("8_2cqfq")
 
 [node name="ChanceCardPopup" parent="CanvasLayer/Control" unique_id=1157864850 instance=ExtResource("9_yaehf")]
 visible = false
 layout_mode = 1
-offset_left = 942.0
-offset_top = 526.0
-offset_right = 942.0
-offset_bottom = 526.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 
 [node name="TaxeLuxe" parent="CanvasLayer/Control" unique_id=996045386 instance=ExtResource("10_074og")]
 visible = false
 layout_mode = 1
-offset_left = 951.0
-offset_top = 523.0
-offset_right = 951.0
-offset_bottom = 523.0
 
 [node name="TaxeImpot" parent="CanvasLayer/Control" unique_id=1946372172 instance=ExtResource("11_cegan")]
 visible = false
 layout_mode = 1
-offset_left = 942.0
-offset_top = 529.0
-offset_right = 942.0
-offset_bottom = 529.0
 
 [node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=885395495]
 visible = false
@@ -126,12 +107,3 @@ text = "OK"
 [node name="ActionsPrison" parent="CanvasLayer/Control" unique_id=824236961 instance=ExtResource("13_ycdy4")]
 visible = false
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 48.000004
-anchor_bottom = 27.000002
-offset_left = 707.0
-offset_top = 260.0
-offset_right = -693.0001
-offset_bottom = -370.00012

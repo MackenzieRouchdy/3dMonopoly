@@ -24,6 +24,7 @@
 texture = ExtResource("11_j6qxb")
 
 [node name="Control" type="Control" unique_id=678458745]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
