@@ -7,14 +7,13 @@ extends Control
 
 # ====================== INITIALISATION ======================
 
-## Fonction à appeler depuis GameScene pour configurer le popup
 func setup_popup(player_name: String, case_id: int, montant: int) -> void:
 	# 1. Récupération du nom de la propriété dans GameData
 	# On suppose que GameData contient un dictionnaire nommé 'data' ou 'MAP'
 	var prop_name = "Propriété inconnue"
 	
-	if GameData.data.has(case_id):
-		prop_name = GameData.data[case_id].get("name", "Sans nom")
+	if GameData.PROPERTIES.has(case_id):
+		prop_name = GameData.PROPERTIES[case_id].get("name", "Sans nom")
 	else:
 		push_warning("⚠️ Case ID " + str(case_id) + " introuvable dans GameData")
 
