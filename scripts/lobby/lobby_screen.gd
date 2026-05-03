@@ -72,6 +72,8 @@ func _ready() -> void:
 		var panel = class_panels[i]
 		panel.gui_input.connect(_on_class_gui_input.bind(i + 1))
 	
+	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
+
 	_update_class_visuals()
 	_update_players_list()
 	_update_ready_statuses()
@@ -212,9 +214,9 @@ func _on_joueur_ready(c_id_float, class_id_float = 0) -> void:
 # ====================== ACTIONS ET LANCEMENT ======================
 func _on_rdy_button_pressed() -> void:
 	if Global.select_classe == 0:
-		$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy.show()
+		$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.show()
 		return
-	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy.hide()
+	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
 
 	var request = {
 		"mainID": 2,

@@ -703,7 +703,6 @@ text = "Veuillez choisir une classe avant de vous mettre prêt"
 horizontal_alignment = 1
 
 [node name="Rdy" type="TextureButton" parent="MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control" unique_id=1525932566]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
