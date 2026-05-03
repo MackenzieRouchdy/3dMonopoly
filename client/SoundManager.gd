@@ -55,6 +55,8 @@ const SOUNDS = {
 	
 	"explosion" : preload("res://assets/sounds/game/Explosion3.ogg.mp3"),
 	
+	
+	"voleur": preload("res://assets/sounds/game/voleur.ogg.mp3"),
 	## MENU X MUSIQUE
 	
 	"music": preload("res://assets/sounds/music/Minecraft.ogg.mp3"),
@@ -64,6 +66,14 @@ const SOUNDS = {
 	"clique2": preload("res://assets/sounds/ui/snd_sys_confirm.wav"),
 	
 	"clique_negatif": preload("res://assets/sounds/ui/error-notification.mp3"),
+	
+	"depart": preload("res://assets/sounds/game/case_depart.mp3"),
+	
+	"electricite": preload("res://assets/sounds/game/electricity_us849kj.mp3"),
+	
+	"loyer": preload("res://assets/sounds/game/propriété.mp3")
+	
+	
 }
 #
 ## ====================== FONCTIONS DE JEU ======================
@@ -113,15 +123,24 @@ func play_step(steps: int) -> void:
 
 func play_carte_flip() -> void:
 	play("card_flip",-8.0, 0.95 + randf() * 0.15)
+	
+func play_loyer() -> void:
+	play("loyer",-8.0, 0.95 + randf() * 0.15)
 
+func play_depart() -> void:
+	play("depart",-8.0, 0.95 + randf() * 0.15)
 
 func play_train()->void:
 	play("train",-8.0, 0.95 + randf() * 0.15)
 
+func play_voleur()->void:
+	play("voleur",-8.0, 0.95 + randf() * 0.15)
 
 func play_coffre()->void:
 	play("coffre",-8.0, 0.95 + randf() * 0.15)
 
+func play_electrcite()->void:
+	play("electricite",-8.0, 0.95 + randf() * 0.15)
 
 func play_prison()->void:
 	play("prison",-8.0, 0.95 + randf() * 0.15)

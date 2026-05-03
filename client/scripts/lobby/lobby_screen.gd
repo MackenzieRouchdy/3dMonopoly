@@ -152,6 +152,8 @@ func _on_class_gui_input(event: InputEvent, class_index: int) -> void:
 		Global.select_classe = class_index
 		_update_class_visuals()
 		print("🎯 Classe choisie : ", Global.select_classe)
+		SoundManager.play_clique()
+
 
 func _update_class_visuals() -> void:
 	for i in range(class_panels.size()):
@@ -262,6 +264,7 @@ func _on_rdy_button_pressed() -> void:
 	_assign_to_class_array(Global.my_client_id, Global.select_classe)
 	_update_ready_statuses()
 	_check_launch_condition()
+	SoundManager.play_clique()
 
 func _check_launch_condition() -> void:
 	# 1. On vérifie d'abord qu'il y a au moins 2 joueurs connectés
@@ -319,7 +322,8 @@ func _on_lobby_leave_pressed() -> void:
 	# 2. Envoi au serveur
 	Reseau.send_data(request)
 	print("📤 Départ du lobby envoyé au serveur")
-	
+	SoundManager.play_clique_negatif()
+
 	# 3. Nettoyage des données locales avant de partir
 	_cleanup_lobby_data()
 	

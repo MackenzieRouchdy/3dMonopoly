@@ -166,7 +166,7 @@ func _on_des_lances(payload: Dictionary):
 		if Global.classe3.has(current_player_id):
 			await ui.update_money(current_player_id, Global.loyer_go + 75)
 		else: await ui.update_money(current_player_id, Global.loyer_go)
-
+		SoundManager.play_depart()
 		await get_tree().create_timer(1).timeout
 	
 	# Résolution de la case (carte ou action)
@@ -188,6 +188,8 @@ func _analyser_case(pos: int, dice_sum: int):
 	var type_case = MonopolyLogic.resolve_case_type(pos)
 	if pos == 12:
 		SoundManager.play_eau()
+	if pos == 28:
+		SoundManager.play_electrcite()
 	match type_case:
 		MonopolyLogic.CaseType.PROPERTY, MonopolyLogic.CaseType.STATION, MonopolyLogic.CaseType.UTILITY:
 			if type_case == MonopolyLogic.CaseType.STATION:
@@ -207,6 +209,7 @@ func _analyser_case(pos: int, dice_sum: int):
 				var houses = Global.maisons_proprietes.get(pos, 0)
 				var rent = MonopolyLogic.get_rent(pos, houses, dice_sum, owner)
 				$CanvasLayer/Control/popup_loyer.setup_popup(get_username(owner),pos,rent)
+				SoundManager.play_loyer()
 				ui.update_money(current_player_id, -rent)
 				ui.update_money(owner, rent)
 				await get_tree().create_timer(1.5).timeout

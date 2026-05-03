@@ -28,6 +28,7 @@ func play(pawn_node: Node3D, owner_pos: Vector3) -> void:
 	# Lancer le flash et le knockback en parallèle
 	_flash_screen()
 	await _knockback(pawn_node, owner_pos)
+	SoundManager.play_voleur()
 	finished.emit()
 
 
