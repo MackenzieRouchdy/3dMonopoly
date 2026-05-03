@@ -36,15 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HUD" parent="CanvasLayer/Control" unique_id=678458745 instance=ExtResource("3_efxa6")]
-visible = true
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 47.998
-anchor_bottom = 27.000002
-offset_right = 0.079956055
-offset_bottom = -0.00012207031
-grow_horizontal = 1
-grow_vertical = 1
 script = ExtResource("4_dg77c")
 
 [node name="AchatMaison" parent="CanvasLayer/Control" unique_id=1059735512 instance=ExtResource("7_2cqfq")]
