@@ -112,9 +112,10 @@ func _on_des_lances(payload: Dictionary):
 	if ui.dice_ui:
 		ui.dice_ui.show()
 		await ui.dice_ui.run_dice_animation(d1, d2)
-	if Global.classe2.has(current_player_id):
-		await ui.update_money(current_player_id, 25)
-		print("Double fait")
+	if a_fait_double:
+		if Global.classe2.has(current_player_id):
+			await ui.update_money(current_player_id, 25)
+			print("Double fait")
 	
 	var prison_data = Global.etat_prison.get(current_player_id, {"in_prison": false})
 	
