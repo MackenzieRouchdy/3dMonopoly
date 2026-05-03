@@ -108,7 +108,7 @@ text = "JOUEURS"
 [node name="PlayersContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer" unique_id=1170776432]
 custom_minimum_size = Vector2(316, 0)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 alignment = 1
@@ -726,7 +726,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
-text = "READY"
+text = "PRET"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="MainPanel/MarginContainer/Content/Info/InfoPanel" unique_id=352270163]
 custom_minimum_size = Vector2(550, 0)
