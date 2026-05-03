@@ -28,7 +28,7 @@ public:
     int getCurrentRent(GameState& game) const override;
 
     int getHouseCount() const;
-    void incrementHouseCount();
+    void incrementHouseCount(int totalHouses);
     int getHousePrice() const;
     EColorGroup getColor() const;
 };

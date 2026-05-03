@@ -5,20 +5,12 @@
 namespace Monopoly::Game {
     void CmdReadyNextTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            match->setPlayerReadyForNextTurn(msg.clientID);
+            match->setPlayerReady(msg.clientID);
 
-            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
-            std::vector<int> asker = {msg.clientID};
-
-            for (IObserver* o : obs) {
-                o->update(response, asker);
-            }
-
-            if (match->isEveryoneReadyForNextTurn()) {
+            if (match->areAllPlayersReady()) {
                 match->resetAllPlayersReady();
                 match->nextTurn();
                 match->beginTurn();
-                match->refreshMatchState();
 
                 json payload = {
                     {"currentClientID", match->getCurrentPlayerID()}

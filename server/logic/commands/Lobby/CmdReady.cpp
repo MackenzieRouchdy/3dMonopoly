@@ -1,15 +1,11 @@
 #include "CmdReady.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include <iostream>
 
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-
-            match->setPlayerReady(msg.clientID);
-
-            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
-
             json payload = {
                 {"clientID", msg.clientID}
             };
@@ -17,16 +13,11 @@ namespace Monopoly::Lobby {
                 MessageBuilder::buildServerPush(Codes::EventType::ET_READY, payload);
 
             std::vector<int> allPlayers = match->getAllClientID();
-            std::vector<int> asker = {msg.clientID};
-
             for (IObserver* o : obs) {
-                o->update(response, asker);
                 o->update(responseServerPush, allPlayers);
             }
 
         } catch (const std::exception& e) {
-            std::cout << "EXCEPTION READY: " << e.what() << std::endl;
-
             json errorResponse = MessageBuilder::buildError(
                 msg.mainID,
                 msg.subID,

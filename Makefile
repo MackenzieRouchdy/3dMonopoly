@@ -15,18 +15,23 @@ logs:
 db:
 	docker exec -it monopoly-db psql -U monopoly -d monopoly3d
 
+# Options
+JOBS ?= $(shell nproc)
+CMAKE_OPTS ?= -DUSE_ASAN=OFF
+
 # Server / Project Build
 all:
-	mkdir -p build && cd build && cmake .. && make all -j
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) && make all -j$(JOBS)
 
 server:
-	mkdir -p build && cd build && cmake .. && make server -j
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) && make server -j$(JOBS)
 
 test:
-	mkdir -p build && cd build && cmake .. && make test -j
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) -DUSE_TEST_MODE=ON && make test -j$(JOBS)
 
 tests:
-	mkdir -p build && cd build && cmake .. && make tests -j
+	mkdir -p build && cd build && cmake .. $(CMAKE_OPTS) -DUSE_TEST_MODE=ON && make MonopolyTests -j$(JOBS)
+	cd build && ./MonopolyTests
 
 build: all
 

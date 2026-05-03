@@ -11,9 +11,12 @@ namespace Monopoly::Game {
 
         match->removePlayerMoney(msg.clientID, propertyPrice);
         match->setPropertyOwner(propertyID, msg.clientID);
-        match->setTurnPhase(GameState::TurnPhase::BUILD_CHOICE);
 
-        json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
+        if (match->getPlayerHasRolledDouble(msg.clientID)) {
+            match->setTurnPhase(GameState::TurnPhase::PROPERTY_CHOICE);
+        } else {
+            match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
+        }
 
         json payload = {
             {"clientID", msg.clientID},
@@ -23,11 +26,9 @@ namespace Monopoly::Game {
         json responseServerPush =
             MessageBuilder::buildServerPush(Codes::EventType::PROPERTY_BOUGHT, payload);
 
-        std::vector<int> asker = {msg.clientID};
         std::vector<int> allPlayers = match->getAllClientID();
 
         for (IObserver* o : obs) {
-            o->update(response, asker);
             o->update(responseServerPush, allPlayers);
         }
 

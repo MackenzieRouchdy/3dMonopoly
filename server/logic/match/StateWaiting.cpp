@@ -1,6 +1,8 @@
 #include "StateWaiting.hpp"
 #include "Match.hpp"
 #include "Message.hpp"
+#include "GameState.hpp"
+#include "Player.hpp"
 
 Codes::ErrorCode StateWaiting::errorForLobbyCommand(int subID) {
     switch (subID) {
@@ -44,16 +46,16 @@ returnExecute StateWaiting::canExecute(const Match& match, const Message& msg) {
     if (msg.mainID == Codes::MainID::LOBBY) {
         switch (msg.subID) {
             case Codes::SubID::Lobby::JOIN_LOBBY:
-                return match.canJoinLobby(msg.clientID, msg.data);
+                return canJoinLobby(match, msg.clientID, msg.data);
 
             case Codes::SubID::Lobby::LEAVE_LOBBY:
-                return match.canLeaveLobby(msg.clientID);
+                return canLeaveLobby(match, msg.clientID);
 
             case Codes::SubID::Lobby::READY:
-                return match.canReadyLobby(msg.clientID);
+                return canReadyLobby(match, msg.clientID);
 
             case Codes::SubID::Lobby::START_GAME:
-                return match.canStartGame(msg.clientID);
+                return canStartGame(match, msg.clientID);
 
             default:
                 return returnExecute::failure(errorForLobbyCommand(msg.subID));
@@ -65,4 +67,41 @@ returnExecute StateWaiting::canExecute(const Match& match, const Message& msg) {
     }
 
     return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
+}
+
+returnExecute StateWaiting::canJoinLobby(const Match& match, int playerId, const nlohmann::json& data) const
+{
+    if (match.hasPlayer(playerId) || match.isLobbyFull()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_JOIN);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute StateWaiting::canLeaveLobby(const Match& match, int playerId) const
+{
+    if (!match.hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LEAVE);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute StateWaiting::canReadyLobby(const Match& match, int playerId) const
+{
+    if (!match.hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_BE_READY);
+    }
+
+    return returnExecute::success();
+}
+
+returnExecute StateWaiting::canStartGame(const Match& match, int playerId) const
+{
+    if (!match.hasPlayer(playerId) ||
+        !match.hasMinimumPlayersToStart()) {
+        return returnExecute::failure(Codes::ErrorCode::IMPOSSIBLE_TO_LAUNCH);
+    }
+
+    return returnExecute::success();
 }

@@ -2,10 +2,9 @@
 
 #include "IController.hpp"
 #include "IMatchState.hpp"
-
-class Match;
-struct Message;
-class IObserver;
+#include "Match.hpp"
+#include "Message.hpp"
+#include "IObserver.hpp"
 
 using commandFunc = void (*)(Match*, const Message&, std::vector<IObserver*>);
 

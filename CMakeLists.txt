@@ -33,12 +33,37 @@ else()
 endif()
 
 # ASAN & DEBUG : Détection des fuites mémoire et erreurs de segmentation
-# Attention: Assure-toi que la libasan est installée dans ton Dockerfile (ex: apt-get install libasan5)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
+option(USE_ASAN "Activer AddressSanitizer (ralentit la compilation)" ON)
+if(USE_ASAN)
+    message(STATUS "AddressSanitizer activé.")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address -g")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address")
+else()
+    message(STATUS "AddressSanitizer désactivé pour plus de rapidité.")
+endif()
+
+# TEST_MODE : Active les dés truqués et hooks de test (désactivé par défaut)
+option(USE_TEST_MODE "Activer le mode TEST_MODE (dés truqués, etc.)" OFF)
+if(USE_TEST_MODE)
+    message(STATUS "Mode TEST_MODE activé (DANGER: dés truqués activés !)")
+endif()
 
 # On ignore les alertes de dépréciation OpenSSL 3.0
 add_definitions(-Wno-deprecated-declarations)
+
+# --- 2.5) PRECOMPILED HEADERS (PCH) ---
+# Accélère massivement la compilation en ne parsant qu'une seule fois les gros headers
+set(PCH_HEADERS
+    "server/libs/json/json.hpp"
+    <vector>
+    <string>
+    <memory>
+    <iostream>
+    <thread>
+    <mutex>
+    <map>
+    <algorithm>
+)
 
 # --- 3) LIBRAIRIE INTERNE (monopoly_lib) ---
 file(GLOB_RECURSE LIB_SOURCES 
@@ -51,6 +76,7 @@ file(GLOB_RECURSE LIB_SOURCES
 )
 
 add_library(monopoly_lib STATIC ${LIB_SOURCES})
+target_precompile_headers(monopoly_lib PRIVATE ${PCH_HEADERS})
 
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
@@ -78,6 +104,11 @@ target_link_libraries(monopoly_lib PUBLIC
     OpenSSL::Crypto
 )
 
+# Active TEST_MODE si l'option est cochée
+if(USE_TEST_MODE)
+    target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
+endif()
+
 # --- 4) EXÉCUTABLE SERVEUR ---
 add_executable(MonopolyServer server/main.cpp)
 target_link_libraries(MonopolyServer PRIVATE monopoly_lib)
@@ -91,6 +122,7 @@ file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/server/tests/*.cpp")
 if(TEST_SOURCES)
     message(STATUS "Tests trouvés : ${TEST_SOURCES}")
     add_executable(MonopolyTests ${TEST_SOURCES})
+    target_precompile_headers(MonopolyTests PRIVATE ${PCH_HEADERS})
 
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core
@@ -106,6 +138,7 @@ if(TEST_SOURCES)
         ${CMAKE_SOURCE_DIR}/server/logic/controllers
         ${CMAKE_SOURCE_DIR}/server/logic/match
         ${CMAKE_SOURCE_DIR}/server/tests/
+        ${CMAKE_SOURCE_DIR}/server/tests/game/
         ${CMAKE_SOURCE_DIR}/server/libs
         "/usr/include/UnitTest++"
     )
@@ -123,6 +156,9 @@ if(TEST_SOURCES)
         OpenSSL::Crypto
         Threads::Threads
     )
+
+    # Active le mode test : dés truqués, hooks de test, etc.
+    target_compile_definitions(MonopolyTests PRIVATE TEST_MODE)
 
     # Alias pour compiler uniquement les tests avec 'make test'
     add_custom_target(test DEPENDS MonopolyTests)

@@ -21,11 +21,16 @@ ssl_context_ptr NetworkServer::on_tls_init(connection_hdl hdl) {
             ssl_context::single_dh_use
         );
 
-        ctx->use_certificate_chain_file("server.crt");
-        ctx->use_private_key_file("server.key", ssl_context::pem);
-
+        // Fallback for tests running from build/
+        try {
+            ctx->use_certificate_chain_file("server.crt");
+            ctx->use_private_key_file("server.key", ssl_context::pem);
+        } catch (...) {
+            ctx->use_certificate_chain_file("../server.crt");
+            ctx->use_private_key_file("../server.key", ssl_context::pem);
+        }
     } catch (std::exception& e) {
-        std::cerr << "Erreur critique TLS Init : " << e.what() << "\n";
+        std::cerr << "Erreur critique TLS Init : " << e.what() << "\n(Avez-vous bien les fichiers server.crt et server.key ?)\n";
     }
 
     return ctx;
@@ -97,10 +102,18 @@ void NetworkServer::update(const json data, std::vector<int> recipients) {
 }
 
 void NetworkServer::listen() {
-    server.listen(port);
+    server.set_reuse_addr(true);
+    try {
+        server.listen(port);
+    } catch (const std::exception& e) {
+        std::cerr << "\n[ERREUR RESEAU] Impossible d'ecouter sur le port " << port 
+                  << " : " << e.what() << "\n=> Si vous testez, ARRETEZ LE SERVEUR DOCKER 'docker compose stop server' <=\n\n";
+        throw; // We still throw to let the thread cleanly abort rather than zombieing
+    }
 }
 
 void NetworkServer::run() {
+    server.clear_access_channels(websocketpp::log::alevel::all);
     server.init_asio();
 
     server.set_tls_init_handler([this](websocketpp::connection_hdl hdl) {
