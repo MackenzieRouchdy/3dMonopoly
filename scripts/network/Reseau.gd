@@ -255,7 +255,7 @@ func _handle_event(event_type: int, payload: Dictionary):
 			hotel_construit.emit(payload)
 		#"READY"
 		12:
-			joueur_ready.emit(payload.get("clientID", -1))
+			joueur_ready.emit(payload.get("clientID", -1),payload.get("classID"))
 		# --- Prison ---
 		#"GOT_OUT_OF_JAIL"
 		8:

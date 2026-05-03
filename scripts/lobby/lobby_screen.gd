@@ -157,6 +157,8 @@ func _update_players_list() -> void:
 				ui.avatar.texture = ICON_CLASSE_2
 			elif Global.classe3.has(c_id):
 				ui.avatar.texture = ICON_CLASSE_3
+			else:
+				ui.avatar.texture = null # Ou une icône de point d'interrogation
 			if ui.container: ui.container.visible = true
 		else:
 			if ui.container: ui.container.visible = false
@@ -194,9 +196,17 @@ func _on_joueur_quitte_lobby(c_id: int) -> void:
 	_update_players_list()
 	_update_ready_statuses()
 
-func _on_joueur_ready(c_id_float) -> void:
+func _on_joueur_ready(c_id_float, class_id_float = 0) -> void:
 	var c_id = int(c_id_float)
+	var class_id = int(class_id_float)
+	
 	ready_players[c_id] = true
+	
+	# Ajout crucial : On assigne la classe pour mettre à jour les tableaux Global
+	# et on rafraîchit la liste (l'avatar sera mis à jour via _assign_to_class_array)
+	if class_id > 0:
+		_assign_to_class_array(c_id, class_id)
+	
 	_update_ready_statuses()
 	_check_launch_condition()
 
