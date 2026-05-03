@@ -40,7 +40,7 @@ public:
   ~GameState() = default;
 
   void nextTurn();
-  void addPlayer(int clientID, const std::string &name, int initialMoney);
+  void addPlayer(int clientID, const std::string &name, int initialMoney, int playerClass);
   void removePlayer(int clientID);
   bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
   void setLastDiceRoll(int roll);

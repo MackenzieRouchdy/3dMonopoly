@@ -89,14 +89,18 @@ void GameState::nextTurn() {
     currentPlayerID = -1;
 }
 
-void GameState::addPlayer(int clientID, const std::string& name, int initialMoney) {
+void GameState::addPlayer(int clientID, const std::string& name, int initialMoney, int playerClass) {
     std::unique_ptr<IPlayer> p;
     
-    // Choose player class based on id or sequence
-    int type = clientID % 3;
-    if (type == 0) p = std::make_unique<ThiefPlayer>(clientID, name);
-    else if (type == 1) p = std::make_unique<LuckyPlayer>(clientID, name);
-    else p = std::make_unique<GreedyPlayer>(clientID, name);
+    if (playerClass == Codes::PlayerClass::THIEF) {
+        p = std::make_unique<ThiefPlayer>(clientID, name);
+    } else if (playerClass == Codes::PlayerClass::LUCKY) {
+        p = std::make_unique<LuckyPlayer>(clientID, name);
+    } else if (playerClass == Codes::PlayerClass::GREEDY) {
+        p = std::make_unique<GreedyPlayer>(clientID, name);
+    } else {
+        p = std::make_unique<IPlayer>(clientID, name);
+    }
 
     p->addMoney(initialMoney);
     players.emplace_back(std::move(p));

@@ -13,7 +13,7 @@ namespace Monopoly::Lobby {
             otherPlayers = match->getAllClientID();
 
             // Join a Match
-            match->addPlayer(msg.clientID, msg.data["username"]);
+            match->addPlayer(msg.clientID, msg.data["username"], msg.data["playerClass"]);
             MatchManager* mm = MatchManager::getInstance();
             mm->addClientToMatch(msg.clientID, msg.data.at("matchID"));
 
