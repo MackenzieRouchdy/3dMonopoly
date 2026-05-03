@@ -1,184 +1,201 @@
 extends Control
 
-# ====================== RÉFÉRENCES ======================
+# ====================== RÉFÉRENCES UI ======================
 @onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CodeValue
 @onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer/TurnValue
 @onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
 
-@onready var player1_pseudo: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/pseudo
-@onready var player2_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2
-@onready var player3_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3
-@onready var player4_container = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4
+const ICON_CLASSE_1 = preload("res://design_raw/ui_ux/voleur_classe.png")
+const ICON_CLASSE_2 = preload("res://design_raw/ui_ux/double_classe.png")
+const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/voleur_classe.png")
+
+# Dictionnaire mis à jour avec les Avatars
+@onready var player_labels = {
+	1: {
+		"pseudo": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/pseudo, 
+		"status": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/readystatus,
+		"avatar": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/Avatar,
+		"container": null
+	},
+	2: {
+		"pseudo": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/pseudo, 
+		"status": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/readystatus,
+		"avatar": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/Avatar,
+		"container": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2
+	},
+	3: {
+		"pseudo": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/pseudo, 
+		"status": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/readystatus,
+		"avatar": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/Avatar,
+		"container": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3
+	},
+	4: {
+		"pseudo": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/pseudo, 
+		"status": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/readystatus,
+		"avatar": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/Avatar,
+		"container": $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4
+	}
+}
+
+@onready var class_panels = [
+	$"MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 1",
+	$"MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2",
+	$"MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3"
+]
 
 @onready var rdy_button: TextureButton = $MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy
 
+# ====================== VARIABLES DE GESTION ======================
+var ready_players: Dictionary = {} # clientID (int) -> bool
+var selected_color = Color(1.0, 0.9, 0.0, 0.9)
+var idle_color = Color(1.0, 0.9, 0.0, 0.0)
 
-@onready var player1_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
-@onready var player2_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
-@onready var player3_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
-@onready var player4_ready_status: Label = $MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/readystatus
-# Pour savoir qui est prêt (clientID → est prêt)
-var ready_players: Dictionary = {}
-
+# ====================== INITIALISATION ======================
 func _ready() -> void:
-	# Test temporaire
-	#_test_populate_lobby(false)
-	
 	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
 	
+	# Initialisation des textes
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
 	turn_value.text = "Illimité" if Global.number_turn == 999 or Global.number_turn == -1 else str(Global.number_turn) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
-	if Global.is_host:
-		_setup_host_view()
-	else:
-		_setup_non_host_view()
-	
-	# Connexions des signaux
+	# Connexion des signaux réseau
 	Reseau.joueur_rejoint_lobby.connect(_on_joueur_rejoint_lobby)
 	Reseau.joueur_quitte_lobby.connect(_on_joueur_quitte_lobby)
 	Reseau.joueur_ready.connect(_on_joueur_ready)
-		  # ← NOUVEAU
 	
+	# Connexion du bouton Ready
 	rdy_button.pressed.connect(_on_rdy_button_pressed)
-
-
-# ====================== VÉRIFICATION TOUS PRÊTS ======================
-func are_all_players_ready() -> bool:
-	if Global.lobby_players.is_empty():
-		print("❌ are_all_players_ready → Liste des joueurs vide")
-		return false
 	
-	print("🔍 Vérification tous prêts - Joueurs dans le lobby :", Global.lobby_players.size())
+	# Configuration des panels de classe (Capture d’écran 2026-05-03 à 14.13.17.png)
+	for i in range(class_panels.size()):
+		var panel = class_panels[i]
+		panel.gui_input.connect(_on_class_gui_input.bind(i + 1))
 	
-	for player in Global.lobby_players:
-		var client_id = int(player.get("clientID", -1))
-		var is_ready = ready_players.get(client_id, false)
-		
-		print("   → Joueur", client_id, "est prêt :", is_ready)
-		
-		if not is_ready:
-			return false  # Au moins un joueur n'est pas prêt
-	
-	print("🎉 TOUS LES JOUEURS SONT PRÊTS !")
-	return true
-	
-	# ====================== REMPLIR Global.joueurs ======================
-func _populate_global_joueurs() -> void:
-	Global.joueurs.clear()
-	for player in Global.lobby_players:
-		var client_id = player.get("clientID", -1)
-		if client_id != -1:
-			Global.joueurs.append(int(client_id))
-	
-	print("📋 Global.joueurs rempli avec ", Global.joueurs.size(), " joueurs : ", Global.joueurs)
-# ====================== VUE INITIALE ======================
-func _setup_host_view() -> void:
-	if Global.lobby_players.is_empty():
-		Global.lobby_players = [{"clientID": Global.my_client_id, "username": Global.my_username}]
-	
+	_update_class_visuals()
 	_update_players_list()
 	_update_ready_statuses()
 
-func _setup_non_host_view() -> void:
+# ====================== SYNCHRONISATION SERVEUR (SUBID: 3) ======================
+# Cette fonction doit être appelée par ton script Reseau lors de la réception du snapshot
+func setup_lobby_from_server(data: Dictionary) -> void:
+	Global.lobby_players.clear()
+	Global.classe1.clear()
+	Global.classe2.clear()
+	Global.classe3.clear()
+	ready_players.clear()
+	
+	var players = data.get("data", {}).get("players", [])
+	
+	for p in players:
+		var c_id = int(p.get("clientID", -1))
+		var is_rdy = bool(p.get("ready", false))
+		var class_id = int(p.get("classID", 0))
+		
+		Global.lobby_players.append({
+			"clientID": c_id,
+			"username": p.get("username", "Inconnu")
+		})
+		
+		ready_players[c_id] = is_rdy
+		_assign_to_class_array(c_id, class_id)
+	
 	_update_players_list()
 	_update_ready_statuses()
-# ====================== MISE À JOUR LISTE JOUEURS ======================
+	_check_launch_condition()
+
+# ====================== GESTION DES CLASSES ======================
+func _on_class_gui_input(event: InputEvent, class_index: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Global.select_classe = class_index
+		_update_class_visuals()
+		print("🎯 Classe choisie : ", Global.select_classe)
+
+func _update_class_visuals() -> void:
+	for i in range(class_panels.size()):
+		var color_rect = class_panels[i].get_node("ColorRect")
+		if (i + 1) == Global.select_classe:
+			color_rect.color = selected_color
+		else:
+			color_rect.color = idle_color
+
+func _assign_to_class_array(c_id: int, class_id: int) -> void:
+	# Nettoyage préalable
+	Global.classe1.erase(c_id)
+	Global.classe2.erase(c_id)
+	Global.classe3.erase(c_id)
+	
+	match class_id:
+		1: Global.classe1.append(c_id)
+		2: Global.classe2.append(c_id)
+		3: Global.classe3.append(c_id)
+	_update_players_list()
+# ====================== MISE À JOUR LISTE & READY ======================
 func _update_players_list() -> void:
 	var players = Global.lobby_players
 	
-	# Liste des containers pour les joueurs 2, 3 et 4
-	var containers = [null, player2_container, player3_container, player4_container]
-	
-	for i in range(4):
-		if i < players.size():
-			var player_data = players[i]
-			var username = player_data.get("username", "Joueur " + str(player_data.get("clientID", i+1)))
-			
-			# Mise à jour du pseudo
-			if i == 0:
-				player1_pseudo.text = username
-			else:
-				var pseudo_label = containers[i].get_node_or_null("MarginContainer/ElementsPlayer/VBoxContainer/pseudo")
-				if pseudo_label:
-					pseudo_label.text = username
-				containers[i].visible = true
+	for i in range(1, 5):
+		var ui = player_labels[i]
+		if (i - 1) < players.size():
+			var p_data = players[i-1]
+			var c_id = int(p_data.clientID)
+			ui.pseudo.text = p_data.get("username", "Joueur " + str(p_data.clientID))
+			# --- NOUVEAU : Mise à jour de l'Avatar selon la classe ---
+			if Global.classe1.has(c_id):
+				ui.avatar.texture = ICON_CLASSE_1
+			elif Global.classe2.has(c_id):
+				ui.avatar.texture = ICON_CLASSE_2
+			elif Global.classe3.has(c_id):
+				ui.avatar.texture = ICON_CLASSE_3
+			if ui.container: ui.container.visible = true
 		else:
-			# Aucun joueur à cet emplacement → on cache le container
-			if i > 0 and containers[i]:
-				containers[i].visible = false
+			if ui.container: ui.container.visible = false
 
-# ====================== MISE À JOUR STATUT READY ======================
-# ====================== MISE À JOUR STATUT READY ======================
-# ====================== MISE À JOUR STATUT READY (VERSION CORRIGÉE) ======================
 func _update_ready_statuses() -> void:
-	var ready_labels = [
-		player1_ready_status,
-		player2_ready_status,
-		player3_ready_status,
-		player4_ready_status
-	]
-	
-	# 1. On remet tout à "En attente"
-	for label in ready_labels:
-		if label:
-			label.text = "En attente"
-			label.modulate = Color(0.7, 0.7, 0.7)
-	
-	# 2. On met "Prêt" en vert pour les bons joueurs (recherche par clientID)
-	for i in range(Global.lobby_players.size()):
-		if i >= ready_labels.size() or ready_labels[i] == null:
-			continue
-			
-		var client_id = int(Global.lobby_players[i].get("clientID", -1))  # conversion en int
-		if client_id != -1 and ready_players.get(client_id, false):
-			var label = ready_labels[i]
-			label.text = "Prêt"
-			label.modulate = Color(0.0, 1.0, 0.0)   # Vert
-# ====================== ÉVÉNEMENTS RÉSEAU ======================
-func _on_joueur_rejoint_lobby(client_id: int, username: String, is_ready: bool, player_class: int) -> void:
-	Global.lobby_players.append({
-		"clientID": client_id, 
-		"username": username,
-		"ready": is_ready # On stocke l'info dans le Global au cas où
-	})
-	if player_class == 1:
-		Global.classe1.append(client_id)
-	elif player_class == 2:
-		Global.classe2.append(client_id)
-	elif player_class == 3:
-		Global.class3.append(client_id)
-
+	for i in range(1, 5):
+		var ui = player_labels[i]
+		ui.status.text = "En attente"
+		ui.status.modulate = Color(0.7, 0.7, 0.7)
 		
-	_update_players_list()
+		if (i - 1) < Global.lobby_players.size():
+			var c_id = int(Global.lobby_players[i-1].get("clientID", -1))
+			if ready_players.get(c_id, false):
+				ui.status.text = "Prêt"
+				ui.status.modulate = Color(0.0, 1.0, 0.0)
 
-func _on_joueur_quitte_lobby(client_id: int) -> void:
-	Global.lobby_players = Global.lobby_players.filter(func(p): return p.clientID != client_id)
+# ====================== ÉVÉNEMENTS RÉSEAU ======================
+func _on_joueur_rejoint_lobby(c_id: int, username: String, is_ready: bool, p_class: int) -> void:
+	# Éviter les doublons
+	if Global.lobby_players.any(func(p): return p.clientID == c_id): return
+	
+	Global.lobby_players.append({"clientID": c_id, "username": username})
+	ready_players[c_id] = is_ready
+	_assign_to_class_array(c_id, p_class)
+	
 	_update_players_list()
-
-# ====================== NOUVEAU : ÉVÉNEMENT READY ======================
-func _on_joueur_ready(client_id_float) -> void:
-	var client_id = int(client_id_float)   # Conversion obligatoire (le serveur envoie des floats)
-	
-	ready_players[client_id] = true
-	print("✅ Signal READY reçu pour le joueur", client_id, "sur ce client")
-	
 	_update_ready_statuses()
-	
-	# Vérification finale
-	if are_all_players_ready():
-		print("🚀 LANCEMENT DE LA PARTIE...")
-		_populate_global_joueurs()
-		print(Global.joueurs)
-		var err = get_tree().change_scene_to_file("res://main.tscn")
-		if err != OK:
-			push_error("❌ Erreur changement de scène : " + str(err))
 
+func _on_joueur_quitte_lobby(c_id: int) -> void:
+	Global.lobby_players = Global.lobby_players.filter(func(p): return p.clientID != c_id)
+	ready_players.erase(c_id)
+	Global.classe1.erase(c_id)
+	Global.classe2.erase(c_id)
+	Global.classe3.erase(c_id)
+	_update_players_list()
+	_update_ready_statuses()
 
+func _on_joueur_ready(c_id_float) -> void:
+	var c_id = int(c_id_float)
+	ready_players[c_id] = true
+	_update_ready_statuses()
+	_check_launch_condition()
 
-# ====================== BOUTON READY ======================
+# ====================== ACTIONS ET LANCEMENT ======================
 func _on_rdy_button_pressed() -> void:
+	if Global.select_classe == 0:
+		print("⚠️ Veuillez choisir une classe avant de vous mettre prêt !")
+		return
+
 	var request = {
 		"mainID": 2,
 		"subID": 4,
@@ -189,52 +206,60 @@ func _on_rdy_button_pressed() -> void:
 		}
 	}
 	Reseau.send_data(request)
-	print("📤 Ready envoyé au serveur")
 	ready_players[Global.my_client_id] = true
-	_update_players_list()
+	_assign_to_class_array(Global.my_client_id, Global.select_classe)
 	_update_ready_statuses()
+	_check_launch_condition()
 
+func _check_launch_condition() -> void:
+	if Global.lobby_players.size() > 0:
+		var all_ready = true
+		for p in Global.lobby_players:
+			if not ready_players.get(int(p.clientID), false):
+				all_ready = false
+				break
+		
+		if all_ready:
+			_launch_game()
 
-
-
+func _launch_game() -> void:
+	print("🚀 TOUS PRÊTS : LANCEMENT...")
+	Global.joueurs.clear()
+	for p in Global.lobby_players:
+		Global.joueurs.append(int(p.clientID))
 	
-
-
-
-
-
-
-
-
-# ==================== FONCTION DE TEST (à supprimer plus tard) ====================
-func _test_populate_lobby(is_host_mode: bool = true) -> void:
-	# Données de base
-	Global.current_match_id = 123456
-	Global.number_turn = 999                  # Illimité
-	Global.argent_depart = 2500
+	get_tree().change_scene_to_file("res://main.tscn")
 	
-	if is_host_mode:
-		# === MODE HÔTE ===
-		Global.is_host = true
-		Global.my_username = "ScapinLeo"
-		
-		Global.lobby_players = [
-			{"clientID": Global.my_client_id, "username": "ScapinLeo"}
-		]
-		
-		print("🧪 TEST MODE HÔTE activé")
-		
-	else:
-		# === MODE JOUEUR (non-hôte) ===
-		Global.is_host = false
-		Global.my_username = "ScapinLeo"
-		Global.my_client_id = 12
-		
-		Global.lobby_players = [
-			{"clientID": 7,  "username": "Alice"},
-			{"clientID": 12, "username": "ScapinLeo"},
-			{"clientID": 19, "username": "Bob"},
-			{"clientID": 24, "username": "Charlie"}
-		]
-		print("🧪 TEST MODE JOUEUR (4 joueurs) activé")
 	
+func _on_lobby_leave_pressed() -> void:
+	# 1. Construction de la requête selon le protocole
+	var request = {
+		"mainID": 2,
+		"subID": 2,
+		"clientID": Global.my_client_id,
+		"data": {
+			"matchID": Global.current_match_id
+		}
+	}
+	
+	# 2. Envoi au serveur
+	Reseau.send_data(request)
+	print("📤 Départ du lobby envoyé au serveur")
+	
+	# 3. Nettoyage des données locales avant de partir
+	_cleanup_lobby_data()
+	
+	# 4. Changement de scène (Relance la scène principale/menu)
+	# Remplace "res://menu.tscn" par le chemin exact de ton menu principal
+	var err = get_tree().change_scene_to_file("res://main_menu_v2.tscn")
+	if err != OK:
+		push_error("❌ Erreur lors du changement vers la scène principale : " + str(err))
+
+func _cleanup_lobby_data() -> void:
+	Global.current_match_id = -1
+	Global.lobby_players.clear()
+	Global.joueurs.clear()
+	Global.classe1.clear()
+	Global.classe2.clear()
+	Global.classe3.clear()
+	ready_players.clear()

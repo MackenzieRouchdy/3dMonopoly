@@ -153,7 +153,7 @@ layout_mode = 2
 theme_override_constants/separation = 32
 
 [node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer" unique_id=992359687]
-custom_minimum_size = Vector2(64, 0)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("4_p1u3x")
 
@@ -755,3 +755,5 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 24
 text = "QUITTER LE LOBBY"
+
+[connection signal="pressed" from="MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer2/Control/Rdy" to="." method="_on_lobby_leave_pressed"]
