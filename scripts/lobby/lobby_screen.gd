@@ -137,8 +137,20 @@ func _update_ready_statuses() -> void:
 			label.text = "Prêt"
 			label.modulate = Color(0.0, 1.0, 0.0)   # Vert
 # ====================== ÉVÉNEMENTS RÉSEAU ======================
-func _on_joueur_rejoint_lobby(client_id: int, username: String) -> void:
-	Global.lobby_players.append({"clientID": client_id, "username": username})
+func _on_joueur_rejoint_lobby(client_id: int, username: String, is_ready: bool, player_class: int) -> void:
+	Global.lobby_players.append({
+		"clientID": client_id, 
+		"username": username,
+		"ready": is_ready # On stocke l'info dans le Global au cas où
+	})
+	if player_class == 1:
+		Global.classe1.append(client_id)
+	elif player_class == 2:
+		Global.classe2.append(client_id)
+	elif player_class == 3:
+		Global.class3.append(client_id)
+
+		
 	_update_players_list()
 
 func _on_joueur_quitte_lobby(client_id: int) -> void:

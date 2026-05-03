@@ -14,6 +14,12 @@ var current_match_id : int = -1
 var joueurs: Array = [] #Liste des client ID à récup dans le lobby
 var lobby_players: Array = []
 
+
+#gestion classe
+
+var classe1: Array = []
+var classe2: Array = []
+var classe3: Array = []
 #nom de la map à load
 var number_turn: int = 999
 var current_map_name: String = "Map1" # Valeur par défaut pour éviter les crashs
