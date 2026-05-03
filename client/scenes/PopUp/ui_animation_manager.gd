@@ -27,7 +27,7 @@ func animate_label(label: Label, delta: int) -> void:
 	# Comptage fluide du nombre
 	var count_tween = label.create_tween()
 	count_tween.tween_method(
-		func(v: float): label.text = "M" + str(int(round(v))),
+		func(v: float): label.text = str(int(round(v) + " M")),
 		float(start_value),
 		float(target_value),
 		money_duration

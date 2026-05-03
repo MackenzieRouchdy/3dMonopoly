@@ -156,9 +156,10 @@ func _on_des_lances(payload: Dictionary):
 			if other_id != current_player_id:
 				var other_pos = Global.positions_joueurs.get(other_id, 0)
 				
-				if other_pos == move.new_pos:
+				if other_pos == Global.positions_joueurs[current_player_id]:
 					print("💰 Le Voleur est sur la même case que le joueur ", other_id)
-					board.play_rent_hurt(other_id,current_player_id)
+					
+					await board.play_rent_hurt(other_id,current_player_id)
 					await ui.update_money(current_player_id, 200)
 					await ui.update_money(other_id, -200)
 			
