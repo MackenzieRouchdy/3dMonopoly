@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Minecraft.ogg.mp3-3355f207c368d35881f4c0deab1
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

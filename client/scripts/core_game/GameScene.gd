@@ -47,7 +47,8 @@ func _ready():
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.maison_construite.connect(_on_maison_construite)
 	Reseau.fin_tour.connect(_fin_tour)
-	
+	SoundManager.play_music("music", SoundManager.lvl_music_settings)
+
 	_on_jeu_demarre()
 	#ReseauManager.ready_next_turn()
 func _fin_tour(_player_id)->void:

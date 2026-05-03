@@ -1,8 +1,14 @@
 extends Node
 #
-var lvl_fx_settings
-var lvl_music_settings
+var music_player : AudioStreamPlayer
+var lvl_music_settings : float = 5.0 # Echelle 0 à 10
+var lvl_fx_settings : float = 5.0    # Echelle 0 à 10
 
+func _ready() -> void:
+	# On prépare le music_player une seule fois au lancement du jeu
+	music_player = AudioStreamPlayer.new()
+	add_child(music_player)
+	music_player.bus = "Music"
 const SOUNDS = {
 	## ── 1. Gameplay principal ──
 	## Dés
@@ -76,15 +82,61 @@ const SOUNDS = {
 	
 }
 #
-## ====================== FONCTIONS DE JEU ======================
-func play(sound_name: String, volume_db: float = 0.0, pitch_scale: float = 1.0) -> void:
+
+
+func _get_db_from_settings(value: float) -> float:
+	if value <= 0:
+		return -80.0 # Silence absolu
+	
+	# On transforme l'échelle 0-10 en 0.0-1.0, puis en dB
+	# linear_to_db(1.0) = 0dB (Max) | linear_to_db(0.01) ~= -40dB
+	return linear_to_db(value / 10.0)
+	
+func apply_music_volume() -> void:
+	if music_player:
+		music_player.volume_db = _get_db_from_settings(lvl_music_settings)
+
+# ====================== GESTION DE LA MUSIQUE ======================
+func play_music(sound_name: String, volume_db: float = -10.0) -> void:
 	if not SOUNDS.has(sound_name):
-		push_warning("SoundManager: Son non trouvé → " + sound_name)
+		return
+
+	# On s'assure que le nœud est prêt
+	if not music_player.is_inside_tree():
+		await get_tree().process_frame
+
+	# 1. MISE À JOUR DU VOLUME SYSTÉMATIQUE
+	# On utilise la valeur des paramètres plutôt que l'argument par défaut
+	apply_music_volume()
+
+	# 2. GESTION DU FLUX
+	if music_player.stream == SOUNDS[sound_name] and music_player.playing:
+		# La musique joue déjà, on ne fait rien d'autre que la mise à jour du volume (faite au dessus)
 		return
 	
+	music_player.stream = SOUNDS[sound_name]
+	music_player.play()
+
+# Ta fonction pour appliquer le volume en direct
+
+
+func stop_music() -> void:
+	music_player.stop()
+
+
+## ====================== FONCTIONS DE JEU ======================
+func play(sound_name: String, volume_db: float = 0.0, pitch_scale: float = 1.0) -> void:
+	if not SOUNDS.has(sound_name): return
+	
+	# Si le réglage FX est à 0, on ne crée même pas le nœud (optimisation)
+	if lvl_fx_settings <= 0: return
+
 	var audio_player = AudioStreamPlayer.new()
 	audio_player.stream = SOUNDS[sound_name]
-	audio_player.volume_db = volume_db
+	
+	# On combine le volume de base du son avec le réglage global
+	audio_player.volume_db = volume_db + _get_db_from_settings(lvl_fx_settings)
+	
 	audio_player.pitch_scale = pitch_scale
 	add_child(audio_player)
 	audio_player.play()
@@ -96,7 +148,7 @@ func play(sound_name: String, volume_db: float = 0.0, pitch_scale: float = 1.0) 
 func play_dice(dice1: int, dice2: int) -> void:
 	# 1. Joue plusieurs sons de lancer pendant l'animation (15 frames ≈ 0.5s à 30fps)
 	for i in range(10):                    # On joue 5 sons de roll (ajustable)
-		play("dice_roll", -6.0, 0.9 + randf() * 0.2)  # petite variation de pitch
+		play("dice_roll", lvl_fx_settings, 0.9 + randf() * 0.2)  # petite variation de pitch
 		await get_tree().create_timer(0.15).timeout     # délai entre chaque son (~15 frames total)
 	
 	# 2. Joue le son d'arrêt des dés
@@ -114,7 +166,7 @@ func play_step(steps: int) -> void:
 	
 	# 1. Joue le son "step" plusieurs fois (une fois par case parcourue)
 	for i in range(steps - 1):           # steps - 1 fois le son normal
-		play("step", -8.0, 0.95 + randf() * 0.15)   # petite variation de pitch
+		play("step", lvl_fx_settings, 0.95 + randf() * 0.15)   # petite variation de pitch
 		await get_tree().create_timer(0.3).timeout   # délai entre chaque pas (~ rapide)
 	
 	# 2. Joue le son final "step_final" sur la dernière case
@@ -122,46 +174,46 @@ func play_step(steps: int) -> void:
 	play("step_final", -7.0, 1.0)
 
 func play_carte_flip() -> void:
-	play("card_flip",-8.0, 0.95 + randf() * 0.15)
+	play("card_flip",lvl_fx_settings, 0.95 + randf() * 0.15)
 	
 func play_loyer() -> void:
-	play("loyer",-8.0, 0.95 + randf() * 0.15)
+	play("loyer",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_depart() -> void:
-	play("depart",-8.0, 0.95 + randf() * 0.15)
+	play("depart",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_train()->void:
-	play("train",-8.0, 0.95 + randf() * 0.15)
+	play("train",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_voleur()->void:
-	play("voleur",-8.0, 0.95 + randf() * 0.15)
+	play("voleur",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_coffre()->void:
-	play("coffre",-8.0, 0.95 + randf() * 0.15)
+	play("coffre",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_electrcite()->void:
-	play("electricite",-8.0, 0.95 + randf() * 0.15)
+	play("electricite",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_prison()->void:
-	play("prison",-8.0, 0.95 + randf() * 0.15)
+	play("prison",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_eau()->void:
-	play("compagnie_eau",-8.0, 0.95 + randf() * 0.15)
+	play("compagnie_eau",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func play_buy()->void:
-	play("buy",-8.0, 0.95 + randf() * 0.15)
+	play("buy",lvl_fx_settings, 0.95 + randf() * 0.15)
 	
 func play_dontbuy()->void:
-	play("dont_buy",-8.0, 0.95 + randf() * 0.15)
+	play("dont_buy",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 
 func play_clique()->void:
-	play("clique",-8.0, 0.95 + randf() * 0.15)
+	play("clique",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 
 func play_clique2()->void:
-	play("clique2",-8.0, 0.95 + randf() * 0.15)
+	play("clique2",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 
 func play_clique_negatif()->void:
-	play("clique_negatif",-8.0, 0.95 + randf() * 0.15)
+	play("clique_negatif",lvl_fx_settings, 0.95 + randf() * 0.15)

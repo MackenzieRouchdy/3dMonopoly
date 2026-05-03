@@ -6,6 +6,8 @@ var cinematic_camera: Camera3D = null
 func _ready() -> void:
 	
 	# Recherche des nodes après le chargement de la map
+	SoundManager.play_music("music", SoundManager.lvl_music_settings)
+
 	animation_player = find_child("AnimationPlayer2", true, false)
 	cinematic_camera = find_child("Camera3D3", true, false)
 	$MainLayout/CenterContent/CreateLobbyMenu.hide()
