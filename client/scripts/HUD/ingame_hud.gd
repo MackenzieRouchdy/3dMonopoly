@@ -6,10 +6,10 @@ const ICON_CLASSE_2 = preload("res://design_raw/ui_ux/double_classe.png")
 const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/case_depart_classe.png")
 
 const PLAYER_COLORS : Array = [
-	Color(0.9, 0.15, 0.15, 0.45), # Rouge
-	Color(0.15, 0.35, 0.9,  0.45), # Bleu
-	Color(0.15, 0.75, 0.25, 0.45), # Vert
-	Color(0.95, 0.80, 0.10, 0.45), # Jaune
+	Color(0.9, 0.15, 0.15, 1), # Rouge
+	Color(0.15, 0.35, 0.9,  1), # Bleu
+	Color(0.15, 0.75, 0.25, 1), # Vert
+	Color(0.95, 0.80, 0.10, 1), # Jaune
 ]
 
 # --- Références UI ---

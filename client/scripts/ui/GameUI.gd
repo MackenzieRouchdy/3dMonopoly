@@ -129,6 +129,10 @@ var _maison_compteur: int = 0
 var _maisons_actuelles: int = 0
 var _current_prop_house_price = 0
 
+
+	
+
+
 func show_popup_maison(prop_id: int):
 	_maison_property_id = prop_id
 	_maisons_actuelles = Global.maisons_proprietes.get(prop_id, 0)

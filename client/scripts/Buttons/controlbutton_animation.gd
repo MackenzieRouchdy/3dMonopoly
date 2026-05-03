@@ -80,7 +80,7 @@ func _on_button_info()-> void:
 
 func _on_button_settings()-> void:
 	SoundManager.play_clique()
-
+	$"../../../../Settings".show()
 
 func _on_camera_pressed()-> void:
 	SoundManager.play_clique()

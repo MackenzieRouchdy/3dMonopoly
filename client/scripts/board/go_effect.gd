@@ -28,8 +28,10 @@ func play(go_pos: Vector3) -> void:
 	_flash_gold(go_pos)
 	_spawn_particles(go_pos)
 	_spawn_floating_text(go_pos)
-
+	
 	await get_tree().create_timer(flash_duration + 0.5).timeout
+	SoundManager.play_depart()
+
 	finished.emit()
 
 

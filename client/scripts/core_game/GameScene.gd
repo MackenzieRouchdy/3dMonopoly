@@ -167,7 +167,6 @@ func _on_des_lances(payload: Dictionary):
 		if Global.classe3.has(current_player_id):
 			await ui.update_money(current_player_id, Global.loyer_go + 75)
 		else: await ui.update_money(current_player_id, Global.loyer_go)
-		SoundManager.play_depart()
 		await get_tree().create_timer(1).timeout
 	
 	# Résolution de la case (carte ou action)
