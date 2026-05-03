@@ -50,6 +50,7 @@ public:
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
+    void setPlayerReadyToStartGame(int clinetID);
     void setPlayerClass(int clientID, int classID);
     void start();
     bool addPlayer(int clientID, std::string username);

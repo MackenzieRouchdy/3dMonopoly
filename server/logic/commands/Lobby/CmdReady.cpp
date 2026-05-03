@@ -8,6 +8,7 @@ namespace Monopoly::Lobby {
         try {
             int classID = msg.data["classID"];
             match->setPlayerClass(msg.clientID, classID);
+            match->setPlayerReady(msg.clientID);
 
             json payload = {
                 {"clientID", msg.clientID},

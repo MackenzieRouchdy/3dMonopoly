@@ -6,6 +6,7 @@
 class IPlayer {
 protected:
     bool isReady = false;
+    bool readyToStartGame = false;
     int id = -1;
     int money = 1500;
     int position = 0;
@@ -51,7 +52,9 @@ public:
     virtual void incrementTurnsInJail();
 
     virtual bool checkIsReady() const;
+    virtual bool checkIsReadyToStartGame() const;
     virtual void setIsReady();
+    virtual void setReadyToStartGame();
     virtual void setNotReady();
 
     virtual bool getHasRolledDice() const;

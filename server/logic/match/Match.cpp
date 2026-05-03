@@ -93,10 +93,14 @@ void Match::setPlayerReady(int clientID) {
     gameState.getPlayer(clientID).setIsReady();
 }
 
+void Match::setPlayerReadyToStartGame(int clientID) {
+    gameState.getPlayer(clientID).setReadyToStartGame();
+}
+
 bool Match::areAllPlayersReady() const {
     const auto& playerList = gameState.getPlayers();
     for (const auto& p : playerList) {
-        if (!p->checkIsReady()) {
+        if (!p->checkIsReadyToStartGame()) {
             return false;
         }
     }

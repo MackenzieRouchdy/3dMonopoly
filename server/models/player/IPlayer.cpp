@@ -51,12 +51,20 @@ void IPlayer::setIsReady() {
     this->isReady = true;
 }
 
+void IPlayer::setReadyToStartGame() {
+    this->readyToStartGame = true;
+}
+
 void IPlayer::setNotReady() {
     this->isReady = false;
 }
 
 bool IPlayer::checkIsReady() const {
     return isReady;
+}
+
+bool IPlayer::checkIsReadyToStartGame() const {
+    return readyToStartGame;
 }
 
 void IPlayer::setHasRolledDice(bool state) {

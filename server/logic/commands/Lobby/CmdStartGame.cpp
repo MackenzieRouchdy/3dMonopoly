@@ -10,9 +10,7 @@ namespace Monopoly::Lobby {
 
         try {
             // Mark the current player as "Ready"
-            match->setPlayerReady(msg.clientID);
-
-            std::cout << "Player " << msg.clientID << " is ready" << std::endl;
+            match->setPlayerReadyToStartGame(msg.clientID);
 
             // Check if ALL players are ready
             if (match->areAllPlayersReady()) {
