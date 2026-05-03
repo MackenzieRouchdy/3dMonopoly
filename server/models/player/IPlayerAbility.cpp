@@ -8,8 +8,8 @@ void StandardAbility::onPassStart(IPlayer& context) {
 
 // Thief
 void ThiefAbility::onSameTileAs(IPlayer& context, IPlayer& other) {
-    other.removeMoney(50);
-    context.addMoney(50);
+    other.removeMoney(200);
+    context.addMoney(200);
 }
 void ThiefAbility::onPassStart(IPlayer& context) {
     context.addMoney(200);
@@ -17,7 +17,7 @@ void ThiefAbility::onPassStart(IPlayer& context) {
 
 // Lucky
 void LuckyAbility::onRollDouble(IPlayer& context) {
-    context.addMoney(100);
+    context.addMoney(25);
 }
 void LuckyAbility::onPassStart(IPlayer& context) {
     context.addMoney(200);
@@ -25,5 +25,5 @@ void LuckyAbility::onPassStart(IPlayer& context) {
 
 // Greedy
 void GreedyAbility::onPassStart(IPlayer& context) {
-    context.addMoney(300);
+    context.addMoney(275);
 }
