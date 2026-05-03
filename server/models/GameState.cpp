@@ -87,9 +87,8 @@ void GameState::nextTurn() {
 }
 
 void GameState::addPlayer(int clientID, const std::string& name, int initialMoney, int playerClass) {
-    auto p = std::make_unique<IPlayer>(clientID, name);
+    auto p = std::make_unique<IPlayer>(clientID, name, initialMoney);
     p->setPlayerClass(playerClass);
-    p->addMoney(initialMoney);
     players.emplace_back(std::move(p));
 }
 

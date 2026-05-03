@@ -21,6 +21,7 @@ private:
     int clientOwnerId; 
     int mapID;
     int numberTurn;
+    int currentTurn = 0;
     int moneyStart;
 
     IOwnableTile& getProperty(int propertyID);

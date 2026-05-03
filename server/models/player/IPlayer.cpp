@@ -1,11 +1,7 @@
 #include "IPlayer.hpp"
 #include <stdexcept>
 
-IPlayer::IPlayer(int id, const std::string& name) : id(id), playerName(name) {
-    abilityState = std::make_unique<StandardAbility>();
-}
-
-IPlayer::IPlayer(int id) : id(id) {
+IPlayer::IPlayer(int id, const std::string& name, int moneyStart) : id(id), playerName(name), money(moneyStart) {
     abilityState = std::make_unique<StandardAbility>();
 }
 
@@ -113,25 +109,19 @@ int IPlayer::getMoney() const {
     return this->money;
 }
 
-// ─── Nouveaux getters/setters ─────────────────────────────────────────
 
-// Retourne la position du joueur sur le plateau (0 à 39)
 int IPlayer::getPosition() const {
     return this->position;
 }
 
-// Place le joueur directement à une position précise
-// Utilisé par Match::setPlayerPosition()
 void IPlayer::setPosition(int pos) {
     this->position = pos;
 }
 
-// Retourne le nombre de tours passés en prison
-// Utilisé par Match::getTurnsInJail()
 int IPlayer::getJailTime() const {
     return this->jailTime;
 }
 
 bool IPlayer::isBankrupt() const {
-    return this->money < 0;
+    return this->isEliminated;
 }

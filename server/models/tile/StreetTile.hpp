@@ -29,6 +29,7 @@ public:
 
     int getHouseCount() const;
     void incrementHouseCount(int totalHouses);
+    void resetHouseCount();
     int getHousePrice() const;
     EColorGroup getColor() const;
 };

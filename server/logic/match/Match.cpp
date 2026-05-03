@@ -220,6 +220,7 @@ void Match::incrementTurnsInJail(int clientID) {
 }
 
 void Match::nextTurn() {
+    currentTurn++;
     gameState.nextTurn();
 }
 
@@ -513,7 +514,27 @@ bool Match::isGameFinishedCondition() const {
 }
 
 void Match::refreshMatchState() {
-    if (isGameFinishedCondition()) {
+    const auto& players = gameState.getPlayers();
+    const auto& board = gameState.getBoard();
+
+    for (const auto& player : players) {
+        if (player->isBankrupt()) {
+            // Give properties back to the bank and remove houses
+            for (auto& tile : board) {
+                if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+                    if (ownable->getOwnerId() == player->getId()) {
+                        ownable->setOwnerId(-1);
+                        if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            street->resetHouseCount();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bool turnsFinished = (numberTurn > 0 && currentTurn >= numberTurn);
+    if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
 }

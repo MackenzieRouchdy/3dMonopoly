@@ -32,6 +32,10 @@ void StreetTile::incrementHouseCount(int totalHouses) {
     if (houseCount < 5) houseCount += totalHouses;
 }
 
+void StreetTile::resetHouseCount() {
+    houseCount = 0;
+}
+
 int StreetTile::getHousePrice() const {
     return housePrice;
 }
