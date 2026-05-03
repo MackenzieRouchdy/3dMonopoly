@@ -16,7 +16,7 @@ var lobby_players: Array = []
 
 
 #gestion classe
-
+var select_classe: int
 var classe1: Array = []
 var classe2: Array = []
 var classe3: Array = []

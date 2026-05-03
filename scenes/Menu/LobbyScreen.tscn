@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://dhqo84o7de1nr" path="res://ressource/logo/lobbyinfo_container.png" id="6_m1dqt"]
 [ext_resource type="Texture2D" uid="uid://fchaj0ik1a8i" path="res://design_raw/ui_ux/512x152.png" id="7_ng80a"]
+[ext_resource type="Script" uid="uid://bbuclcvd0bswk" path="res://scenes/Menu/selection_classe.gd" id="7_wou2a"]
 [ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="8_wou2a"]
 [ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="9_r7mjf"]
 [ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="10_cfg5i"]
@@ -384,6 +385,7 @@ vertical_alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer" unique_id=1481964592]
 layout_mode = 2
 theme_override_constants/separation = 75
+script = ExtResource("7_wou2a")
 
 [node name="Control" type="Control" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer" unique_id=2059990267]
 layout_mode = 2
@@ -398,9 +400,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0)
+color = Color(1, 1, 1, 0)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 1" unique_id=1684232105]
 layout_mode = 1
@@ -441,74 +447,25 @@ theme_override_font_sizes/font_size = 15
 text = "Chaque fois que vous atterrissez sur une case occupée par un adversaire, vous lui dérobez un montant 200M"
 autowrap_mode = 2
 
-[node name="Classe 2" type="Panel" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer" unique_id=1093236642]
+[node name="Classe 2" type="Panel" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer" unique_id=20453201]
 custom_minimum_size = Vector2(512, 152)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_s0tja")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2" unique_id=896874319]
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2" unique_id=1201125535]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0)
+color = Color(1, 1, 1, 0)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2" unique_id=1101003097]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer" unique_id=777965052]
-custom_minimum_size = Vector2(150, 140)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("9_r7mjf")
-expand_mode = 3
-stretch_mode = 5
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer" unique_id=1094458442]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-theme_override_constants/separation = 15
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer/VBoxContainer" unique_id=1250296599]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("2_pa41s")
-theme_override_font_sizes/font_size = 20
-text = "LE BANQUIER"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer/VBoxContainer" unique_id=1721381285]
-custom_minimum_size = Vector2(330, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_pa41s")
-theme_override_font_sizes/font_size = 15
-text = "Votre capital fructifie à chaque passage. Vous recevez un bonus de 75M sur la prime de la case Départ."
-autowrap_mode = 2
-
-[node name="Classe 3" type="Panel" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer" unique_id=20453201]
-custom_minimum_size = Vector2(512, 152)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_s0tja")
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3" unique_id=1214982481]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0)
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3" unique_id=1829028180]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2" unique_id=1829028180]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -516,7 +473,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer" unique_id=1737259837]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer" unique_id=1737259837]
 custom_minimum_size = Vector2(160, 120)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -525,13 +482,13 @@ texture = ExtResource("10_cfg5i")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer" unique_id=1066764104]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer" unique_id=1066764104]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer/VBoxContainer" unique_id=1333582966]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer/VBoxContainer" unique_id=1333582966]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_pa41s")
@@ -540,12 +497,69 @@ text = "LE CHANCEUX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer/VBoxContainer" unique_id=534699307]
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 2/HBoxContainer/VBoxContainer" unique_id=534699307]
 custom_minimum_size = Vector2(327, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_pa41s")
 theme_override_font_sizes/font_size = 15
 text = "Vous maîtrisez l'art du hasard. À chaque fois que vous réalisez un double aux dés, la Banque vous verse 25M."
+autowrap_mode = 2
+
+[node name="Classe 3" type="Panel" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer" unique_id=1093236642]
+custom_minimum_size = Vector2(512, 152)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_s0tja")
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3" unique_id=185886159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3" unique_id=1101003097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer" unique_id=777965052]
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("9_r7mjf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer" unique_id=1094458442]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer/VBoxContainer" unique_id=1250296599]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 20
+text = "LE BANQUIER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3/HBoxContainer/VBoxContainer" unique_id=1721381285]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_font_sizes/font_size = 15
+text = "Votre capital fructifie à chaque passage. Vous recevez un bonus de 75M sur la prime de la case Départ."
 autowrap_mode = 2
 
 [node name="Info" type="Panel" parent="MainPanel/MarginContainer/Content" unique_id=759606636]

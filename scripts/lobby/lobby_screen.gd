@@ -184,7 +184,8 @@ func _on_rdy_button_pressed() -> void:
 		"subID": 4,
 		"clientID": Global.my_client_id,
 		"data": {
-			"matchID": Global.current_match_id
+			"matchID": Global.current_match_id,
+			"classID": Global.select_classe
 		}
 	}
 	Reseau.send_data(request)
