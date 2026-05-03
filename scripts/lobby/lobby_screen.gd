@@ -130,11 +130,10 @@ func _update_class_visuals() -> void:
 			color_rect.color = idle_color
 
 func _assign_to_class_array(c_id: int, class_id: int) -> void:
-	# Nettoyage préalable
+
 	Global.classe1.erase(c_id)
 	Global.classe2.erase(c_id)
 	Global.classe3.erase(c_id)
-	
 	match class_id:
 		1: Global.classe1.append(c_id)
 		2: Global.classe2.append(c_id)
