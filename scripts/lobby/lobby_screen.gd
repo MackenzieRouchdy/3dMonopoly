@@ -49,7 +49,7 @@ const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/voleur_classe.png")
 var ready_players: Dictionary = {} # clientID (int) -> bool
 var selected_color = Color(1.0, 0.9, 0.0, 0.9)
 var idle_color = Color(1.0, 0.9, 0.0, 0.0)
-
+var is_launching: bool = false
 # ====================== INITIALISATION ======================
 func _ready() -> void:
 	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
@@ -243,16 +243,23 @@ func _check_launch_condition() -> void:
 			_launch_game()
 
 func _launch_game() -> void:
+	if is_launching: return # Sécurité : on ne lance qu'une fois
+	
+	# Vérification de sécurité sur l'existence du Tree
+	var tree = get_tree()
+	if tree == null:
+		print("⚠️ Tentative de lancement alors que la scène est déjà déchargée.")
+		return
+
+	is_launching = true
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
 	
-	# On remplit les données globales avant de changer de scène
 	Global.joueurs.clear()
 	for p in Global.lobby_players:
 		Global.joueurs.append(int(p.clientID))
 	
-	# On utilise call_deferred pour éviter l'erreur "data.tree is null"
-	# Cela attend que la pile d'exécution actuelle soit vide.
-	get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+	# Utilisation de deferred pour laisser le temps au réseau de finir ses calculs
+	tree.call_deferred("change_scene_to_file", "res://main.tscn")
 	
 	
 func _on_lobby_leave_pressed() -> void:
