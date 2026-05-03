@@ -4,6 +4,7 @@
 #include "StationTile.hpp"
 #include "UtilityTile.hpp"
 #include "StandardTile.hpp"
+#include "TaxTile.hpp"
 #include "EColorGroup.hpp"
 #include <algorithm>
 #include <stdexcept>
@@ -17,7 +18,7 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.push_back(std::make_shared<StreetTile>("Boulevard de Belleville", EColorGroup::BROWN, 60, 2, 50, std::vector<int>{10, 30, 90, 160}, 250));
     board.push_back(std::make_shared<StandardTile>("Caisse de Communauté", ETileType::COMMUNITY_CHEST));
     board.push_back(std::make_shared<StreetTile>("Rue Lecourbe", EColorGroup::BROWN, 60, 4, 50, std::vector<int>{20, 60, 180, 320}, 450));
-    board.push_back(std::make_shared<StandardTile>("Impôt sur le revenu", ETileType::TAX));
+    board.push_back(std::make_shared<TaxTile>("Impôt sur le revenu", 200));
     board.push_back(std::make_shared<StationTile>("Gare Montparnasse"));
     board.push_back(std::make_shared<StreetTile>("Rue de Vaugirard", EColorGroup::LIGHT_BLUE, 100, 6, 50, std::vector<int>{30, 90, 270, 400}, 550));
     board.push_back(std::make_shared<StandardTile>("Chance", ETileType::CHANCE));
@@ -41,7 +42,7 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.push_back(std::make_shared<StreetTile>("Avenue Matignon", EColorGroup::RED, 220, 18, 150, std::vector<int>{90, 250, 700, 875}, 1050));
     board.push_back(std::make_shared<StandardTile>("Chance", ETileType::CHANCE));
     board.push_back(std::make_shared<StreetTile>("Boulevard Malesherbes", EColorGroup::RED, 220, 18, 150, std::vector<int>{90, 250, 700, 875}, 1050));
-    board.push_back(std::make_shared<StreetTile>("Avenue Henri-Martin", EColorGroup::RED, 240, 20, 150, std::vector<int>{100, 300, 750, 925}, 1100));
+    board.push_back(std::make_shared<StreetTile>("Avenue Henri-Martin", EColorGroup::RED, 240, 20, 150, std::vector<int>{100, 300, 750, 950}, 1100));
     board.push_back(std::make_shared<StationTile>("Gare du Nord"));
     board.push_back(std::make_shared<StreetTile>("Faubourg Saint-Honoré", EColorGroup::YELLOW, 260, 22, 150, std::vector<int>{110, 330, 800, 975}, 1150));
     board.push_back(std::make_shared<StreetTile>("Place de la Bourse", EColorGroup::YELLOW, 260, 22, 150, std::vector<int>{110, 330, 800, 975}, 1150));
@@ -53,11 +54,11 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.push_back(std::make_shared<StreetTile>("Avenue de Breteuil", EColorGroup::GREEN, 300, 26, 200, std::vector<int>{130, 390, 900, 1100}, 1275));
     board.push_back(std::make_shared<StreetTile>("Avenue Foch", EColorGroup::GREEN, 300, 26, 200, std::vector<int>{130, 390, 900, 1100}, 1275));
     board.push_back(std::make_shared<StandardTile>("Caisse de Communauté", ETileType::COMMUNITY_CHEST));
-    board.push_back(std::make_shared<StreetTile>("Boulevard des Capucines", EColorGroup::GREEN, 320, 28, 200, std::vector<int>{150, 450, 1000, 1200}, 1400));
+    board.push_back(std::make_shared<StreetTile>("Boulevard des Capucines", EColorGroup::GREEN, 320, 26, 200, std::vector<int>{130, 390, 900, 1100}, 1275));
     board.push_back(std::make_shared<StationTile>("Gare Saint-Lazare"));
     board.push_back(std::make_shared<StandardTile>("Chance", ETileType::CHANCE));
-    board.push_back(std::make_shared<StreetTile>("Avenue des Champs-Élysées", EColorGroup::DARK_BLUE, 350, 35, 200, std::vector<int>{175, 500, 1100, 1300}, 1500));
-    board.push_back(std::make_shared<StandardTile>("Taxe de luxe", ETileType::TAX));
+    board.push_back(std::make_shared<StreetTile>("Avenue des Champs-Élysées", EColorGroup::DARK_BLUE, 320, 28, 200, std::vector<int>{150, 450, 1000, 1200}, 1400));
+    board.push_back(std::make_shared<TaxTile>("Taxe de luxe", 150));
     board.push_back(std::make_shared<StreetTile>("Rue de la Paix", EColorGroup::DARK_BLUE, 400, 50, 200, std::vector<int>{200, 600, 1400, 1700}, 2000));
 
     cards = {100, 101, 102, 103, 104, 200, 201, 202, 203, 204};

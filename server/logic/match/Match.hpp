@@ -111,6 +111,7 @@ public:
     int getPlayerMoney(int clientID) const;
     int getPropertyHouseCount(int propertyID) const;
     int getTurnsInJail(int clientID) const;
+    int getTax(int position) const;
     int getPlayerPosition(int clientID) const;
     int getMapID() const;
     int getNumberTurn() const;

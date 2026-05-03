@@ -1,6 +1,7 @@
 #include "Match.hpp"
 #include "IPlayer.hpp"
 #include "StreetTile.hpp"
+#include "TaxTile.hpp"
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
@@ -297,6 +298,14 @@ json Match::getPlayersJSON() const {
 
 int Match::getTurnsInJail(int clientID) const {
     return gameState.getPlayer(clientID).getJailTime();
+}
+
+int Match::getTax(int position) const {
+    auto& tile = gameState.getBoard().at(position);
+    if (auto taxTile = std::dynamic_pointer_cast<TaxTile>(tile)) {
+        return taxTile->getTax();
+    }
+    return 0;
 }
 
 int Match::getPlayerPosition(int clientID) const {
