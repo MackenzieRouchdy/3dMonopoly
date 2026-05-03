@@ -1,7 +1,7 @@
 #include "IPlayer.hpp"
 #include <stdexcept>
 
-IPlayer::IPlayer(int id, const std::string& name, int moneyStart) : id(id), playerName(name), mongey(moneyStart) {
+IPlayer::IPlayer(int id, const std::string& name, int moneyStart) : id(id), playerName(name), money(moneyStart) {
     abilityState = std::make_unique<StandardAbility>();
 }
 
