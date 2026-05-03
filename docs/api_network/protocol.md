@@ -338,7 +338,9 @@ The client does **not** send a request for this. The server immediately assigns 
   "data": {
     "eventType": READY,
     "payload": {
-      "clientID": clientID}
+      "clientID": clientID,
+      "classID": int
+    }
   }
 }</code></pre>
       </td>
@@ -914,7 +916,102 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
       </td>
     </tr>
     <tr>
-      <td><strong>End of Game & Victory</strong></td>
+      <td><strong>Auction ( MainID = 3 )</strong></td>
+      <td><code>AUCTION_STARTED</code></td>
+      <td>An auction has begun for a property.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": AUCTION_STARTED,
+    "payload": {
+      "propertyID": int,
+      "startingPrice": int,
+      "participants": [int]
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>PLACE_BID</code></td>
+      <td>A player has placed a higher bid.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLACE_BID,
+    "payload": {
+      "clientID": int,
+      "bidAmount": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>LEAVE_AUCTION</code></td>
+      <td>A player has withdrawn from the auction.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": LEAVE_AUCTION,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><code>AUCTION_ENDED</code></td>
+      <td>The auction has finished.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": AUCTION_ENDED,
+    "payload": {
+      "winnerID": int,
+      "finalPrice": int,
+      "propertyID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Elimination & Game Conclusion</strong></td>
+      <td><code>PLAYER_ELIMINATED</code></td>
+      <td>A player has gone bankrupt and is out of the game.</td>
+      <td>
+<pre><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLAYER_ELIMINATED,
+    "payload": {
+      "clientID": int
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
       <td><code>GAME_ENDED</code></td>
       <td>If the number of turns is reached or a player has no more money.</td>
       <td>
@@ -925,10 +1022,20 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": GAME_ENDED,
     "payload": {
-      "winnerID": int
+      "winnerID": int,
+      "classement": [
+        {
+          "rank": int,
+          "clientID": int,
+          "username": "string",
+          "money": int,
+          "netWorth": int
+        }
+      ]
     }
   }
 }</code></pre>
+        <p><i>Note: <code>netWorth</code> is calculated as: money + property purchase price + total cost of houses/hotels.</i></p>
       </td>
     </tr>
   </tbody>
