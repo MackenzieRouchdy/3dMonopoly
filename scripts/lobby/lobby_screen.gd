@@ -234,15 +234,25 @@ func _on_rdy_button_pressed() -> void:
 	_check_launch_condition()
 
 func _check_launch_condition() -> void:
-	if Global.lobby_players.size() > 0:
-		var all_ready = true
-		for p in Global.lobby_players:
-			if not ready_players.get(int(p.clientID), false):
-				all_ready = false
-				break
-		
-		if all_ready:
-			_launch_game()
+	# 1. On vérifie d'abord qu'il y a au moins 2 joueurs connectés
+	var player_count = Global.lobby_players.size()
+	
+	if player_count < 2:
+		# On peut afficher un message console ou un label discret dans l'UI
+		print("⏳ Attente de joueurs (Minimum 2). Actuellement : ", player_count)
+		return
+	
+	# 2. Si on est au moins 2, on vérifie si TOUT LE MONDE est prêt
+	var all_ready = true
+	for p in Global.lobby_players:
+		var client_id = int(p.get("clientID", -1))
+		if not ready_players.get(client_id, false):
+			all_ready = false
+			break
+	
+	# 3. Lancement uniquement si les deux conditions sont remplies
+	if all_ready:
+		_launch_game()
 
 func _launch_game() -> void:
 	if is_launching: return # Sécurité : on ne lance qu'une fois
