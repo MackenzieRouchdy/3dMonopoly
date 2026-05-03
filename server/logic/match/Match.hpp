@@ -92,6 +92,7 @@ public:
     bool isLobbyFull() const;
     bool hasMinimumPlayersToStart() const;
     bool areAllPlayersReady() const;
+    bool areAllPlayersReadyToPlay() const;
     bool hasRolledDice(int clientID) const;
     bool isPlayerInJail(int clientID) const;
     bool isGameFinishedCondition() const;

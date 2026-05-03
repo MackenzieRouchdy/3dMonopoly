@@ -13,7 +13,7 @@ namespace Monopoly::Lobby {
             match->setPlayerReadyToStartGame(msg.clientID);
 
             // Check if ALL players are ready
-            if (match->areAllPlayersReady()) {
+            if (match->areAllPlayersReadyToPlay()) {
                 // Start the game (update the state inside the Match object)
                 match->start();
 
