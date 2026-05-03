@@ -206,7 +206,7 @@ func _analyser_case(pos: int, dice_sum: int):
 			elif owner != current_player_id:
 				var houses = Global.maisons_proprietes.get(pos, 0)
 				var rent = MonopolyLogic.get_rent(pos, houses, dice_sum, owner)
-				ui.popup_loyer.setup_popup(get_username(owner),pos,rent)
+				$CanvasLayer/Control/popup_loyer.setup_popup(get_username(owner),pos,rent)
 				ui.update_money(current_player_id, -rent)
 				ui.update_money(owner, rent)
 				await get_tree().create_timer(1.5).timeout
