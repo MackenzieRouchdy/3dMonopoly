@@ -85,6 +85,7 @@ func get_username(client_id: int) -> String:
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
 	current_player_id = new_id
+	Global.current_client_id = current_player_id
 	my_turn = (new_id == Global.my_client_id)
 	des_deja_lances = false
 	vient_de_sortir_prison = false
@@ -111,6 +112,9 @@ func _on_des_lances(payload: Dictionary):
 	if ui.dice_ui:
 		ui.dice_ui.show()
 		await ui.dice_ui.run_dice_animation(d1, d2)
+	if Global.classe2.has(current_player_id):
+		await ui.update_money(current_player_id, 25)
+		print("Double fait")
 	
 	var prison_data = Global.etat_prison.get(current_player_id, {"in_prison": false})
 	
@@ -141,9 +145,27 @@ func _on_des_lances(payload: Dictionary):
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
 	
+	# ====================== EFFET CLASSE VOLEUR (CLASSE 1) ======================
+	if Global.classe1.has(current_player_id):
+		print("👤 Effet Voleur activé pour le joueur ", current_player_id)
+		
+		# Exemple : Chercher s'il y a d'autres joueurs sur la même case pour voler
+		for other_id in Global.joueurs:
+			if other_id != current_player_id:
+				var other_pos = Global.positions_joueurs.get(other_id, 0)
+				
+				if other_pos == move.new_pos:
+					print("💰 Le Voleur est sur la même case que le joueur ", other_id)
+					board.play_rent_hurt(other_id,current_player_id)
+					await ui.update_money(current_player_id, 200)
+					await ui.update_money(other_id, -200)
+			
 	# Passage par la case Départ
 	if move.passed_start:
-		await ui.update_money(current_player_id, Global.loyer_go)
+		if Global.classe3.has(current_player_id):
+			await ui.update_money(current_player_id, Global.loyer_go + 75)
+		else: await ui.update_money(current_player_id, Global.loyer_go)
+
 		await get_tree().create_timer(1).timeout
 	
 	# Résolution de la case (carte ou action)

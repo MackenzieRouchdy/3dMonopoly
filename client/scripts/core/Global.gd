@@ -37,7 +37,7 @@ var maisons_proprietes: Dictionary = {} #  { property_id: int } # 0-4 maisons, 5
 var etat_prison: Dictionary = {} # {client_id : {"in_prison":bool, "tours_restants":int} 
 var cartes_prison: Dictionary = {} # {client_id : card_id}
 
-
+var current_client_id: int
 
 signal request_camera_global_view
 signal request_camera_pion_view

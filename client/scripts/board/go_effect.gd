@@ -100,7 +100,9 @@ func _spawn_particles(pos: Vector3) -> void:
 
 func _spawn_floating_text(pos: Vector3) -> void:
 	var label := Label3D.new()
-	label.text                 = "+200€"
+	label.text                 = "+200M"
+	if Global.classe3.has(Global.current_client_id):
+		label.text= "+275M"
 	label.font_size            = 72
 	label.modulate             = Color(1.0, 0.85, 0.0)
 	label.outline_size         = 8
