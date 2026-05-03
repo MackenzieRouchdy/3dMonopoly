@@ -206,10 +206,11 @@ The client does **not** send a request for this. The server immediately assigns 
   "subID": 1,
   "clientID": int,
   "data": {
-    "username", string
+    "username": string,
     "mapID": int,
     "numberTurn": int, // -1 for infinite turns 
-    "moneyStart": int
+    "moneyStart": int,
+    "playerClass": int
   }
 }</code></pre>
       </td>
@@ -267,7 +268,8 @@ The client does **not** send a request for this. The server immediately assigns 
   "clientID": int,
   "data": {
     "matchID": int,
-    "username": string
+    "username": string,
+    "playerClass": int
   }
 }</code></pre>
       </td>
@@ -281,7 +283,8 @@ The client does **not** send a request for this. The server immediately assigns 
     "numberTurn": int, -1 for infinite turns
     "moneyStart": int,  
     "players": [
-      { "clientID": int, "username": string, "ready": bool }
+      { "clientID": int, "username": string, 
+      "ready": bool, "classID": int }
     ]
   }
 }</code></pre>
