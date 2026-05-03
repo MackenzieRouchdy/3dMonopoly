@@ -11,7 +11,7 @@ namespace Monopoly::Lobby {
             MatchManager* mm = MatchManager::getInstance();
 
             // Create a Match
-            int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["playerClass"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
+            int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
             mm->addClientToMatch(msg.clientID, matchID);
 
             // Response

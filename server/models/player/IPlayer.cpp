@@ -1,6 +1,30 @@
 #include "IPlayer.hpp"
 #include <stdexcept>
 
+IPlayer::IPlayer(int id, const std::string& name) : id(id), playerName(name) {
+    abilityState = std::make_unique<StandardAbility>();
+}
+
+IPlayer::IPlayer(int id) : id(id) {
+    abilityState = std::make_unique<StandardAbility>();
+}
+
+void IPlayer::setPlayerClass(int classID) {
+    switch (classID) {
+    case Codes::PlayerClass::THIEF:
+        abilityState = std::make_unique<ThiefAbility>();
+        break;
+    case Codes::PlayerClass::LUCKY:
+        abilityState = std::make_unique<LuckyAbility>();
+        break;
+    case Codes::PlayerClass::GREEDY:
+        abilityState = std::make_unique<GreedyAbility>();
+        break;
+    default:
+        abilityState = std::make_unique<StandardAbility>();
+    }
+}
+
 void IPlayer::move(int cases) {
     const int BOARD_SIZE = 40;
     position = (position + cases) % BOARD_SIZE;

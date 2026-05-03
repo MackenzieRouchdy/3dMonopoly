@@ -27,7 +27,7 @@ private:
     const IOwnableTile& getProperty(int propertyID) const ;
 
 public:
-    Match(int matchId, int ownerId, std::string username, int playerClass, int mapID, int numberTurn, int moneyStart);
+    Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
     ~Match();
 
 #ifdef TEST_MODE
@@ -49,8 +49,9 @@ public:
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
+    void setPlayerClass(int clientID, int classID);
     void start();
-    bool addPlayer(int clientID, std::string username, int playerClass);
+    bool addPlayer(int clientID, std::string username);
 
     // Game Actions
     void releasePlayerFromJail(int clientID);

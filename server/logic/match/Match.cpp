@@ -12,10 +12,10 @@ bool Match::hasForcedCard = false;
 #endif
 
 
-Match::Match(int matchId, int ownerId, std::string username, int playerClass, int mapID, int numberTurn, int moneyStart)
+Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
     : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
-        gameState.addPlayer(ownerId, username, moneyStart, playerClass);
+        gameState.addPlayer(ownerId, username, moneyStart, Codes::PlayerClass::STANDARD);
     }
 
 Match::~Match() {}
@@ -136,9 +136,13 @@ void Match::removePlayerCard(int playerId, int cardId) {
     }
 }
 
-bool Match::addPlayer(int clientID, std::string username, int playerClass) {
-    gameState.addPlayer(clientID, username, moneyStart, playerClass);
+bool Match::addPlayer(int clientID, std::string username) {
+    gameState.addPlayer(clientID, username, moneyStart, Codes::PlayerClass::STANDARD);
     return true;
+}
+
+void Match::setPlayerClass(int clientID, int classID) {
+    gameState.getPlayer(clientID).setPlayerClass(classID);
 }
 
 int Match::getCurrentPlayerID() const {

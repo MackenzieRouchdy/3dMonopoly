@@ -1,8 +1,5 @@
 #include "GameState.hpp"
 #include "IPlayer.hpp"
-#include "ThiefPlayer.hpp"
-#include "LuckyPlayer.hpp"
-#include "GreedyPlayer.hpp"
 #include "StreetTile.hpp"
 #include "StationTile.hpp"
 #include "UtilityTile.hpp"
@@ -90,18 +87,8 @@ void GameState::nextTurn() {
 }
 
 void GameState::addPlayer(int clientID, const std::string& name, int initialMoney, int playerClass) {
-    std::unique_ptr<IPlayer> p;
-    
-    if (playerClass == Codes::PlayerClass::THIEF) {
-        p = std::make_unique<ThiefPlayer>(clientID, name);
-    } else if (playerClass == Codes::PlayerClass::LUCKY) {
-        p = std::make_unique<LuckyPlayer>(clientID, name);
-    } else if (playerClass == Codes::PlayerClass::GREEDY) {
-        p = std::make_unique<GreedyPlayer>(clientID, name);
-    } else {
-        p = std::make_unique<IPlayer>(clientID, name);
-    }
-
+    auto p = std::make_unique<IPlayer>(clientID, name);
+    p->setPlayerClass(playerClass);
     p->addMoney(initialMoney);
     players.emplace_back(std::move(p));
 }

@@ -1,8 +1,7 @@
 #pragma once
 
-#include <string>
-#include <vector>
-#include "Code.hpp"
+#include <memory>
+#include "IPlayerAbility.hpp"
 
 class IPlayer {
 protected:
@@ -15,21 +14,26 @@ protected:
     bool isEliminated = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
+    std::unique_ptr<IPlayerAbility> abilityState;
 
-public:
     std::string playerName;
     std::string token;
-    Codes::PlayerClass playerClass = Codes::PlayerClass::STANDARD;
     std::vector<int> cards;
 
-    IPlayer(int id, const std::string& name) : id(id), playerName(name) {}
-    IPlayer(int id) : id(id) {}
+public:
+
+    IPlayer(int id, const std::string& name);
+    IPlayer(int id);
     virtual ~IPlayer() = default;
 
     virtual int getId() const { return id; }
     virtual std::string getName() const { return playerName; }
     virtual std::string getToken() const { return token; }
-    virtual Codes::PlayerClass getPlayerClass() const { return playerClass; }
+    virtual Codes::PlayerClass getPlayerClass() const { 
+        return abilityState ? abilityState->getClassType() : Codes::PlayerClass::STANDARD; 
+    }
+
+    virtual void setPlayerClass(int classID);
 
     virtual int getMoney() const;
     virtual void addMoney(int amount);
@@ -60,10 +64,14 @@ public:
 
     virtual std::vector<int>& getCards() { return cards; }
 
-    // Hooks
-    virtual void onSameTileAs(IPlayer& other) {}
-    virtual void onRollDouble() {}
+    // Hooks (Delegated to State)
+    virtual void onSameTileAs(IPlayer& other) {
+        if (abilityState) abilityState->onSameTileAs(*this, other);
+    }
+    virtual void onRollDouble() {
+        if (abilityState) abilityState->onRollDouble(*this);
+    }
     virtual void onPassStart() {
-        addMoney(200);
+        if (abilityState) abilityState->onPassStart(*this);
     }
 };

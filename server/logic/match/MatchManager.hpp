@@ -24,7 +24,7 @@ private:
 public:
     static MatchManager* getInstance();
 
-    int createMatch(int ownerID, std::string username, int playerClass, int mapID, int numberTurn, int moneyStart);
+    int createMatch(int ownerID, std::string username, int mapID, int numberTurn, int moneyStart);
     Match* getMatchByMatchID(int matchId);
     Match* getMatchByClientID(int matchId);
     void addClientToMatch(int clientID, int matchID);
