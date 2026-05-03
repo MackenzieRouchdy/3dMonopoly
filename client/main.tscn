@@ -36,6 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HUD" parent="CanvasLayer/Control" unique_id=678458745 instance=ExtResource("3_efxa6")]
+visible = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 47.998
