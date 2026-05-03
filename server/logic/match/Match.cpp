@@ -128,7 +128,7 @@ void Match::removePlayerCard(int playerId, int cardId) {
     }
 
     IPlayer& player = gameState.getPlayer(playerId);
-    auto& cards = player.cards;
+    auto& cards = player.getCards();
 
     auto it = std::find(cards.begin(), cards.end(), cardId);
     if (it != cards.end()) {
@@ -307,7 +307,7 @@ void Match::incrementDoubleCount(int clientID) {
 }
 
 void Match::giveGetOutOfJailCard(int clientID, int cardID) {
-    gameState.getPlayer(clientID).cards.push_back(cardID);
+    gameState.getPlayer(clientID).getCards().push_back(cardID);
 }
 
 int Match::getPropertyHouseCount(int propertyID) const {
@@ -398,7 +398,8 @@ bool Match::playerHasCard(int playerId, int cardId) const
     }
 
     const IPlayer& player = gameState.getPlayer(playerId);
-    return std::find(player.cards.begin(), player.cards.end(), cardId) != player.cards.end();
+    const auto& cards = player.getCards();
+    return std::find(cards.begin(), cards.end(), cardId) != cards.end();
 }
 
 bool Match::canPlayerAttemptJailRoll(int playerId) const

@@ -62,7 +62,7 @@ public:
     virtual void incrementDoubleCount();
     virtual void resetDoubleCount();
 
-    virtual std::vector<int>& getCards() { return cards; }
+    virtual const std::vector<int>& getCards() const { return cards; }
 
     // Hooks (Delegated to State)
     virtual void onSameTileAs(IPlayer& other) {
