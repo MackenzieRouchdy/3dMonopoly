@@ -295,12 +295,13 @@ func _launch_game() -> void:
 
 	is_launching = true
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
-	
+	await tree.create_timer(5.0).timeout
 	Global.joueurs.clear()
 	for p in Global.lobby_players:
 		Global.joueurs.append(int(p.clientID))
 	
 	# Utilisation de deferred pour laisser le temps au réseau de finir ses calculs
+	
 	tree.call_deferred("change_scene_to_file", "res://main.tscn")
 	
 	
