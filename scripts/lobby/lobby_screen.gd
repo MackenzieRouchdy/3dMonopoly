@@ -75,6 +75,16 @@ func _ready() -> void:
 	_update_class_visuals()
 	_update_players_list()
 	_update_ready_statuses()
+	# Configuration du formatage des avatars
+	for i in range(1, 5):
+		var avatar = player_labels[i].avatar
+		if avatar:
+			# On force la taille du rectangle
+			avatar.custom_minimum_size = Vector2(64, 64)
+			# IMPORTANT : Permet au Rect de ne pas s'agrandir selon la taille du PNG
+			avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE 
+			# On garde les proportions et on centre l'image dans les 64x64
+			avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 
 # ====================== SYNCHRONISATION SERVEUR (SUBID: 3) ======================
 # Cette fonction doit être appelée par ton script Reseau lors de la réception du snapshot

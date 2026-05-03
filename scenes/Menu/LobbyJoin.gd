@@ -2,7 +2,6 @@
 extends Control
 
 @onready var code_line_edit: LineEdit = $MainPanel/MarginContainer/Content/CodeSection/CodeLineEdit
-@onready var join_button: TextureButton = $MainPanel/MarginContainer/Content/JoinButton
 
 func _ready() -> void:
 	# Connexion au signal (qui envoie maintenant tout le dictionnaire "data")
