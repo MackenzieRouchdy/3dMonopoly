@@ -14,9 +14,27 @@ class Session {
 private:
     ConnectionHandle hdl;
 
+    bool connected;
+    bool intentionalDisconnect = false;
+
+    int userID; // -1 if not authenticated
+
 public:
     Session(ConnectionHandle hdl);
-    ~Session() = default;
 
+    // Network
     void send(Server& server, json data);
+    void setHandle(ConnectionHandle hdl);
+
+    // Connection state
+    void setConnected(bool v);
+    bool isConnected() const;
+
+    // Disconnect intent
+    void setIntentionalDisconnect(bool v);
+    bool checkIntentionalDisconnect() const;
+
+    // Auth binding
+    void setUserID(int id);
+    int getUserID() const;
 };

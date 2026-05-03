@@ -15,6 +15,8 @@ private:
     std::map<int, Session> sessions;
     int nextSession = 1;
 
+    static SessionManager instance;
+
     std::map<ConnectionHandle, int, std::owner_less<ConnectionHandle>> handleToIDMap;
 
 public:
@@ -25,8 +27,20 @@ public:
     int addNewSession(ConnectionHandle hdl);
 
     // Remove a session
+    void markDisconnected(ConnectionHandle hdl);
+
     void removeSessionByHandle(ConnectionHandle hdl);
+
+    bool rebind(int clientID, ConnectionHandle hdl);
+
+    int getClientIDFromHandle(ConnectionHandle hdl);
 
     // Return a session
     Session* getSession(int clientID);
+
+    int getUserID(int clientID);
+    void setUserID(int clientID, int userID);
+
+    static SessionManager* getInstance();
+
 };

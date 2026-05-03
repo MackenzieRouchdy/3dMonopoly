@@ -22,12 +22,14 @@ private:
     int mapID;
     int numberTurn;
     int moneyStart;
+    int autoRollTurnClientID = -1;
+    bool autoRollDoneForTurn = false;
 
     IOwnableTile& getProperty(int propertyID);
     const IOwnableTile& getProperty(int propertyID) const ;
 
 public:
-    Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart);
+    Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart, int userID = -1);
     ~Match();
 
 #ifdef TEST_MODE
@@ -50,7 +52,7 @@ public:
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
     void start();
-    bool addPlayer(int clientID, std::string username);
+    bool addPlayer(int clientID, std::string username, int userID = -1);
 
     // Game Actions
     void releasePlayerFromJail(int clientID);
@@ -69,6 +71,9 @@ public:
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
     void refreshMatchState();
+    bool canAutoRollCurrentTurn(int clientID) const;
+    void markAutoRollCurrentTurn(int clientID);
+    void resetAutoPlayTurnGuard();
 
     // Validation & Helpers
     bool hasPlayer(int playerId) const;
@@ -94,6 +99,7 @@ public:
     bool isGameFinishedCondition() const;
     bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
     bool getPlayerHasRolledDouble(int clientID) const;
+    bool isPlayerConnected(int clientID) const;
 
     // Getters
     IMatchState& getState() const;
@@ -126,4 +132,11 @@ public:
     void setLastDiceRoll(int roll);
     void setOwner(int playerId);
     void setTurnPhase(GameState::TurnPhase phase);
+    void markPlayerDisconnected(int clientID);
+    void markPlayerConnected(int clientID);
+
+    // Reconnection
+    bool hasPlayerWithUserID(int userID);
+    bool isFinished() const;
+    int reconnectPlayer(int userID, int newClientID);
 };

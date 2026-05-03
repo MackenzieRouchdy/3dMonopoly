@@ -14,6 +14,10 @@ private:
     bool isEliminated  = false;
     bool hasRolledDice = false;
     int  doubleCount   = 0;
+    //connection variables
+    int clientID;
+    int userID = -1; // used for reconnection
+    bool connected = true;
 
 public:
     std::string playerName;
@@ -22,8 +26,8 @@ public:
     
     std::vector<int> cards;
 
-    Player(int id, const std::string& name) : id(id), playerName(name) {}
-    Player(int id) : id(id) {}
+    Player(int id, const std::string& name) : id(id), clientID(id), playerName(name) {}
+    Player(int id) : id(id), clientID(id) {}
 
     void move(int cases);
     void addMoney(int amount);
@@ -49,4 +53,11 @@ public:
     int getPosition() const;      // retourne la position sur le plateau (0-39)
     void setPosition(int pos);    // place le joueur à une position précise
     int getJailTime() const;      // retourne le nombre de tours en prison
+    void setConnected(bool v);
+    bool isConnected() const;
+
+    int getUserID() const;
+    void setUserID(int userID);
+    int getClientID() const;
+    void setClientID(int clientID);
 };

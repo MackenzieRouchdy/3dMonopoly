@@ -86,8 +86,9 @@ void GameState::nextTurn() {
     currentPlayerID = -1;
 }
 
-void GameState::addPlayer(int clientID, const std::string& name, int initialMoney) {
+void GameState::addPlayer(int clientID, const std::string& name, int initialMoney, int userID) {
     Player p(clientID, name);
+    p.setUserID(userID);
     p.addMoney(initialMoney);
     players.emplace_back(p);
 }
@@ -185,4 +186,42 @@ std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) co
         }
     }
     return result;
+}
+
+void GameState::markPlayerDisconnected(int clientID) {
+    for (Player& player : players) {
+        if (player.getId() == clientID) {
+            player.setConnected(false);
+            return;
+        }
+    }
+}
+
+void GameState::markPlayerConnected(int clientID) {
+    for (Player& player : players) {
+        if (player.getId() == clientID) {
+            player.setConnected(true);
+            return;
+        }
+    }
+}
+
+void GameState::replacePlayerID(int oldClientID, int newClientID) {
+    Player& player = getPlayer(oldClientID);
+    player.setClientID(newClientID);
+    player.setConnected(true);
+
+    if (currentPlayerID == oldClientID) {
+        currentPlayerID = newClientID;
+    }
+}
+
+Player* GameState::getPlayerByUserID(int userID) {
+    for (Player& player : players) {
+        if (player.getUserID() == userID) {
+            return &player;
+        }
+    }
+
+    return nullptr;
 }

@@ -1,6 +1,7 @@
 #include "CmdLeaveLobby.hpp"
 #include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
+#include "SessionManager.hpp"
 #include "Code.hpp"
 
 namespace Monopoly::Lobby {
@@ -11,8 +12,14 @@ namespace Monopoly::Lobby {
 
         try {
             MatchManager* mm = MatchManager::getInstance();
+            SessionManager* sm = SessionManager::getInstance();
 
             // Remove the player from the match
+            Session* session = sm->getSession(msg.clientID);
+            if (session != nullptr) {
+                session->setIntentionalDisconnect(true);
+            }
+
             match->removePlayer(msg.clientID);
             mm->removeClient(msg.clientID);
 

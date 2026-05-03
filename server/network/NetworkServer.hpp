@@ -20,7 +20,7 @@ private:
     Server server;
     ThreadSafeQueue& queue;
     uint16_t port;
-    SessionManager sessionManager;
+    SessionManager& sessionManager;
 
     void configureOnClientConnected();
     void configureOnClientDisconnected();
@@ -29,7 +29,7 @@ private:
 
 public:
     NetworkServer(ThreadSafeQueue& queue, uint16_t serverPort) 
-        : queue(queue), port(serverPort) {}
+        : queue(queue), port(serverPort), sessionManager(*SessionManager::getInstance()) {}
     void run();
     void update(json data, std::vector<int> recipients) override;
 

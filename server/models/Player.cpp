@@ -115,3 +115,28 @@ int Player::getJailTime() const {
 bool Player::isBankrupt() const {
     return this->money < 0;
 }
+
+int Player::getUserID() const {
+    return userID;
+}
+
+void Player::setUserID(int userID) {
+    this->userID = userID;
+}
+
+int Player::getClientID() const {
+    return clientID;
+}
+
+void Player::setClientID(int clientID) {
+    this->id = clientID;
+    this->clientID = clientID;
+}
+
+void Player::setConnected(bool value) {
+    connected = value;
+}
+
+bool Player::isConnected() const {
+    return connected;
+}

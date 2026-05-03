@@ -928,6 +928,65 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
 }</code></pre>
       </td>
     </tr>
+
+  <tr>
+    <td><strong>Player Disconnects</strong></td>
+    <td><code>PLAYER_DISCONNECTED</code></td>
+    <td>If the player's unexpectedly quits the game</td>
+    <td> 
+    <pre><code>{
+      "mainID": 4,
+      "subID": 2,
+      "erreur": false,
+      "data": {
+      "eventType": PLAYER_DISCONNECTED,
+      "payload": {
+        "clientID": int
+      }
+    }
+  }</code></pre>
+    </td>
+  </tr>
+
+
+  <tr>
+    <td><strong>Player Leaves</strong></td>
+    <td><code>PLAYER_LEFT</code></td>
+    <td>If the player chooses to quit the game</td>
+    <td> 
+    <pre><code>{
+      "mainID": 4,
+      "subID": 2,
+      "erreur": false,
+      "data": {
+      "eventType": PLAYER_LEFT,
+      "payload": {
+        "clientID": int
+      }
+    }
+  }</code></pre>
+    </td>
+  </tr>
+
+  <tr>
+    <td><strong>Player Reconnects</strong></td>
+    <td><code>PLAYER_RECONNECTED</code></td>
+    <td>If the player reconnects after quitting</td>
+    <td> 
+    <pre><code>{
+      "mainID": 4,
+      "subID": 2,
+      "erreur": false,
+      "data": {
+      "eventType": PLAYER_RECONNECTED,
+      "payload": {
+        "clientID": int
+      }
+    }
+  }</code></pre>
+    </td>
+  </tr>
+
   </tbody>
 </table>
 

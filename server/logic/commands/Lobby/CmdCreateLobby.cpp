@@ -1,6 +1,7 @@
 #include "CmdCreateLobby.hpp"
 #include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
+#include "SessionManager.hpp"
 #include "Code.hpp"
 
 namespace Monopoly::Lobby {
@@ -9,9 +10,11 @@ namespace Monopoly::Lobby {
 
         try {
             MatchManager* mm = MatchManager::getInstance();
+            SessionManager* sm = SessionManager::getInstance();
+            int userID = sm->getUserID(msg.clientID);
 
             // Create a Match
-            int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
+            int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"], userID);
             mm->addClientToMatch(msg.clientID, matchID);
 
             // Response

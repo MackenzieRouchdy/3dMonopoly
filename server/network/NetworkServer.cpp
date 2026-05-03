@@ -56,10 +56,34 @@ void NetworkServer::configureOnClientConnected() {
 
 void NetworkServer::configureOnClientDisconnected() {
     server.set_close_handler([this](websocketpp::connection_hdl handler) {
-        std::cout << "Client deconnecté\n";
+        int clientID = sessionManager.getClientIDFromHandle(handler);
+        if (clientID == -1) return;
 
-        // Delete the session
-        sessionManager.removeSessionByHandle(handler);
+        Session* session = sessionManager.getSession(clientID);
+
+        int eventType;
+
+        if (session != nullptr && session->checkIntentionalDisconnect()) {
+            sessionManager.removeSessionByHandle(handler);
+            eventType = Codes::EventType::PLAYER_LEFT;
+        } else {
+            sessionManager.markDisconnected(handler);
+            eventType = Codes::EventType::PLAYER_DISCONNECTED;
+        }
+
+        queue.push(Message(
+            Codes::MainID::SERVER_PUSH,
+            2,
+            clientID,
+            {
+                {"eventType", eventType},
+                {"payload", {
+                    {"clientID", clientID}
+                }}
+            }
+        ));
+
+        std::cout << "Client deconnecté\n";
     });
 }
 
@@ -72,6 +96,13 @@ void NetworkServer::configureOnMessage() {
 
             // Conversion into the class Message
             Message m = MessageParser::parse(rawdata);
+
+            int boundClientID = sessionManager.getClientIDFromHandle(hdl);
+            if (boundClientID == -1 || boundClientID != m.clientID) {
+                std::cerr << "Message rejeté: stale or spoofed clientID "
+                          << m.clientID << "\n";
+                return;
+            }
 
             // Push the message in the queue
             queue.push(m);
@@ -88,6 +119,10 @@ void NetworkServer::update(const json data, std::vector<int> recipients) {
 
         if (!session) {
             std::cerr << "Session pas trouvé pour: " << clientID << "\n";
+            continue;
+        }
+
+        if (!session->isConnected()) {
             continue;
         }
 

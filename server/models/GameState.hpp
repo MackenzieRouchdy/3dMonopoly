@@ -40,7 +40,7 @@ public:
     ~GameState() = default;
 
     void nextTurn();
-    void addPlayer(int clientID, const std::string& name, int initialMoney);
+    void addPlayer(int clientID, const std::string& name, int initialMoney, int userID = -1);
     void removePlayer(int clientID);
     bool ownerHasAllPropertyColors(int playerId, EColorGroup color) const;
     void setLastDiceRoll(int roll);
@@ -64,8 +64,14 @@ public:
     std::vector<std::shared_ptr<ITile>>& getBoard();
     const std::vector<std::shared_ptr<ITile>>& getBoard() const;
 
+    void markPlayerDisconnected(int clientID);
+    void markPlayerConnected(int clientID);
+    void replacePlayerID(int oldClientID, int newClientID);
+
     // Setters
     void setTurnPhase(TurnPhase phase);
     void setCurrentPlayerID(int id);
     
+    Player* getPlayerByUserID(int userID);
+
 };

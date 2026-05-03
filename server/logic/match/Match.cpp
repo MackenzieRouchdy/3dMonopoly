@@ -12,10 +12,10 @@ bool Match::hasForcedCard = false;
 #endif
 
 
-Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
+Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart, int userID)
     : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
-        gameState.addPlayer(ownerId, username, moneyStart);
+        gameState.addPlayer(ownerId, username, moneyStart, userID);
     }
 
 Match::~Match() {}
@@ -128,8 +128,8 @@ void Match::removePlayerCard(int playerId, int cardId) {
     }
 }
 
-bool Match::addPlayer(int clientID, std::string username) {
-    gameState.addPlayer(clientID, username, moneyStart);
+bool Match::addPlayer(int clientID, std::string username, int userID) {
+    gameState.addPlayer(clientID, username, moneyStart, userID);
     return true;
 }
 
@@ -475,6 +475,7 @@ void Match::setTurnPhase(GameState::TurnPhase phase) {
 
 void Match::beginTurn() {
     int current = getCurrentPlayerID();
+    resetAutoPlayTurnGuard();
     setRolledDice(current, false);
     resetDoubleCount(current);
 
@@ -504,10 +505,75 @@ void Match::refreshMatchState() {
     }
 }
 
+bool Match::canAutoRollCurrentTurn(int clientID) const {
+    return autoRollTurnClientID != clientID || !autoRollDoneForTurn;
+}
+
+void Match::markAutoRollCurrentTurn(int clientID) {
+    autoRollTurnClientID = clientID;
+    autoRollDoneForTurn = true;
+}
+
+void Match::resetAutoPlayTurnGuard() {
+    autoRollTurnClientID = getCurrentPlayerID();
+    autoRollDoneForTurn = false;
+}
+
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
     return gameState.ownerHasAllPropertyColors(playerId, color);
 }
 
 bool Match::getPlayerHasRolledDouble(int clientID) const {
     return getDoubleCount(clientID) > 0;
+}
+
+bool Match::isPlayerConnected(int clientID) const {
+    return hasPlayer(clientID) && gameState.getPlayer(clientID).isConnected();
+}
+
+void Match::markPlayerDisconnected(int clientID) {
+    if (hasPlayer(clientID)) {
+        gameState.markPlayerDisconnected(clientID);
+    }
+}
+
+void Match::markPlayerConnected(int clientID) {
+    if (hasPlayer(clientID)) {
+        gameState.markPlayerConnected(clientID);
+    }
+}
+
+bool Match::hasPlayerWithUserID(int userID) {
+    return gameState.getPlayerByUserID(userID) != nullptr;
+}
+
+bool Match::isFinished() const {
+    return dynamic_cast<StateFinished*>(state.get()) != nullptr;
+}
+
+int Match::reconnectPlayer(int userID, int newClientID) {
+    Player* player = gameState.getPlayerByUserID(userID);
+
+    if (player == nullptr) {
+        return -1;
+    }
+
+    int oldClientID = player->getId();
+    if (oldClientID == newClientID) {
+        return oldClientID;
+    }
+
+    gameState.replacePlayerID(oldClientID, newClientID);
+
+    if (clientOwnerId == oldClientID) {
+        clientOwnerId = newClientID;
+    }
+
+    for (IOwnableTile* property : gameState.getAllProperties()) {
+        if (property->getOwnerId() == oldClientID) {
+            property->setOwnerId(newClientID);
+        }
+    }
+
+    return oldClientID;
 }

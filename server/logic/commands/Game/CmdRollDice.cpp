@@ -12,8 +12,11 @@ namespace Monopoly::Game {
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            // Initialize Random Number Generator
-            std::srand(std::time(nullptr));
+            static bool randomSeeded = false;
+            if (!randomSeeded) {
+                std::srand(std::time(nullptr));
+                randomSeeded = true;
+            }
 
 #ifdef TEST_MODE
             int d1, d2;
@@ -96,6 +99,9 @@ namespace Monopoly::Game {
             } else {
                 if (match->getTurnsInJail(clientID) >= 3) {
                     match->removePlayerMoney(clientID, 50);
+                    if (!match->isPlayerConnected(clientID)) {
+                        std::cout << "[AUTO] Mandatory payment applied: amount 50\n";
+                    }
                     match->releasePlayerFromJail(clientID);
                 } else {
                     *outCardID = 10;
@@ -122,6 +128,10 @@ namespace Monopoly::Game {
 
         match->setLastDiceRoll(d1 + d2);
         match->setPlayerPosition(clientID, newPos);
+
+        if (!match->isPlayerConnected(clientID)) {
+            std::cout << "[AUTO] Landed on tile/property " << newPos << "\n";
+        }
 
         if (newPos < oldPos) {
             match->addPlayerMoney(clientID, 200);
@@ -157,6 +167,9 @@ namespace Monopoly::Game {
 
         else if (tileType == ETileType::TAX) {
             match->removePlayerMoney(clientID, 200);
+            if (!match->isPlayerConnected(clientID)) {
+                std::cout << "[AUTO] Mandatory payment applied: amount 200\n";
+            }
 
             if (isDouble) {
                 return GameState::TurnPhase::BEFORE_ROLL;
@@ -177,6 +190,10 @@ namespace Monopoly::Game {
                 int rent = match->calculateRent(newPos);
                 match->removePlayerMoney(clientID, rent);
                 match->addPlayerMoney(ownerID, rent);
+                if (!match->isPlayerConnected(clientID)) {
+                    std::cout << "[AUTO] Mandatory payment applied: amount "
+                              << rent << "\n";
+                }
             }
 
             if (ownerID == clientID /*&& match->playerOwnsFullColorGroup(clientID, newPos)*/) {
@@ -203,6 +220,9 @@ namespace Monopoly::Game {
             break;
         case 102:
             match->removePlayerMoney(clientID, 150);
+            if (!match->isPlayerConnected(clientID)) {
+                std::cout << "[AUTO] Mandatory payment applied: amount 150\n";
+            }
             break;
         case 103:
             match->giveGetOutOfJailCard(clientID, cardID);
@@ -219,12 +239,18 @@ namespace Monopoly::Game {
             break;
         case 202:
             match->removePlayerMoney(clientID, 50);
+            if (!match->isPlayerConnected(clientID)) {
+                std::cout << "[AUTO] Mandatory payment applied: amount 50\n";
+            }
             break;
         case 203:
             match->giveGetOutOfJailCard(clientID, cardID);
             break;
         case 204:
             match->removePlayerMoney(clientID, 15);
+            if (!match->isPlayerConnected(clientID)) {
+                std::cout << "[AUTO] Mandatory payment applied: amount 15\n";
+            }
             break;
         default:
             break;
