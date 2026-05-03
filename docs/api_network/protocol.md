@@ -324,7 +324,8 @@ The client does **not** send a request for this. The server immediately assigns 
   "data": {
     "eventType": READY,
     "payload": {
-      "clientID": clientID
+      "clientID": clientID,
+      "classID": int
     }
   }
 }</code></pre>
