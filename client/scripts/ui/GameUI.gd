@@ -75,12 +75,24 @@ func setup_money_labels(players: Array, labels: Array):
 			money_labels[id] = labels[i]
 			
 
-
+var _is_updating_money : bool = false # Le verrou
 func update_money(client_id: int, delta: int):
+	# TANT QU'UNE MISE À JOUR EST EN COURS, ON ATTEND
+	while _is_updating_money:
+		await get_tree().process_frame
+	
+	# ON VERROUILLE
+	_is_updating_money = true
+	
 	print("UPDATE MONEY: Joueur ", client_id, " change de ", delta)
 	var id_key = int(client_id)
+	
 	if money_labels.has(id_key):
-		UiAnimationManager.animate_label(money_labels[id_key], delta)
+		# IMPORTANT : On ajoute "await" ici pour attendre que l'animation se termine
+		await UiAnimationManager.animate_label(money_labels[id_key], delta)
+	
+	# ON LIBÈRE LE VERROU
+	_is_updating_money = false
 
 func update_prison_ui(tours: int, has_card: bool):
 	prison_turns_label.text = "Tours restants : " + str(tours)
