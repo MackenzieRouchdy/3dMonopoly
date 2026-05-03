@@ -28,7 +28,7 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     // 10-19
     board.push_back(std::make_shared<StandardTile>("Prison (visite)", ETileType::JAIL));
     board.push_back(std::make_shared<StreetTile>("Boulevard de la Villette", EColorGroup::PURPLE, 140, 10, 100, std::vector<int>{50, 150, 450, 625}, 750));
-    board.push_back(std::make_shared<UtilityTile>("Compagnie de distribution d'électricité"));
+    board.push_back(std::make_shared<UtilityTile>("Compagnie de distribution des eaux"));
     board.push_back(std::make_shared<StreetTile>("Avenue de Neuilly", EColorGroup::PURPLE, 140, 10, 100, std::vector<int>{50, 150, 450, 625}, 750));
     board.push_back(std::make_shared<StreetTile>("Rue de Paradis", EColorGroup::PURPLE, 160, 12, 100, std::vector<int>{60, 180, 500, 700}, 900));
     board.push_back(std::make_shared<StationTile>("Gare de Lyon"));
@@ -46,7 +46,7 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.push_back(std::make_shared<StationTile>("Gare du Nord"));
     board.push_back(std::make_shared<StreetTile>("Faubourg Saint-Honoré", EColorGroup::YELLOW, 260, 22, 150, std::vector<int>{110, 330, 800, 975}, 1150));
     board.push_back(std::make_shared<StreetTile>("Place de la Bourse", EColorGroup::YELLOW, 260, 22, 150, std::vector<int>{110, 330, 800, 975}, 1150));
-    board.push_back(std::make_shared<UtilityTile>("Compagnie de distribution des eaux"));
+    board.push_back(std::make_shared<UtilityTile>("Compagnie de distribution d'électricité "));
     board.push_back(std::make_shared<StreetTile>("Rue La Fayette", EColorGroup::YELLOW, 280, 24, 150, std::vector<int>{120, 360, 850, 1025}, 1200));
 
     // 30-39

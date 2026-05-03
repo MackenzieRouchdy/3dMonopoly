@@ -51,6 +51,8 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
+            std::cout << "[SERVER DEBUG] Player money " << match->getPlayerMoney(msg.clientID) << std::endl;
+
             json responseServerPush =
                 MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
 
@@ -204,7 +206,6 @@ namespace Monopoly::Game {
         switch (cardID) {
         case 100:
             match->setPlayerPosition(clientID, 0);
-            match->addPlayerMoney(clientID, 200);
             match->triggerPassStartAbility(clientID);
             break;
         case 101:
