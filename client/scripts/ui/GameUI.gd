@@ -165,5 +165,5 @@ func _on_maison_buy():
 	if _maison_compteur <= 0:
 		return
 
-	ReseauManager.build_house(_maison_property_id, _maison_compteur)
+	ReseauManager.build_house(_maison_property_id, _maison_compteur+_maisons_actuelles)
 	popups.achat_maison.hide()
