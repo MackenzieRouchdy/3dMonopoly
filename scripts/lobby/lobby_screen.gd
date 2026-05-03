@@ -91,31 +91,52 @@ func _ready() -> void:
 # ====================== SYNCHRONISATION SERVEUR (SUBID: 3) ======================
 # Cette fonction doit être appelée par ton script Reseau lors de la réception du snapshot
 func setup_lobby_from_server(data: Dictionary) -> void:
+	# 1. Nettoyage complet pour repartir sur une base saine
 	Global.lobby_players.clear()
 	Global.classe1.clear()
 	Global.classe2.clear()
 	Global.classe3.clear()
 	ready_players.clear()
 	
-	var players = data.get("data", {}).get("players", [])
-	
-	for p in players:
+	# 2. Récupération de la liste des joueurs (Structure : data -> players)
+	var players_list = []
+	if data.has("data") and data["data"].has("players"):
+		players_list = data["data"]["players"]
+	else:
+		print("⚠️ Structure JSON inattendue : clé 'players' introuvable")
+		return
+
+	print("📊 Synchronisation initiale : ", players_list.size(), " joueurs trouvés.")
+
+	# 3. Traitement de chaque joueur
+	for p in players_list:
+		# Conversion FORCEE en int (6.0 -> 6) pour les IDs
 		var c_id = int(p.get("clientID", -1))
 		var is_rdy = bool(p.get("ready", false))
 		var class_id = int(p.get("classID", 0))
+		var username = p.get("username", "Inconnu")
 		
+		# Ajout à la liste globale des joueurs
 		Global.lobby_players.append({
 			"clientID": c_id,
-			"username": p.get("username", "Inconnu")
+			"username": username
 		})
 		
+		# Enregistrement du statut prêt (clé int obligatoire)
 		ready_players[c_id] = is_rdy
-		_assign_to_class_array(c_id, class_id)
-	
+		
+		# Assignation de la classe et mise à jour de l'avatar
+		if class_id > 0:
+			_assign_to_class_array(c_id, class_id)
+		
+		print("👤 Joueur synchronisé : ", username, " | ID: ", c_id, " | Prêt: ", is_rdy, " | Classe: ", class_id)
+
+	# 4. Rafraîchissement complet de l'interface
 	_update_players_list()
 	_update_ready_statuses()
+	
+	# 5. Vérification si on peut déjà lancer (si tout le monde est prêt)
 	_check_launch_condition()
-
 # ====================== GESTION DES CLASSES ======================
 func _on_class_gui_input(event: InputEvent, class_index: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
