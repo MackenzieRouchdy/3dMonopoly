@@ -570,7 +570,7 @@ const PROPERTIES = {
 		"type": "tax",
 		"group": "tax",
 		"color": Color(0.4, 0.4, 0.4),
-		"price": 75,
+		"price": 150,
 		"effect": "luxury_tax",
 		"popup": "tax_popup"
 	},
