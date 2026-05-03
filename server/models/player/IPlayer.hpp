@@ -22,8 +22,7 @@ protected:
 
 public:
 
-    IPlayer(int id, const std::string& name);
-    IPlayer(int id);
+    IPlayer(int id, const std::string& name, int moneyStart);
     virtual ~IPlayer() = default;
 
     virtual int getId() const { return id; }
