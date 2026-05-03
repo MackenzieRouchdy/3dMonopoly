@@ -234,11 +234,15 @@ func _check_launch_condition() -> void:
 
 func _launch_game() -> void:
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
+	
+	# On remplit les données globales avant de changer de scène
 	Global.joueurs.clear()
 	for p in Global.lobby_players:
 		Global.joueurs.append(int(p.clientID))
 	
-	get_tree().change_scene_to_file("res://main.tscn")
+	# On utilise call_deferred pour éviter l'erreur "data.tree is null"
+	# Cela attend que la pile d'exécution actuelle soit vide.
+	get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
 	
 	
 func _on_lobby_leave_pressed() -> void:

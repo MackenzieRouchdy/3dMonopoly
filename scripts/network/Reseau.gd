@@ -213,8 +213,12 @@ func _handle_event(event_type: int, payload: Dictionary):
 		# --- Lobby ---
 		#"LOBBY_PLAYER_JOINED"
 		1:
-			joueur_rejoint_lobby.emit(payload.get("clientID", -1), payload.get("username", ""))
-
+			joueur_rejoint_lobby.emit(
+				payload.get("clientID", -1), 
+				payload.get("username", "Inconnu"), 
+				payload.get("ready", false), 
+				payload.get("classID", 0)
+)
 		#"LOBBY_PLAYER_LEFT"
 		2:
 			joueur_quitte_lobby.emit(payload.get("clientID", -1))
