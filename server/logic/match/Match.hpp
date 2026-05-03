@@ -113,10 +113,12 @@ public:
     int getNumberTurn() const;
     int getMoneyStart() const;
     json getPlayersJSON() const;
-    const Player& getPlayer(int clientID) const;
-    Player& getPlayer(int clientID);
+    void triggerRollDoubleAbility(int clientID);
+    void triggerPassStartAbility(int clientID);
+    void triggerSameTileAbility(int clientID, int otherClientID);
+    bool isPlayerReady(int clientID) const;
     GameState::TurnPhase getTurnPhase() const;
-    const std::vector<Player>& getPlayers() const;
+    const std::vector<std::unique_ptr<IPlayer>>& getPlayers() const;
     const std::vector<std::shared_ptr<ITile>>& getBoard() const;
 
     // Setters

@@ -1,5 +1,8 @@
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
+#include "ThiefPlayer.hpp"
+#include "LuckyPlayer.hpp"
+#include "GreedyPlayer.hpp"
 #include "StreetTile.hpp"
 #include "StationTile.hpp"
 #include "UtilityTile.hpp"
@@ -66,20 +69,20 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
 void GameState::nextTurn() {
     if (players.empty()) return;
     for (auto& p : players) {
-        p.setNotReady();
-        p.setHasRolledDice(false);
+        p->setNotReady();
+        p->setHasRolledDice(false);
     }
     int currentIdx = -1;
     for (int i = 0; i < (int)players.size(); i++) {
-        if (players[i].getId() == currentPlayerID) {
+        if (players[i]->getId() == currentPlayerID) {
             currentIdx = i;
             break;
         }
     }
     for (int i = 1; i <= (int)players.size(); i++) {
         int nextIdx = (currentIdx + i) % players.size();
-        if (!players[nextIdx].getIsEliminated()) {
-            currentPlayerID = players[nextIdx].getId();
+        if (!players[nextIdx]->getIsEliminated()) {
+            currentPlayerID = players[nextIdx]->getId();
             return;
         }
     }
@@ -87,14 +90,21 @@ void GameState::nextTurn() {
 }
 
 void GameState::addPlayer(int clientID, const std::string& name, int initialMoney) {
-    Player p(clientID, name);
-    p.addMoney(initialMoney);
-    players.emplace_back(p);
+    std::unique_ptr<IPlayer> p;
+    
+    // Choose player class based on id or sequence
+    int type = clientID % 3;
+    if (type == 0) p = std::make_unique<ThiefPlayer>(clientID, name);
+    else if (type == 1) p = std::make_unique<LuckyPlayer>(clientID, name);
+    else p = std::make_unique<GreedyPlayer>(clientID, name);
+
+    p->addMoney(initialMoney);
+    players.emplace_back(std::move(p));
 }
 
 void GameState::removePlayer(int clientID) {
     bool wasCurrentPlayer = (clientID == currentPlayerID);
-    players.erase(std::remove_if(players.begin(), players.end(), [clientID](const Player& p) { return p.getId() == clientID; }), players.end());
+    players.erase(std::remove_if(players.begin(), players.end(), [clientID](const std::unique_ptr<IPlayer>& p) { return p->getId() == clientID; }), players.end());
     if (wasCurrentPlayer) nextTurn();
 }
 
@@ -114,7 +124,15 @@ json GameState::toJSON() const {
     result["currentPlayerID"] = currentPlayerID;
     json playersJSON = json::array();
     for (const auto& p : players) {
-        json playerJSON = {{"id", p.getId()}, {"name", p.playerName}, {"money", p.getMoney()}, {"position", p.getPosition()}, {"inJail", p.checkIfInJail()}, {"isReady", p.checkIsReady()}};
+        json playerJSON = {
+            {"id", p->getId()},
+            {"name", p->getName()},
+            {"money", p->getMoney()},
+            {"position", p->getPosition()},
+            {"inJail", p->checkIfInJail()},
+            {"isReady", p->checkIsReady()},
+            {"class", p->getPlayerClass()}
+        };
         playersJSON.push_back(playerJSON);
     }
     result["players"] = playersJSON;
@@ -126,18 +144,18 @@ GameState::TurnPhase GameState::getTurnPhase() const { return turnPhase; }
 int GameState::getCurrentPlayerID() const { return currentPlayerID; }
 int GameState::getPlayerCount() const { return static_cast<int>(players.size()); }
 
-Player& GameState::getPlayer(int id) {
-    for (auto& p : players) { if (p.getId() == id) return p; }
+IPlayer& GameState::getPlayer(int id) {
+    for (auto& p : players) { if (p->getId() == id) return *p; }
     throw std::runtime_error("Joueur non trouvé : " + std::to_string(id));
 }
 
-const Player& GameState::getPlayer(int id) const {
-    for (const auto& p : players) { if (p.getId() == id) return p; }
+const IPlayer& GameState::getPlayer(int id) const {
+    for (const auto& p : players) { if (p->getId() == id) return *p; }
     throw std::runtime_error("Joueur non trouvé : " + std::to_string(id));
 }
 
-std::vector<Player>& GameState::getPlayers() { return players; }
-const std::vector<Player>& GameState::getPlayers() const { return players; }
+std::vector<std::unique_ptr<IPlayer>>& GameState::getPlayers() { return players; }
+const std::vector<std::unique_ptr<IPlayer>>& GameState::getPlayers() const { return players; }
 
 ITile& GameState::getTile(int index) {
     if (index < 0 || index >= (int)board.size()) throw std::out_of_range("Index de case invalide");

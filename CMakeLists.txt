@@ -81,6 +81,7 @@ target_precompile_headers(monopoly_lib PRIVATE ${PCH_HEADERS})
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
     ${CMAKE_CURRENT_SOURCE_DIR}/server/models
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/models/player
     ${CMAKE_CURRENT_SOURCE_DIR}/server/models/tile
     ${CMAKE_CURRENT_SOURCE_DIR}/server/network
     ${CMAKE_CURRENT_SOURCE_DIR}/server/protocol

@@ -7,6 +7,7 @@ namespace Monopoly::Game {
     void CmdEndTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
+            match->refreshMatchState();
 
             json payload = {
                 {"clientID", msg.clientID}

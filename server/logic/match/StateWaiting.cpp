@@ -2,7 +2,7 @@
 #include "Match.hpp"
 #include "Message.hpp"
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 
 Codes::ErrorCode StateWaiting::errorForLobbyCommand(int subID) {
     switch (subID) {

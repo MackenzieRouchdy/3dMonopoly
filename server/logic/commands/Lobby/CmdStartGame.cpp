@@ -1,7 +1,7 @@
 #include "CmdStartGame.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {

@@ -1,5 +1,5 @@
 #include "Match.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "StreetTile.hpp"
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
@@ -29,7 +29,7 @@ void Match::removePlayer(int clientID) {
         const auto& players = gameState.getPlayers();
 
         if (!players.empty()) {
-            clientOwnerId = players.front().getId();
+            clientOwnerId = players.front()->getId();
         }
     }
 }
@@ -46,19 +46,27 @@ const GameState& Match::getGameState() const {
     return gameState;
 }
 
-const Player& Match::getPlayer(int clientID) const {
-    return gameState.getPlayer(clientID);
+void Match::triggerRollDoubleAbility(int clientID) {
+    gameState.getPlayer(clientID).onRollDouble();
 }
 
-Player& Match::getPlayer(int clientID) {
-    return gameState.getPlayer(clientID);
+void Match::triggerPassStartAbility(int clientID) {
+    gameState.getPlayer(clientID).onPassStart();
+}
+
+void Match::triggerSameTileAbility(int clientID, int otherClientID) {
+    gameState.getPlayer(clientID).onSameTileAs(gameState.getPlayer(otherClientID));
+}
+
+bool Match::isPlayerReady(int clientID) const {
+    return gameState.getPlayer(clientID).checkIsReady();
 }
 
 GameState::TurnPhase Match::getTurnPhase() const {
     return gameState.getTurnPhase();
 }
 
-const std::vector<Player>& Match::getPlayers() const {
+const std::vector<std::unique_ptr<IPlayer>>& Match::getPlayers() const {
     return gameState.getPlayers();
 }
 
@@ -68,10 +76,10 @@ const std::vector<std::shared_ptr<ITile>>& Match::getBoard() const {
 
 std::vector<int> Match::getAllClientID() {
     std::vector<int> result;
-    const std::vector<Player>& playerList = gameState.getPlayers();
+    const std::vector<std::unique_ptr<IPlayer>>& playerList = gameState.getPlayers();
 
     for (int i = 0; i < playerList.size(); i++) {
-        result.push_back(playerList.at(i).getId());
+        result.push_back(playerList.at(i)->getId());
     }
 
     return result;
@@ -86,9 +94,9 @@ void Match::setPlayerReady(int clientID) {
 }
 
 bool Match::areAllPlayersReady() const {
-    const std::vector<Player>& playerList = gameState.getPlayers();
-    for (int i = 0; i < (int)playerList.size(); i++) {
-        if (!playerList.at(i).checkIsReady()) {
+    const auto& playerList = gameState.getPlayers();
+    for (const auto& p : playerList) {
+        if (!p->checkIsReady()) {
             return false;
         }
     }
@@ -110,7 +118,7 @@ void Match::start() {
 
 void Match::resetAllPlayersReady() {
     for (auto& p : gameState.getPlayers()) {
-        p.setNotReady(); // or setIsReady(false)
+        p->setNotReady();
     }
 }
 
@@ -119,7 +127,7 @@ void Match::removePlayerCard(int playerId, int cardId) {
         return;
     }
 
-    Player& player = gameState.getPlayer(playerId);
+    IPlayer& player = gameState.getPlayer(playerId);
     auto& cards = player.cards;
 
     auto it = std::find(cards.begin(), cards.end(), cardId);
@@ -266,11 +274,11 @@ int Match::getMoneyStart() const {
 json Match::getPlayersJSON() const {
     json data = json::array();
 
-    for (const Player& p : gameState.getPlayers()) {
+    for (const auto& p : gameState.getPlayers()) {
         data.push_back({
-            {"clientID", p.getId()}, 
-            {"username", p.playerName},
-            {"ready", p.checkIsReady()}
+            {"clientID", p->getId()}, 
+            {"username", p->getName()},
+            {"ready", p->checkIsReady()}
         });
     }
 
@@ -315,8 +323,8 @@ bool Match::hasPlayer(int playerId) const
 {
     const auto& players = gameState.getPlayers();
     return std::any_of(players.begin(), players.end(),
-        [playerId](const Player& p) {
-            return p.getId() == playerId;
+        [playerId](const std::unique_ptr<IPlayer>& p) {
+            return p->getId() == playerId;
         });
 }
 
@@ -331,7 +339,7 @@ bool Match::isPlayerActive(int playerId) const
         return false;
     }
 
-    const Player& player = gameState.getPlayer(playerId);
+    const IPlayer& player = gameState.getPlayer(playerId);
     return !player.isBankrupt();
 }
 
@@ -384,7 +392,7 @@ bool Match::playerHasCard(int playerId, int cardId) const
         return false;
     }
 
-    const Player& player = gameState.getPlayer(playerId);
+    const IPlayer& player = gameState.getPlayer(playerId);
     return std::find(player.cards.begin(), player.cards.end(), cardId) != player.cards.end();
 }
 
@@ -489,8 +497,8 @@ bool Match::isGameFinishedCondition() const {
     const auto& players = gameState.getPlayers();
 
     int activePlayers = 0;
-    for (const Player& player : players) {
-        if (!player.isBankrupt()) {
+    for (const auto& player : players) {
+        if (!player->isBankrupt()) {
             ++activePlayers;
         }
     }
