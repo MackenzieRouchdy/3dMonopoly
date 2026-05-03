@@ -7,7 +7,7 @@ extends Control
 
 const ICON_CLASSE_1 = preload("res://design_raw/ui_ux/voleur_classe.png")
 const ICON_CLASSE_2 = preload("res://design_raw/ui_ux/double_classe.png")
-const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/voleur_classe.png")
+const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/case_depart_classe.png")
 
 # Dictionnaire mis à jour avec les Avatars
 @onready var player_labels = {
@@ -212,8 +212,9 @@ func _on_joueur_ready(c_id_float, class_id_float = 0) -> void:
 # ====================== ACTIONS ET LANCEMENT ======================
 func _on_rdy_button_pressed() -> void:
 	if Global.select_classe == 0:
-		print("⚠️ Veuillez choisir une classe avant de vous mettre prêt !")
+		$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy.show()
 		return
+	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy.hide()
 
 	var request = {
 		"mainID": 2,
