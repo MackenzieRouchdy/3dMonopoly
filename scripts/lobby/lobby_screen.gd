@@ -51,33 +51,43 @@ var selected_color = Color(1.0, 0.9, 0.0, 0.9)
 var idle_color = Color(1.0, 0.9, 0.0, 0.0)
 var is_launching: bool = false
 # ====================== INITIALISATION ======================
+# Dans LobbyScreen.gd
+
 func _ready() -> void:
-	print("🚀 LobbyScreen chargée - Hôte :", Global.is_host)
+	print("🚀 LobbyScreen chargée - Synchronisation avec Global")
 	
-	# Initialisation des textes
+	# 1. On initialise le dictionnaire local ready_players à partir de Global
+	ready_players.clear()
+	for p in Global.lobby_players:
+		var c_id = int(p.get("clientID", -1))
+		ready_players[c_id] = bool(p.get("ready", false))
+	
+	# 2. Mise à jour des textes (Code, Tours, Argent)
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
 	turn_value.text = "Illimité" if Global.number_turn == 999 or Global.number_turn == -1 else str(Global.number_turn) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
-	# Connexion des signaux réseau
+	# 3. Connexion des signaux pour les mises à jour EN DIRECT (pendant qu'on est sur l'écran)
 	Reseau.joueur_rejoint_lobby.connect(_on_joueur_rejoint_lobby)
 	Reseau.joueur_quitte_lobby.connect(_on_joueur_quitte_lobby)
 	Reseau.joueur_ready.connect(_on_joueur_ready)
-	
-	# Connexion du bouton Ready
 	rdy_button.pressed.connect(_on_rdy_button_pressed)
 	
-	# Configuration des panels de classe (Capture d’écran 2026-05-03 à 14.13.17.png)
+	# 4. Configuration visuelle
 	for i in range(class_panels.size()):
-		var panel = class_panels[i]
-		panel.gui_input.connect(_on_class_gui_input.bind(i + 1))
+		class_panels[i].gui_input.connect(_on_class_gui_input.bind(i + 1))
 	
+	_setup_avatar_formats() # La boucle de configuration 64x64 que nous avons faite
+	_update_class_visuals()
+	_update_players_list()   # affichera les avatars car Global.classeX est rempli
+	_update_ready_statuses() # affichera les "Prêt" car ready_players est rempli
+	
+	# 5. On vérifie si par hasard tout le monde est déjà prêt
+	_check_launch_condition()
 	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
 
-	_update_class_visuals()
-	_update_players_list()
-	_update_ready_statuses()
-	# Configuration du formatage des avatars
+	
+func _setup_avatar_formats() -> void:
 	for i in range(1, 5):
 		var avatar = player_labels[i].avatar
 		if avatar:
@@ -87,7 +97,6 @@ func _ready() -> void:
 			avatar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE 
 			# On garde les proportions et on centre l'image dans les 64x64
 			avatar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-
 # ====================== SYNCHRONISATION SERVEUR (SUBID: 3) ======================
 # Cette fonction doit être appelée par ton script Reseau lors de la réception du snapshot
 func setup_lobby_from_server(data: Dictionary) -> void:

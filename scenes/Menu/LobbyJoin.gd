@@ -41,23 +41,35 @@ func _on_join_button_pressed() -> void:
 	Reseau.send_data(request_data)
 	print("➡️ Demande de rejoindre le lobby ", match_id)
 
-# ==================== RÉCEPTION DU SIGNAL ====================
+# ==================== RÉCEPTION DU SIGNAL (LobbyJoin.gd) ====================
 func _on_lobby_rejoint(lobby_data: Dictionary) -> void:
-	print("✅ Lobby rejoint avec succès ! Données reçues : ", lobby_data)
+	print("✅ Lobby rejoint avec succès ! Configuration de Global...")
 	
-	# === On remplit exactement tes variables Global ===
-	Global.current_map_name = str(lobby_data.get("mapID", 0))          # conversion en String car ta variable est String
-	Global.number_turn      = lobby_data.get("numberTurn", 999)        # 999 = Illimité (comme dans ton Global)
-	Global.argent_depart    = lobby_data.get("moneyStart", 1500)
+	# 1. Nettoyage de sécurité
+	Global.lobby_players.clear()
+	Global.classe1.clear()
+	Global.classe2.clear()
+	Global.classe3.clear()
+	
+	# 2. Remplissage des paramètres (Conversion int pour éviter le bug des floats)
+	Global.current_map_name = str(int(lobby_data.get("mapID", 0)))
+	Global.number_turn      = int(lobby_data.get("numberTurn", 999))
+	Global.argent_depart    = int(lobby_data.get("moneyStart", 1500))
 	Global.lobby_players    = lobby_data.get("players", [])
 	
-	print("📋 Données stockées dans Global :")
-	print("   • Map :", Global.current_map_name)
-	print("   • Tours :", Global.number_turn)
-	print("   • Argent de départ :", Global.argent_depart)
-	print("   • Joueurs reçus :", Global.lobby_players.size())
+	# 3. Distribution immédiate des joueurs dans les tableaux de classes
+	for p in Global.lobby_players:
+		var c_id = int(p.get("clientID", -1))
+		var class_id = int(p.get("classID", 0))
+		
+		match class_id:
+			1: Global.classe1.append(c_id)
+			2: Global.classe2.append(c_id)
+			3: Global.classe3.append(c_id)
 	
-	# Changement de scène
+	print("📋 Données Global prêtes. Changement de scène...")
+	
+	# 4. Changement de scène
 	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyScreen.tscn")
 	if err != OK:
 		push_error("❌ Erreur changement de scène : " + str(err))
