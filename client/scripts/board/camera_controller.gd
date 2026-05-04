@@ -1,8 +1,8 @@
 extends Camera3D
 
 @export var global_height : float = 20.0
-@export var follow_height : float = 2.5
-@export var follow_dist   : float = 4.0
+@export var follow_height : float = 3.5
+@export var follow_dist   : float = 6.0
 @export var lerp_speed    : float = 6.0
 
 var _target_pos  : Vector3 = Vector3.ZERO
