@@ -11,6 +11,9 @@ namespace Monopoly::Game {
             json payload = {
                 {"clientID", msg.clientID}
             };
+            if (match->hasPlayer(msg.clientID) && !match->isPlayerConnected(msg.clientID)) {
+                std::cout << "[AUTO] Sending END_TURN payload clientID=" << msg.clientID << "\n";
+            }
             json responseServerPush =
                 MessageBuilder::buildServerPush(Codes::EventType::END_TURN, payload);
 

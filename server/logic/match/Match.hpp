@@ -22,8 +22,15 @@ private:
     int mapID;
     int numberTurn;
     int moneyStart;
+    int turnCounter = 0;
+    int phaseRevision = 0;
     int autoRollTurnClientID = -1;
     bool autoRollDoneForTurn = false;
+    bool autoPlayRunning = false;
+    int lastAutoClientID = -1;
+    int lastAutoTurnID = -1;
+    int lastAutoPhase = -1;
+    int lastAutoPhaseRevision = -1;
 
     IOwnableTile& getProperty(int propertyID);
     const IOwnableTile& getProperty(int propertyID) const ;
@@ -74,6 +81,14 @@ public:
     bool canAutoRollCurrentTurn(int clientID) const;
     void markAutoRollCurrentTurn(int clientID);
     void resetAutoPlayTurnGuard();
+    bool beginAutoPlay();
+    void endAutoPlay();
+    bool isAutoPlayRunning() const;
+    bool shouldAutoPlayCurrentPhase(int clientID) const;
+    void markAutoPlayedCurrentPhase(int clientID);
+    int getTurnID() const;
+    int getPhaseRevision() const;
+    const char* getTurnPhaseName() const;
 
     // Validation & Helpers
     bool hasPlayer(int playerId) const;

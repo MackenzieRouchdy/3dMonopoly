@@ -55,36 +55,72 @@ void NetworkServer::configureOnClientConnected() {
 }
 
 void NetworkServer::configureOnClientDisconnected() {
-    server.set_close_handler([this](websocketpp::connection_hdl handler) {
+    auto handleDisconnect = [this](websocketpp::connection_hdl handler) {
         int clientID = sessionManager.getClientIDFromHandle(handler);
-        if (clientID == -1) return;
+
+        if (clientID == -1) {
+            std::cout << "[WS] Disconnect from unknown client\n";
+            return;
+        }
 
         Session* session = sessionManager.getSession(clientID);
 
         int eventType;
 
         if (session != nullptr && session->checkIntentionalDisconnect()) {
-            sessionManager.removeSessionByHandle(handler);
+            std::cout << "[WS] Intentional disconnect: clientID="
+                      << clientID << "\n";
+
             eventType = Codes::EventType::PLAYER_LEFT;
+
+            queue.push(Message(
+                Codes::MainID::SERVER_PUSH,
+                2,
+                clientID,
+                {
+                    {"eventType", eventType},
+                    {"payload", {
+                        {"clientID", clientID}
+                    }}
+                }
+            ));
+
+            sessionManager.removeSessionByHandle(handler);
         } else {
-            sessionManager.markDisconnected(handler);
+            std::cout << "[WS] Unexpected disconnect: clientID="
+                      << clientID << "\n";
+
             eventType = Codes::EventType::PLAYER_DISCONNECTED;
+
+            sessionManager.markDisconnected(handler);
+
+            queue.push(Message(
+                Codes::MainID::SERVER_PUSH,
+                Codes::SubID::Server_Push::EVENT_TYPE,
+                clientID,
+                {
+                    {"eventType", eventType},
+                    {"payload", {
+                        {"clientID", clientID}
+                    }}
+                }
+            ));
         }
 
-        queue.push(Message(
-            Codes::MainID::SERVER_PUSH,
-            2,
-            clientID,
-            {
-                {"eventType", eventType},
-                {"payload", {
-                    {"clientID", clientID}
-                }}
-            }
-        ));
+        std::cout << "[WS] Disconnect handled\n";
+    };
 
-        std::cout << "Client deconnecté\n";
+    server.set_close_handler([handleDisconnect](websocketpp::connection_hdl handler) {
+        std::cout << "[WS] close_handler called\n";
+        handleDisconnect(handler);
     });
+
+    server.set_fail_handler([handleDisconnect](websocketpp::connection_hdl handler) {
+        std::cout << "[WS] fail_handler called\n";
+        handleDisconnect(handler);
+    });
+
+    std::cout << "[SYSTEM] Disconnect handlers configured\n";
 }
 
 void NetworkServer::configureOnMessage() {

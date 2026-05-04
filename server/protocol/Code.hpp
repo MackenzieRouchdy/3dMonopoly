@@ -120,6 +120,7 @@ namespace Codes {
         "Unable to roll the dice.",
         "Unable to use the card.",
         "The username is already taken.",
-        "Invalid authentication credentials."
+        "Invalid authentication credentials.",
+        "No Error"
     };
 }

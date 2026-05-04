@@ -15,6 +15,8 @@ namespace Monopoly::Game {
                 json payload = {
                     {"currentClientID", match->getCurrentPlayerID()}
                 };
+                std::cout << "[AUTO] TURN_CHANGED currentClientID="
+                          << match->getCurrentPlayerID() << "\n";
 
                 json responseServerPush =
                     MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);

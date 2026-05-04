@@ -1,6 +1,7 @@
 #include "LogicDispatcher.hpp"
 #include "MessageValidator.hpp"
 #include "MessageBuilder.hpp"
+#include "Player.hpp"
 #include "Code.hpp"
 
 LogicDispatcher::LogicDispatcher
@@ -43,9 +44,13 @@ void LogicDispatcher::dispatch(Message msg) {
         lobby.handler(msg);
         break;
 
-    case Codes::MainID::GAME:
+    case Codes::MainID::GAME: {
         game.handler(msg);
+        if (Match* match = MatchManager::getInstance()->getMatchByClientID(msg.clientID)) {
+            game.autoPlayDisconnected(match);
+        }
         break;
+    }
 
     case Codes::MainID::SERVER_PUSH: {
         Match* match = MatchManager::getInstance()->getMatchByClientID(msg.clientID);
@@ -69,7 +74,12 @@ void LogicDispatcher::dispatch(Message msg) {
         for (IObserver* o : obs) {
             o->update(response, recipients);
         }
-        game.autoPlayDisconnected(match);
+
+        if (match->hasPlayer(msg.clientID) &&
+            !match->isPlayerConnected(msg.clientID)) {
+            game.autoPlayDisconnected(match);
+        }
+
         break;
     }
 

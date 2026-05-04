@@ -209,6 +209,7 @@ void Match::incrementTurnsInJail(int clientID) {
 
 void Match::nextTurn() {
     gameState.nextTurn();
+    ++turnCounter;
 }
 
 int Match::getPropertyOwner(int propertyID) const {
@@ -471,6 +472,7 @@ void Match::setOwner(int playerId)
 
 void Match::setTurnPhase(GameState::TurnPhase phase) {
     gameState.setTurnPhase(phase);
+    ++phaseRevision;
 }
 
 void Match::beginTurn() {
@@ -517,6 +519,70 @@ void Match::markAutoRollCurrentTurn(int clientID) {
 void Match::resetAutoPlayTurnGuard() {
     autoRollTurnClientID = getCurrentPlayerID();
     autoRollDoneForTurn = false;
+    lastAutoClientID = -1;
+    lastAutoTurnID = -1;
+    lastAutoPhase = -1;
+    lastAutoPhaseRevision = -1;
+}
+
+bool Match::beginAutoPlay() {
+    if (autoPlayRunning) {
+        return false;
+    }
+
+    autoPlayRunning = true;
+    return true;
+}
+
+void Match::endAutoPlay() {
+    autoPlayRunning = false;
+}
+
+bool Match::isAutoPlayRunning() const {
+    return autoPlayRunning;
+}
+
+bool Match::shouldAutoPlayCurrentPhase(int clientID) const {
+    return lastAutoClientID != clientID ||
+           lastAutoTurnID != turnCounter ||
+           lastAutoPhase != static_cast<int>(getTurnPhase()) ||
+           lastAutoPhaseRevision != phaseRevision;
+}
+
+void Match::markAutoPlayedCurrentPhase(int clientID) {
+    lastAutoClientID = clientID;
+    lastAutoTurnID = turnCounter;
+    lastAutoPhase = static_cast<int>(getTurnPhase());
+    lastAutoPhaseRevision = phaseRevision;
+}
+
+int Match::getTurnID() const {
+    return turnCounter;
+}
+
+int Match::getPhaseRevision() const {
+    return phaseRevision;
+}
+
+const char* Match::getTurnPhaseName() const {
+    switch (getTurnPhase()) {
+        case GameState::TurnPhase::TURN_START:
+            return "TURN_START";
+        case GameState::TurnPhase::JAIL_CHOICE:
+            return "JAIL_CHOICE";
+        case GameState::TurnPhase::BEFORE_ROLL:
+            return "BEFORE_ROLL";
+        case GameState::TurnPhase::WAITING_NEXT_TURN:
+            return "WAITING_NEXT_TURN";
+        case GameState::TurnPhase::PROPERTY_CHOICE:
+            return "PROPERTY_CHOICE";
+        case GameState::TurnPhase::BUILD_CHOICE:
+            return "BUILD_CHOICE";
+        case GameState::TurnPhase::WAITING_NEXT_TURN_READY:
+            return "WAITING_NEXT_TURN_READY";
+    }
+
+    return "UNKNOWN";
 }
 
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {

@@ -183,6 +183,106 @@ The client does **not** send a request for this. The server immediately assigns 
 
 -----
 
+### 🔁 Reconnect After Unexpected Disconnect
+
+A reconnect is handled through **normal login**.
+
+When a client disconnects unexpectedly, the server keeps the player inside the active match. The server may auto-play this player until they reconnect.
+
+When the player opens the game again:
+
+1. The client opens a new WebSocket connection.
+2. The server sends a new temporary `clientID`.
+3. The client saves this new `clientID`.
+4. The client sends a normal `LOGIN` request using this new `clientID`.
+5. If the authenticated user already belongs to an active match, the server reconnects the player automatically.
+6. The server sends a `SNAPSHOT`.
+7. The server sends a `PLAYER_RECONNECTED` event.
+8. The client must **not** send `JOIN_LOBBY` after receiving a reconnect snapshot.
+
+#### Client Request: Login After Reconnect
+
+```json
+{
+  "mainID": 1,
+  "subID": 1,
+  "clientID": 8,
+  "data": {
+    "username": "player25",
+    "password": "..."
+  }
+}
+```
+
+#### Server Response: Login Success
+
+```json
+{
+  "mainID": 1,
+  "subID": 1,
+  "erreur": false,
+  "data": {}
+}
+```
+
+#### Server Push: Snapshot
+
+```json
+{
+  "mainID": 4,
+  "subID": 1,
+  "erreur": false,
+  "data": {
+    "state": {
+      "currentPlayerID": 8,
+      "players": [
+        {
+          "id": 7,
+          "name": "player24",
+          "money": 1650,
+          "position": 27,
+          "inJail": false,
+          "isReady": false
+        },
+        {
+          "id": 8,
+          "name": "player25",
+          "money": 1500,
+          "position": 16,
+          "inJail": false,
+          "isReady": false
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Server Push: Player Reconnected
+
+```json
+{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLAYER_RECONNECTED,
+    "payload": {
+      "clientID": 8
+    }
+  }
+}
+```
+
+#### Required Client Behavior After Snapshot
+
+After receiving the reconnect snapshot, the client must update the clientID of the reconnected player and update the game
+
+```text
+Reconnect is not JOIN_LOBBY.
+Reconnect is: new socket → new clientID → LOGIN → SNAPSHOT → PLAYER_RECONNECTED.
+```
+
 ### 🔵 MAIN ID 2 : Lobby (Waiting Rooms)
 
 > 🟨 **BROADCAST EXPLANATION ( YELLOW BOXES ) :** If a server response is enclosed in a **yellow box**, it means this response is a **Broadcast**. The server does not just reply to the player who sent the request, but sends this exact JSON payload to **all players** currently in the lobby or game.

@@ -63,7 +63,6 @@ void GameController::handler(const Message& msg) {
 
     if (returnResult.ok) {
         func(currentMatch, msg, obs);
-        autoPlayDisconnected(currentMatch);
     } else {
         json errorResponse = MessageBuilder::buildError(
             msg.mainID, msg.subID, returnResult.error
@@ -92,12 +91,17 @@ bool GameController::autoCommand(Match* match, int playerID, int subID, const js
 }
 
 bool GameController::tryAutoEndTurn(Match* match, int playerID) {
-    std::cout << "[AUTO] Ending turn for clientID " << playerID << "\n";
+    std::cout << "[AUTO] Ending turn for disconnected clientID=" << playerID << "\n";
     return autoCommand(match, playerID, Codes::SubID::Game::END_TURN, json::object());
 }
 
 void GameController::autoPlayDisconnected(Match* match) {
     if (match == nullptr || !match->isPlaying()) {
+        return;
+    }
+
+    if (!match->beginAutoPlay()) {
+        std::cout << "[AUTO] Ignored duplicate auto-play wakeup; auto-play already running\n";
         return;
     }
 
@@ -124,11 +128,25 @@ void GameController::autoPlayDisconnected(Match* match) {
         }
 
         int current = match->getCurrentPlayerID();
-        if (!match->hasPlayer(current) || match->isPlayerConnected(current)) {
+        bool connected = match->hasPlayer(current) && match->isPlayerConnected(current);
+
+        std::cout << "[AUTO] Considering auto-play: currentClientID=" << current
+                  << " connected=" << (connected ? "true" : "false")
+                  << " phase=" << match->getTurnPhaseName()
+                  << " turnId=" << match->getTurnID() << "\n";
+
+        if (!match->hasPlayer(current) || connected) {
             break;
         }
 
-        std::cout << "[AUTO] Starting auto-turn for clientID " << current << "\n";
+        if (!match->shouldAutoPlayCurrentPhase(current)) {
+            std::cout << "[AUTO] Ignored duplicate auto-play for clientID="
+                      << current << " turnId=" << match->getTurnID()
+                      << " phase=" << match->getTurnPhaseName() << "\n";
+            break;
+        }
+
+        match->markAutoPlayedCurrentPhase(current);
 
         switch (match->getTurnPhase()) {
             case GameState::TurnPhase::JAIL_CHOICE:
@@ -140,7 +158,7 @@ void GameController::autoPlayDisconnected(Match* match) {
                     break;
                 }
 
-                std::cout << "[AUTO] Rolling dice for clientID " << current << "\n";
+                std::cout << "[AUTO] Rolling dice for disconnected clientID=" << current << "\n";
                 acted = autoCommand(match, current, Codes::SubID::Game::DICE_ROLLED, json::object());
                 if (acted) {
                     match->markAutoRollCurrentTurn(current);
@@ -150,7 +168,8 @@ void GameController::autoPlayDisconnected(Match* match) {
             case GameState::TurnPhase::PROPERTY_CHOICE:
                 std::cout << "[AUTO] Landed on tile/property "
                           << match->getPlayerPosition(current) << "\n";
-                std::cout << "[AUTO] Declined optional purchase for property "
+                std::cout << "[AUTO] Declining optional purchase for clientID="
+                          << current << " propertyID="
                           << match->getPlayerPosition(current) << "\n";
                 acted = tryAutoEndTurn(match, current);
                 break;
@@ -178,4 +197,6 @@ void GameController::autoPlayDisconnected(Match* match) {
             break;
         }
     }
+
+    match->endAutoPlay();
 }

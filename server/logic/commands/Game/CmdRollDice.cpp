@@ -54,6 +54,19 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
+            if (payload["clientID"].get<int>() != msg.clientID) {
+                std::cerr << "[AUTO][ERROR] DICE_ROLLED payload clientID mismatch: payload="
+                          << payload["clientID"].get<int>() << " msg=" << msg.clientID << "\n";
+            }
+            if (match->hasPlayer(msg.clientID) && msg.clientID != match->getCurrentPlayerID()) {
+                std::cerr << "[AUTO][ERROR] DICE_ROLLED actor is not current player: payload="
+                          << msg.clientID << " current=" << match->getCurrentPlayerID() << "\n";
+            }
+            if (match->hasPlayer(msg.clientID) && !match->isPlayerConnected(msg.clientID)) {
+                std::cout << "[AUTO] Sending DICE_ROLLED payload clientID=" << msg.clientID
+                          << " dice1=" << d1 << " dice2=" << d2 << "\n";
+            }
+
             json responseServerPush =
                 MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
 
