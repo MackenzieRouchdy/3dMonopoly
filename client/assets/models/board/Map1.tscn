@@ -154,12 +154,12 @@ _data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034, 0, -12.972)
 
 [node name="Camera3D2" type="Camera3D" parent="." index="0" unique_id=1957926931]
-transform = Transform3D(-1, 2.802887e-08, -8.280774e-08, 0, 0.9472101, 0.3206129, 8.742278e-08, 0.3206129, -0.9472101, -8.5, 7.1, -17)
+transform = Transform3D(-1, 2.8028868e-08, -8.280773e-08, 0, 0.94721, 0.32061288, 8.742278e-08, 0.32061288, -0.94721, -8.5, 7.1, -17)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1170038219]
 libraries/ = SubResource("AnimationLibrary_ek1l5")
 
-[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=739780352]
+[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=348361845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.052399, 0.41571283, 5.994647)
 
 [node name="Boardlight" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="0" unique_id=1631535247]
@@ -240,125 +240,125 @@ visible = false
 
 [node name="Cases" type="Node3D" parent="." index="7" unique_id=995754712]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1657817, 3.893209, 5.032803)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.086319, 3.893209, 5.0383115)
 script = ExtResource("3_gls3x")
 
 [node name="Case00" type="Marker3D" parent="Cases" index="0" unique_id=1778591468]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6909169, 0, 6.158156)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6909169, 0, 6.2349114)
 
 [node name="Case01" type="Marker3D" parent="Cases" index="1" unique_id=1043214493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7302268, 0, 6.159067)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7484398, 0, 6.234088)
 
 [node name="Case02" type="Marker3D" parent="Cases" index="2" unique_id=73197589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7702048, 0, 6.1581125)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.806631, 0, 6.234434)
 
 [node name="Case03" type="Marker3D" parent="Cases" index="3" unique_id=1447659139]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8112543, 0, 6.159074)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.86546, 0, 6.234962)
 
 [node name="Case04" type="Marker3D" parent="Cases" index="4" unique_id=1920349021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.850281, 0, 6.1585245)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.923567, 0, 6.234846)
 
 [node name="Case05" type="Marker3D" parent="Cases" index="5" unique_id=1627061032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8908663, 0, 6.1585064)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9814982, 0, 6.2343946)
 
 [node name="Case06" type="Marker3D" parent="Cases" index="6" unique_id=698173390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.930558, 0, 6.1584044)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0389695, 0, 6.23516)
 
 [node name="Case07" type="Marker3D" parent="Cases" index="7" unique_id=2141034864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9706, 0, 6.158321)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.097223, 0, 6.234209)
 
 [node name="Case08" type="Marker3D" parent="Cases" index="8" unique_id=1617961636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.010188, 0, 6.1582384)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.15546, 0, 6.23456)
 
 [node name="Case09" type="Marker3D" parent="Cases" index="9" unique_id=1870776132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.050665, 0, 6.1583204)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.213282, 0, 6.234642)
 
 [node name="Case10" type="Marker3D" parent="Cases" index="10" unique_id=985692349]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083113, 0, 6.158221)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.246597, 0, 6.2345424)
 
 [node name="Case11" type="Marker3D" parent="Cases" index="11" unique_id=895171552]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083393, 0, 5.1184626)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.247744, 0, 5.176571)
 
 [node name="Case12" type="Marker3D" parent="Cases" index="12" unique_id=1757351277]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.082883, 0, 4.0779886)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.247234, 0, 4.1183176)
 
 [node name="Case13" type="Marker3D" parent="Cases" index="13" unique_id=602143670]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.082822, 0, 3.038756)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.247173, 0, 3.0600047)
 
 [node name="Case14" type="Marker3D" parent="Cases" index="14" unique_id=2074583816]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083095, 0, 1.9981046)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.24658, 0, 2.0020075)
 
 [node name="Case15" type="Marker3D" parent="Cases" index="15" unique_id=1694769508]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083447, 0, 0.95839834)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.246933, 0, 0.944088)
 
 [node name="Case16" type="Marker3D" parent="Cases" index="16" unique_id=989628973]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.0832405, 0, -0.081647396)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.246725, 0, -0.11460447)
 
 [node name="Case17" type="Marker3D" parent="Cases" index="17" unique_id=193643834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.083492, 0, -1.1213708)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.246977, 0, -1.1725411)
 
 [node name="Case18" type="Marker3D" parent="Cases" index="18" unique_id=536324763]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083061, 0, -2.1617017)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.247414, 0, -2.2306514)
 
 [node name="Case19" type="Marker3D" parent="Cases" index="19" unique_id=1990865888]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.083506, 0, -3.2014184)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.246555, 0, -3.2881474)
 
 [node name="Case20" type="Marker3D" parent="Cases" index="20" unique_id=1812951330]
-transform = Transform3D(-0.9999253, 0, -0.012217066, 0, 1, 0, 0.012217066, 0, -0.9999253, -10.083335, 0, -3.234305)
+transform = Transform3D(-0.9999253, 0, -0.012217066, 0, 1, 0, 0.012217066, 0, -0.9999253, -10.24682, 0, -3.3214679)
 
 [node name="Case21" type="Marker3D" parent="Cases" index="21" unique_id=1482357045]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.043224, 0, -3.233976)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.188929, 0, -3.3215718)
 
 [node name="Case22" type="Marker3D" parent="Cases" index="22" unique_id=1526247116]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.003219, 0, -3.2340932)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.130711, 0, -3.322123)
 
 [node name="Case23" type="Marker3D" parent="Cases" index="23" unique_id=1361316377]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.9629173, 0, -3.2338052)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.0721955, 0, -3.3214002)
 
 [node name="Case24" type="Marker3D" parent="Cases" index="24" unique_id=1080197871]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.92288, 0, -3.234344)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.014813, 0, -3.321507)
 
 [node name="Case25" type="Marker3D" parent="Cases" index="25" unique_id=1211225317]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.883155, 0, -3.2344127)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.956441, 0, -3.3211417)
 
 [node name="Case26" type="Marker3D" parent="Cases" index="26" unique_id=1556230058]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8434155, 0, -3.2340121)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.898055, 0, -3.321608)
 
 [node name="Case27" type="Marker3D" parent="Cases" index="27" unique_id=643631776]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8037312, 0, -3.2343774)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8401575, 0, -3.3215404)
 
 [node name="Case28" type="Marker3D" parent="Cases" index="28" unique_id=1349243988]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7655563, 0, -3.2365804)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7846367, 0, -3.3241763)
 
 [node name="Case29" type="Marker3D" parent="Cases" index="29" unique_id=380597469]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7234051, 0, -3.2342582)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7234051, 0, -3.321855)
 
 [node name="Case30" type="Marker3D" parent="Cases" index="30" unique_id=1223108822]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6905534, 0, -3.2344127)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6914208, 0, -3.3220086)
 
 [node name="Case31" type="Marker3D" parent="Cases" index="31" unique_id=2127210295]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.690186, 0, -2.1938577)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6906196, 0, -2.2636752)
 
 [node name="Case32" type="Marker3D" parent="Cases" index="32" unique_id=961681181]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69065166, 0, -1.1541476)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6910852, 0, -1.204884)
 
 [node name="Case33" type="Marker3D" parent="Cases" index="33" unique_id=384926602]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69035625, 0, -0.1142087)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69078994, 0, -0.14673185)
 
 [node name="Case34" type="Marker3D" parent="Cases" index="34" unique_id=603911212]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69094706, 0, 0.9256258)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6905135, 0, 0.910882)
 
 [node name="Case35" type="Marker3D" parent="Cases" index="35" unique_id=1339956773]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6909267, 0, 1.9659667)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6909267, 0, 1.9690022)
 
 [node name="Case36" type="Marker3D" parent="Cases" index="36" unique_id=954195566]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69035053, 0, 3.0060034)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6907842, 0, 3.0276856)
 
 [node name="Case37" type="Marker3D" parent="Cases" index="37" unique_id=1471688619]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6905328, 0, 4.0435705)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6909665, 0, 4.0860677)
 
 [node name="Case38" type="Marker3D" parent="Cases" index="38" unique_id=1394461834]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6908612, 0, 5.0857964)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69039714, 0, 5.143387)
 
 [node name="Case39" type="Marker3D" parent="Cases" index="39" unique_id=471917835]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.69020844, 0, 6.1257915)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.6900377, 0, 6.2017403)

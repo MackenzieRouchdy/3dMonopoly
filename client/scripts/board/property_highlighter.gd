@@ -127,6 +127,6 @@ func _get_player_color(client_id: int) -> Color:
 
 func _get_side(sq: int) -> int:
 	if sq < 10: return 0
-	if sq < 19: return 1
+	if sq < 20: return 1
 	if sq < 30: return 2
 	return 3
