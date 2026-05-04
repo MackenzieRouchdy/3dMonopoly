@@ -55,7 +55,7 @@ func focus_on_square(square_pos: Vector3, side: int) -> void:
 func set_pawn_view(pawn_pos: Vector3, side: int) -> void:
 	var back : Vector3
 	match side:
-		0: back = Vector3( 0.0,  0.0,  2.5)
+		0: back = Vector3( 0.0,  0.0,3)
 		1: back = Vector3(-2.5,  0.0,  0.0)
 		2: back = Vector3( 0.0,  0.0, -2.5)
 		3: back = Vector3( 2.5,  0.0,  0.0)
