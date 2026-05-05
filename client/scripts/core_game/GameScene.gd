@@ -103,12 +103,16 @@ func _on_des_lances(payload: Dictionary):
 	ui.set_controls(false, false)
 	ui.hide_all_popups()
 	vient_de_sortir_prison = false
-	
+
+	# Recadrage de la caméra sur le joueur actif avant l'animation des dés
+	board.focus_camera_on_player(current_player_id)
+	await get_tree().create_timer(0.4).timeout
+
 	var d1 = int(payload.get("dice1", 0))
 	var d2 = int(payload.get("dice2", 0))
 	var card_id = int(payload.get("card", -1))
 	var a_fait_double = (d1 == d2)
-	
+
 	# Animation des dés
 	if ui.dice_ui:
 		ui.dice_ui.show()
