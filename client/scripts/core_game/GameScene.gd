@@ -149,10 +149,11 @@ func _on_des_lances(payload: Dictionary):
 	var current_pos = Global.positions_joueurs.get(current_player_id, 0)
 	var move = MonopolyLogic.calculate_move(current_pos, d1 + d2)
 
-	# Aperçu UI : "+3 cases → Rue de Vaugirard" (fire-and-forget,
+	# Aperçu UI : "+3 cases ▶ vers la gauche → Rue de Vaugirard" (fire-and-forget,
 	# l'animation de déplacement tourne en parallèle).
 	var dest_name : String = GameData.PROPERTIES.get(move.new_pos, {}).get("name", "case %d" % move.new_pos)
-	ui.show_move_preview(d1 + d2, dest_name)
+	var direction : String = _move_direction_label(current_pos)
+	ui.show_move_preview(d1 + d2, dest_name, direction)
 
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
@@ -342,6 +343,15 @@ func _refresh_ui_state():
 	
 	# Tour normal
 	ui.set_controls(!des_deja_lances, des_deja_lances)
+
+# Renvoie la direction visuelle ("vers la gauche", "vers le haut", etc.)
+# selon le côté du plateau où le pion se trouve actuellement. Le sens du
+# Monopoly est toujours horaire, donc la direction visuelle dépend du côté.
+func _move_direction_label(from_pos: int) -> String:
+	if from_pos <= 10:    return "↞ vers la gauche"
+	if from_pos <= 19:    return "↟ vers le haut"
+	if from_pos <= 30:    return "↠ vers la droite"
+	return "↡ vers le bas"
 
 # --- Envoi en prison (téléportation + logique) ---
 func _teleport_jail():

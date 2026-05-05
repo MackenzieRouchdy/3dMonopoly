@@ -17,7 +17,7 @@ const PLAYER_LABEL_COLORS : Array = [
 ]
 
 @export var quad_height_offset  : float = 0.05
-@export var label_height_offset : float = 0.6
+@export var label_height_offset : float = 2.2     # nettement au-dessus des noms de pions (max 1.65)
 @export var fade_duration       : float = 0.5
 
 var _quads            : Dictionary     = {}
@@ -171,7 +171,34 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 
 	label.text             = rent_text
 	label.modulate         = _get_label_color(owner_client_id)
-	label.global_position  = _actual_positions[property_id] + Vector3(0, label_height_offset, 0)
+	# Centre le label sur la case (même offset que le quad de surbrillance)
+	# au lieu de le placer sur le coin marqueur — sinon il flotte au milieu du plateau.
+	label.global_position  = _case_center(property_id) + Vector3(0, label_height_offset, 0)
+
+
+# Calcule le centre de la case (à plat sur le plateau), en partant du marqueur
+# qui est à un coin et en appliquant le décalage selon le côté.
+func _case_center(property_id: int) -> Vector3:
+	var pos  : Vector3 = _actual_positions[property_id]
+	var side : int     = _get_side(property_id)
+	var is_special : bool = property_id in [5, 12, 15, 25, 28, 35]
+	var offset_h : float = _height_cases if is_special else (_height_cases + _height_land)
+	var w_half : float = _width_cases / 2.0
+	var h_half : float = offset_h / 2.0
+	match side:
+		0:
+			pos.x += w_half
+			pos.z += h_half
+		1:
+			pos.x -= h_half
+			pos.z += w_half
+		2:
+			pos.x -= w_half
+			pos.z -= h_half
+		3:
+			pos.x += h_half
+			pos.z -= w_half
+	return pos
 
 
 # Met à jour seulement le texte du label (pas le quad coloré) — utilisé

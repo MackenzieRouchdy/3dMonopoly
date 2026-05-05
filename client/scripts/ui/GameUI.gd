@@ -115,14 +115,18 @@ func text_tour_change(text: String):
 	await get_tree().create_timer(2.0).timeout
 	label_turn.hide()
 
-# Affiche un aperçu du déplacement : "+3 cases → Rue de Vaugirard".
+# Affiche un aperçu du déplacement : "+3 cases ↞ vers la gauche → Rue de Vaugirard".
 # Fire-and-forget : ne pas await côté appelant pour laisser le déplacement
 # s'animer en parallèle de l'affichage.
-func show_move_preview(steps: int, dest_name: String) -> void:
+func show_move_preview(steps: int, dest_name: String, direction: String = "") -> void:
 	if label_turn == null:
 		return
 	var sign : String = "+" if steps >= 0 else ""
-	label_turn.text = "%s%d case%s → %s" % [sign, steps, ("s" if abs(steps) > 1 else ""), dest_name]
+	var plural : String = "s" if abs(steps) > 1 else ""
+	if direction == "":
+		label_turn.text = "%s%d case%s → %s" % [sign, steps, plural, dest_name]
+	else:
+		label_turn.text = "%s%d case%s   %s   →  %s" % [sign, steps, plural, direction, dest_name]
 	label_turn.show()
 	await get_tree().create_timer(2.5).timeout
 	label_turn.hide()
