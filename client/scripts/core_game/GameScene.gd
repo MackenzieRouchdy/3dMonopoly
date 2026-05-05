@@ -3,7 +3,7 @@ extends Node3D
 # --- Références UI & plateau ---
 @onready var ui = $CanvasLayer
 @onready var board = $SandboxBoard
-
+@onready var log = $CanvasLayer/Control/HUD
 @onready var labels_argent = [
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/P1_Money,
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/P2_Money,
@@ -157,7 +157,8 @@ func _on_des_lances(payload: Dictionary):
 
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
-	
+	log.start_new_turn_log(get_username(current_player_id),d1+d2,GameData.PROPERTIES[move.new_pos]["name"])
+
 	# ====================== EFFET CLASSE VOLEUR (CLASSE 1) ======================
 	if Global.classe1.has(current_player_id):
 		print("👤 Effet Voleur activé pour le joueur ", current_player_id)
@@ -180,7 +181,6 @@ func _on_des_lances(payload: Dictionary):
 			await ui.update_money(current_player_id, Global.loyer_go + 75)
 		else: await ui.update_money(current_player_id, Global.loyer_go)
 		await get_tree().create_timer(1).timeout
-	
 	# Résolution de la case (carte ou action)
 	if card_id >40:
 		await _afficher_carte(card_id)

@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://2org0233udwh" path="res://design_raw/ui_ux/280x400.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
-[ext_resource type="Script" uid="uid://1luhi2mennyg" path="res://GameLog.gd" id="10_qfqqa"]
 [ext_resource type="Texture2D" uid="uid://d3n6uif8sr5uo" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="12_wmuuj"]
@@ -39,7 +38,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_2u6q4")
-script = ExtResource("10_qfqqa")
 
 [node name="TopBar" type="Control" parent="." unique_id=455492709]
 layout_mode = 1
