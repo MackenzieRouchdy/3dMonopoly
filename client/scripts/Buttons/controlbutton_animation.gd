@@ -4,10 +4,10 @@ extends Control
 @export var hover_scale := Vector2(1.04, 1.04)
 @export var pressed_scale := Vector2(0.96, 0.96)
 
-@export var normal_color := Color(1, 1, 1, 0.0)
-@export var hover_color := Color(1, 1, 1, 0.2)
-@export var pressed_color := Color(1, 1, 1, 0.35)
-@export var selected_color := Color(1.0, 0.9, 0.0, 0.9) # Le jaune de sélection
+@export var normal_color := Color.html("#00000096")
+@export var hover_color := Color.html("#2A2A2AB0")
+@export var pressed_color := Color.html("#111111CC")
+@export var selected_color := Color.html("#FFD700DD")
 
 var button: BaseButton
 var color_rect: ColorRect
