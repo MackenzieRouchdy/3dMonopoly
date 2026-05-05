@@ -17,10 +17,10 @@ const PLAYER_LABEL_COLORS : Array = [
 ]
 
 @export var quad_height_offset  : float = 0.05
-@export var label_height_offset : float = 2.2     # nettement au-dessus des noms de pions (max 1.65)
+@export var label_height_offset : float = 1.4     # hauteur de la base de la queue au-dessus de la case
 @export var fade_duration       : float = 0.5
-@export var panel_pixel_size    : float = 0.0030  # taille à l'écran de la pancarte
-@export var panel_font_size     : int   = 28
+@export var panel_pixel_size    : float = 0.0011  # taille à l'écran de la pancarte (≈ celle des noms de pions)
+@export var panel_font_size     : int   = 22
 
 var _quads            : Dictionary     = {}
 var _labels           : Dictionary     = {}   # property_id → Node3D (container avec Sprite3D + Label3D)
@@ -210,28 +210,58 @@ func _get_panel_texture(color: Color) -> ImageTexture:
 	return tex
 
 
-# Dessine un rectangle arrondi avec bordure noire sur un fond couleur.
-# Format : 256x80 pixels, coins arrondis r=18, bordure 3px.
+# Dessine une pancarte type "panneau de signalisation" : rectangle arrondi
+# coloré en haut, queue triangulaire en bas pointant vers la case.
+# Layout vertical (avec top_pad = tail_h pour que le centre du panneau
+# coïncide avec le centre de la texture → label centré sans offset) :
+#   y =    0 ..  top_pad   →  transparent (padding haut)
+#   y =  top_pad .. top_pad+panel_h  →  rectangle arrondi
+#   y =  top_pad+panel_h .. h  →  queue triangulaire pointant vers le bas
 func _make_rounded_panel_texture(color: Color) -> ImageTexture:
-	var w : int = 256
-	var h : int = 80
-	var r : int = 18
-	var border : int = 3
+	var w        : int = 200
+	var top_pad  : int = 30
+	var panel_h  : int = 80
+	var tail_h   : int = 30
+	var h        : int = top_pad + panel_h + tail_h   # 140
+	var r        : int = 16
+	var border   : int = 3
+	var black    : Color = Color(0, 0, 0, 0.95)
 
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 
-	# 1) Bord noir : on remplit tout le rounded rect plein avec du noir
-	for y in range(h):
-		for x in range(w):
-			if _in_rounded_rect(x, y, w, h, r):
-				img.set_pixel(x, y, Color(0, 0, 0, 0.95))
-
+	# ── Pancarte (rectangle arrondi) ──
+	# 1) Bord noir : rounded rect plein
+	for py in range(panel_h):
+		for px in range(w):
+			if _in_rounded_rect(px, py, w, panel_h, r):
+				img.set_pixel(px, top_pad + py, black)
 	# 2) Intérieur coloré : rounded rect plus petit, décalé de la largeur du bord
-	for y in range(border, h - border):
-		for x in range(border, w - border):
-			if _in_rounded_rect(x - border, y - border, w - 2 * border, h - 2 * border, max(r - border, 1)):
-				img.set_pixel(x, y, color)
+	for py in range(border, panel_h - border):
+		for px in range(border, w - border):
+			if _in_rounded_rect(px - border, py - border, w - 2 * border, panel_h - 2 * border, max(r - border, 1)):
+				img.set_pixel(px, top_pad + py, color)
+
+	# ── Queue triangulaire ──
+	# Triangle isocèle, base en haut (largeur tail_max_half * 2), pointe en bas.
+	# On dessine d'abord le triangle "extérieur" en noir, puis le triangle plus
+	# petit en couleur par-dessus → effet de bordure.
+	var tail_max_half : int = 20
+	for ty in range(tail_h):
+		var progress : float = float(ty) / float(max(tail_h - 1, 1))
+		var hw_outer : int = int(round((1.0 - progress) * tail_max_half))
+		var hw_inner : int = max(hw_outer - border, 0)
+		var y_img    : int = top_pad + panel_h + ty
+		# Bord noir
+		for tx in range(-hw_outer, hw_outer + 1):
+			var x_img : int = w / 2 + tx
+			if x_img >= 0 and x_img < w:
+				img.set_pixel(x_img, y_img, black)
+		# Intérieur coloré
+		for tx in range(-hw_inner, hw_inner + 1):
+			var x_img : int = w / 2 + tx
+			if x_img >= 0 and x_img < w:
+				img.set_pixel(x_img, y_img, color)
 
 	return ImageTexture.create_from_image(img)
 
