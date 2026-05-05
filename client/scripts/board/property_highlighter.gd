@@ -19,9 +19,12 @@ const PLAYER_LABEL_COLORS : Array = [
 @export var quad_height_offset  : float = 0.05
 @export var label_height_offset : float = 2.2     # nettement au-dessus des noms de pions (max 1.65)
 @export var fade_duration       : float = 0.5
+@export var panel_pixel_size    : float = 0.0030  # taille à l'écran de la pancarte
+@export var panel_font_size     : int   = 28
 
 var _quads            : Dictionary     = {}
-var _labels           : Dictionary     = {}   # property_id → Label3D ("Loyer Mxxx")
+var _labels           : Dictionary     = {}   # property_id → Node3D (container avec Sprite3D + Label3D)
+var _panel_tex_cache  : Dictionary     = {}   # clé couleur → ImageTexture (cache pour éviter de regénérer)
 var _width_cases      : float          = 1.007
 var _height_cases     : float          = 1.66
 var _height_land      : float          = 0.356
@@ -136,24 +139,45 @@ func update_owner(property_id: int, new_owner_client_id: int) -> void:
 	highlight_property(property_id, new_owner_client_id)
 
 
-# Crée ou met à jour le label "Loyer Mxxx" au-dessus de la case.
+# Crée ou met à jour la pancarte "LOYER Mxxx" au-dessus de la case.
+# Structure : Node3D container -> Sprite3D (panneau coloré arrondi) + Label3D (texte blanc).
 func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: int) -> void:
-	var label : Label3D = null
+	var container : Node3D = null
+	var sprite    : Sprite3D = null
+	var label     : Label3D = null
+
 	if _labels.has(property_id) and is_instance_valid(_labels[property_id]):
-		label = _labels[property_id]
+		container = _labels[property_id]
+		sprite    = container.get_node_or_null("Bg") as Sprite3D
+		label     = container.get_node_or_null("Text") as Label3D
 	else:
+		container = Node3D.new()
+		container.top_level = true
+		add_child(container)
+
+		sprite = Sprite3D.new()
+		sprite.name          = "Bg"
+		sprite.billboard     = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.no_depth_test = true
+		sprite.fixed_size    = true
+		sprite.pixel_size    = panel_pixel_size
+		container.add_child(sprite)
+
 		label = Label3D.new()
+		label.name                 = "Text"
 		label.billboard            = BaseMaterial3D.BILLBOARD_ENABLED
 		label.no_depth_test        = true
 		label.fixed_size           = true
-		label.pixel_size           = 0.0011
-		label.font_size            = 26
-		label.outline_size         = 5
-		label.outline_modulate     = Color(0, 0, 0, 0.9)
+		label.pixel_size           = panel_pixel_size
+		label.font_size            = panel_font_size
+		label.outline_size         = 4
+		label.outline_modulate     = Color(0, 0, 0, 0.95)
+		label.modulate             = Color.WHITE
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.top_level            = true   # position absolue indépendante du parent
-		add_child(label)
-		_labels[property_id] = label
+		label.position             = Vector3(0, 0, 0.01)   # juste devant le sprite
+		container.add_child(label)
+
+		_labels[property_id] = container
 
 	# Calcul du loyer (dice_total=7 = moyenne pour les compagnies)
 	var data = GameData.PROPERTIES.get(property_id, {})
@@ -162,18 +186,70 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 	var rent_text : String
 	match prop_type:
 		"utility":
-			# Affiche le multiplicateur, qui est plus parlant que le loyer pour 7
 			var nb_util = MonopolyLogic.count_owned_type(owner_client_id, "utility")
 			var mult : int = 10 if nb_util >= 2 else 4
-			rent_text = "Loyer ×%d (dés)" % mult
+			rent_text = "LOYER ×%d (dés)" % mult
 		_:
-			rent_text = "Loyer M%d" % rent
+			rent_text = "LOYER M%d" % rent
 
-	label.text             = rent_text
-	label.modulate         = _get_label_color(owner_client_id)
+	label.text         = rent_text
+	sprite.texture     = _get_panel_texture(_get_label_color(owner_client_id))
 	# Centre le label sur la case (même offset que le quad de surbrillance)
 	# au lieu de le placer sur le coin marqueur — sinon il flotte au milieu du plateau.
-	label.global_position  = _case_center(property_id) + Vector3(0, label_height_offset, 0)
+	container.global_position = _case_center(property_id) + Vector3(0, label_height_offset, 0)
+
+
+# ─────────────────── Génération de la texture pancarte ───────────────────
+# Cache par couleur pour éviter de regénérer 22 fois la même image.
+func _get_panel_texture(color: Color) -> ImageTexture:
+	var key : String = "%.2f_%.2f_%.2f" % [color.r, color.g, color.b]
+	if _panel_tex_cache.has(key):
+		return _panel_tex_cache[key]
+	var tex : ImageTexture = _make_rounded_panel_texture(color)
+	_panel_tex_cache[key] = tex
+	return tex
+
+
+# Dessine un rectangle arrondi avec bordure noire sur un fond couleur.
+# Format : 256x80 pixels, coins arrondis r=18, bordure 3px.
+func _make_rounded_panel_texture(color: Color) -> ImageTexture:
+	var w : int = 256
+	var h : int = 80
+	var r : int = 18
+	var border : int = 3
+
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+
+	# 1) Bord noir : on remplit tout le rounded rect plein avec du noir
+	for y in range(h):
+		for x in range(w):
+			if _in_rounded_rect(x, y, w, h, r):
+				img.set_pixel(x, y, Color(0, 0, 0, 0.95))
+
+	# 2) Intérieur coloré : rounded rect plus petit, décalé de la largeur du bord
+	for y in range(border, h - border):
+		for x in range(border, w - border):
+			if _in_rounded_rect(x - border, y - border, w - 2 * border, h - 2 * border, max(r - border, 1)):
+				img.set_pixel(x, y, color)
+
+	return ImageTexture.create_from_image(img)
+
+
+# Test "le pixel (x,y) est-il dans un rounded rect [w,h] de rayon r ?"
+func _in_rounded_rect(px: int, py: int, w: int, h: int, r: int) -> bool:
+	if px < 0 or px >= w or py < 0 or py >= h:
+		return false
+	var in_x_corner : bool = px < r or px >= w - r
+	var in_y_corner : bool = py < r or py >= h - r
+	if not (in_x_corner and in_y_corner):
+		return true   # zone des bords droits → toujours dans le rect
+	# Zone des coins → distance au centre du coin
+	var cx : int = r if px < r else (w - r - 1)
+	var cy : int = r if py < r else (h - r - 1)
+	var dx : float = float(px - cx)
+	var dy : float = float(py - cy)
+	return sqrt(dx * dx + dy * dy) <= float(r)
 
 
 # Calcule le centre de la case (à plat sur le plateau), en partant du marqueur
