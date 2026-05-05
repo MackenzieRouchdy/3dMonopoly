@@ -15,6 +15,13 @@ const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highligh
 const DAY_NIGHT_SCRIPT          = preload("res://scripts/board/day_night_cycle.gd")
 const RENT_HURT_SCRIPT          = preload("res://scripts/board/rent_hurt_effect.gd")
 
+const PLAYER_COLORS : Array = [
+	Color(0.95, 0.20, 0.20),   # Rouge
+	Color(0.20, 0.45, 0.95),   # Bleu
+	Color(0.20, 0.80, 0.30),   # Vert
+	Color(0.98, 0.82, 0.15),   # Jaune
+]
+
 var square_positions : Array[Vector3] = []
 var height_cases     : float = 1.66
 var width_cases      : float = 1.007
@@ -23,6 +30,11 @@ var _pawns         : Dictionary = {}
 var _pawn_indices  : Dictionary = {}
 var _pawn_cam_mode : bool       = false
 var _followed_id   : int        = -1
+
+# Mode "scroll libre" via la molette : on parcourt les cases sans bouger le pion.
+# Reset automatiquement dès qu'on lance les dés ou qu'on clique sur un bouton vue.
+var _scroll_active : bool = false
+var _scroll_square : int  = 0
 
 var _prison_effect = null
 var _go_effect     = null
@@ -46,7 +58,9 @@ func _ready() -> void:
 
 	setup_square_positions()
 	_building_manager.init(square_positions, width_cases, height_cases, height_land)
-	#Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
+	# Centre la vue globale dès maintenant (avant la cinématique).
+	_camera.set_global_view(compute_board_center())
+	Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
 	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
@@ -72,7 +86,7 @@ func _ready() -> void:
 		_camera.make_current()
 
 	_camera.make_current()
-	#_build_debug_ui()
+	_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
@@ -112,6 +126,16 @@ func get_square_side(square_id: int) -> int:
 	if square_id <= 19: return 1
 	if square_id <= 30: return 2
 	return 3
+
+# Centre du plateau (moyenne de toutes les positions de cases) — utilisé
+# pour centrer la vue globale même si le plateau n'est pas à l'origine.
+func compute_board_center() -> Vector3:
+	if square_positions.is_empty():
+		return Vector3(-5, 0, -5)   # fallback raisonnable
+	var sum := Vector3.ZERO
+	for p in square_positions:
+		sum += p
+	return sum / square_positions.size()
 
 
 func _spawn_all_pawns() -> void:
@@ -161,6 +185,14 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 
 	pawn.step_reached.connect(func(sq, cid=client_id): _on_pion_step(sq, cid))
 	pawn.movement_finished.connect(func(sq, cid=client_id): _on_pion_finished(sq, cid))
+
+	# Pseudo flottant au-dessus du pion
+	var username := "Joueur " + str(client_id)
+	for p in Global.lobby_players:
+		if int(p.get("clientID", -1)) == client_id:
+			username = p.get("username", username)
+			break
+	pawn.set_player_name(username, PLAYER_COLORS[player_index % PLAYER_COLORS.size()])
 
 	_pawns[client_id]        = pawn
 	_pawn_indices[client_id] = player_index
@@ -226,14 +258,29 @@ func on_turn_end() -> void:
 
 func camera_vue_globale() -> void:
 	_pawn_cam_mode = false
-	_camera.set_global_view()
+	_scroll_active = false   # casse le mode scroll molette si actif
+	_camera.set_global_view(compute_board_center())
 
 func camera_vue_pion() -> void:
 	_pawn_cam_mode = true
+	_scroll_active = false   # casse le mode scroll molette si actif
 	if _followed_id in _pawns:
 		var pawn = _pawns[_followed_id]
 		var sq : int = pawn.current_square
 		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+
+# Recadre la caméra sur le joueur indiqué (utilisé avant le lancer de dés
+# notamment, et comme retour à la normale après un scroll molette).
+func focus_camera_on_player(client_id: int) -> void:
+	if not _pawns.has(client_id):
+		return
+	_followed_id = client_id
+	_scroll_active = false
+	var sq : int = _pawns[client_id].current_square
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+	else:
+		_camera.focus_on_square(square_positions[sq], get_square_side(sq))
 
 func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 	if not _pawns.has(client_id):
@@ -241,8 +288,12 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 		return
 	var pawn = _pawns[client_id]
 	_followed_id = client_id
+	# Tout déplacement annule un éventuel scroll libre et recadre sur le pion.
+	_scroll_active = false
 	if not _pawn_cam_mode:
 		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
+	else:
+		_camera.set_pawn_view(square_positions[from_sq], get_square_side(from_sq))
 	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
 	await pawn.move_to(from_sq, to_sq)
 
@@ -531,3 +582,39 @@ func _input(event: InputEvent) -> void:
 			if t > 0:
 				var hit = ray_origin + ray_dir * t
 				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
+
+
+# ══════════════════════════ Scroll caméra ═══════════════════════════════
+# Molette UP / flèche DROITE → caméra avance d'une case (case + 1)
+# Molette DOWN / flèche GAUCHE → caméra recule d'une case (case - 1)
+# Le retour automatique se fait dans move_pion() / focus_camera_on_player()
+# / camera_vue_globale() / camera_vue_pion().
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_scroll_camera(+1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_camera(-1)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_RIGHT:
+			_scroll_camera(+1)
+		elif event.keycode == KEY_LEFT:
+			_scroll_camera(-1)
+
+func _scroll_camera(direction: int) -> void:
+	if square_positions.is_empty():
+		return
+	# Initialise la position de scroll sur le pion suivi à la première molette.
+	if not _scroll_active:
+		var followed_pawn = _pawns.get(_followed_id)
+		_scroll_square = followed_pawn.current_square if followed_pawn else 0
+		_scroll_active = true
+	_scroll_square = (_scroll_square + direction + 40) % 40
+	var pos  : Vector3 = square_positions[_scroll_square]
+	var side : int     = get_square_side(_scroll_square)
+	print("🖱️ Scroll molette → case ", _scroll_square, " (côté ", side, ")")
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(pos, side)
+	else:
+		_camera.focus_on_square(pos, side)
