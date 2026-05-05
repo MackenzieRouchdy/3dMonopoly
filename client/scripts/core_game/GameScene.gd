@@ -47,6 +47,7 @@ func _ready():
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.maison_construite.connect(_on_maison_construite)
 	Reseau.fin_tour.connect(_fin_tour)
+	Reseau.carte_utilisee.connect(_sortir_prison)
 	SoundManager.play_music("music", SoundManager.lvl_music_settings)
 
 	_on_jeu_demarre()
@@ -364,3 +365,19 @@ func _teleport_jail():
 		des_deja_lances = true
 		ui.hide_all_popups()
 		ui.set_controls(false, true)
+		
+		
+# --- Use card suite à push server (pour l'instant la seule carte utilisable est sortie de prison) ---
+func _on_use_card(clientID: int,cardID: int):
+	if cardID == 103 or cardID == 203:
+		_sortir_prison(clientID)
+	else:
+		return
+	
+# --- Sortir de prison (Sortie de prison par carte suite à push server) ---
+func _sortir_prison(clientID:int):
+	Global.etat_prison[clientID] = {"in_prison":false,"tours_restants":0}
+	if my_turn:
+		ui.hide_all_popups()
+		des_deja_lances = false
+		ui.set_controls(true,false)
