@@ -67,7 +67,7 @@ public:
     void nextTurn();
     void addHouseToProperty(int propertyID, int totalHouses);
     void resetAllPlayersReady();   
-    void giveGetOutOfJailCard(int clientID, int cardID);
+    void givePlayerCard(int clientID, int cardID);
     void incrementDoubleCount(int clientID);
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();

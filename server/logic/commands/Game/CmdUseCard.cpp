@@ -8,7 +8,9 @@ namespace Monopoly::Game {
         try {
             int cardID = msg.data.at("cardID");
 
-            match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+            if (match->isPlayerInJail(msg.clientID)) {
+                match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+            }
 
             routeCardEffect(match, msg.clientID, cardID);
             match->refreshMatchState();

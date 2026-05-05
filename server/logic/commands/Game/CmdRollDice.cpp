@@ -215,7 +215,7 @@ namespace Monopoly::Game {
             match->removePlayerMoney(clientID, 150);
             break;
         case 103:
-            match->giveGetOutOfJailCard(clientID, cardID);
+            match->givePlayerCard(clientID, cardID);
             break;
         case 104:
             match->sendPlayerToJail(clientID);
@@ -231,7 +231,7 @@ namespace Monopoly::Game {
             match->removePlayerMoney(clientID, 50);
             break;
         case 203:
-            match->giveGetOutOfJailCard(clientID, cardID);
+            match->givePlayerCard(clientID, cardID);
             break;
         case 204:
             match->removePlayerMoney(clientID, 15);

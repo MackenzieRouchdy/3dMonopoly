@@ -331,7 +331,7 @@ void Match::incrementDoubleCount(int clientID) {
     gameState.getPlayer(clientID).incrementDoubleCount();
 }
 
-void Match::giveGetOutOfJailCard(int clientID, int cardID) {
+void Match::givePlayerCard(int clientID, int cardID) {
     gameState.getPlayer(clientID).getCards().push_back(cardID);
 }
 
@@ -477,8 +477,7 @@ bool Match::isPlayerOnProperty(int playerId, int propertyId) const {
 }
 
 bool Match::isValidCardId(int cardId) const {
-    const auto& cards = gameState.getCards();
-    return cardId >= 0 && cardId < static_cast<int>(cards.size());
+    return (100 <= cardId && cardId <= 104) || (200 <= cardId && cardId <= 204);
 }
 
 bool Match::isWaiting() const
