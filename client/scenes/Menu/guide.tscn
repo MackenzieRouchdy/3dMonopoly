@@ -112,6 +112,7 @@ theme_override_constants/separation = 32
 [node name="Raccourcis1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=2092516819]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+script = ExtResource("3_7rq0y")
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=2083769956]
 layout_mode = 1
@@ -152,6 +153,7 @@ text = "Rejoindre une partie"
 [node name="Raccourcis2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1885414197]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+script = ExtResource("3_7rq0y")
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1044997216]
 layout_mode = 1
@@ -192,6 +194,7 @@ text = "Creer une partie"
 [node name="Raccourcis3" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=758100001]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+script = ExtResource("3_7rq0y")
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=32950742]
 layout_mode = 1
