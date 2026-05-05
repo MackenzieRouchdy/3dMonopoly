@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://r0qfh3bedqkx"]
+
+[ext_resource type="Texture2D" uid="uid://cp07rb7r67bgi" path="res://ressource/logo/loyer_poup.png" id="1_ntk46"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_h2o8x"]
+
+[node name="AchatMaison" type="Control" unique_id=1059735512]
+custom_minimum_size = Vector2(520, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="TextureRect" parent="." unique_id=2088683701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ntk46")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=61592216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1991372285]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=573630627]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Nom" type="Label" parent="MarginContainer/VBoxContainer/Header" unique_id=186000197]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 30
+text = "BOULEVARD DE BELLEVILLE"
+horizontal_alignment = 1
+
+[node name="Owner" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1609344461]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="label" type="Label" parent="MarginContainer/VBoxContainer/Owner" unique_id=405647415]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 24
+text = "Propriété :"
+horizontal_alignment = 1
+
+[node name="owner" type="Label" parent="MarginContainer/VBoxContainer/Owner" unique_id=793489062]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 24
+text = "Tarek"
+horizontal_alignment = 1
+
+[node name="PriceBlock" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=693807966]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BuyPrice" type="Label" parent="MarginContainer/VBoxContainer/PriceBlock" unique_id=188937171]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 24
+text = "Prix : 100M"
+horizontal_alignment = 1
+
+[node name="Solde" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1892427016]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="label" type="Label" parent="MarginContainer/VBoxContainer/Solde" unique_id=1417824894]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 24
+text = "Solde :"
+horizontal_alignment = 1
+
+[node name="solde" type="Label" parent="MarginContainer/VBoxContainer/Solde" unique_id=1248021317]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_h2o8x")
+theme_override_font_sizes/font_size = 24
+text = "1500 M"
+horizontal_alignment = 1

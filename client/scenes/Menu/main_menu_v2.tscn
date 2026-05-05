@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://buxgdx788s13d"]
+
+[ext_resource type="Theme" uid="uid://cmh0tvvvhlygn" path="res://FantasyMonopolyTheme.tres" id="1_g13we"]
+[ext_resource type="Texture2D" uid="uid://drb8xo7613xi6" path="res://ressource/background/menu_background_image.png" id="1_y5nyu"]
+[ext_resource type="Texture2D" uid="uid://c5ome5a8ox1ro" path="res://ressource/logo/monopixel_logo.png" id="3_sjmkj"]
+[ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="4_4f8ya"]
+[ext_resource type="Texture2D" uid="uid://dqggkdit31mcw" path="res://ressource/logo/inventory_test.png" id="5_yisah"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="6_sjmkj"]
+
+[node name="MainMenu_revamp" type="Control" unique_id=960664423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g13we")
+
+[node name="Background" type="TextureRect" parent="." unique_id=766898188]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_y5nyu")
+stretch_mode = 6
+
+[node name="TopBar" type="Control" parent="." unique_id=496096829]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+
+[node name="TopRightContainer" type="HBoxContainer" parent="TopBar" unique_id=229716102]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_override_constants/separation = 15
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1623293362]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="TextureButton2" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=406295288]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="TextureButton3" type="TextureButton" parent="TopBar/TopRightContainer" unique_id=1495862610]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+
+[node name="MainLayout" type="HBoxContainer" parent="." unique_id=1384139488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainLayout" unique_id=862521531]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+
+[node name="LeftPanel" type="Panel" parent="MainLayout/ColorRect" unique_id=1088534096]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 0
+offset_right = 460.0
+offset_bottom = 1080.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/ColorRect/LeftPanel" unique_id=1433560854]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_g13we")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer" unique_id=280278925]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="TextureRect" type="TextureRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=974253889]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture = ExtResource("3_sjmkj")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="Profile" type="HBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=160662186]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Avatar" type="TextureRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile" unique_id=583233977]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("4_4f8ya")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile" unique_id=1167118405]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="pseudo" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/VBoxContainer" unique_id=2128694875]
+layout_mode = 2
+text = "PSEUDO"
+
+[node name="level" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/VBoxContainer" unique_id=1151658973]
+layout_mode = 2
+text = "LEVEL"
+
+[node name="Button" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1442109021]
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("5_yisah")
+
+[node name="Label" type="Label" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=2096837260]
+layout_mode = 2
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="CreateGameButton" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=886088298]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_sjmkj")
+theme_override_font_sizes/font_size = 28
+text = "CREER UNE PARTIE"
+
+[node name="JoinGameButton" type="Button" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1146197978]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_sjmkj")
+theme_override_font_sizes/font_size = 28
+text = "REJOINDRE UNE PARTIE"
+
+[node name="CenterContent" type="Control" parent="MainLayout" unique_id=1783561093]
+layout_mode = 2

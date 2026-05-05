@@ -1,0 +1,346 @@
+extends Node3D
+
+# --- Références UI & plateau ---
+@onready var ui = $CanvasLayer
+@onready var board = $SandboxBoard
+
+@onready var labels_argent = [
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer/P1_Money,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer/P2_Money,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/P3_Money,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/P4_Money
+]
+
+@onready var player_containers = [
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3,
+	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4
+]
+
+
+
+# --- État local du tour ---
+var my_turn : bool = false
+var current_player_id : int = -1
+var des_deja_lances : bool = false     # true = déjà lancé ce tour
+var vient_de_sortir_prison : bool = false
+var des_en_cours : bool = false        # verrou animation/achat
+var pending_prison_clear : bool = false
+
+func _ready():
+	ui.setup_money_labels(Global.lobby_players, labels_argent)
+	
+	# Connexions UI -> Réseau
+	ui.roll_dice_pressed.connect(ReseauManager.roll_dice)
+	ui.end_turn_pressed.connect(ReseauManager.end_turn)
+	ui.jail_pay_pressed.connect(ReseauManager.pay_jail)
+	ui.jail_card_pressed.connect(func():
+		var card_id = Global.cartes_prison.get(Global.my_client_id, -1)
+		ReseauManager.use_jail_card(card_id)
+	)
+
+	# Connexions Réseau -> scène
+	Reseau.tour_change.connect(_on_tour_change)
+	Reseau.des_lances.connect(_on_des_lances)
+	Reseau.propriete_achetee.connect(_on_propriete_achetee)
+	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
+	Reseau.maison_construite.connect(_on_maison_construite)
+	Reseau.fin_tour.connect(_fin_tour)
+	SoundManager.play_music("music", SoundManager.lvl_music_settings)
+
+	_on_jeu_demarre()
+	#ReseauManager.ready_next_turn()
+func _fin_tour(_player_id)->void:
+	ReseauManager.ready_next_turn()
+	return 
+# --- Initialisation du plateau ---
+func _on_jeu_demarre():
+	for p in Global.lobby_players:
+		var id = p.get("clientID", -1)
+		if id != -1:
+			Global.positions_joueurs[id] = 0
+	
+	var nb_joueurs = Global.lobby_players.size()
+	for i in range(player_containers.size()):
+		player_containers[i].visible = (i < nb_joueurs)
+	
+	ui.setup_money_labels(Global.lobby_players, labels_argent)
+	_refresh_ui_state()
+	var request = {
+			"mainID": 2,
+			"subID": 5,
+			"clientID": Global.my_client_id,
+			"data": {
+				"matchID": Global.current_match_id
+			}
+		}
+	Reseau.send_data(request)
+	
+func get_username(client_id: int) -> String:
+	for player in Global.lobby_players:
+		if player.get("clientID") == client_id:
+			return player.get("username", "Joueur inconnu")
+	return "Joueur " + str(client_id) 
+
+# --- Changement de tour ---
+func _on_tour_change(new_id: int):
+	current_player_id = new_id
+	Global.current_client_id = current_player_id
+	my_turn = (new_id == Global.my_client_id)
+	des_deja_lances = false
+	vient_de_sortir_prison = false
+	des_en_cours = false
+	var username = get_username(new_id)
+
+
+	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
+	_refresh_ui_state()
+
+# --- Lancer de dés (reçu du serveur) ---
+func _on_des_lances(payload: Dictionary):
+	des_en_cours = true
+	ui.set_controls(false, false)
+	ui.hide_all_popups()
+	vient_de_sortir_prison = false
+	
+	var d1 = int(payload.get("dice1", 0))
+	var d2 = int(payload.get("dice2", 0))
+	var card_id = int(payload.get("card", -1))
+	var a_fait_double = (d1 == d2)
+	
+	# Animation des dés
+	if ui.dice_ui:
+		ui.dice_ui.show()
+		await ui.dice_ui.run_dice_animation(d1, d2)
+	if a_fait_double:
+		if Global.classe2.has(current_player_id):
+			await ui.update_money(current_player_id, 25)
+			print("Double fait")
+	
+	var prison_data = Global.etat_prison.get(current_player_id, {"in_prison": false})
+	
+	# Annule un effacement de prison en attente (car on va le traiter ici)
+	if pending_prison_clear and current_player_id == Global.my_client_id:
+		pending_prison_clear = false
+	
+	if prison_data.in_prison:
+		if a_fait_double:
+			# Sortie par double : on libère immédiatement
+			vient_de_sortir_prison = true
+			des_deja_lances = true
+			Global.etat_prison.erase(current_player_id)
+		else:
+			# Pas de double : on reste, tour fini
+			Global.etat_prison[current_player_id]["tours_restants"] -= 1
+			des_deja_lances = true
+			des_en_cours = false
+			_refresh_ui_state()
+			return
+	else:
+		# Hors prison : un double permet de rejouer
+		des_deja_lances = !a_fait_double
+	
+	# Déplacement
+	var current_pos = Global.positions_joueurs.get(current_player_id, 0)
+	var move = MonopolyLogic.calculate_move(current_pos, d1 + d2)
+	await board.move_pion(current_player_id, current_pos, move.new_pos)
+	Global.positions_joueurs[current_player_id] = move.new_pos
+	
+	# ====================== EFFET CLASSE VOLEUR (CLASSE 1) ======================
+	if Global.classe1.has(current_player_id):
+		print("👤 Effet Voleur activé pour le joueur ", current_player_id)
+		
+		if Global.positions_joueurs[current_player_id] != 10:
+			for other_id in Global.joueurs:
+				if other_id != current_player_id:
+					var other_pos = Global.positions_joueurs.get(other_id, 0)
+					
+					if other_pos == Global.positions_joueurs[current_player_id]:
+						print("💰 Le Voleur est sur la même case que le joueur ", other_id)
+						
+						await board.play_rent_hurt(other_id,current_player_id)
+						await ui.update_money(current_player_id, 200)
+						await ui.update_money(other_id, -200)
+			
+	# Passage par la case Départ
+	if move.passed_start:
+		if Global.classe3.has(current_player_id):
+			await ui.update_money(current_player_id, Global.loyer_go + 75)
+		else: await ui.update_money(current_player_id, Global.loyer_go)
+		await get_tree().create_timer(1).timeout
+	
+	# Résolution de la case (carte ou action)
+	if card_id >40:
+		await _afficher_carte(card_id)
+	else:
+		await _analyser_case(move.new_pos, d1 + d2)
+	
+	# Nettoyage final d'un éventuel pending (sécurité)
+	if pending_prison_clear and current_player_id == Global.my_client_id:
+		pending_prison_clear = false
+		Global.etat_prison.erase(current_player_id)
+	
+	des_en_cours = false
+	_refresh_ui_state()
+
+# --- Analyse de la case après déplacement ---
+func _analyser_case(pos: int, dice_sum: int):
+	var type_case = MonopolyLogic.resolve_case_type(pos)
+	if pos == 12:
+		SoundManager.play_eau()
+	if pos == 28:
+		SoundManager.play_electrcite()
+	match type_case:
+		MonopolyLogic.CaseType.PROPERTY, MonopolyLogic.CaseType.STATION, MonopolyLogic.CaseType.UTILITY:
+			if type_case == MonopolyLogic.CaseType.STATION:
+				SoundManager.play_train()
+			var owner = Global.proprietes_joueurs.get(pos, -1)
+			if owner == -1:
+				if my_turn:
+					ui.show_popup("achat", pos)
+					var accepted = await ui.buy_decision_received
+					if accepted:
+					# On lance l'action réseau
+						ReseauManager.buy_property(pos)
+						print("Achat validé, requête envoyée au serveur.")
+					else:
+						print("Le joueur a refusé l'achat.")
+			elif owner != current_player_id:
+				var houses = Global.maisons_proprietes.get(pos, 0)
+				var rent = MonopolyLogic.get_rent(pos, houses, dice_sum, owner)
+				$CanvasLayer/Control/popup_loyer.setup_popup(get_username(owner),pos,rent)
+				SoundManager.play_loyer()
+				ui.update_money(current_player_id, -rent)
+				ui.update_money(owner, rent)
+				await get_tree().create_timer(1.5).timeout
+			else:
+				if my_turn:
+					if type_case== MonopolyLogic.CaseType.PROPERTY:
+						ui.show_popup_maison(pos)
+		
+		MonopolyLogic.CaseType.TAX:
+			var nom_taxe = "taxe_impot" if pos == 4 else "taxe_luxe"
+			ui.show_popup(nom_taxe)
+			var montant = -200 if pos == 4 else -150
+			ui.update_money(current_player_id, montant)
+			await ui.popup_finished
+		
+		MonopolyLogic.CaseType.GO_TO_JAIL:
+			await _teleport_jail()
+		
+		MonopolyLogic.CaseType.CHANCE, MonopolyLogic.CaseType.COMMUNITY:
+			# Déjà traité via card_id dans _on_des_lances, ne rien faire
+			pass
+		
+		_: # START, PARKING, JAIL_VISIT
+			await get_tree().create_timer(0.5).timeout
+
+# --- Affichage et exécution d'une carte Chance / Caisse ---
+func _afficher_carte(card_id: int):
+	var type_popup = "chance" if (card_id >= 100 and card_id < 200) else "community"
+	var popup_node = ui.popups[type_popup]
+	ui.show_popup(type_popup, card_id)
+	await popup_node.visibility_changed
+	var effect_data = MonopolyLogic.get_card_effect(card_id)
+	await _appliquer_effet_carte(effect_data)
+
+func _appliquer_effet_carte(data: Dictionary):
+	var effect = data.get("effect", "")
+	var amount = data.get("amount", 0)
+	
+	match effect:
+		"go_to_jail":
+			await _teleport_jail()
+		"receive_money", "pay_money":
+			ui.update_money(current_player_id, amount)
+		"move_to_start":
+			var current_pos = Global.positions_joueurs.get(current_player_id, 0)
+			await board.move_pion(current_player_id, current_pos, 0)
+			Global.positions_joueurs[current_player_id] = 0
+			ui.update_money(current_player_id, amount)  # 200 M
+		"get_out_jail_free":
+			Global.cartes_prison[current_player_id] = 1
+		_:
+			print("Effet inconnu : ", effect)
+
+# --- Achat d'une propriété (broadcast serveur) ---
+func _on_propriete_achetee(client_id: int, prop_id: int):
+	Global.proprietes_joueurs[prop_id] = client_id
+	var prop = GameData.PROPERTIES.get(prop_id)
+	ui.update_money(client_id,-prop.get("price"))
+	board.highlight_property(prop_id, client_id)
+	ui.hide_all_popups()
+	_refresh_ui_state()
+
+# --- Construction de maison / hôtel (Confirmé par le serveur) ---
+func _on_maison_construite(payload: Dictionary):
+	var prop_id = int(payload.get("propertyID", -1))
+	var client_id = int(payload.get("clientID", -1))
+	var total = int(payload.get("totalHouses", 0)) # Le nouveau total envoyé par le serveur
+
+	var ancien_total = Global.maisons_proprietes.get(prop_id, 0)
+	var nb_ajoutees = total - ancien_total
+	
+	Global.maisons_proprietes[prop_id] = total
+	var prop_data = GameData.PROPERTIES.get(prop_id, {})
+	print(prop_data)
+	var cost_per_unit = prop_data.get("house_cost", 0)
+	print("cost_per_unit:", cost_per_unit)
+	var cost_total = int(nb_ajoutees* cost_per_unit)
+	cost_total = cost_total * (-1)
+	ui.update_money(client_id, cost_total)
+	
+	var has_hotel = (total >= 5)
+	
+	board.place_buildings(prop_id, total, has_hotel, client_id)
+	
+	if client_id == Global.my_client_id:
+		ui.hide_all_popups()
+		_refresh_ui_state()
+
+# --- Sortie de prison (signal serveur) ---
+func _on_sorti_de_prison(client_id: int):
+	# Si le joueur concerné est en plein lancer, on retarde l'effacement
+	ui.update_money(client_id,-50)
+	if des_en_cours and client_id == current_player_id:
+		pending_prison_clear = true
+	else:
+		Global.etat_prison.erase(client_id)
+		if client_id == Global.my_client_id and not des_en_cours:
+			ui.hide_all_popups()
+			_refresh_ui_state()
+
+# --- Met à jour les boutons selon l'état du tour ---
+func _refresh_ui_state():
+	if not my_turn or des_en_cours:
+		ui.set_controls(false, false)
+		return
+	
+	if vient_de_sortir_prison:
+		ui.set_controls(false, true)   # seulement End Turn
+		return
+	
+	var prison = Global.etat_prison.get(Global.my_client_id, {"in_prison": false})
+	if prison.in_prison:
+		if not des_deja_lances:
+			ui.update_prison_ui(prison.tours_restants, Global.cartes_prison.has(Global.my_client_id))
+			ui.set_controls(false, false)
+		else:
+			ui.set_controls(false, true)
+		return
+	
+	# Tour normal
+	ui.set_controls(!des_deja_lances, des_deja_lances)
+
+# --- Envoi en prison (téléportation + logique) ---
+func _teleport_jail():
+	var id_prisonnier = current_player_id
+	Global.etat_prison[id_prisonnier] = {"in_prison": true, "tours_restants": 3}
+	Global.positions_joueurs[id_prisonnier] = 10
+	await board.play_prison_animation(id_prisonnier)
+	
+	if my_turn:
+		des_deja_lances = true
+		ui.hide_all_popups()
+		ui.set_controls(false, true)

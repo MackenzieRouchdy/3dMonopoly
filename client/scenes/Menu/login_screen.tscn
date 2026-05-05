@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
+
+[ext_resource type="Texture2D" uid="uid://dp6l56oy01i7v" path="res://design_raw/ui_ux/Backgroundlogin.png" id="1_6qx5y"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
+[ext_resource type="Texture2D" uid="uid://61ch3aykpnf3" path="res://design_raw/ui_ux/496x456.png" id="2_q788x"]
+[ext_resource type="Texture2D" uid="uid://dbl6htar1xri5" path="res://design_raw/ui_ux/400x64.png" id="4_6qx5y"]
+[ext_resource type="Script" uid="uid://cef7gyxdpbx31" path="res://scripts/Connexion/login.gd" id="4_g270c"]
+[ext_resource type="Script" uid="uid://b6mjqexj5eiuh" path="res://scripts/Connexion/register.gd" id="5_np7ol"]
+[ext_resource type="Texture2D" uid="uid://budskypd5y4y3" path="res://design_raw/ui_ux/200x72.png" id="5_q788x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7xvqn"]
+texture = ExtResource("2_q788x")
+modulate_color = Color(1, 0.84313726, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pajja"]
+texture = ExtResource("4_6qx5y")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwvec"]
+texture = ExtResource("5_q788x")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6qx5y"]
+texture = ExtResource("5_q788x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q788x"]
+texture = ExtResource("5_q788x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxi1f"]
+texture = ExtResource("5_q788x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57ur2"]
+texture = ExtResource("5_q788x")
+
+[node name="Control" type="Control" unique_id=949147591]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1283359757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6qx5y")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1695125513]
+custom_minimum_size = Vector2(490, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -225.0
+offset_right = 240.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="LoginPanel" type="Panel" parent="." unique_id=1386691945]
+custom_minimum_size = Vector2(496, 456)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -228.0
+offset_right = 248.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7xvqn")
+
+[node name="LoginVBox" type="VBoxContainer" parent="LoginPanel" unique_id=1420074476]
+custom_minimum_size = Vector2(496, 456)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HeaderRow" type="HBoxContainer" parent="LoginPanel/LoginVBox" unique_id=415868874]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="LoginPanel/LoginVBox/HeaderRow" unique_id=1282695262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.26666668, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_font_sizes/font_size = 56
+text = "CONNEXION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Error" type="Label" parent="LoginPanel/LoginVBox" unique_id=619760566]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_font_sizes/font_size = 15
+
+[node name="PseudoEdit" type="LineEdit" parent="LoginPanel/LoginVBox" unique_id=269339731]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_placeholder_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/caret_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxTexture_pajja")
+placeholder_text = "PSEUDO"
+alignment = 1
+
+[node name="PasswordEdit" type="LineEdit" parent="LoginPanel/LoginVBox" unique_id=45682001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_placeholder_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_colors/caret_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pajja")
+placeholder_text = "MOT DE PASSE"
+alignment = 1
+secret = true
+secret_character = "*"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="LoginPanel/LoginVBox" unique_id=170696930]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="BtnConnect" type="Button" parent="LoginPanel/LoginVBox/ButtonsRow" unique_id=1711186728]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6qx5y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q788x")
+text = "SE CONNECTER"
+script = ExtResource("4_g270c")
+
+[node name="BtnCreateAccount" type="Button" parent="LoginPanel/LoginVBox/ButtonsRow" unique_id=2056411645]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_g270c")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwvec")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sxi1f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_57ur2")
+text = "CREER LE COMPTE"
+script = ExtResource("5_np7ol")
+
+[connection signal="pressed" from="LoginPanel/LoginVBox/ButtonsRow/BtnConnect" to="LoginPanel/LoginVBox/ButtonsRow/BtnConnect" method="_on_join_button_pressed"]
+[connection signal="pressed" from="LoginPanel/LoginVBox/ButtonsRow/BtnCreateAccount" to="LoginPanel/LoginVBox/ButtonsRow/BtnCreateAccount" method="_on_btn_create_account_pressed"]

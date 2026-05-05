@@ -1,0 +1,10 @@
+build/
+**/build/
+**/_deps/
+*.o
+*.a
+*.so
+*.exe
+MonopolyServer
+MonopolyTests
+.*
