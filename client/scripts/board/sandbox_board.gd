@@ -72,7 +72,7 @@ func _ready() -> void:
 		_camera.make_current()
 
 	_camera.make_current()
-	_build_debug_ui()
+	#_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
