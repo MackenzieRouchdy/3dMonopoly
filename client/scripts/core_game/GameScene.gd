@@ -381,3 +381,26 @@ func _sortir_prison(clientID:int):
 		ui.hide_all_popups()
 		des_deja_lances = false
 		ui.set_controls(true,false)
+		
+# --- Elimination d'un joueur ---
+func _on_joueur_eliminé(client_id:int):
+	for property_id in Global.proprietes_joueurs.keys():
+		if Global.proprietes_joueurs[property_id] == client_id:
+			board.clear_property_highlight(property_id)
+			board.clear_buildings(property_id)
+
+	board._pawns[client_id].queue_free()
+	board._pawns.erase(client_id)
+	board._pawn_indices.erase(client_id)
+	
+	MonopolyLogic.cleanup_player(client_id)
+	# Trouver l'index dans lobby_players
+	var player_index = -1
+	for i in range(Global.lobby_players.size()):
+		if Global.lobby_players[i].get("clientID") == client_id:
+			player_index = i
+			break
+
+	# Masquer le bon container
+	if player_index != -1 and player_index < player_containers.size():
+		player_containers[player_index].visible = false

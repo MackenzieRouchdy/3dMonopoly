@@ -265,8 +265,7 @@ func _handle_event(event_type: int, payload: Dictionary):
 			carte_utilisee.emit(payload.get("clientID", -1), payload.get("cardID", -1))
 
 		# --- Fin de partie ---
-		#"PLAYER_BANKRUPT" # a implementer coté serveur
-		"PLAYER_BANKRUPT":
+		"PLAYER_ELIMINATED":
 			joueur_en_faillite.emit(payload.get("clientID", -1))
 
 		#"GAME_ENDED"

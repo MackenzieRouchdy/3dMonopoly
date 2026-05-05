@@ -77,3 +77,17 @@ static func get_card_effect(card_id: int) -> Dictionary:
 		"target_id": card_data.get("target_id", -1),
 		"card_id": card_id
 	}
+	
+static func cleanup_player(client_id:int):
+	Global.positions_joueurs.erase(client_id)
+	
+	for property_id in Global.proprietes_joueurs.keys():
+		if Global.proprietes_joueurs[property_id] == client_id:
+			Global.proprietes_joueurs.erase(property_id)
+			Global.maisons_proprietes.erase(property_id)
+	Global.etat_prison.erase(client_id)
+	Global.cartes_prison.erase(client_id)
+	
+	Global.joueurs.erase(client_id)
+	Global.lobby_players = Global.lobby_players.filter(func(p): return p.get("clientID") != client_id)
+	
