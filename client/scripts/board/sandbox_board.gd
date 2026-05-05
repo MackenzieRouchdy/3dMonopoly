@@ -36,6 +36,11 @@ var _followed_id   : int        = -1
 var _scroll_active : bool = false
 var _scroll_square : int  = 0
 
+# Verrou pendant les animations (déplacement, prison, GO, hurt) : bloque le
+# scroll molette/flèches ET les boutons "Vue globale" / "Vue pion" pour éviter
+# que le joueur déplace la caméra pendant qu'une animation se déroule.
+var _animations_running : bool = false
+
 var _prison_effect = null
 var _go_effect     = null
 var _highlighter   = null
@@ -257,11 +262,15 @@ func on_turn_end() -> void:
 
 
 func camera_vue_globale() -> void:
+	if _animations_running:
+		return
 	_pawn_cam_mode = false
 	_scroll_active = false   # casse le mode scroll molette si actif
 	_camera.set_global_view(compute_board_center())
 
 func camera_vue_pion() -> void:
+	if _animations_running:
+		return
 	_pawn_cam_mode = true
 	_scroll_active = false   # casse le mode scroll molette si actif
 	if _followed_id in _pawns:
@@ -290,12 +299,14 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 	_followed_id = client_id
 	# Tout déplacement annule un éventuel scroll libre et recadre sur le pion.
 	_scroll_active = false
+	_animations_running = true
 	if not _pawn_cam_mode:
 		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
 	else:
 		_camera.set_pawn_view(square_positions[from_sq], get_square_side(from_sq))
 	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
 	await pawn.move_to(from_sq, to_sq)
+	_animations_running = false
 
 func move_pion_debug(from_sq: int, to_sq: int) -> void:
 	if _pawns.is_empty():
@@ -308,9 +319,19 @@ func play_prison_animation(client_id: int = -1) -> void:
 	if pawn == null:
 		return
 	var prison_pos : Vector3 = square_positions[10]
+	_animations_running = true
+	_scroll_active = false
+	# Recadre la caméra sur la prison pendant la sirène : grâce au lerp,
+	# la caméra arrive avant que le pion soit téléporté visuellement.
+	_followed_id = client_id if client_id != -1 else _followed_id
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(prison_pos, get_square_side(10))
+	else:
+		_camera.focus_on_square(prison_pos, get_square_side(10))
 	_prison_effect.play(pawn, prison_pos)
 	await _prison_effect.finished
 	pawn.current_square = 10
+	_animations_running = false
 
 func remove_prison_cage() -> void:
 	_prison_effect.remove_cage()
@@ -318,11 +339,17 @@ func remove_prison_cage() -> void:
 func play_go_animation(is_my_turn: bool = true) -> void:
 	if not is_my_turn:
 		return
+	_animations_running = true
 	_go_effect.play(square_positions[0])
 	await _go_effect.finished
+	_animations_running = false
 
 func highlight_property(property_id: int, owner_client_id: int) -> void:
-	_highlighter.highlight_property(property_id, owner_client_id)
+	var nb_houses : int = Global.maisons_proprietes.get(property_id, 0)
+	_highlighter.highlight_property(property_id, owner_client_id, nb_houses)
+	# Une nouvelle gare/compagnie achetée modifie le loyer des autres
+	# gares/compagnies du même groupe → on rafraîchit tous les labels.
+	_highlighter.refresh_all_labels()
 
 func clear_property_highlight(property_id: int) -> void:
 	_highlighter.clear_property(property_id)
@@ -332,6 +359,9 @@ func clear_all_highlights() -> void:
 
 func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
 	_building_manager.update_buildings(property_id, nb_houses, has_hotel, owner_client_id)
+	# Le loyer dépend du nombre de maisons → on met à jour juste le label
+	# (le quad de surbrillance existe déjà, pas la peine de le redessiner).
+	_highlighter.update_label(property_id, owner_client_id, nb_houses)
 
 func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
@@ -343,7 +373,9 @@ func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
 	var owner_pos : Vector3 = pawn.global_position + Vector3(1, 0, 0)
 	if owner_id != -1 and _pawns.has(owner_id):
 		owner_pos = _pawns[owner_id].global_position
+	_animations_running = true
 	await _rent_hurt.play(pawn, owner_pos)
+	_animations_running = false
 
 
 func _on_pion_step(sq: int, client_id: int) -> void:
@@ -591,6 +623,9 @@ func _input(event: InputEvent) -> void:
 # / camera_vue_globale() / camera_vue_pion().
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Bloque toute navigation caméra pendant qu'une animation est en cours.
+	if _animations_running:
+		return
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_scroll_camera(+1)
@@ -598,9 +633,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_scroll_camera(-1)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_RIGHT:
-			_scroll_camera(+1)
-		elif event.keycode == KEY_LEFT:
 			_scroll_camera(-1)
+		elif event.keycode == KEY_LEFT:
+			_scroll_camera(+1)
 
 func _scroll_camera(direction: int) -> void:
 	if square_positions.is_empty():

@@ -8,10 +8,20 @@ const PLAYER_COLORS : Array = [
 	Color(0.95, 0.80, 0.10, 0.45),
 ]
 
-@export var quad_height_offset : float = 0.05
-@export var fade_duration      : float = 0.5
+# Mêmes couleurs que PLAYER_COLORS mais en alpha plein, pour le texte des labels.
+const PLAYER_LABEL_COLORS : Array = [
+	Color(0.95, 0.20, 0.20),
+	Color(0.20, 0.45, 0.95),
+	Color(0.20, 0.80, 0.30),
+	Color(0.98, 0.82, 0.15),
+]
+
+@export var quad_height_offset  : float = 0.05
+@export var label_height_offset : float = 0.6
+@export var fade_duration       : float = 0.5
 
 var _quads            : Dictionary     = {}
+var _labels           : Dictionary     = {}   # property_id → Label3D ("Loyer Mxxx")
 var _width_cases      : float          = 1.007
 var _height_cases     : float          = 1.66
 var _height_land      : float          = 0.356
@@ -26,12 +36,15 @@ func init(square_positions: Array[Vector3], width: float = 1.007, height: float 
 	print("PropertyHighlighter init: ", _actual_positions.size(), " positions")
 
 
-func highlight_property(property_id: int, owner_client_id: int) -> void:
+func highlight_property(property_id: int, owner_client_id: int, nb_houses: int = 0) -> void:
 	if property_id < 0 or property_id >= _actual_positions.size() or property_id % 10 == 0:
 		push_warning("highlight_property: property_id %d invalide, size=%d" % [property_id, _actual_positions.size()])
 		return
 
-	clear_property(property_id)
+	# On garde le label si déjà existant pour pouvoir le rafraîchir,
+	# mais on retire l'ancien quad pour pouvoir le redessiner proprement.
+	_clear_quad_only(property_id)
+	_create_or_update_label(property_id, owner_client_id, nb_houses)
 
 	var color : Color   = _get_player_color(owner_client_id)
 	var pos   : Vector3 = _actual_positions[property_id]
@@ -94,17 +107,23 @@ func highlight_property(property_id: int, owner_client_id: int) -> void:
 	tw.tween_property(mat, "albedo_color:a", color.a, fade_duration)
 
 func clear_property(property_id: int) -> void:
+	# Retire à la fois le quad ET le label
+	_clear_quad_only(property_id)
+	if _labels.has(property_id):
+		var lbl = _labels[property_id]
+		if is_instance_valid(lbl):
+			lbl.queue_free()
+		_labels.erase(property_id)
+
+# Retire seulement le quad de surbrillance (pas le label) — utilisé en interne
+# quand on rafraîchit une case déjà highlightée.
+func _clear_quad_only(property_id: int) -> void:
 	if not _quads.has(property_id):
 		return
 	var mi = _quads[property_id]
 	if not is_instance_valid(mi):
 		_quads.erase(property_id)
 		return
-	var mat = mi.material_override
-	if mat:
-		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tw.tween_property(mat, "albedo_color:a", 0.0, fade_duration * 0.5)
-		await tw.finished
 	if is_instance_valid(mi):
 		mi.queue_free()
 	_quads.erase(property_id)
@@ -115,6 +134,72 @@ func clear_all() -> void:
 
 func update_owner(property_id: int, new_owner_client_id: int) -> void:
 	highlight_property(property_id, new_owner_client_id)
+
+
+# Crée ou met à jour le label "Loyer Mxxx" au-dessus de la case.
+func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: int) -> void:
+	var label : Label3D = null
+	if _labels.has(property_id) and is_instance_valid(_labels[property_id]):
+		label = _labels[property_id]
+	else:
+		label = Label3D.new()
+		label.billboard            = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test        = true
+		label.fixed_size           = true
+		label.pixel_size           = 0.0011
+		label.font_size            = 26
+		label.outline_size         = 5
+		label.outline_modulate     = Color(0, 0, 0, 0.9)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.top_level            = true   # position absolue indépendante du parent
+		add_child(label)
+		_labels[property_id] = label
+
+	# Calcul du loyer (dice_total=7 = moyenne pour les compagnies)
+	var data = GameData.PROPERTIES.get(property_id, {})
+	var prop_type : String = data.get("type", "")
+	var rent : int = MonopolyLogic.get_rent(property_id, nb_houses, 7, owner_client_id)
+	var rent_text : String
+	match prop_type:
+		"utility":
+			# Affiche le multiplicateur, qui est plus parlant que le loyer pour 7
+			var nb_util = MonopolyLogic.count_owned_type(owner_client_id, "utility")
+			var mult : int = 10 if nb_util >= 2 else 4
+			rent_text = "Loyer ×%d (dés)" % mult
+		_:
+			rent_text = "Loyer M%d" % rent
+
+	label.text             = rent_text
+	label.modulate         = _get_label_color(owner_client_id)
+	label.global_position  = _actual_positions[property_id] + Vector3(0, label_height_offset, 0)
+
+
+# Met à jour seulement le texte du label (pas le quad coloré) — utilisé
+# quand on construit des maisons : le loyer change mais l'highlight existe déjà.
+func update_label(property_id: int, owner_client_id: int, nb_houses: int) -> void:
+	if not _labels.has(property_id):
+		return
+	_create_or_update_label(property_id, owner_client_id, nb_houses)
+
+
+# Permet de rafraîchir tous les labels (utile quand un joueur achète une
+# nouvelle gare/compagnie : le loyer des autres gares/compagnies change).
+func refresh_all_labels() -> void:
+	for pid in _labels.keys():
+		var owner = Global.proprietes_joueurs.get(pid, -1)
+		if owner == -1:
+			continue
+		var nb_houses = Global.maisons_proprietes.get(pid, 0)
+		_create_or_update_label(pid, owner, nb_houses)
+
+
+func _get_label_color(client_id: int) -> Color:
+	var idx : int = 0
+	if Global.joueurs.size() > 0:
+		idx = Global.joueurs.find(client_id)
+		if idx < 0:
+			idx = 0
+	return PLAYER_LABEL_COLORS[idx % PLAYER_LABEL_COLORS.size()]
 
 
 func _get_player_color(client_id: int) -> Color:

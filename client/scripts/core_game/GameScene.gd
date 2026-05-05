@@ -148,6 +148,12 @@ func _on_des_lances(payload: Dictionary):
 	# Déplacement
 	var current_pos = Global.positions_joueurs.get(current_player_id, 0)
 	var move = MonopolyLogic.calculate_move(current_pos, d1 + d2)
+
+	# Aperçu UI : "+3 cases → Rue de Vaugirard" (fire-and-forget,
+	# l'animation de déplacement tourne en parallèle).
+	var dest_name : String = GameData.PROPERTIES.get(move.new_pos, {}).get("name", "case %d" % move.new_pos)
+	ui.show_move_preview(d1 + d2, dest_name)
+
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
 	
