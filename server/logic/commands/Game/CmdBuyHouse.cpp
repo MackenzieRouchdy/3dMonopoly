@@ -9,7 +9,7 @@ namespace Monopoly::Game {
             int housePrice = match->getHousePrice(propertyID);
 
             // Apply consequences
-            match->removePlayerMoney(msg.clientID, housePrice);
+            match->removePlayerMoney(msg.clientID, housePrice * msg.data.at("totalHouses"));
             match->addHouseToProperty(propertyID, msg.data.at("totalHouses"));
             if (match->getPlayerHasRolledDouble(msg.clientID)) {
                 match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);

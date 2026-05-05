@@ -544,7 +544,8 @@ The client does **not** send a request for this. The server immediately assigns 
     "payload": {
       "clientID": int,
       "propertyID": int,
-      "totalHouses": int
+      "totalHouses": int,
+      "newBalance": int
     }
   }
 }</code></pre>
@@ -891,7 +892,11 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": USE_CARD,
     "payload": {
-      "clientID": int
+      "clientID" : int,
+      "cardID" : int,
+      "newBalance" : int,
+      "newPosition" : int,
+      "inJail" : bool
     }
   }
 }</code></pre>
