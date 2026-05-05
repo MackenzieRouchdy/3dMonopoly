@@ -17,10 +17,14 @@ const PLAYER_LABEL_COLORS : Array = [
 ]
 
 @export var quad_height_offset  : float = 0.05
-@export var label_height_offset : float = 1.4     # hauteur de la base de la queue au-dessus de la case
+@export var label_height_offset : float = 0.5     # hauteur du centre du panneau au-dessus de la case
 @export var fade_duration       : float = 0.5
-@export var panel_pixel_size    : float = 0.0011  # taille à l'écran de la pancarte (≈ celle des noms de pions)
 @export var panel_font_size     : int   = 22
+
+# Dimensions de la texture pancarte (en pixels). Le panneau aura une largeur
+# en world units égale à _width_cases, donc pixel_size = _width_cases / TEX_W.
+const TEX_W : int = 200
+const TEX_H : int = 140
 
 var _quads            : Dictionary     = {}
 var _labels           : Dictionary     = {}   # property_id → Node3D (container avec Sprite3D + Label3D)
@@ -157,18 +161,17 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 
 		sprite = Sprite3D.new()
 		sprite.name          = "Bg"
-		sprite.billboard     = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.billboard     = BaseMaterial3D.BILLBOARD_DISABLED   # orientation fixe (plus de billboard)
 		sprite.no_depth_test = true
-		sprite.fixed_size    = true
-		sprite.pixel_size    = panel_pixel_size
+		sprite.fixed_size    = false                                # taille en world units
+		sprite.double_sided  = false                                # pas de texte en miroir derrière
 		container.add_child(sprite)
 
 		label = Label3D.new()
 		label.name                 = "Text"
-		label.billboard            = BaseMaterial3D.BILLBOARD_ENABLED
+		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
 		label.no_depth_test        = true
-		label.fixed_size           = true
-		label.pixel_size           = panel_pixel_size
+		label.fixed_size           = false
 		label.font_size            = panel_font_size
 		label.outline_size         = 4
 		label.outline_modulate     = Color(0, 0, 0, 0.95)
@@ -178,6 +181,12 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 		container.add_child(label)
 
 		_labels[property_id] = container
+
+	# Largeur du panneau dans le monde = _width_cases
+	# (pixel_size convertit pixels d'image → world units)
+	var pixel_world : float = _width_cases / float(TEX_W)
+	sprite.pixel_size = pixel_world
+	label.pixel_size  = pixel_world
 
 	# Calcul du loyer (dice_total=7 = moyenne pour les compagnies)
 	var data = GameData.PROPERTIES.get(property_id, {})
@@ -194,9 +203,14 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 
 	label.text         = rent_text
 	sprite.texture     = _get_panel_texture(_get_label_color(owner_client_id))
-	# Centre le label sur la case (même offset que le quad de surbrillance)
-	# au lieu de le placer sur le coin marqueur — sinon il flotte au milieu du plateau.
+
+	# Position : centre de la case (déjà gère le décalage gauche/droite/haut/bas
+	# selon le côté du plateau) + élévation verticale.
+	# Rotation : panneau orienté vers l'extérieur du plateau, donc visible
+	# depuis la pawn-cam qui regarde le centre du plateau.
+	var side : int = _get_side(property_id)
 	container.global_position = _case_center(property_id) + Vector3(0, label_height_offset, 0)
+	container.rotation        = Vector3(0, _panel_rotation_y(side), 0)
 
 
 # ─────────────────── Génération de la texture pancarte ───────────────────
@@ -218,11 +232,11 @@ func _get_panel_texture(color: Color) -> ImageTexture:
 #   y =  top_pad .. top_pad+panel_h  →  rectangle arrondi
 #   y =  top_pad+panel_h .. h  →  queue triangulaire pointant vers le bas
 func _make_rounded_panel_texture(color: Color) -> ImageTexture:
-	var w        : int = 200
+	var w        : int = TEX_W
 	var top_pad  : int = 30
-	var panel_h  : int = 80
 	var tail_h   : int = 30
-	var h        : int = top_pad + panel_h + tail_h   # 140
+	var panel_h  : int = TEX_H - top_pad - tail_h     # 80 par défaut
+	var h        : int = TEX_H
 	var r        : int = 16
 	var border   : int = 3
 	var black    : Color = Color(0, 0, 0, 0.95)
@@ -242,28 +256,23 @@ func _make_rounded_panel_texture(color: Color) -> ImageTexture:
 			if _in_rounded_rect(px - border, py - border, w - 2 * border, panel_h - 2 * border, max(r - border, 1)):
 				img.set_pixel(px, top_pad + py, color)
 
-	# ── Queue triangulaire ──
-	# Triangle isocèle, base en haut (largeur tail_max_half * 2), pointe en bas.
-	# On dessine d'abord le triangle "extérieur" en noir, puis le triangle plus
-	# petit en couleur par-dessus → effet de bordure.
-	var tail_max_half : int = 20
-	for ty in range(tail_h):
-		var progress : float = float(ty) / float(max(tail_h - 1, 1))
-		var hw_outer : int = int(round((1.0 - progress) * tail_max_half))
-		var hw_inner : int = max(hw_outer - border, 0)
-		var y_img    : int = top_pad + panel_h + ty
-		# Bord noir
-		for tx in range(-hw_outer, hw_outer + 1):
-			var x_img : int = w / 2 + tx
-			if x_img >= 0 and x_img < w:
-				img.set_pixel(x_img, y_img, black)
-		# Intérieur coloré
-		for tx in range(-hw_inner, hw_inner + 1):
-			var x_img : int = w / 2 + tx
-			if x_img >= 0 and x_img < w:
-				img.set_pixel(x_img, y_img, color)
-
 	return ImageTexture.create_from_image(img)
+
+
+# Rotation Y (en radians) pour orienter le panneau vers l'extérieur du
+# plateau (la direction depuis laquelle la pawn-cam regarde la case).
+# Le sprite par défaut a sa face visible vers +Z (Sprite3D non billboarded).
+#   side 0 (cases 0-10, outward = +Z) : pas de rotation
+#   side 1 (cases 11-19, outward = -X) : -90° autour de Y
+#   side 2 (cases 20-30, outward = -Z) : 180° autour de Y
+#   side 3 (cases 31-39, outward = +X) : +90° autour de Y
+func _panel_rotation_y(side: int) -> float:
+	match side:
+		0: return 0.0
+		1: return -PI / 2.0
+		2: return PI
+		3: return PI / 2.0
+	return 0.0
 
 
 # Test "le pixel (x,y) est-il dans un rounded rect [w,h] de rayon r ?"
