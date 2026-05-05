@@ -66,33 +66,42 @@ func _on_buy_choice_received(accepted: bool):
 
 # --- RESTE DU CODE (SANS CHANGEMENT) ---
 
+# GameUI.gd
+
+var player_money_values : Dictionary = {} # clientID (int) -> montant (int)
+var _is_updating : bool = false
+
 func setup_money_labels(players: Array, labels: Array):
 	money_labels.clear()
+	player_money_values.clear()
 	for i in range(players.size()):
-		var raw_id = players[i].get("clientID", -1)
-		var id = int(raw_id)
+		var id = int(players[i].get("clientID", -1))
 		if id != -1 and i < labels.size():
 			money_labels[id] = labels[i]
-			
-
-var _is_updating_money : bool = false # Le verrou
+			# On initialise la valeur réelle au départ
+			player_money_values[id] = Global.argent_depart 
+			labels[i].text = str(Global.argent_depart) + " M"
 func update_money(client_id: int, delta: int):
-	# TANT QU'UNE MISE À JOUR EST EN COURS, ON ATTEND
-	while _is_updating_money:
+	# 1. ATTENTE : Si déjà en cours, on attend la frame suivante
+	while _is_updating:
 		await get_tree().process_frame
 	
-	# ON VERROUILLE
-	_is_updating_money = true
+	# 2. VERROUILLAGE
+	_is_updating = true
 	
-	print("UPDATE MONEY: Joueur ", client_id, " change de ", delta)
 	var id_key = int(client_id)
-	
 	if money_labels.has(id_key):
-		# IMPORTANT : On ajoute "await" ici pour attendre que l'animation se termine
-		await UiAnimationManager.animate_label(money_labels[id_key], delta)
+		var old_value = player_money_values[id_key]
+		var new_value = old_value + delta
+		
+		# On met à jour la valeur "source de vérité" immédiatement
+		player_money_values[id_key] = new_value
+		
+		# On attend que l'animation soit physiquement terminée
+		await UiAnimationManager.animate_label(money_labels[id_key], old_value, new_value)
 	
-	# ON LIBÈRE LE VERROU
-	_is_updating_money = false
+	# 3. LIBÉRATION
+	_is_updating = false
 
 func update_prison_ui(tours: int, has_card: bool):
 	prison_turns_label.text = "Tours restants : " + str(tours)

@@ -151,17 +151,17 @@ func _on_des_lances(payload: Dictionary):
 	if Global.classe1.has(current_player_id):
 		print("👤 Effet Voleur activé pour le joueur ", current_player_id)
 		
-		# Exemple : Chercher s'il y a d'autres joueurs sur la même case pour voler
-		for other_id in Global.joueurs:
-			if other_id != current_player_id:
-				var other_pos = Global.positions_joueurs.get(other_id, 0)
-				
-				if other_pos == Global.positions_joueurs[current_player_id]:
-					print("💰 Le Voleur est sur la même case que le joueur ", other_id)
+		if Global.positions_joueurs[current_player_id] != 10:
+			for other_id in Global.joueurs:
+				if other_id != current_player_id:
+					var other_pos = Global.positions_joueurs.get(other_id, 0)
 					
-					await board.play_rent_hurt(other_id,current_player_id)
-					await ui.update_money(current_player_id, 200)
-					await ui.update_money(other_id, -200)
+					if other_pos == Global.positions_joueurs[current_player_id]:
+						print("💰 Le Voleur est sur la même case que le joueur ", other_id)
+						
+						await board.play_rent_hurt(other_id,current_player_id)
+						await ui.update_money(current_player_id, 200)
+						await ui.update_money(other_id, -200)
 			
 	# Passage par la case Départ
 	if move.passed_start:

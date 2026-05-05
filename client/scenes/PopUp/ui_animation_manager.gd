@@ -16,40 +16,37 @@ func _ready():
 	add_child(floating_container)
 
 # ====================== ANIMATION SUR LABEL ======================
-func animate_label(label: Label, delta: int) -> void:
-	if not label or delta == 0:
-		return
+# UiAnimationManager.gd
+func animate_label(label: Label, start_v: int, end_v: int) -> void:
+	if not label: return
 	
+	var delta = end_v - start_v
 	var is_gain = delta > 0
-	var start_value := int(label.text)
-	var target_value := start_value + delta
 	
-	# Comptage fluide du nombre
-	var count_tween = label.create_tween()
-	count_tween.tween_method(
+	# Création du tween principal
+	var tween = label.create_tween().set_parallel(true)
+	
+	# Couleur temporaire
+	label.add_theme_color_override("font_color", gain_color if is_gain else loss_color)
+	
+	# Animation des chiffres
+	tween.tween_method(
 		func(v: float): label.text = str(int(round(v))) + " M",
-		float(start_value),
-		float(target_value),
+		float(start_v),
+		float(end_v),
 		money_duration
 	)
 	
-	# Animation "punch" (grossit puis revient)
-	var original_scale = label.scale
-	var punch = label.create_tween().set_parallel(true)
-	punch.tween_property(label, "scale", Vector2.ONE * punch_scale, 0.13)\
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	punch.tween_property(label, "scale", original_scale, 0.38)\
-		.set_delay(0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	# Effet de punch (Scale)
+	var original_scale = Vector2.ONE # Ou récupère la scale initiale
+	tween.tween_property(label, "scale", Vector2.ONE * punch_scale, 0.1).set_trans(Tween.TRANS_BACK)
+	tween.tween_property(label, "scale", original_scale, 0.2).set_delay(0.1)
 	
-	# Couleur temporaire (vert ou rouge)
-	label.add_theme_color_override("font_color", gain_color if is_gain else loss_color)
+	# ATTENTE : On attend que ce tween précis soit fini
+	await tween.finished
 	
-	# Retour à la couleur normale
-	var color_tween = label.create_tween()
-	color_tween.tween_interval(0.35 + 0.9)  # attendre la durée totale
-	color_tween.tween_callback(func():
-		label.remove_theme_color_override("font_color")
-)
+	# Nettoyage
+	label.remove_theme_color_override("font_color")
 # ====================== FLOATING TEXT ======================
 func spawn_floating_money(amount: int, screen_position: Vector2, duration: float = 1.4) -> void:
 	if not floating_container:
