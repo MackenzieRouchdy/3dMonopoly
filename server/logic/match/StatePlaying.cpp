@@ -3,7 +3,7 @@
 #include "Message.hpp"
 #include "Code.hpp"
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "StreetTile.hpp"
 #include "IOwnableTile.hpp"
 
@@ -176,7 +176,7 @@ returnExecute StatePlaying::canReadyNextTurn(const Match& match, int playerId) c
     if (!match.hasPlayer(playerId) ||
         !match.isPlayerActive(playerId) ||
         match.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY ||
-        match.getPlayer(playerId).checkIsReady()) {
+        match.isPlayerReady(playerId)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
     }
 

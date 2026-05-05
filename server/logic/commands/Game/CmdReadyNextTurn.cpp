@@ -11,6 +11,7 @@ namespace Monopoly::Game {
                 match->resetAllPlayersReady();
                 match->nextTurn();
                 match->beginTurn();
+                match->refreshMatchState();
 
                 json payload = {
                     {"currentClientID", match->getCurrentPlayerID()}

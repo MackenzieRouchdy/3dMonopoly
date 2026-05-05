@@ -17,6 +17,8 @@ namespace Monopoly::Game {
                 match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
             }
 
+            match->refreshMatchState();
+
             json payload = {
                 {"clientID", msg.clientID},
                 {"propertyID", propertyID},

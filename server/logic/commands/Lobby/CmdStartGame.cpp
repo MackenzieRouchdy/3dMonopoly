@@ -1,7 +1,7 @@
 #include "CmdStartGame.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
@@ -10,12 +10,10 @@ namespace Monopoly::Lobby {
 
         try {
             // Mark the current player as "Ready"
-            match->setPlayerReady(msg.clientID);
-
-            std::cout << "Player " << msg.clientID << " is ready" << std::endl;
+            match->setPlayerReadyToStartGame(msg.clientID);
 
             // Check if ALL players are ready
-            if (match->areAllPlayersReady()) {
+            if (match->areAllPlayersReadyToPlay()) {
                 // Start the game (update the state inside the Match object)
                 match->start();
 

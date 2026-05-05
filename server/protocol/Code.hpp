@@ -2,6 +2,14 @@
 
 namespace Codes {
 
+    // PlayerClass
+    enum PlayerClass {
+        STANDARD = 0,
+        THIEF = 1,
+        LUCKY = 2,
+        GREEDY = 3
+    };
+
     // MainID
     enum MainID {
         NONE = 0,

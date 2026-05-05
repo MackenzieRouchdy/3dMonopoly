@@ -51,6 +51,8 @@ namespace Monopoly::Game {
                 {"card", cardID}
             };
 
+            std::cout << "[SERVER DEBUG] Player money " << match->getPlayerMoney(msg.clientID) << std::endl;
+
             json responseServerPush =
                 MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
 
@@ -107,6 +109,7 @@ namespace Monopoly::Game {
 
         if (isDouble && !wasInJail) {
             match->incrementDoubleCount(clientID);
+            match->triggerRollDoubleAbility(clientID);
             if (match->getDoubleCount(clientID) == 3) {
                 match->sendPlayerToJail(clientID);
                 match->resetDoubleCount(clientID);
@@ -123,8 +126,15 @@ namespace Monopoly::Game {
         match->setLastDiceRoll(d1 + d2);
         match->setPlayerPosition(clientID, newPos);
 
+        // Class abilities activation
         if (newPos < oldPos) {
-            match->addPlayerMoney(clientID, 200);
+            match->triggerPassStartAbility(clientID);
+        }
+
+        for (const auto& otherPlayer : match->getPlayers()) {
+            if (otherPlayer->getId() != clientID && !otherPlayer->getIsEliminated() && otherPlayer->getPosition() == newPos) {
+                match->triggerSameTileAbility(clientID, otherPlayer->getId());
+            }
         }
 
         ETileType tileType = match->getETileType(newPos);
@@ -156,7 +166,7 @@ namespace Monopoly::Game {
         }
 
         else if (tileType == ETileType::TAX) {
-            match->removePlayerMoney(clientID, 200);
+            match->removePlayerMoney(clientID, match->getTax(newPos));
 
             if (isDouble) {
                 return GameState::TurnPhase::BEFORE_ROLL;
@@ -196,7 +206,7 @@ namespace Monopoly::Game {
         switch (cardID) {
         case 100:
             match->setPlayerPosition(clientID, 0);
-            match->addPlayerMoney(clientID, 200);
+            match->triggerPassStartAbility(clientID);
             break;
         case 101:
             match->addPlayerMoney(clientID, 200);

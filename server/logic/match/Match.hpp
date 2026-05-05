@@ -21,6 +21,7 @@ private:
     int clientOwnerId; 
     int mapID;
     int numberTurn;
+    int currentTurn = 0;
     int moneyStart;
 
     IOwnableTile& getProperty(int propertyID);
@@ -49,6 +50,8 @@ public:
     std::vector<int> getAllClientID();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
+    void setPlayerReadyToStartGame(int clinetID);
+    void setPlayerClass(int clientID, int classID);
     void start();
     bool addPlayer(int clientID, std::string username);
 
@@ -89,6 +92,7 @@ public:
     bool isLobbyFull() const;
     bool hasMinimumPlayersToStart() const;
     bool areAllPlayersReady() const;
+    bool areAllPlayersReadyToPlay() const;
     bool hasRolledDice(int clientID) const;
     bool isPlayerInJail(int clientID) const;
     bool isGameFinishedCondition() const;
@@ -108,15 +112,18 @@ public:
     int getPlayerMoney(int clientID) const;
     int getPropertyHouseCount(int propertyID) const;
     int getTurnsInJail(int clientID) const;
+    int getTax(int position) const;
     int getPlayerPosition(int clientID) const;
     int getMapID() const;
     int getNumberTurn() const;
     int getMoneyStart() const;
     json getPlayersJSON() const;
-    const Player& getPlayer(int clientID) const;
-    Player& getPlayer(int clientID);
+    void triggerRollDoubleAbility(int clientID);
+    void triggerPassStartAbility(int clientID);
+    void triggerSameTileAbility(int clientID, int otherClientID);
+    bool isPlayerReady(int clientID) const;
     GameState::TurnPhase getTurnPhase() const;
-    const std::vector<Player>& getPlayers() const;
+    const std::vector<std::unique_ptr<IPlayer>>& getPlayers() const;
     const std::vector<std::shared_ptr<ITile>>& getBoard() const;
 
     // Setters

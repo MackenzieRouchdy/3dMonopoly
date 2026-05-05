@@ -11,6 +11,7 @@ namespace Monopoly::Game {
             match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
 
             routeCardEffect(match, msg.clientID, cardID);
+            match->refreshMatchState();
 
             json payload = {
                 {"clientID", msg.clientID},

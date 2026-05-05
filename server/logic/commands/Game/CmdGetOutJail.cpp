@@ -8,6 +8,7 @@ namespace Monopoly::Game {
             match->removePlayerMoney(msg.clientID, 50);
             match->releasePlayerFromJail(msg.clientID);
             match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+            match->refreshMatchState();
 
             json payload = {
                 {"clientID", msg.clientID}

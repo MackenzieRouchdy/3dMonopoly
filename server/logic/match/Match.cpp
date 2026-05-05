@@ -1,6 +1,7 @@
 #include "Match.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "StreetTile.hpp"
+#include "TaxTile.hpp"
 #include "StateWaiting.hpp"
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
@@ -15,7 +16,7 @@ bool Match::hasForcedCard = false;
 Match::Match(int matchId, int ownerId, std::string username, int mapID, int numberTurn, int moneyStart)
     : id(matchId), state(std::make_unique<StateWaiting>()), clientOwnerId(ownerId),
     mapID(mapID), numberTurn(numberTurn), moneyStart(moneyStart) {
-        gameState.addPlayer(ownerId, username, moneyStart);
+        gameState.addPlayer(ownerId, username, moneyStart, Codes::PlayerClass::STANDARD);
     }
 
 Match::~Match() {}
@@ -29,7 +30,7 @@ void Match::removePlayer(int clientID) {
         const auto& players = gameState.getPlayers();
 
         if (!players.empty()) {
-            clientOwnerId = players.front().getId();
+            clientOwnerId = players.front()->getId();
         }
     }
 }
@@ -46,19 +47,27 @@ const GameState& Match::getGameState() const {
     return gameState;
 }
 
-const Player& Match::getPlayer(int clientID) const {
-    return gameState.getPlayer(clientID);
+void Match::triggerRollDoubleAbility(int clientID) {
+    gameState.getPlayer(clientID).onRollDouble();
 }
 
-Player& Match::getPlayer(int clientID) {
-    return gameState.getPlayer(clientID);
+void Match::triggerPassStartAbility(int clientID) {
+    gameState.getPlayer(clientID).onPassStart();
+}
+
+void Match::triggerSameTileAbility(int clientID, int otherClientID) {
+    gameState.getPlayer(clientID).onSameTileAs(gameState.getPlayer(otherClientID));
+}
+
+bool Match::isPlayerReady(int clientID) const {
+    return gameState.getPlayer(clientID).checkIsReady();
 }
 
 GameState::TurnPhase Match::getTurnPhase() const {
     return gameState.getTurnPhase();
 }
 
-const std::vector<Player>& Match::getPlayers() const {
+const std::vector<std::unique_ptr<IPlayer>>& Match::getPlayers() const {
     return gameState.getPlayers();
 }
 
@@ -68,10 +77,10 @@ const std::vector<std::shared_ptr<ITile>>& Match::getBoard() const {
 
 std::vector<int> Match::getAllClientID() {
     std::vector<int> result;
-    const std::vector<Player>& playerList = gameState.getPlayers();
+    const std::vector<std::unique_ptr<IPlayer>>& playerList = gameState.getPlayers();
 
     for (int i = 0; i < playerList.size(); i++) {
-        result.push_back(playerList.at(i).getId());
+        result.push_back(playerList.at(i)->getId());
     }
 
     return result;
@@ -85,10 +94,25 @@ void Match::setPlayerReady(int clientID) {
     gameState.getPlayer(clientID).setIsReady();
 }
 
+void Match::setPlayerReadyToStartGame(int clientID) {
+    gameState.getPlayer(clientID).setReadyToStartGame();
+}
+
 bool Match::areAllPlayersReady() const {
-    const std::vector<Player>& playerList = gameState.getPlayers();
-    for (int i = 0; i < (int)playerList.size(); i++) {
-        if (!playerList.at(i).checkIsReady()) {
+    const auto& playerList = gameState.getPlayers();
+    for (const auto& p : playerList) {
+        if (!p->checkIsReady()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool Match::areAllPlayersReadyToPlay() const {
+    const auto& playerList = gameState.getPlayers();
+    for (const auto& p : playerList) {
+        if (!p->checkIsReadyToStartGame()) {
             return false;
         }
     }
@@ -110,7 +134,7 @@ void Match::start() {
 
 void Match::resetAllPlayersReady() {
     for (auto& p : gameState.getPlayers()) {
-        p.setNotReady(); // or setIsReady(false)
+        p->setNotReady();
     }
 }
 
@@ -119,8 +143,8 @@ void Match::removePlayerCard(int playerId, int cardId) {
         return;
     }
 
-    Player& player = gameState.getPlayer(playerId);
-    auto& cards = player.cards;
+    IPlayer& player = gameState.getPlayer(playerId);
+    auto& cards = player.getCards();
 
     auto it = std::find(cards.begin(), cards.end(), cardId);
     if (it != cards.end()) {
@@ -129,8 +153,12 @@ void Match::removePlayerCard(int playerId, int cardId) {
 }
 
 bool Match::addPlayer(int clientID, std::string username) {
-    gameState.addPlayer(clientID, username, moneyStart);
+    gameState.addPlayer(clientID, username, moneyStart, Codes::PlayerClass::STANDARD);
     return true;
+}
+
+void Match::setPlayerClass(int clientID, int classID) {
+    gameState.getPlayer(clientID).setPlayerClass(classID);
 }
 
 int Match::getCurrentPlayerID() const {
@@ -208,6 +236,7 @@ void Match::incrementTurnsInJail(int clientID) {
 }
 
 void Match::nextTurn() {
+    currentTurn++;
     gameState.nextTurn();
 }
 
@@ -266,11 +295,12 @@ int Match::getMoneyStart() const {
 json Match::getPlayersJSON() const {
     json data = json::array();
 
-    for (const Player& p : gameState.getPlayers()) {
+    for (const auto& p : gameState.getPlayers()) {
         data.push_back({
-            {"clientID", p.getId()}, 
-            {"username", p.playerName},
-            {"ready", p.checkIsReady()}
+            {"clientID", p->getId()}, 
+            {"username", p->getName()},
+            {"ready", p->checkIsReady()},
+            {"classID", p->getPlayerClass()}
         });
     }
 
@@ -279,6 +309,14 @@ json Match::getPlayersJSON() const {
 
 int Match::getTurnsInJail(int clientID) const {
     return gameState.getPlayer(clientID).getJailTime();
+}
+
+int Match::getTax(int position) const {
+    auto& tile = gameState.getBoard().at(position);
+    if (auto taxTile = std::dynamic_pointer_cast<TaxTile>(tile)) {
+        return taxTile->getTax();
+    }
+    return 0;
 }
 
 int Match::getPlayerPosition(int clientID) const {
@@ -294,7 +332,7 @@ void Match::incrementDoubleCount(int clientID) {
 }
 
 void Match::giveGetOutOfJailCard(int clientID, int cardID) {
-    gameState.getPlayer(clientID).cards.push_back(cardID);
+    gameState.getPlayer(clientID).getCards().push_back(cardID);
 }
 
 int Match::getPropertyHouseCount(int propertyID) const {
@@ -315,8 +353,8 @@ bool Match::hasPlayer(int playerId) const
 {
     const auto& players = gameState.getPlayers();
     return std::any_of(players.begin(), players.end(),
-        [playerId](const Player& p) {
-            return p.getId() == playerId;
+        [playerId](const std::unique_ptr<IPlayer>& p) {
+            return p->getId() == playerId;
         });
 }
 
@@ -331,7 +369,7 @@ bool Match::isPlayerActive(int playerId) const
         return false;
     }
 
-    const Player& player = gameState.getPlayer(playerId);
+    const IPlayer& player = gameState.getPlayer(playerId);
     return !player.isBankrupt();
 }
 
@@ -384,8 +422,9 @@ bool Match::playerHasCard(int playerId, int cardId) const
         return false;
     }
 
-    const Player& player = gameState.getPlayer(playerId);
-    return std::find(player.cards.begin(), player.cards.end(), cardId) != player.cards.end();
+    const IPlayer& player = gameState.getPlayer(playerId);
+    const auto& cards = player.getCards();
+    return std::find(cards.begin(), cards.end(), cardId) != cards.end();
 }
 
 bool Match::canPlayerAttemptJailRoll(int playerId) const
@@ -489,8 +528,8 @@ bool Match::isGameFinishedCondition() const {
     const auto& players = gameState.getPlayers();
 
     int activePlayers = 0;
-    for (const Player& player : players) {
-        if (!player.isBankrupt()) {
+    for (const auto& player : players) {
+        if (!player->isBankrupt()) {
             ++activePlayers;
         }
     }
@@ -499,7 +538,27 @@ bool Match::isGameFinishedCondition() const {
 }
 
 void Match::refreshMatchState() {
-    if (isGameFinishedCondition()) {
+    const auto& players = gameState.getPlayers();
+    const auto& board = gameState.getBoard();
+
+    for (const auto& player : players) {
+        if (player->isBankrupt()) {
+            // Give properties back to the bank and remove houses
+            for (auto& tile : board) {
+                if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+                    if (ownable->getOwnerId() == player->getId()) {
+                        ownable->setOwnerId(-1);
+                        if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            street->resetHouseCount();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    bool turnsFinished = (numberTurn > 0 && currentTurn >= numberTurn);
+    if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
 }
