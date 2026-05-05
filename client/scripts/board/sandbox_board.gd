@@ -584,9 +584,9 @@ func _input(event: InputEvent) -> void:
 				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
 
 
-# ══════════════════════════ Scroll molette ═══════════════════════════════
-# Molette UP   → caméra avance d'une case (case + 1)
-# Molette DOWN → caméra recule d'une case (case - 1)
+# ══════════════════════════ Scroll caméra ═══════════════════════════════
+# Molette UP / flèche DROITE → caméra avance d'une case (case + 1)
+# Molette DOWN / flèche GAUCHE → caméra recule d'une case (case - 1)
 # Le retour automatique se fait dans move_pion() / focus_camera_on_player()
 # / camera_vue_globale() / camera_vue_pion().
 
@@ -595,6 +595,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_scroll_camera(+1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_camera(-1)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_RIGHT:
+			_scroll_camera(+1)
+		elif event.keycode == KEY_LEFT:
 			_scroll_camera(-1)
 
 func _scroll_camera(direction: int) -> void:
