@@ -1,0 +1,758 @@
+[gd_scene format=3 uid="uid://bu7umf4sk3cl"]
+
+[ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scripts/lobby/lobby_create.gd" id="1_3wi6f"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
+[ext_resource type="Texture2D" uid="uid://454ysyrs5xro" path="res://ressource/logo/lobbycreate.png" id="3_p63lh"]
+[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
+[ext_resource type="Texture2D" uid="uid://ddgv20jxgjbw4" path="res://ressource/logo/leftarrow.png" id="6_p63lh"]
+[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="7_3wi6f"]
+[ext_resource type="Texture2D" uid="uid://cn1eepy8gvxc3" path="res://ressource/logo/rightarrow.png" id="7_y55yl"]
+[ext_resource type="Texture2D" uid="uid://bx1tj4yle05k7" path="res://ressource/logo/turnschoice_button.png" id="8_3wi6f"]
+[ext_resource type="Texture2D" uid="uid://cbgiixh8fit4l" path="res://ressource/logo/creategame_button.png" id="8_p63lh"]
+
+[sub_resource type="Gradient" id="Gradient_y55yl"]
+colors = PackedColorArray(0, 0, 0, 0.47058824, 0, 0, 0, 0.47058824)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3wi6f"]
+gradient = SubResource("Gradient_y55yl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kt053"]
+texture = SubResource("GradientTexture1D_3wi6f")
+
+[node name="CreateLobbyMenu" type="Control" unique_id=509163845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3wi6f")
+
+[node name="MainPanel" type="Panel" parent="." unique_id=1588017525]
+custom_minimum_size = Vector2(800, 992)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -538.5
+offset_right = 400.0
+offset_bottom = 538.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_kt053")
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=2015475632]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_p63lh")
+
+[node name="TitleBar" type="VBoxContainer" parent="MainPanel" unique_id=655270178]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_right = 170.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_constants/separation = 32
+alignment = 2
+
+[node name="vide" type="Control" parent="MainPanel/TitleBar" unique_id=904623700]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MainPanel/TitleBar" unique_id=1138345694]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 42
+text = "CREER UNE PARTIE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Content" type="VBoxContainer" parent="MainPanel" unique_id=981618232]
+custom_minimum_size = Vector2(760, 480)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="MapSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=207290948]
+custom_minimum_size = Vector2(560, 320)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="vide" type="Control" parent="MainPanel/Content/MapSection" unique_id=112404127]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="MapLabel" type="Label" parent="MainPanel/Content/MapSection" unique_id=307188720]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "CARTE DU PLATEAU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mapchoice" type="HBoxContainer" parent="MainPanel/Content/MapSection" unique_id=915932877]
+custom_minimum_size = Vector2(560, 340)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Control" type="Control" parent="MainPanel/Content/MapSection/mapchoice" unique_id=511378594]
+custom_minimum_size = Vector2(60, 100)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=1697448869]
+custom_minimum_size = Vector2(60, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="LeftArrow" type="TextureButton" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=612765996]
+custom_minimum_size = Vector2(60, 100)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 340.0
+grow_vertical = 2
+texture_normal = ExtResource("6_p63lh")
+stretch_mode = 5
+
+[node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice" unique_id=1247763081]
+custom_minimum_size = Vector2(480, 280)
+layout_mode = 2
+texture = ExtResource("4_oumfr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control2" type="Control" parent="MainPanel/Content/MapSection/mapchoice" unique_id=902741550]
+custom_minimum_size = Vector2(60, 110)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1690946027]
+custom_minimum_size = Vector2(60, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="RightArrow" type="TextureButton" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1777138788]
+custom_minimum_size = Vector2(60, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_y55yl")
+stretch_mode = 5
+
+[node name="ToursSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=803418957]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ToursLabel" type="Label" parent="MainPanel/Content/ToursSection" unique_id=1199821967]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "NOMBRE DE TOURS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToursContainer" type="HBoxContainer" parent="MainPanel/Content/ToursSection" unique_id=1739008269]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ilimite" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=6579504]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/ilimite" unique_id=889183519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="ilimite_button" type="TextureButton" parent="MainPanel/Content/ToursSection/ToursContainer/ilimite" unique_id=221918340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ToursSection/ToursContainer/ilimite" unique_id=1714604984]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -16.5
+offset_right = 33.5
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "Ilimité"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="20tours" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=2142949352]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/20tours" unique_id=1307672031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="20tours_button" type="TextureButton" parent="MainPanel/Content/ToursSection/ToursContainer/20tours" unique_id=41182033]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ToursSection/ToursContainer/20tours" unique_id=13643999]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -12.0
+offset_right = 47.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "20 tours"
+
+[node name="30tours" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=524791979]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/30tours" unique_id=2063456964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="30tours_button" type="TextureButton" parent="MainPanel/Content/ToursSection/ToursContainer/30tours" unique_id=532257370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ToursSection/ToursContainer/30tours" unique_id=1728577276]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -12.0
+offset_right = 47.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "30 tours"
+
+[node name="40tours" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1192967635]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/40tours" unique_id=145245435]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="40tours_button" type="TextureButton" parent="MainPanel/Content/ToursSection/ToursContainer/40tours" unique_id=1909860928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ToursSection/ToursContainer/40tours" unique_id=2061359378]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -12.0
+offset_right = 48.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "40 tours"
+
+[node name="50tours" type="Control" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=349096587]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/50tours" unique_id=1437991944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="50tours_button" type="TextureButton" parent="MainPanel/Content/ToursSection/ToursContainer/50tours" unique_id=546770074]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ToursSection/ToursContainer/50tours" unique_id=1019476349]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -12.0
+offset_right = 49.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "50 tours"
+
+[node name="ArgentSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=858567840]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ArgentLabel" type="Label" parent="MainPanel/Content/ArgentSection" unique_id=358208166]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "ARGENT DE DEPART"
+horizontal_alignment = 1
+
+[node name="ArgentContainer" type="HBoxContainer" parent="MainPanel/Content/ArgentSection" unique_id=546563048]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="argent1000" type="Control" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=281437901]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1000" unique_id=948792044]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="1000_button" type="TextureButton" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1000" unique_id=1131718623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1000" unique_id=2096175909]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -12.0
+offset_right = 37.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "1000 M"
+
+[node name="argent1500" type="Control" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=1104857942]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1500" unique_id=510306600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="1500_button" type="TextureButton" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1500" unique_id=188180247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1500" unique_id=1989085791]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -12.0
+offset_right = 39.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "1500 M"
+
+[node name="argent200" type="Control" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=716594105]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent200" unique_id=934038275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="2000_button" type="TextureButton" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent200" unique_id=235753433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent200" unique_id=699515899]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -12.0
+offset_right = 39.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "2000 M"
+
+[node name="argent3000" type="Control" parent="MainPanel/Content/ArgentSection/ArgentContainer" unique_id=54412190]
+custom_minimum_size = Vector2(110, 68)
+layout_mode = 2
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent3000" unique_id=844889540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="3000_button" type="TextureButton" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent3000" unique_id=196338527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("8_3wi6f")
+
+[node name="Label" type="Label" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent3000" unique_id=1792036850]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -12.0
+offset_right = 27.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 24
+text = "3000 M"
+
+[node name="CreateButton" type="Control" parent="MainPanel/Content" unique_id=893104517]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/CreateButton" unique_id=1913589308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Create" type="TextureButton" parent="MainPanel/Content/CreateButton" unique_id=1783112752]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("8_p63lh")
+
+[node name="Label" type="Label" parent="MainPanel/Content/CreateButton" unique_id=30769717]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.5
+offset_top = -33.0
+offset_right = 150.5
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "CREER LA PARTIE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Leave" type="Control" parent="MainPanel/Content" unique_id=1287513482]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("7_3wi6f")
+normal_scale = null
+hover_scale = null
+pressed_scale = null
+normal_color = null
+hover_color = null
+pressed_color = null
+selected_color = null
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/Leave" unique_id=1790408261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Leave" type="TextureButton" parent="MainPanel/Content/Leave" unique_id=1330484244]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("8_p63lh")
+
+[node name="Label" type="Label" parent="MainPanel/Content/Leave" unique_id=189604251]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -33.0
+offset_right = 150.0
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_jquy8")
+theme_override_font_sizes/font_size = 32
+text = "QUITTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/ilimite/ilimite_button" to="." method="_on_tours_button_pressed" binds= [-1]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/20tours/20tours_button" to="." method="_on_tours_button_pressed" binds= [20]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/30tours/30tours_button" to="." method="_on_tours_button_pressed" binds= [30]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/40tours/40tours_button" to="." method="_on_tours_button_pressed" binds= [40]]
+[connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/50tours/50tours_button" to="." method="_on_tours_button_pressed" binds= [50]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent1000/1000_button" to="." method="_on_money_button_pressed" binds= [1000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent1500/1500_button" to="." method="_on_money_button_pressed" binds= [1500]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent200/2000_button" to="." method="_on_money_button_pressed" binds= [2000]]
+[connection signal="pressed" from="MainPanel/Content/ArgentSection/ArgentContainer/argent3000/3000_button" to="." method="_on_money_button_pressed" binds= [3000]]
+[connection signal="pressed" from="MainPanel/Content/CreateButton/Create" to="." method="_on_create_lobby_pressed"]
+[connection signal="pressed" from="MainPanel/Content/Leave/Leave" to="." method="_on_leave_pressed"]
