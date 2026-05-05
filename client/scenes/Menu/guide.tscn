@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
 [ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
-[ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="18_uny65"]
+[ext_resource type="Texture2D" uid="uid://b4lutfsvdsqlo" path="res://ressource/logo/camera_button.png" id="20_uny65"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
 
@@ -1314,7 +1314,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("18_uny65")
+texture_normal = ExtResource("20_uny65")
 stretch_mode = 0
 
 [node name="ensemble_hud_ingame" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=797704099]

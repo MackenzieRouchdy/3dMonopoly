@@ -3,9 +3,9 @@
 [ext_resource type="Theme" uid="uid://bayyv3mdeb7uh" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="2_yhlje"]
-[ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
-[ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
+[ext_resource type="Texture2D" uid="uid://cjyx1u53kcpcs" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
+[ext_resource type="Texture2D" uid="uid://dad5vgfs154aw" path="res://ressource/logo/guide_normal.png" id="5_yhlje"]
+[ext_resource type="Texture2D" uid="uid://c5oj7cf5g75aq" path="res://ressource/logo/setting_normal.png" id="6_e20ic"]
 [ext_resource type="Texture2D" uid="uid://2org0233udwh" path="res://design_raw/ui_ux/280x400.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
@@ -14,9 +14,9 @@
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="12_wmuuj"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="12_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="12_yhlje"]
 [ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="13_7dkb5"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
+[ext_resource type="Texture2D" uid="uid://b4lutfsvdsqlo" path="res://ressource/logo/camera_button.png" id="13_yhlje"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="15_7dkb5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
@@ -63,8 +63,8 @@ anchor_right = 1.0
 offset_bottom = 96.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
@@ -75,8 +75,10 @@ theme_override_constants/separation = 24
 alignment = 2
 
 [node name="ExitControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1334976793]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=1516543136]
@@ -89,7 +91,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=20458933]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,8 +102,9 @@ texture_normal = ExtResource("3_j6qxb")
 stretch_mode = 0
 
 [node name="InfoControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1595435057]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1871543029]
@@ -114,19 +117,20 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1636485945]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_wxyp2")
+texture_normal = ExtResource("5_yhlje")
 stretch_mode = 0
 
 [node name="SettingsControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=601349184]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=877095916]
@@ -139,14 +143,14 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=1099076050]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("7_6cqqc")
+texture_normal = ExtResource("6_e20ic")
 stretch_mode = 0
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
@@ -679,10 +683,10 @@ grow_vertical = 0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 24
 
 [node name="CameraControl" type="Control" parent="BottomPanel/MargeBasDroite" unique_id=1783695058]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
@@ -696,14 +700,14 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite/CameraControl" unique_id=1857796979]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("12_yhlje")
+texture_normal = ExtResource("13_yhlje")
 stretch_mode = 0
 
 [node name="Text_change_turn" type="Label" parent="." unique_id=1913098287]
