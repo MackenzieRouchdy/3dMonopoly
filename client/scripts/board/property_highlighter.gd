@@ -17,7 +17,7 @@ const PLAYER_LABEL_COLORS : Array = [
 ]
 
 @export var quad_height_offset  : float = 0.05
-@export var label_height_offset : float = 0.5     # hauteur du centre du panneau au-dessus de la case
+@export var label_height_offset : float = 0.5
 @export var fade_duration       : float = 0.5
 @export var panel_font_size     : int   = 22
 
@@ -162,16 +162,17 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 		sprite = Sprite3D.new()
 		sprite.name          = "Bg"
 		sprite.billboard     = BaseMaterial3D.BILLBOARD_DISABLED   # orientation fixe (plus de billboard)
-		sprite.no_depth_test = true
+		sprite.no_depth_test = false
 		sprite.fixed_size    = false                                # taille en world units
-		sprite.double_sided  = false                                # pas de texte en miroir derrière
+		sprite.double_sided  = true                                 # visible de derrière
 		container.add_child(sprite)
 
 		label = Label3D.new()
 		label.name                 = "Text"
 		label.billboard            = BaseMaterial3D.BILLBOARD_DISABLED
-		label.no_depth_test        = true
+		label.no_depth_test        = false
 		label.fixed_size           = false
+		label.double_sided         = true
 		label.font_size            = panel_font_size
 		label.outline_size         = 4
 		label.outline_modulate     = Color(0, 0, 0, 0.95)
@@ -199,7 +200,7 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 			var mult : int = 10 if nb_util >= 2 else 4
 			rent_text = "LOYER ×%d (dés)" % mult
 		_:
-			rent_text = "LOYER M%d" % rent
+			rent_text = "LOYER %d M" % rent
 
 	label.text         = rent_text
 	sprite.texture     = _get_panel_texture(_get_label_color(owner_client_id))
@@ -209,7 +210,7 @@ func _create_or_update_label(property_id: int, owner_client_id: int, nb_houses: 
 	# Rotation : panneau orienté vers l'extérieur du plateau, donc visible
 	# depuis la pawn-cam qui regarde le centre du plateau.
 	var side : int = _get_side(property_id)
-	container.global_position = _case_center(property_id) + Vector3(0, label_height_offset, 0)
+	container.global_position = _case_center(property_id)
 	container.rotation        = Vector3(0, _panel_rotation_y(side), 0)
 
 
@@ -280,12 +281,12 @@ func _in_rounded_rect(px: int, py: int, w: int, h: int, r: int) -> bool:
 	if px < 0 or px >= w or py < 0 or py >= h:
 		return false
 	var in_x_corner : bool = px < r or px >= w - r
-	var in_y_corner : bool = py < r or py >= h - r
-	if not (in_x_corner and in_y_corner):
-		return true   # zone des bords droits → toujours dans le rect
-	# Zone des coins → distance au centre du coin
+	var in_top      : bool = py < r # On n'arrondit que le haut
+	if not (in_x_corner and in_top):
+		return true   # Zone rectangulaire (inclut tout le bas)
+	# Zone des coins du haut → distance au centre du coin
 	var cx : int = r if px < r else (w - r - 1)
-	var cy : int = r if py < r else (h - r - 1)
+	var cy : int = r
 	var dx : float = float(px - cx)
 	var dy : float = float(py - cy)
 	return sqrt(dx * dx + dy * dy) <= float(r)
@@ -295,24 +296,21 @@ func _in_rounded_rect(px: int, py: int, w: int, h: int, r: int) -> bool:
 # qui est à un coin et en appliquant le décalage selon le côté.
 func _case_center(property_id: int) -> Vector3:
 	var pos  : Vector3 = _actual_positions[property_id]
-	var side : int     = _get_side(property_id)
-	var is_special : bool = property_id in [5, 12, 15, 25, 28, 35]
-	var offset_h : float = _height_cases if is_special else (_height_cases + _height_land)
 	var w_half : float = _width_cases / 2.0
-	var h_half : float = offset_h / 2.0
-	match side:
+	
+	match _get_side(property_id):
 		0:
 			pos.x += w_half
-			pos.z += h_half
 		1:
-			pos.x -= h_half
 			pos.z += w_half
 		2:
 			pos.x -= w_half
-			pos.z -= h_half
 		3:
-			pos.x += h_half
 			pos.z -= w_half
+			
+	# On élève la position au-dessus de la case
+	pos.y += label_height_offset / 2
+	
 	return pos
 
 
