@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cych2entrt6da" path="res://scripts/Buttons/scroll_guide.gd" id="3_2ss4k"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_7rq0y"]
 [ext_resource type="Texture2D" uid="uid://d14dax68tt7gx" path="res://design_raw/ui_ux/412x96.png" id="3_7sexd"]
+[ext_resource type="Texture2D" uid="uid://b1va3hqdw1i7m" path="res://ressource/logo/frame_raccourcis_guide.png" id="3_uny65"]
 [ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
 [ext_resource type="Texture2D" uid="uid://ddgv20jxgjbw4" path="res://ressource/logo/leftarrow.png" id="5_wg128"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
@@ -16,7 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
 [ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
+[ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
+[ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="18_uny65"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
 
@@ -104,25 +107,212 @@ horizontal_alignment = 1
 
 [node name="boutons_raccourcis" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1879503725]
 layout_mode = 2
+theme_override_constants/separation = 32
 
 [node name="Raccourcis1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=2092516819]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=2083769956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="BoutonRacc1" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=1677115473 node_paths=PackedStringArray("scroll_container", "target_label")]
 custom_minimum_size = Vector2(412, 96)
 layout_mode = 0
 offset_right = 700.0
 offset_bottom = 96.0
+texture_normal = ExtResource("3_uny65")
 script = ExtResource("3_2ss4k")
 scroll_container = NodePath("../../../..")
-target_label = NodePath("../../../join_game")
+target_label = NodePath("../../../Rejoindre_une_partie")
 
-[node name="Debut_du_jeu" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=304207337]
+[node name="Label1" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=1153911952]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -14.0
+offset_right = 0.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Rejoindre une partie"
+
+[node name="Raccourcis2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1885414197]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1044997216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BoutonRacc2" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1025866536 node_paths=PackedStringArray("scroll_container", "target_label")]
+custom_minimum_size = Vector2(412, 96)
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 96.0
+texture_normal = ExtResource("3_uny65")
+script = ExtResource("3_2ss4k")
+scroll_container = NodePath("../../../..")
+target_label = NodePath("../../../Creer_une_partie")
+
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1579434462]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -14.0
+offset_right = 0.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Creer une partie"
+
+[node name="Raccourcis3" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=758100001]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=32950742]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="BoutonRacc3" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=2058489979 node_paths=PackedStringArray("scroll_container", "target_label")]
+custom_minimum_size = Vector2(412, 96)
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 96.0
+texture_normal = ExtResource("3_uny65")
+script = ExtResource("3_2ss4k")
+scroll_container = NodePath("../../../..")
+target_label = NodePath("../../../Debut_de_la_partie")
+
+[node name="Label3" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=398776568]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -14.0
+offset_right = 0.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Debut de la partie"
+
+[node name="Rejoindre_une_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=304207337]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 42
-text = "Debut du jeu"
+text = "Rejoindre une partie"
+horizontal_alignment = 1
+
+[node name="Join_menu" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1184983217]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Rejoindre une partie : Choisis ce bouton si une partie existe déjà. Tu pourras rejoindre un lobby créé par un autre joueur afin de participer à la partie."
+autowrap_mode = 2
+
+[node name="Control2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=2086921579]
+custom_minimum_size = Vector2(412, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=1905975451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="JoinGameButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=546297697]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_7sexd")
+
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=148848444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 28
+text = "REJOINDRE UNE PARTIE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="join_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=210184817]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Pour rejoindre une partie, entre le code du lobby donné par l’hôte. Le jeu retrouve automatiquement la bonne partie, puis tu peux accéder au lobby avec les autres joueurs."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1453886551]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=1836455533]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 24
+text = "CODE DU LOBBY :"
+
+[node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=2141059935]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+placeholder_text = "ex: 123456"
+alignment = 1
+
+[node name="Creer_une_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=78542943]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 42
+text = "Creer une partie"
 horizontal_alignment = 1
 
 [node name="Creation" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1501534911]
@@ -169,52 +359,6 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 28
 text = "CREER UNE PARTIE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Join_menu" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1184983217]
-custom_minimum_size = Vector2(700, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Rejoindre une partie : Choisis ce bouton si une partie existe déjà. Tu pourras rejoindre un lobby créé par un autre joueur afin de participer à la partie."
-autowrap_mode = 2
-
-[node name="Control2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=2086921579]
-custom_minimum_size = Vector2(412, 96)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=1905975451]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="JoinGameButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=546297697]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_7sexd")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=148848444]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
-text = "REJOINDRE UNE PARTIE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -695,32 +839,6 @@ theme_override_font_sizes/font_size = 32
 text = "Une fois les paramètres choisis, clique sur Créer la partie pour ouvrir le lobby et permettre aux autres joueurs de rejoindre."
 autowrap_mode = 2
 
-[node name="join_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=210184817]
-custom_minimum_size = Vector2(700, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Pour rejoindre une partie, entre le code du lobby donné par l’hôte. Le jeu retrouve automatiquement la bonne partie, puis tu peux accéder au lobby avec les autres joueurs."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1453886551]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=1836455533]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "CODE DU LOBBY :"
-
-[node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=2141059935]
-custom_minimum_size = Vector2(300, 60)
-layout_mode = 2
-placeholder_text = "ex: 123456"
-alignment = 1
-
 [node name="players_lobbyscreen" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=275111197]
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
@@ -1040,7 +1158,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Player1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=361914099]
-custom_minimum_size = Vector2(0, 128)
+custom_minimum_size = Vector2(272, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -1051,6 +1169,7 @@ layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
 texture = ExtResource("18_o2mdy")
+stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1" unique_id=900731388]
 layout_mode = 1
@@ -1090,6 +1209,119 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 28
 text = "$1500"
+
+[node name="historique" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1619426615]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "À droite, l’historique des actions permet de suivre les événements importants de la partie au fur et à mesure."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="boutonbas_ingame" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1754175023]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "En bas de l’écran, les boutons d’action permettent de jouer son tour. Le joueur peut par exemple lancer les dés puis terminer son tour lorsque ses actions sont terminées."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1796178161]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="ROLLDICE" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer" unique_id=203411312]
+custom_minimum_size = Vector2(320, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="BoutonRollDice" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ROLLDICE" unique_id=2027910050]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("18_2ss4k")
+stretch_mode = 0
+
+[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ROLLDICE" unique_id=188130232]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 81.0
+offset_right = 240.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 28
+text = "ROLL DICE"
+
+[node name="ENDTURN" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer" unique_id=446840239]
+custom_minimum_size = Vector2(320, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="BoutonEndTurn" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ENDTURN" unique_id=531651092]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("18_2ss4k")
+stretch_mode = 0
+
+[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ENDTURN" unique_id=168522070]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 81.0
+offset_right = 240.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 28
+text = "END TURN"
+
+[node name="bouton_camera" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1067984656]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Le bouton en bas à droite permet de changer la vue de la partie. Il est possible d’alterner entre une vue d’ensemble du plateau et une vue plus proche, centrée sur l’emplacement du pion du joueur."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CameraControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1924075472]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Camera" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/CameraControl" unique_id=1841594012]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("18_uny65")
+stretch_mode = 0
+
+[node name="ensemble_hud_ingame" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=797704099]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Pendant la partie, le plateau est affiché au centre de l’écran, tandis que le HUD regroupe toutes les informations utiles : état des joueurs, historique et actions disponibles."
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="BackControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=481200194]
 custom_minimum_size = Vector2(550, 80)
