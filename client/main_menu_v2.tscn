@@ -6,13 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://r8pnrm8y4gsm" path="res://design_raw/ui_ux/464x1080.png" id="4_vylsh"]
 [ext_resource type="Texture2D" uid="uid://d1n5po2md7nv6" path="res://design_raw/textures_sources/1.png" id="4_yisah"]
 [ext_resource type="Texture2D" uid="uid://d14dax68tt7gx" path="res://design_raw/ui_ux/412x96.png" id="5_4f8ya"]
-[ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="5_h4t81"]
-[ext_resource type="Script" uid="uid://cfq7ral4lm3ym" path="res://leave_menu.gd" id="6_r7717"]
-[ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="6_ya6h1"]
+[ext_resource type="Texture2D" uid="uid://cjyx1u53kcpcs" path="res://ressource/logo/exit_normal.png" id="5_h4t81"]
 [ext_resource type="Script" uid="uid://bwjyf2mn8pdj2" path="res://main_menu.gd" id="7_4f8ya"]
-[ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_ksuoe"]
 [ext_resource type="PackedScene" uid="uid://bu7umf4sk3cl" path="res://scenes/Menu/LobbyCreate.tscn" id="9_vylsh"]
+[ext_resource type="Texture2D" uid="uid://dad5vgfs154aw" path="res://ressource/logo/guide_normal.png" id="10_lssi4"]
 [ext_resource type="PackedScene" uid="uid://b8qcf5j6cpmrn" path="res://scenes/Menu/Lobby_Join.tscn" id="10_p3oxi"]
+[ext_resource type="Texture2D" uid="uid://c5oj7cf5g75aq" path="res://ressource/logo/setting_normal.png" id="11_1n8yr"]
 [ext_resource type="Texture2D" uid="uid://d3n6uif8sr5uo" path="res://design_raw/ui_ux/900x232.png" id="13_q252r"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="14_r7717"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="15_lssi4"]
@@ -148,9 +147,10 @@ theme_override_constants/separation = 24
 alignment = 2
 
 [node name="ExitControl" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons" unique_id=1815341146]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-script = ExtResource("6_r7717")
+size_flags_vertical = 4
+script = ExtResource("4_etfdo")
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/ExitControl" unique_id=430081589]
 layout_mode = 1
@@ -162,7 +162,7 @@ grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
 [node name="Exit" type="TextureButton" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/ExitControl" unique_id=7086937]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -173,8 +173,9 @@ texture_normal = ExtResource("5_h4t81")
 stretch_mode = 0
 
 [node name="InfoControl" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons" unique_id=1537725102]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("4_etfdo")
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/InfoControl" unique_id=905897519]
@@ -187,18 +188,18 @@ grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
 [node name="Info" type="TextureButton" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/InfoControl" unique_id=697252569]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("6_ya6h1")
+texture_normal = ExtResource("10_lssi4")
 stretch_mode = 0
 
 [node name="SettingsControl" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons" unique_id=922153017]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 script = ExtResource("4_etfdo")
 
@@ -212,14 +213,14 @@ grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
 [node name="Settings" type="TextureButton" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=1116636666]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("7_ksuoe")
+texture_normal = ExtResource("11_1n8yr")
 stretch_mode = 0
 
 [node name="Control" type="Control" parent="MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer" unique_id=1994137289]
