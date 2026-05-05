@@ -264,7 +264,7 @@ func _appliquer_effet_carte(data: Dictionary):
 			Global.positions_joueurs[current_player_id] = 0
 			ui.update_money(current_player_id, amount)  # 200 M
 		"get_out_jail_free":
-			Global.cartes_prison[current_player_id] = 1
+			Global.cartes_prison[current_player_id] = data.get("card_id",-1)
 		_:
 			print("Effet inconnu : ", effect)
 

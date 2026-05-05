@@ -60,7 +60,7 @@ func _ready() -> void:
 	_building_manager.init(square_positions, width_cases, height_cases, height_land)
 	# Centre la vue globale dès maintenant (avant la cinématique).
 	_camera.set_global_view(compute_board_center())
-	Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
+	#Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
 	_spawn_all_pawns()
 	_spawn_prison_effect()
 	_spawn_go_effect()
@@ -86,7 +86,7 @@ func _ready() -> void:
 		_camera.make_current()
 
 	_camera.make_current()
-	_build_debug_ui()
+	#_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:

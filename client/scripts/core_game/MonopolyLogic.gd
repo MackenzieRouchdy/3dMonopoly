@@ -74,5 +74,6 @@ static func get_card_effect(card_id: int) -> Dictionary:
 	return {
 		"effect": card_data.get("effect", ""),
 		"amount": card_data.get("amount", 0),
-		"target_id": card_data.get("target_id", -1)
+		"target_id": card_data.get("target_id", -1),
+		"card_id": card_id
 	}
