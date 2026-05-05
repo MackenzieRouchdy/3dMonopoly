@@ -2,14 +2,13 @@
 
 [ext_resource type="Theme" uid="uid://bayyv3mdeb7uh" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
-[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="2_yhlje"]
 [ext_resource type="Texture2D" uid="uid://cjyx1u53kcpcs" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
 [ext_resource type="Texture2D" uid="uid://dad5vgfs154aw" path="res://ressource/logo/guide_normal.png" id="5_yhlje"]
 [ext_resource type="Texture2D" uid="uid://c5oj7cf5g75aq" path="res://ressource/logo/setting_normal.png" id="6_e20ic"]
 [ext_resource type="Texture2D" uid="uid://2org0233udwh" path="res://design_raw/ui_ux/280x400.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
-[ext_resource type="Texture2D" uid="uid://bvg6pxemb4yh4" path="res://design_raw/ui_ux/272x16.png" id="10_qfqqa"]
+[ext_resource type="Script" uid="uid://1luhi2mennyg" path="res://GameLog.gd" id="10_qfqqa"]
 [ext_resource type="Texture2D" uid="uid://d3n6uif8sr5uo" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="12_wmuuj"]
@@ -24,12 +23,14 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qfqqa"]
 texture = ExtResource("9_6cqqc")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfqqa"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6dun"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxyp2"]
 texture = ExtResource("11_j6qxb")
 
-[node name="Control" type="Control" unique_id=678458745]
+[node name="Control2" type="Control" unique_id=678458745]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_2u6q4")
+script = ExtResource("10_qfqqa")
 
 [node name="TopBar" type="Control" parent="." unique_id=455492709]
 layout_mode = 1
@@ -437,19 +439,22 @@ text = "$1500"
 script = ExtResource("9_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2005923587]
-custom_minimum_size = Vector2(320, 540)
+custom_minimum_size = Vector2(350, 540)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -270.0
+offset_bottom = 270.0
 grow_horizontal = 0
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7058824)
 
-[node name="DroitPannel" type="Panel" parent="." unique_id=919161698]
-custom_minimum_size = Vector2(320, 540)
+[node name="DroitPannel" type="Panel" parent="." unique_id=1226355765]
+custom_minimum_size = Vector2(355, 570)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -463,7 +468,23 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_qfqqa")
 
-[node name="Historique Action" type="VBoxContainer" parent="DroitPannel" unique_id=608736197]
+[node name="DroitPannelChild" type="Panel" parent="DroitPannel" unique_id=919161698]
+custom_minimum_size = Vector2(320, 530)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -265.0
+offset_right = 160.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qfqqa")
+
+[node name="Historique Action" type="VBoxContainer" parent="DroitPannel/DroitPannelChild" unique_id=608736197]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -471,99 +492,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
-
-[node name="Control" type="Control" parent="DroitPannel/Historique Action" unique_id=2120892124]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="DroitPannel/Historique Action" unique_id=416767574]
-custom_minimum_size = Vector2(272, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "HISTORIQUE ACTION"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=166352837]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control2" type="Control" parent="DroitPannel/Historique Action" unique_id=1920926800]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="DroitPannel/Historique Action/Control2" unique_id=173569364]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect2" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=184485247]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control3" type="Control" parent="DroitPannel/Historique Action" unique_id=692367039]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect3" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=265242452]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control4" type="Control" parent="DroitPannel/Historique Action" unique_id=592267653]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect4" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=1502039914]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control5" type="Control" parent="DroitPannel/Historique Action" unique_id=1294460968]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect5" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=1370446199]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control6" type="Control" parent="DroitPannel/Historique Action" unique_id=546316182]
-custom_minimum_size = Vector2(284, 76)
-layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="BottomPanel" type="Panel" parent="." unique_id=2680471]
 custom_minimum_size = Vector2(0, 220)
