@@ -9,20 +9,16 @@
 [ext_resource type="Texture2D" uid="uid://ddgv20jxgjbw4" path="res://ressource/logo/leftarrow.png" id="5_wg128"]
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
 [ext_resource type="Texture2D" uid="uid://cn1eepy8gvxc3" path="res://ressource/logo/rightarrow.png" id="7_gv3py"]
-[ext_resource type="Texture2D" uid="uid://dnp6kofodyr33" path="res://design_raw/ui_ux/600x800.png" id="9_fd2qc"]
 [ext_resource type="Texture2D" uid="uid://bx1tj4yle05k7" path="res://ressource/logo/turnschoice_button.png" id="9_qmtm5"]
-[ext_resource type="Texture2D" uid="uid://dbpfpn5t3w0xu" path="res://ressource/logo/lobbyplayer_container.png" id="10_w3idg"]
 [ext_resource type="Texture2D" uid="uid://cqtfknmlojl7h" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
 [ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
 [ext_resource type="Texture2D" uid="uid://fchaj0ik1a8i" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
 [ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
 [ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
+[ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0k4a"]
-texture = ExtResource("9_fd2qc")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtolc"]
 texture = ExtResource("13_r0k4a")
@@ -106,15 +102,21 @@ theme_override_font_sizes/font_size = 32
 text = "Aller directement à :"
 horizontal_alignment = 1
 
-[node name="BOUTONS_RACCOURCIS" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1879503725]
+[node name="boutons_raccourcis" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1879503725]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/BOUTONS_RACCOURCIS" unique_id=1677115473 node_paths=PackedStringArray("scroll_container", "target_label")]
-custom_minimum_size = Vector2(412, 96)
+[node name="Raccourcis1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=2092516819]
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
+
+[node name="BoutonRacc1" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=1677115473 node_paths=PackedStringArray("scroll_container", "target_label")]
+custom_minimum_size = Vector2(412, 96)
+layout_mode = 0
+offset_right = 700.0
+offset_bottom = 96.0
 script = ExtResource("3_2ss4k")
-scroll_container = NodePath("../../..")
-target_label = NodePath("../../join_game")
+scroll_container = NodePath("../../../..")
+target_label = NodePath("../../../join_game")
 
 [node name="Debut_du_jeu" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=304207337]
 layout_mode = 2
@@ -727,65 +729,13 @@ theme_override_font_sizes/font_size = 32
 text = "Le panneau Joueurs affiche les joueurs présents dans le lobby. Il permet aussi de voir rapidement qui est déjà prêt et qui ne l’est pas encore."
 autowrap_mode = 2
 
-[node name="Panel" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1660561419]
-custom_minimum_size = Vector2(380, 952)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_r0k4a")
-
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel" unique_id=1228422275]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("10_w3idg")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel" unique_id=855976940]
-custom_minimum_size = Vector2(380, 680)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
-
-[node name="PlayersTitle" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer" unique_id=763259447]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 38
-text = "JOUEURS"
-
-[node name="PlayersContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer" unique_id=1110132068]
-custom_minimum_size = Vector2(316, 0)
+[node name="Player2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=913899746]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 12
-alignment = 1
 
-[node name="Player1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer" unique_id=124117184]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1" unique_id=407550314]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1" unique_id=279781505]
+[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2" unique_id=2023923945]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -794,7 +744,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("11_5qdtt")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1" unique_id=455010337]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2" unique_id=1914720016]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -806,210 +756,28 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer" unique_id=1350094021]
+[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer" unique_id=542481879]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer" unique_id=811235845]
+[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=810960736]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 texture = ExtResource("12_vcrrh")
+expand_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer" unique_id=1693913975]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=406880692]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1357645929]
+[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=569744292]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 24
 text = "Player 1"
 
-[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=236160688]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Non pret"
-
-[node name="Player2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer" unique_id=493031169]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2" unique_id=187316445]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2" unique_id=801786534]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("11_5qdtt")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2" unique_id=485119818]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer" unique_id=2104495503]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer" unique_id=800805954]
-custom_minimum_size = Vector2(64, 0)
-layout_mode = 2
-texture = ExtResource("12_vcrrh")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer" unique_id=1579117011]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=230738477]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Player 1"
-
-[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=752043738]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Non pret"
-
-[node name="Player3" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer" unique_id=1968264201]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3" unique_id=169927228]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3" unique_id=1613916167]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("11_5qdtt")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3" unique_id=1581635620]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer" unique_id=1383540626]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer" unique_id=702041589]
-custom_minimum_size = Vector2(64, 0)
-layout_mode = 2
-texture = ExtResource("12_vcrrh")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer" unique_id=1232962957]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=924047713]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Player 1"
-
-[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=267401328]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Non pret"
-
-[node name="Player4" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer" unique_id=1501300959]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4" unique_id=1113261624]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4" unique_id=494126425]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("11_5qdtt")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4" unique_id=467303892]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer" unique_id=1075323389]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer" unique_id=1434394984]
-custom_minimum_size = Vector2(64, 0)
-layout_mode = 2
-texture = ExtResource("12_vcrrh")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer" unique_id=1601408110]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=14144148]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Player 1"
-
-[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Panel/MarginContainer/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=531195896]
+[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=493105360]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 24
@@ -1253,6 +1021,75 @@ theme_override_font_sizes/font_size = 24
 text = "PRET"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Debut_de_la_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1644586511]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 42
+text = "Debut de la partie"
+horizontal_alignment = 1
+
+[node name="info_players" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1794189230]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "À gauche de l’écran, le HUD affiche les informations de chaque joueur : son pion, son pseudo et l’argent qu’il possède. Le montant d’argent change de couleur selon la situation : il devient vert lorsqu’un joueur gagne de l’argent, et rouge lorsqu’il en perd"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Player1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=361914099]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Frame" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1" unique_id=350216827]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 0
+offset_right = 272.0
+offset_bottom = 128.0
+texture = ExtResource("18_o2mdy")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1" unique_id=900731388]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer" unique_id=435740932]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer" unique_id=1330184181]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("12_vcrrh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer" unique_id=1207005868]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="P1_Name" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1155842578]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 28
+text = "Player 1"
+
+[node name="P1_Money" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=440790408]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 28
+text = "$1500"
 
 [node name="BackControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=481200194]
 custom_minimum_size = Vector2(550, 80)
