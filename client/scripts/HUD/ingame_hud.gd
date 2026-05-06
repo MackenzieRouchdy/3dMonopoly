@@ -42,6 +42,9 @@ func _ready() -> void:
 	for slot in _slot_backgrounds:
 		slot.get_parent().hide()
 
+	# Icônes carte prison (ajoutées avant la boucle joueurs pour que les VBox soient prêtes)
+	_setup_prison_icons()
+
 	# Initialisation des joueurs présents
 	for i in range(Global.lobby_players.size()):
 		var player_data = Global.lobby_players[i]
@@ -99,13 +102,32 @@ func _assign_avatar_texture(node: TextureRect, client_id: int) -> void:
 ############## LOG CODE########################
 
 @onready var log_list = $"DroitPannel/DroitPannelChild/Historique Action"
-# Chargement unique pour garantir la performance et la réactivité [cite: 61, 63, 65]
 var custom_font = load("res://ressource/fonts/Minecraft 2.ttf")
 
 const MAX_SUMMARIES = 5
 
 var current_turn_label : RichTextLabel = null
 var current_turn_text : String = ""
+
+# Icônes "carte sortie de prison" par slot joueur (créées dynamiquement)
+var _prison_icons : Array[Label] = []
+
+# ══════════════════════════════════════════════════════════════════
+# ── Helpers couleur ───────────────────────────────────────────────
+
+func _client_color_hex(client_id: int) -> String:
+	if client_id < 0:
+		return "ffff00"
+	return _get_player_color(client_id).to_html(false)
+
+## Retourne la couleur groupe d'une propriété (brightened pour lisibilité).
+func _prop_color_hex(prop_id: int) -> String:
+	if prop_id < 0:
+		return "e6c300"  # or gold fallback
+	var data = GameData.PROPERTIES.get(prop_id, {})
+	var col : Color = data.get("color", Color(0.9, 0.76, 0.0))
+	col = col.lightened(0.25)
+	return col.to_html(false)
 
 # ── Helper : crée et insère une entrée BBCode dans le log ──────────────────
 func _add_log_entry(bbcode_text: String) -> RichTextLabel:
@@ -131,29 +153,57 @@ func _add_log_entry(bbcode_text: String) -> RichTextLabel:
 	log_list.add_child(margin_container)
 	return label
 
-# ── Déplacement / lancer de dés ───────────────────────────────────────────
-func start_new_turn_log(player_name: String, roll: int, case_name: String, client_id: int = -1):
-	var name_color_hex : String = "ffff00"
-	if client_id >= 0:
-		var col : Color = _get_player_color(client_id)
-		name_color_hex = col.to_html(false)
-	current_turn_text = "[color=#%s]%s[/color] a fait %d et s'arrête sur [color=aqua]%s[/color]" % [name_color_hex, player_name, roll, case_name]
+# ══════════════════════════════════════════════════════════════════
+# ── Icône carte sortie de prison ──────────────────────────────────
+
+## Ajoute dynamiquement une petite étiquette "🗝" sous le pseudo de chaque joueur.
+## Appelé depuis _ready() une fois les slots initialisés.
+func _setup_prison_icons() -> void:
+	_prison_icons.clear()
+	for i in range(4):
+		if i >= _slot_labels.size():
+			break
+		var vbox = _slot_labels[i].get_parent()  # VBoxContainer
+		var icon = Label.new()
+		icon.text = "🗝  Carte liberté"
+		icon.add_theme_color_override("font_color", Color(1.0, 0.85, 0.1))
+		icon.add_theme_font_size_override("font_size", 11)
+		icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		icon.hide()
+		vbox.add_child(icon)
+		vbox.move_child(icon, 1)   # juste sous le nom
+		_prison_icons.append(icon)
+
+## Affiche ou cache l'icône pour le joueur donné.
+func update_prison_card_icon(client_id: int, has_card: bool) -> void:
+	var idx : int = -1
+	for i in range(Global.lobby_players.size()):
+		if int(Global.lobby_players[i].get("clientID", -1)) == client_id:
+			idx = i
+			break
+	if idx >= 0 and idx < _prison_icons.size():
+		_prison_icons[idx].visible = has_card
+
+# ══════════════════════════════════════════════════════════════════
+# ── Entrées de log ────────────────────────────────────────────────
+
+## Déplacement / lancer de dés
+func start_new_turn_log(player_name: String, roll: int, case_name: String, client_id: int = -1, case_pos: int = -1):
+	var name_hex  : String = _client_color_hex(client_id)
+	var case_hex  : String = _prop_color_hex(case_pos) if case_pos >= 0 else "00d4ff"
+	current_turn_text = "[color=#%s]%s[/color] a fait %d et s'arrête sur [color=#%s]%s[/color]" % [name_hex, player_name, roll, case_hex, case_name]
 	current_turn_label = _add_log_entry(current_turn_text)
 
-# ── Achat de propriété ────────────────────────────────────────────────────
-func log_achat_propriete(player_name: String, prop_name: String, client_id: int = -1) -> void:
-	var name_color_hex : String = "ffff00"
-	if client_id >= 0:
-		var col : Color = _get_player_color(client_id)
-		name_color_hex = col.to_html(false)
-	_add_log_entry("[color=#%s]%s[/color] achète [color=gold]%s[/color]" % [name_color_hex, player_name, prop_name])
+## Achat de propriété
+func log_achat_propriete(player_name: String, prop_name: String, client_id: int = -1, prop_id: int = -1) -> void:
+	var name_hex = _client_color_hex(client_id)
+	var prop_hex = _prop_color_hex(prop_id)
+	_add_log_entry("[color=#%s]%s[/color] achète [color=#%s]%s[/color]" % [name_hex, player_name, prop_hex, prop_name])
 
-# ── Construction maison / hôtel ───────────────────────────────────────────
-func log_construction(player_name: String, prop_name: String, nb_added: int, total: int, client_id: int = -1) -> void:
-	var name_color_hex : String = "ffff00"
-	if client_id >= 0:
-		var col : Color = _get_player_color(client_id)
-		name_color_hex = col.to_html(false)
+## Construction maison / hôtel
+func log_construction(player_name: String, prop_name: String, nb_added: int, total: int, client_id: int = -1, prop_id: int = -1) -> void:
+	var name_hex = _client_color_hex(client_id)
+	var prop_hex = _prop_color_hex(prop_id)
 	var batiment : String
 	if total >= 5:
 		batiment = "un [color=tomato]hôtel[/color]"
@@ -161,7 +211,41 @@ func log_construction(player_name: String, prop_name: String, nb_added: int, tot
 		batiment = "1 [color=lime]maison[/color]"
 	else:
 		batiment = "%d [color=lime]maisons[/color]" % nb_added
-	_add_log_entry("[color=#%s]%s[/color] construit %s sur [color=gold]%s[/color]" % [name_color_hex, player_name, batiment, prop_name])
+	_add_log_entry("[color=#%s]%s[/color] construit %s sur [color=#%s]%s[/color]" % [name_hex, player_name, batiment, prop_hex, prop_name])
+
+## Paiement de loyer
+func log_payer_loyer(payer_name: String, owner_name: String, prop_name: String, amount: int, payer_id: int = -1, owner_id: int = -1, prop_id: int = -1) -> void:
+	var payer_hex = _client_color_hex(payer_id)
+	var owner_hex = _client_color_hex(owner_id)
+	var prop_hex  = _prop_color_hex(prop_id)
+	_add_log_entry("[color=#%s]%s[/color] paie [color=tomato]%d M[/color] à [color=#%s]%s[/color] — [color=#%s]%s[/color]" % [payer_hex, payer_name, amount, owner_hex, owner_name, prop_hex, prop_name])
+
+## Passage par la case Départ
+func log_passe_depart(player_name: String, amount: int, client_id: int = -1) -> void:
+	var hex = _client_color_hex(client_id)
+	_add_log_entry("[color=#%s]%s[/color] passe par [color=lime]DÉPART[/color]  +[color=lime]%d M[/color]" % [hex, player_name, amount])
+
+## Taxe
+func log_taxe(player_name: String, is_income_tax: bool, amount: int, client_id: int = -1) -> void:
+	var hex   = _client_color_hex(client_id)
+	var label = "Impôts sur le revenu" if is_income_tax else "Taxe de luxe"
+	_add_log_entry("[color=#%s]%s[/color] paie [color=tomato]%d M[/color] — [color=tomato]%s[/color]" % [hex, player_name, amount, label])
+
+## Carte Chance / Caisse de communauté
+func log_carte(player_name: String, card_text: String, card_type: String, client_id: int = -1) -> void:
+	var hex   = _client_color_hex(client_id)
+	var tcol  = "lime" if card_type == "positive" else ("tomato" if card_type == "negative" else "cyan")
+	_add_log_entry("[color=#%s]%s[/color] : [color=%s]%s[/color]" % [hex, player_name, tcol, card_text])
+
+## Faillite
+func log_faillite(player_name: String, client_id: int = -1) -> void:
+	var hex = _client_color_hex(client_id)
+	_add_log_entry("[color=#%s]%s[/color] [color=tomato]est en faillite ![/color]" % [hex, player_name])
+
+## Effet de classe activé (Voleur, Élite, Départ)
+func log_effet_classe(player_name: String, description: String, client_id: int = -1) -> void:
+	var hex = _client_color_hex(client_id)
+	_add_log_entry("[color=#%s]%s[/color] [color=cyan]%s[/color]" % [hex, player_name, description])
 
 # ── Mise à jour de l'entrée courante ──────────────────────────────────────
 func update_turn_log(extra_info: String):

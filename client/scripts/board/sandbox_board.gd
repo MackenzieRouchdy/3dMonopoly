@@ -264,6 +264,19 @@ func on_turn_end() -> void:
 	if _day_night:
 		await _day_night.on_turn_end()
 
+## Illumine la case `sq_id` avec la couleur du joueur `client_id` pendant 1.2s.
+## Fire-and-forget : ne pas attendre le retour.
+func flash_destination(sq_id: int, client_id: int, duration: float = 1.2) -> void:
+	if _highlighter == null:
+		return
+	var idx : int = 0
+	if Global.joueurs.size() > 0:
+		idx = Global.joueurs.find(client_id)
+		if idx < 0:
+			idx = 0
+	var color : Color = PLAYER_COLORS[idx % PLAYER_COLORS.size()]
+	_highlighter.flash_square_temp(sq_id, color, duration)
+
 
 func camera_vue_globale() -> void:
 	if _animations_running:

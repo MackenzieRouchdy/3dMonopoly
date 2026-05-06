@@ -92,6 +92,7 @@ func _update_tour_label() -> void:
 		bounce.tween_property(tour_label, "scale", Vector2(1.0, 1.0), 0.18)
 
 func _fin_tour(_player_id)->void:
+	board.on_turn_end()  # day/night cycle (fire-and-forget)
 	ReseauManager.ready_next_turn()
 	return
 # --- Initialisation du plateau ---
@@ -162,6 +163,7 @@ func _on_des_lances(payload: Dictionary):
 	if a_fait_double:
 		if Global.classe2.has(current_player_id):
 			await ui.update_money(current_player_id, 25)
+			log.log_effet_classe(get_username(current_player_id), "Élite : +25 M bonus double !", current_player_id)
 			print("Double fait")
 	
 	var prison_data = Global.etat_prison.get(current_player_id, {"in_prison": false})
@@ -191,15 +193,10 @@ func _on_des_lances(payload: Dictionary):
 	var current_pos = Global.positions_joueurs.get(current_player_id, 0)
 	var move = MonopolyLogic.calculate_move(current_pos, d1 + d2)
 
-	# Aperçu UI : "+3 cases ▶ vers la gauche → Rue de Vaugirard" (fire-and-forget,
-	# l'animation de déplacement tourne en parallèle).
-	var dest_name : String = GameData.PROPERTIES.get(move.new_pos, {}).get("name", "case %d" % move.new_pos)
-	var direction : String = _move_direction_label(current_pos)
-	ui.show_move_preview(d1 + d2, dest_name, direction)
-
+	board.flash_destination(move.new_pos, current_player_id)  # fire-and-forget
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
-	log.start_new_turn_log(get_username(current_player_id), d1+d2, GameData.PROPERTIES[move.new_pos]["name"], current_player_id)
+	log.start_new_turn_log(get_username(current_player_id), d1+d2, GameData.PROPERTIES[move.new_pos]["name"], current_player_id, move.new_pos)
 
 	# ====================== EFFET CLASSE VOLEUR (CLASSE 1) ======================
 	if Global.classe1.has(current_player_id):
@@ -216,12 +213,15 @@ func _on_des_lances(payload: Dictionary):
 						await board.play_rent_hurt(other_id,current_player_id)
 						await ui.update_money(current_player_id, 200)
 						await ui.update_money(other_id, -200)
+						log.log_effet_classe(get_username(current_player_id), "Voleur : vole 200 M à " + get_username(other_id) + " !", current_player_id)
 			
 	# Passage par la case Départ
 	if move.passed_start:
+		var go_amount : int = Global.loyer_go + (75 if Global.classe3.has(current_player_id) else 0)
+		await ui.update_money(current_player_id, go_amount)
+		log.log_passe_depart(get_username(current_player_id), go_amount, current_player_id)
 		if Global.classe3.has(current_player_id):
-			await ui.update_money(current_player_id, Global.loyer_go + 75)
-		else: await ui.update_money(current_player_id, Global.loyer_go)
+			log.log_effet_classe(get_username(current_player_id), "Départ : +75 M bonus classe !", current_player_id)
 		await get_tree().create_timer(1).timeout
 	# Résolution de la case (carte ou action)
 	if card_id >40:
@@ -266,6 +266,7 @@ func _analyser_case(pos: int, dice_sum: int):
 				SoundManager.play_loyer()
 				ui.update_money(current_player_id, -rent)
 				ui.update_money(owner, rent)
+				log.log_payer_loyer(get_username(current_player_id), get_username(owner), GameData.PROPERTIES.get(pos, {}).get("name", "?"), rent, current_player_id, owner, pos)
 				await get_tree().create_timer(1.5).timeout
 			else:
 				if my_turn:
@@ -277,6 +278,7 @@ func _analyser_case(pos: int, dice_sum: int):
 			ui.show_popup(nom_taxe)
 			var montant = -200 if pos == 4 else -150
 			ui.update_money(current_player_id, montant)
+			log.log_taxe(get_username(current_player_id), pos == 4, abs(montant), current_player_id)
 			await ui.popup_finished
 		
 		MonopolyLogic.CaseType.GO_TO_JAIL:
@@ -296,6 +298,8 @@ func _afficher_carte(card_id: int):
 	ui.show_popup(type_popup, card_id)
 	await popup_node.visibility_changed
 	var effect_data = MonopolyLogic.get_card_effect(card_id)
+	var card_dict = GameData.CHANCE_CARDS.get(card_id, GameData.COMMUNITY_CHEST_CARDS.get(card_id, {}))
+	log.log_carte(get_username(current_player_id), card_dict.get("text", "Carte " + str(card_id)), card_dict.get("type", "neutral"), current_player_id)
 	await _appliquer_effet_carte(effect_data)
 
 func _appliquer_effet_carte(data: Dictionary):
@@ -314,6 +318,7 @@ func _appliquer_effet_carte(data: Dictionary):
 			ui.update_money(current_player_id, amount)  # 200 M
 		"get_out_jail_free":
 			Global.cartes_prison[current_player_id] = data.get("card_id",-1)
+			log.update_prison_card_icon(current_player_id, true)
 		_:
 			print("Effet inconnu : ", effect)
 
@@ -323,7 +328,7 @@ func _on_propriete_achetee(client_id: int, prop_id: int):
 	var prop = GameData.PROPERTIES.get(prop_id)
 	ui.update_money(client_id,-prop.get("price"))
 	board.highlight_property(prop_id, client_id)
-	log.log_achat_propriete(get_username(client_id), prop.get("name", "?"), client_id)
+	log.log_achat_propriete(get_username(client_id), prop.get("name", "?"), client_id, prop_id)
 	ui.hide_all_popups()
 	_refresh_ui_state()
 
@@ -349,7 +354,7 @@ func _on_maison_construite(payload: Dictionary):
 	
 	board.place_buildings(prop_id, total, has_hotel, client_id)
 	var prop_name = GameData.PROPERTIES.get(prop_id, {}).get("name", "?")
-	log.log_construction(get_username(client_id), prop_name, nb_ajoutees, total, client_id)
+	log.log_construction(get_username(client_id), prop_name, nb_ajoutees, total, client_id, prop_id)
 
 	if client_id == Global.my_client_id:
 		ui.hide_all_popups()
@@ -421,6 +426,7 @@ func _on_use_card(clientID: int,cardID: int):
 # --- Sortir de prison (Sortie de prison par carte suite à push server) ---
 func _sortir_prison(clientID:int):
 	Global.etat_prison[clientID] = {"in_prison":false,"tours_restants":0}
+	log.update_prison_card_icon(clientID, false)
 	if my_turn:
 		ui.hide_all_popups()
 		des_deja_lances = false
@@ -428,6 +434,7 @@ func _sortir_prison(clientID:int):
 		
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id:int):
+	log.log_faillite(get_username(client_id), client_id)
 	for property_id in Global.proprietes_joueurs.keys():
 		if Global.proprietes_joueurs[property_id] == client_id:
 			board.clear_property_highlight(property_id)

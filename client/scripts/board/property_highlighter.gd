@@ -27,6 +27,7 @@ const TEX_W : int = 200
 const TEX_H : int = 140
 
 var _quads            : Dictionary     = {}
+var _flash_quads      : Dictionary     = {}   # sq_id → MeshInstance3D (flash temporaire)
 var _labels           : Dictionary     = {}   # property_id → Node3D (container avec Sprite3D + Label3D)
 var _panel_tex_cache  : Dictionary     = {}   # clé couleur → ImageTexture (cache pour éviter de regénérer)
 var _width_cases      : float          = 1.007
@@ -138,6 +139,58 @@ func _clear_quad_only(property_id: int) -> void:
 func clear_all() -> void:
 	for pid in _quads.keys():
 		clear_property(pid)
+
+# ── Flash temporaire d'une case (destination du pion) ────────────────────────
+## Illumine sq_id avec player_color pendant `duration` secondes, puis s'efface.
+## Respecte le highlight permanent : restaure l'alpha d'origine après le flash.
+## Les coins (sq_id % 10 == 0) sont ignorés.
+func flash_square_temp(sq_id: int, player_color: Color, duration: float = 1.2) -> void:
+	if sq_id < 0 or sq_id >= _actual_positions.size() or sq_id % 10 == 0:
+		return
+	# Annule un flash en cours pour la même case
+	if _flash_quads.has(sq_id) and is_instance_valid(_flash_quads[sq_id]):
+		_flash_quads[sq_id].queue_free()
+
+	var pos  : Vector3 = _actual_positions[sq_id]
+	var side : int     = _get_side(sq_id)
+
+	var is_special    : bool  = sq_id in [5, 12, 15, 25, 28, 35]
+	var current_height: float = _height_cases if is_special else (_height_cases - _height_land)
+	var offset_h      : float = _height_cases if is_special else (_height_cases + _height_land)
+
+	var mi   := MeshInstance3D.new()
+	var mesh := PlaneMesh.new()
+	if side % 2 == 0:
+		mesh.size = Vector2(_width_cases, current_height)
+	else:
+		mesh.size = Vector2(current_height, _width_cases)
+
+	var w_half : float = _width_cases / 2.0
+	var h_half : float = offset_h / 2.0
+	match side:
+		0: pos.x += w_half; pos.z += h_half
+		1: pos.x -= h_half; pos.z += w_half
+		2: pos.x -= w_half; pos.z -= h_half
+		3: pos.x += h_half; pos.z -= w_half
+
+	mi.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color     = Color(player_color.r, player_color.g, player_color.b, 0.85)
+	mat.transparency     = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode     = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode        = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = mat
+	mi.top_level         = true
+	add_child(mi)
+	mi.global_position   = pos + Vector3(0, quad_height_offset + 0.01, 0)
+	_flash_quads[sq_id]  = mi
+
+	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(mat, "albedo_color:a", 0.0, duration)
+	await tw.finished
+	if is_instance_valid(mi):
+		mi.queue_free()
+	_flash_quads.erase(sq_id)
 
 func update_owner(property_id: int, new_owner_client_id: int) -> void:
 	highlight_property(property_id, new_owner_client_id)

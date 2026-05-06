@@ -21,7 +21,8 @@ func run_dice_animation(val1: int, val2: int):
 	die1.start_rolling()
 	die2.start_rolling()
 	SoundManager.play_dice(val1,val2)
-	
+	_shake_container()  # secousse du conteneur (fire-and-forget)
+
 	# Attente de la fin de l'animation (ajustée à ton timer de chute)
 	await get_tree().create_timer(1.5).timeout
 	
@@ -44,6 +45,15 @@ func run_dice_animation(val1: int, val2: int):
 	await get_tree().create_timer(2.0).timeout  # laisse le résultat visible 2s
 	hide()
 	is_animating = false
+
+## Secousse rapide du panneau des dés pendant le roulement.
+func _shake_container() -> void:
+	var orig : Vector2 = $MenuFond.position
+	var shake := create_tween()
+	for _i in range(8):
+		shake.tween_property($MenuFond, "position",
+			orig + Vector2(randf_range(-5.0, 5.0), randf_range(-4.0, 4.0)), 0.06)
+	shake.tween_property($MenuFond, "position", orig, 0.05)
 
 func _animate_result_text():
 	var tween = create_tween()
