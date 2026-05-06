@@ -170,7 +170,7 @@ func _on_des_lances(payload: Dictionary):
 
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
 	Global.positions_joueurs[current_player_id] = move.new_pos
-	log.start_new_turn_log(get_username(current_player_id),d1+d2,GameData.PROPERTIES[move.new_pos]["name"])
+	log.start_new_turn_log(get_username(current_player_id), d1+d2, GameData.PROPERTIES[move.new_pos]["name"], current_player_id)
 
 	# ====================== EFFET CLASSE VOLEUR (CLASSE 1) ======================
 	if Global.classe1.has(current_player_id):

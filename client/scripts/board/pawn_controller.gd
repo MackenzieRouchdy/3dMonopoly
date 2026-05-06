@@ -96,6 +96,11 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		current_square = next_sq
 		step_reached.emit(current_square)
 
+	# Retour à l'orientation neutre (face "avant") après le déplacement
+	var return_tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return_tw.tween_property(self, "rotation:y", 0.0, 0.3)
+	await return_tw.finished
+
 	is_moving = false
 	movement_finished.emit(current_square)
 

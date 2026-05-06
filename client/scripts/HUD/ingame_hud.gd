@@ -108,9 +108,13 @@ var current_turn_label : RichTextLabel = null
 var current_turn_text : String = ""
 
 # Initialisation du log de tour
-func start_new_turn_log(player_name: String, roll: int, case_name: String):
-	# Suppression du gras [b], utilisation uniquement des couleurs pour la hiérarchie visuelle 
-	current_turn_text = "[color=yellow]%s[/color] a fait %d et s'arrête sur [color=aqua]%s[/color]" % [player_name, roll, case_name]
+func start_new_turn_log(player_name: String, roll: int, case_name: String, client_id: int = -1):
+	# Couleur du nom liée à la couleur plateau du joueur
+	var name_color_hex : String = "ffff00"  # jaune par défaut (fallback)
+	if client_id >= 0:
+		var col : Color = _get_player_color(client_id)
+		name_color_hex = col.to_html(false)  # "RRGGBB" sans alpha
+	current_turn_text = "[color=#%s]%s[/color] a fait %d et s'arrête sur [color=aqua]%s[/color]" % [name_color_hex, player_name, roll, case_name]
 	
 	var margin_container = MarginContainer.new()
 	margin_container.add_theme_constant_override("margin_left", 5)
