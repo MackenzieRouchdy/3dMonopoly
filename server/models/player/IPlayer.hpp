@@ -16,6 +16,7 @@ protected:
     bool eliminationHandled = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
+    int turnCount = 0;
     std::unique_ptr<IPlayerAbility> abilityState;
 
     std::string playerName;
@@ -26,6 +27,9 @@ public:
 
     IPlayer(int id, const std::string& name, int moneyStart);
     virtual ~IPlayer() = default;
+
+    virtual int getTurnCount() const { return turnCount; }
+    virtual void incrementTurnCount() { turnCount++; }
 
     virtual int getId() const { return id; }
     virtual std::string getName() const { return playerName; }

@@ -8,6 +8,7 @@ namespace Monopoly::Game {
         try {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
 
+            match->incrementPlayerTurn(msg.clientID);
             std::vector<int> eliminated = match->refreshMatchState();
 
             std::vector<int> allPlayers = match->getAllClientID();
@@ -22,6 +23,18 @@ namespace Monopoly::Game {
                 if (!eliminated.empty()) {
                     json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
                     o->update(elimMsg, allPlayers);
+                }
+            }
+
+            if (match->isFinished()) {
+                json leaderboard = match->getLeaderboard();
+                json endPayload = {
+                    {"winnerID", leaderboard[0]["clientID"]},
+                    {"classement", leaderboard}
+                };
+                json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+                for (IObserver* o : obs) {
+                    o->update(endMsg, allPlayers);
                 }
             }
 

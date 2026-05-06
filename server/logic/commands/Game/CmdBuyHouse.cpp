@@ -38,6 +38,18 @@ namespace Monopoly::Game {
                 }
             }
 
+            if (match->isFinished()) {
+                json leaderboard = match->getLeaderboard();
+                json endPayload = {
+                    {"winnerID", leaderboard[0]["clientID"]},
+                    {"classement", leaderboard}
+                };
+                json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+                for (IObserver* o : obs) {
+                    o->update(endMsg, allPlayers);
+                }
+            }
+
         } catch (const std::exception& e) {
             std::cout << "EXCEPTION BUY HOUSE: " << e.what() << std::endl;
 

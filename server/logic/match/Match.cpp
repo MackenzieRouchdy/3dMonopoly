@@ -235,8 +235,11 @@ void Match::incrementTurnsInJail(int clientID) {
     gameState.getPlayer(clientID).incrementTurnsInJail();
 }
 
+void Match::incrementPlayerTurn(int clientID) {
+    gameState.getPlayer(clientID).incrementTurnCount();
+}
+
 void Match::nextTurn() {
-    currentTurn++;
     gameState.nextTurn();
 }
 
@@ -376,6 +379,11 @@ bool Match::isPlayerActive(int playerId) const
 bool Match::isPlaying() const
 {
     return dynamic_cast<StatePlaying*>(state.get()) != nullptr;
+}
+
+bool Match::isFinished() const
+{
+    return dynamic_cast<StateFinished*>(state.get()) != nullptr;
 }
 
 bool Match::isValidPropertyId(int propertyId) const
@@ -560,12 +568,69 @@ std::vector<int> Match::refreshMatchState() {
         }
     }
 
-    bool turnsFinished = (numberTurn > 0 && currentTurn >= numberTurn);
+    bool turnsFinished = (numberTurn > 0);
+    if (turnsFinished) {
+        for (const auto& player : players) {
+            if (!player->getIsEliminated() && player->getTurnCount() < numberTurn) {
+                turnsFinished = false;
+                break;
+            }
+        }
+    }
     if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
 
     return newlyEliminated;
+}
+
+json Match::getLeaderboard() const {
+    const auto& players = gameState.getPlayers();
+    const auto& board = gameState.getBoard();
+
+    struct PlayerScore {
+        int clientID;
+        std::string username;
+        int money;
+        int netWorth;
+        bool isBankrupt;
+    };
+
+    std::vector<PlayerScore> scores;
+    for (const auto& p : players) {
+        int nw = p->getMoney();
+        for (const auto& tile : board) {
+            if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+                if (ownable->getOwnerId() == p->getId()) {
+                    nw += ownable->getPrice();
+                    if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                        nw += street->getHouseCount() * street->getHousePrice();
+                    }
+                }
+            }
+        }
+        scores.push_back({p->getId(), p->getName(), p->getMoney(), nw, p->isBankrupt()});
+    }
+
+    std::sort(scores.begin(), scores.end(), [](const PlayerScore& a, const PlayerScore& b) {
+        if (a.isBankrupt() != b.isBankrupt()) {
+            return !a.isBankrupt();
+        }
+        return a.netWorth > b.netWorth;
+    });
+
+    json classement = json::array();
+    for (size_t i = 0; i < scores.size(); ++i) {
+        classement.push_back({
+            {"rank", (int)(i + 1)},
+            {"clientID", scores[i].clientID},
+            {"username", scores[i].username},
+            {"money", scores[i].money},
+            {"netWorth", scores[i].netWorth}
+        });
+    }
+
+    return classement;
 }
 
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {

@@ -21,7 +21,6 @@ private:
     int clientOwnerId; 
     int mapID;
     int numberTurn;
-    int currentTurn = 0;
     int moneyStart;
 
     IOwnableTile& getProperty(int propertyID);
@@ -71,13 +70,16 @@ public:
     void incrementDoubleCount(int clientID);
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
+    void incrementPlayerTurn(int clientID);
     std::vector<int> refreshMatchState();
+    json getLeaderboard() const;
 
     // Validation & Helpers
     bool hasPlayer(int playerId) const;
     bool isCurrentPlayer(int playerId) const;
     bool isPlayerActive(int playerId) const;
     bool isPlaying() const;
+    bool isFinished() const;
     bool isValidPropertyId(int propertyId) const;
     bool playerOwnsProperty(int playerId, int propertyId) const;
     bool playerOwnsFullColorGroup(int playerId, int propertyId) const;

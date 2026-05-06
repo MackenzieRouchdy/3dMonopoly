@@ -29,11 +29,22 @@ namespace Monopoly::Game {
         });
 
         for (IObserver* o : obs) {
-            o->update(responseServerPush, allPlayers);
-
             if (!eliminated.empty()) {
                 json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
                 o->update(elimMsg, allPlayers);
+            }
+            o->update(responseServerPush, allPlayers);
+        }
+
+        if (match->isFinished()) {
+            json leaderboard = match->getLeaderboard();
+            json endPayload = {
+                {"winnerID", leaderboard[0]["clientID"]},
+                {"classement", leaderboard}
+            };
+            json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+            for (IObserver* o : obs) {
+                o->update(endMsg, allPlayers);
             }
         }
 
