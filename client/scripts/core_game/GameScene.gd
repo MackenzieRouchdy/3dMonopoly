@@ -10,7 +10,7 @@ extends Node3D
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/P3_Money,
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/P4_Money
 ]
-@onready var tour_label = $Control/LabelTours
+@onready var tour_label = $CanvasLayer/Control/LabelTours
 @onready var player_containers = [
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1,
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2,
@@ -105,7 +105,8 @@ func _on_tour_change(new_id: int):
 	var username = get_username(new_id)
 
 	Global.number_turn -=1
-	tour_label.text = "Tours restants : %d" %Global.number_turn
+	if tour_label:
+		tour_label.text = "Tours restants : %d" %Global.number_turn
 	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
 	_refresh_ui_state()
 
