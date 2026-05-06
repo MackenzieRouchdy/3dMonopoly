@@ -11,18 +11,22 @@ namespace Monopoly::Game {
                 match->resetAllPlayersReady();
                 match->nextTurn();
                 match->beginTurn();
-                match->refreshMatchState();
 
-                json payload = {
-                    {"currentClientID", match->getCurrentPlayerID()}
-                };
-
-                json responseServerPush =
-                    MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
+                std::vector<int> eliminated = match->refreshMatchState();
 
                 std::vector<int> allPlayers = match->getAllClientID();
+
+                json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {
+                    {"currentClientID", match->getCurrentPlayerID()}
+                });
+
                 for (IObserver* o : obs) {
                     o->update(responseServerPush, allPlayers);
+
+                    if (!eliminated.empty()) {
+                        json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                        o->update(elimMsg, allPlayers);
+                    }
                 }
             }
 

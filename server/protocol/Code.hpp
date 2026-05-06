@@ -82,7 +82,8 @@ namespace Codes {
             USE_CARD = 9,
             END_TURN = 10,
             GAME_ENDED = 11,
-            ET_READY = 12
+            ET_READY = 12,
+            PLAYER_ELIMINATED = 13
         };
     }
 

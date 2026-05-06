@@ -71,7 +71,7 @@ public:
     void incrementDoubleCount(int clientID);
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
-    void refreshMatchState();
+    std::vector<int> refreshMatchState();
 
     // Validation & Helpers
     bool hasPlayer(int playerId) const;

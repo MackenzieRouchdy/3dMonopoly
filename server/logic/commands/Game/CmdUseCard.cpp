@@ -13,21 +13,26 @@ namespace Monopoly::Game {
             }
 
             routeCardEffect(match, msg.clientID, cardID);
-            match->refreshMatchState();
 
-            json payload = {
+            std::vector<int> eliminated = match->refreshMatchState();
+
+            std::vector<int> allPlayers = match->getAllClientID();
+
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::USE_CARD, {
                 {"clientID", msg.clientID},
                 {"cardID", cardID},
                 {"newBalance", match->getPlayerMoney(msg.clientID)},
                 {"newPosition", match->getPlayerPosition(msg.clientID)},
                 {"inJail", match->isPlayerInJail(msg.clientID)}
-            };
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::USE_CARD, payload);
+            });
 
-            std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
             }
         } catch (const std::exception &e) {
             std::cout << "EXCEPTION USE CARD: " << e.what() << std::endl;

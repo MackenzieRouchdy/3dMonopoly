@@ -13,6 +13,7 @@ protected:
     bool inJail = false;
     int jailTime = 0;
     bool isEliminated = false;
+    bool eliminationHandled = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
     std::unique_ptr<IPlayerAbility> abilityState;
@@ -40,6 +41,8 @@ public:
     virtual void removeMoney(int amount);
     virtual bool isBankrupt() const;
     virtual bool getIsEliminated() const;
+    virtual bool getIsEliminationHandled() const;
+    virtual void setEliminationHandled(bool state);
 
     virtual int getPosition() const;
     virtual void setPosition(int pos);

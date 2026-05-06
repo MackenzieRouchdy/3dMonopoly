@@ -536,12 +536,16 @@ bool Match::isGameFinishedCondition() const {
     return activePlayers <= 1;
 }
 
-void Match::refreshMatchState() {
+std::vector<int> Match::refreshMatchState() {
+    std::vector<int> newlyEliminated;
     const auto& players = gameState.getPlayers();
     const auto& board = gameState.getBoard();
 
     for (const auto& player : players) {
-        if (player->isBankrupt()) {
+        if (player->isBankrupt() && !player->getIsEliminationHandled()) {
+            newlyEliminated.push_back(player->getId());
+            player->setEliminationHandled(true);
+
             // Give properties back to the bank and remove houses
             for (auto& tile : board) {
                 if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
@@ -560,6 +564,8 @@ void Match::refreshMatchState() {
     if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
+
+    return newlyEliminated;
 }
 
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {

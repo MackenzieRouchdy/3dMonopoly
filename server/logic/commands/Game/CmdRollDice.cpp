@@ -42,25 +42,23 @@ namespace Monopoly::Game {
                 applyConsequences(match, msg.clientID, d1, d2, &cardID);
 
             match->setTurnPhase(nextPhase);
-            match->refreshMatchState();
+            std::vector<int> eliminated = match->refreshMatchState();
 
-            json payload = {
+            std::vector<int> allPlayers = match->getAllClientID();
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, {
                 {"clientID", msg.clientID},
                 {"dice1", d1},
                 {"dice2", d2},
                 {"card", cardID}
-            };
-
-            std::cout << "[SERVER DEBUG] Player money " << match->getPlayerMoney(msg.clientID) << std::endl;
-
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
-
-            std::vector<int> asker = {msg.clientID};
-            std::vector<int> allPlayers = match->getAllClientID();
+            });
 
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {

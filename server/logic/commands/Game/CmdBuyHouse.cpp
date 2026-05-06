@@ -7,31 +7,35 @@ namespace Monopoly::Game {
         try {
             int propertyID = msg.data.at("propertyID");
             int housePrice = match->getHousePrice(propertyID);
+            int houseCount = msg.data.at("totalHouses");
 
             // Apply consequences
-            match->removePlayerMoney(msg.clientID, housePrice * msg.data.at("totalHouses"));
-            match->addHouseToProperty(propertyID, msg.data.at("totalHouses"));
+            match->removePlayerMoney(msg.clientID, housePrice * houseCount);
+            match->addHouseToProperty(propertyID, houseCount);
             if (match->getPlayerHasRolledDouble(msg.clientID)) {
                 match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
             } else {
                 match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
             }
 
-            match->refreshMatchState();
+            std::vector<int> eliminated = match->refreshMatchState();
 
-            json payload = {
+            std::vector<int> allPlayers = match->getAllClientID();
+
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::HOUSE_BUILT, {
                 {"clientID", msg.clientID},
                 {"propertyID", propertyID},
                 {"totalHouses", msg.data.at("totalHouses")},
                 {"newBalance", match->getPlayerMoney(msg.clientID)}
-            };
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::HOUSE_BUILT, payload);
-
-            std::vector<int> allPlayers = match->getAllClientID();
+            });
 
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {

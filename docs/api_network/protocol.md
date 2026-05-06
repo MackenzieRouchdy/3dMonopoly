@@ -1009,7 +1009,7 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": PLAYER_ELIMINATED,
     "payload": {
-      "clientID": int
+      "clientID": [int, int, ...]
     }
   }
 }</code></pre>

@@ -109,6 +109,14 @@ bool IPlayer::getIsEliminated() const {
     return this->isEliminated;
 }
 
+bool IPlayer::getIsEliminationHandled() const {
+    return this->eliminationHandled;
+}
+
+void IPlayer::setEliminationHandled(bool state) {
+    this->eliminationHandled = state;
+}
+
 void IPlayer::incrementTurnsInJail() {
     this->jailTime++;
 }

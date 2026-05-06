@@ -7,17 +7,22 @@ namespace Monopoly::Game {
     void CmdEndTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
-            match->refreshMatchState();
 
-            json payload = {
-                {"clientID", msg.clientID}
-            };
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::END_TURN, payload);
+            std::vector<int> eliminated = match->refreshMatchState();
 
             std::vector<int> allPlayers = match->getAllClientID();
+
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {
+                {"clientID", msg.clientID}
+            });
+
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {
