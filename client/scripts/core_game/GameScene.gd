@@ -62,6 +62,35 @@ func _on_intro_animation_finished():
 	intro_en_cours = false
 	_refresh_ui_state()
 
+# ── Compteur de tours : mise à jour + animation ────────────────────────────
+func _update_tour_label() -> void:
+	if not tour_label:
+		return
+	tour_label.text = "Tours restants : %d" % Global.number_turn
+
+	if intro_en_cours:
+		return  # pas d'animation pendant l'intro
+
+	# Laisser le layout calculer la taille avant d'animer le pivot
+	await get_tree().process_frame
+	tour_label.pivot_offset = tour_label.size / 2.0
+
+	if Global.number_turn <= 2:
+		# Urgence : rouge + clignotement rapide
+		tour_label.add_theme_color_override("font_color", Color(1.0, 0.15, 0.15))
+		var bounce = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		bounce.tween_property(tour_label, "scale", Vector2(1.35, 1.35), 0.1)
+		bounce.tween_property(tour_label, "scale", Vector2(1.0,  1.0),  0.15)
+		var pulse = create_tween().set_loops(4)
+		pulse.tween_property(tour_label, "modulate:a", 0.25, 0.2)
+		pulse.tween_property(tour_label, "modulate:a", 1.0,  0.2)
+	else:
+		tour_label.remove_theme_color_override("font_color")
+		tour_label.modulate = Color.WHITE
+		var bounce = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		bounce.tween_property(tour_label, "scale", Vector2(1.2, 1.2), 0.12)
+		bounce.tween_property(tour_label, "scale", Vector2(1.0, 1.0), 0.18)
+
 func _fin_tour(_player_id)->void:
 	ReseauManager.ready_next_turn()
 	return
@@ -104,10 +133,10 @@ func _on_tour_change(new_id: int):
 	des_en_cours = false
 	var username = get_username(new_id)
 
-	Global.number_turn -=1
-	if tour_label:
-		tour_label.text = "Tours restants : %d" %Global.number_turn
-	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
+	Global.number_turn -= 1
+	_update_tour_label()
+	if not intro_en_cours:
+		ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
 	_refresh_ui_state()
 
 # --- Lancer de dés (reçu du serveur) ---
@@ -294,6 +323,7 @@ func _on_propriete_achetee(client_id: int, prop_id: int):
 	var prop = GameData.PROPERTIES.get(prop_id)
 	ui.update_money(client_id,-prop.get("price"))
 	board.highlight_property(prop_id, client_id)
+	log.log_achat_propriete(get_username(client_id), prop.get("name", "?"), client_id)
 	ui.hide_all_popups()
 	_refresh_ui_state()
 
@@ -318,7 +348,9 @@ func _on_maison_construite(payload: Dictionary):
 	var has_hotel = (total >= 5)
 	
 	board.place_buildings(prop_id, total, has_hotel, client_id)
-	
+	var prop_name = GameData.PROPERTIES.get(prop_id, {}).get("name", "?")
+	log.log_construction(get_username(client_id), prop_name, nb_ajoutees, total, client_id)
+
 	if client_id == Global.my_client_id:
 		ui.hide_all_popups()
 		_refresh_ui_state()

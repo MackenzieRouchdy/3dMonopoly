@@ -78,12 +78,11 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		var dynamic_offset = _get_dynamic_offset(next_sq)
 		var dest : Vector3 = _square_positions[next_sq] + dynamic_offset
 
-		# Rotation vers la prochaine case
+		# Rotation vers la prochaine case (look_at pointe -Z vers la dest ; pas de PI flip)
 		var dir := dest - global_position
 		dir.y = 0.0
 		if not dir.is_zero_approx():
 			look_at(global_position + dir, Vector3.UP)
-			rotation.y += PI
 
 		# Animation rebond
 		var mid_pos : Vector3 = global_position.lerp(dest, 0.5) + Vector3(0, 0.4, 0)
@@ -95,6 +94,14 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 
 		current_square = next_sq
 		step_reached.emit(current_square)
+
+	# Normalise rotation.y dans [-PI, PI] pour que le tween de retour prenne
+	# toujours le chemin le plus court (évite le tour complet dans le mauvais sens).
+	rotation.y = fmod(rotation.y, TAU)
+	if rotation.y > PI:
+		rotation.y -= TAU
+	elif rotation.y < -PI:
+		rotation.y += TAU
 
 	# Retour à l'orientation neutre (face "avant") après le déplacement
 	var return_tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
