@@ -44,6 +44,8 @@ signal popup_finished
 @onready var prix_maisons_to_buy = $Control/AchatMaison/MarginContainer/VBoxContainer/PriceBlock/BuyPrice
 var money_labels : Dictionary = {}
 
+
+
 func _ready():
 	# 1. Connexion des boutons du HUD et de la Prison
 	btn_containers.roll.get_node("BoutonRollDice").pressed.connect(func(): roll_dice_pressed.emit())

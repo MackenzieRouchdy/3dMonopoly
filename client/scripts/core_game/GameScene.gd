@@ -10,7 +10,7 @@ extends Node3D
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player3/MarginContainer/ElementsPlayer/VBoxContainer/P3_Money,
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player4/MarginContainer/ElementsPlayer/VBoxContainer/P4_Money
 ]
-
+@onready var tour_label = $Control/LabelTours
 @onready var player_containers = [
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player1,
 	$CanvasLayer/Control/HUD/LeftPanel/Margin/PlayersContainer/Player2,
@@ -49,6 +49,8 @@ func _ready():
 	Reseau.fin_tour.connect(_fin_tour)
 	Reseau.carte_utilisee.connect(_sortir_prison)
 	SoundManager.play_music("music", SoundManager.lvl_music_settings)
+	Reseau.jeu_termine.connect(_on_jeu_termine)
+	Reseau.joueur_en_faillite.connect(_on_joueur_eliminé)
 
 	_on_jeu_demarre()
 	#ReseauManager.ready_next_turn()
@@ -94,7 +96,8 @@ func _on_tour_change(new_id: int):
 	des_en_cours = false
 	var username = get_username(new_id)
 
-
+	Global.number_turn -=1
+	tour_label.text = "Tours restants : %d" %Global.number_turn
 	ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
 	_refresh_ui_state()
 
@@ -404,3 +407,15 @@ func _on_joueur_eliminé(client_id:int):
 	# Masquer le bon container
 	if player_index != -1 and player_index < player_containers.size():
 		player_containers[player_index].visible = false
+		
+# --- Fin du jeu ---
+func _on_jeu_termine(winner_id: int,classement : Array):
+	#On bloque les controles
+	ui.set_controls(false,false)
+	ui.hide_all_popups()
+	Global.classement_final = classement
+	
+	#A implémenter pour de vrai quand j'aurai la scène
+	var winner_name = get_username(winner_id)
+	print(winner_name)
+	

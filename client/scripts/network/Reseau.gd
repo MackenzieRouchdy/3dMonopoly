@@ -32,7 +32,7 @@ signal maison_construite(data: Dictionary)
 signal hotel_construit(data: Dictionary)
 signal sorti_de_prison(client_id: int)
 signal joueur_en_faillite(client_id: int)
-signal jeu_termine(winner_id: int)
+signal jeu_termine(winner_id: int, classement:Array)
 signal carte_utilisee(client_id: int, card_id: int)
 
 # --- Signaux Server Push (Snapshot) ---
@@ -226,6 +226,7 @@ func _handle_event(event_type: int, payload: Dictionary):
 		#"GAME_STARTED"
 		3:
 			jeu_demarre.emit(payload)
+			Global.number_turn = int(payload.get("nombre_tour",999))
 			print("La partie commence")
 
 		# --- Tour ---
@@ -270,7 +271,10 @@ func _handle_event(event_type: int, payload: Dictionary):
 
 		#"GAME_ENDED"
 		11:
-			jeu_termine.emit(payload.get("winnerID", -1))
+			jeu_termine.emit(
+				payload.get("winnerID",-1),
+				payload.get("classement",[])
+			)
 
 		_:
 			print("eventType inconnu : ", event_type)

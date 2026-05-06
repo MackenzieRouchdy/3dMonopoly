@@ -38,6 +38,7 @@ var etat_prison: Dictionary = {} # {client_id : {"in_prison":bool, "tours_restan
 var cartes_prison: Dictionary = {} # {client_id : card_id}
 
 var current_client_id: int
+var classement_final: Array = []
 
 signal request_camera_global_view
 signal request_camera_pion_view
