@@ -577,6 +577,7 @@ std::vector<int> Match::refreshMatchState() {
             }
         }
     }
+
     if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
@@ -613,8 +614,8 @@ json Match::getLeaderboard() const {
     }
 
     std::sort(scores.begin(), scores.end(), [](const PlayerScore& a, const PlayerScore& b) {
-        if (a.isBankrupt() != b.isBankrupt()) {
-            return !a.isBankrupt();
+        if (a.isBankrupt != b.isBankrupt) {
+            return !a.isBankrupt;
         }
         return a.netWorth > b.netWorth;
     });
@@ -624,8 +625,6 @@ json Match::getLeaderboard() const {
         classement.push_back({
             {"rank", (int)(i + 1)},
             {"clientID", scores[i].clientID},
-            {"username", scores[i].username},
-            {"money", scores[i].money},
             {"netWorth", scores[i].netWorth}
         });
     }

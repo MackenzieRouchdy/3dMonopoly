@@ -1032,8 +1032,6 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
         {
           "rank": int,
           "clientID": int,
-          "username": "string",
-          "money": int,
           "netWorth": int
         }
       ]
