@@ -156,22 +156,38 @@ func _add_log_entry(bbcode_text: String) -> RichTextLabel:
 # ══════════════════════════════════════════════════════════════════
 # ── Icône carte sortie de prison ──────────────────────────────────
 
-## Ajoute dynamiquement une petite étiquette "🗝" sous le pseudo de chaque joueur.
-## Appelé depuis _ready() une fois les slots initialisés.
+## Ajoute dynamiquement une petite étiquette "🗝" sous l'avatar de chaque joueur.
+## On enveloppe l'Avatar dans un VBoxContainer [Avatar / icône] pour que l'icône
+## apparaisse visuellement sous l'image, dans la colonne gauche de ElementsPlayer.
 func _setup_prison_icons() -> void:
 	_prison_icons.clear()
 	for i in range(4):
-		if i >= _slot_labels.size():
+		if i >= _slot_avatars.size():
 			break
-		var vbox = _slot_labels[i].get_parent()  # VBoxContainer
-		var icon = Label.new()
-		icon.text = "🗝  Carte liberté"
+		var avatar_node : TextureRect = _slot_avatars[i]
+		var hbox = avatar_node.get_parent()   # ElementsPlayer (HBoxContainer)
+
+		# Créer un wrapper vertical [Avatar | icône]
+		var wrapper := VBoxContainer.new()
+		wrapper.alignment = BoxContainer.ALIGNMENT_CENTER
+
+		# Déplacer l'avatar dans le wrapper
+		hbox.remove_child(avatar_node)
+		wrapper.add_child(avatar_node)
+
+		# Icône sous l'avatar
+		var icon := Label.new()
+		icon.text = "🗝  Liberté"
 		icon.add_theme_color_override("font_color", Color(1.0, 0.85, 0.1))
 		icon.add_theme_font_size_override("font_size", 11)
 		icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		icon.hide()
-		vbox.add_child(icon)
-		vbox.move_child(icon, 1)   # juste sous le nom
+		wrapper.add_child(icon)
+
+		# Réinsérer le wrapper à la place de l'avatar (index 0 dans le HBoxContainer)
+		hbox.add_child(wrapper)
+		hbox.move_child(wrapper, 0)
+
 		_prison_icons.append(icon)
 
 ## Affiche ou cache l'icône pour le joueur donné.
