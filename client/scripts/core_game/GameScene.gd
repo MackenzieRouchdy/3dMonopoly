@@ -27,6 +27,7 @@ var des_deja_lances : bool = false     # true = déjà lancé ce tour
 var vient_de_sortir_prison : bool = false
 var des_en_cours : bool = false        # verrou animation/achat
 var pending_prison_clear : bool = false
+var intro_en_cours : bool = true       # true tant que l'animation d'intro n'est pas terminée
 
 func _ready():
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
@@ -52,11 +53,18 @@ func _ready():
 	Reseau.jeu_termine.connect(_on_jeu_termine)
 	Reseau.joueur_en_faillite.connect(_on_joueur_eliminé)
 
+	# Attendre la fin de l'animation d'intro avant d'autoriser les contrôles
+	board.intro_animation_finished.connect(_on_intro_animation_finished)
+
 	_on_jeu_demarre()
 	#ReseauManager.ready_next_turn()
+func _on_intro_animation_finished():
+	intro_en_cours = false
+	_refresh_ui_state()
+
 func _fin_tour(_player_id)->void:
 	ReseauManager.ready_next_turn()
-	return 
+	return
 # --- Initialisation du plateau ---
 func _on_jeu_demarre():
 	for p in Global.lobby_players:
@@ -328,7 +336,7 @@ func _on_sorti_de_prison(client_id: int):
 
 # --- Met à jour les boutons selon l'état du tour ---
 func _refresh_ui_state():
-	if not my_turn or des_en_cours:
+	if intro_en_cours or not my_turn or des_en_cours:
 		ui.set_controls(false, false)
 		return
 	

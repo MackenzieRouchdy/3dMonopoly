@@ -1,6 +1,8 @@
 # sandbox_board.gd
 extends Node3D
 
+signal intro_animation_finished
+
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
@@ -89,6 +91,8 @@ func _ready() -> void:
 	else:
 		push_error("❌ Impossible de trouver AnimationPlayer ou Camera3D2 dans Map1")
 		_camera.make_current()
+
+	intro_animation_finished.emit()
 
 	_camera.make_current()
 	#_build_debug_ui()
