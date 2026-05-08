@@ -496,12 +496,26 @@ func _on_jeu_termine(winner_id: int, classement: Array):
 	ui.hide_all_popups()
 	Global.classement_final = classement
 
-	# 1. Séquence cinématique 3D (lumières dorées, zoom, rebonds)
+	# ── Attendre la fin de toutes les animations en cours ─────────────────────
+	# 1. Déplacement de pion ou traitement des dés encore actif
+	while des_en_cours or elimination > 0:
+		await get_tree().process_frame
+
+	# 2. Si un pion était en mouvement (pion_animation==0 = en cours)
+	var pion_wait : float = 0.0
+	while Global.pion_animation == 0 and pion_wait < 5.0:
+		await get_tree().create_timer(0.1).timeout
+		pion_wait += 0.1
+
+	# 3. Laisser le temps aux popups (cartes chance, effets de classe) de finir
+	await get_tree().create_timer(1.5).timeout
+
+	# ── 1. Séquence cinématique 3D ────────────────────────────────────────────
 	await board.play_victory_sequence(winner_id)
 
-	# 2. Afficher l'écran de fin 2D
-	var EndGameScript = load("res://scripts/ui/EndGameScreen.gd")
-	var end_screen    = EndGameScript.new()
+	# ── 2. Écran de fin 2D ────────────────────────────────────────────────────
+	var EndGameScript : GDScript = load("res://scripts/ui/EndGameScreen.gd")
+	var end_screen    : CanvasLayer = EndGameScript.new()
 	end_screen.winner_id  = winner_id
 	end_screen.classement = classement
 	end_screen.scene_ref  = self
