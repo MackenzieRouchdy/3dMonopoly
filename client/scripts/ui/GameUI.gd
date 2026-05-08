@@ -7,6 +7,11 @@ signal buy_decision_received(accepted: bool)
 signal jail_pay_pressed
 signal jail_card_pressed
 signal popup_finished
+
+# ── Timer de tour (15 s → action par défaut) ─────────────────────────────────
+const TurnTimerScript = preload("res://scripts/ui/TurnTimer.gd")
+var _turn_timer : Control = null  # instancié dans _ready()
+
 # Références aux popups
 @onready var popups = {
 	"achat": $Control/BuyPropertyPopup,
@@ -47,24 +52,68 @@ var money_labels : Dictionary = {}
 
 
 func _ready():
+	# ── Création et positionnement du cercle timer ────────────────────────────
+	_turn_timer = TurnTimerScript.new()
+	# Ancré au bas-centre, au-dessus de la barre de boutons
+	_turn_timer.anchor_left   = 0.5
+	_turn_timer.anchor_right  = 0.5
+	_turn_timer.anchor_top    = 1.0
+	_turn_timer.anchor_bottom = 1.0
+	_turn_timer.offset_left   = -34.0   # moitié de la largeur (~68 px)
+	_turn_timer.offset_right  =  34.0
+	_turn_timer.offset_top    = -155.0  # au-dessus des boutons bas
+	_turn_timer.offset_bottom = -87.0
+	_turn_timer.z_index       = 10      # toujours devant le HUD
+	$Control.add_child(_turn_timer)
+
 	# 1. Connexion des boutons du HUD et de la Prison
-	btn_containers.roll.get_node("BoutonRollDice").pressed.connect(func(): roll_dice_pressed.emit())
-	btn_containers.end.get_node("BoutonEndTurn").pressed.connect(func(): end_turn_pressed.emit())
-	btn_containers.jail_roll.get_node("TextureButton").pressed.connect(func(): roll_dice_pressed.emit())
-	btn_containers.jail_pay.get_node("TextureButton").pressed.connect(func(): jail_pay_pressed.emit())
-	btn_containers.jail_card.get_node("TextureButton").pressed.connect(func(): jail_card_pressed.emit())
+	# → chaque bouton stoppe le timer AVANT d'émettre son signal
+	btn_containers.roll.get_node("BoutonRollDice").pressed.connect(func():
+		_stop_timer()
+		roll_dice_pressed.emit())
+	btn_containers.end.get_node("BoutonEndTurn").pressed.connect(func():
+		_stop_timer()
+		end_turn_pressed.emit())
+	btn_containers.jail_roll.get_node("TextureButton").pressed.connect(func():
+		_stop_timer()
+		roll_dice_pressed.emit())
+	btn_containers.jail_pay.get_node("TextureButton").pressed.connect(func():
+		_stop_timer()
+		jail_pay_pressed.emit())
+	btn_containers.jail_card.get_node("TextureButton").pressed.connect(func():
+		_stop_timer()
+		jail_card_pressed.emit())
 	btn_containers.maison_up.pressed.connect(_on_maison_up)
 	btn_containers.maison_down.pressed.connect(_on_maison_down)
-	btn_containers.maison_buy.pressed.connect(_on_maison_buy)
-	btn_containers.maison_pass.pressed.connect(func(): popups.achat_maison.hide())
-	
+	btn_containers.maison_buy.pressed.connect(func():
+		_stop_timer()
+		_on_maison_buy())
+	btn_containers.maison_pass.pressed.connect(func():
+		_stop_timer()
+		popups.achat_maison.hide())
+
 	# 2. Connexion du popup d'achat (achat.gd)
 	# On branche uniquement le signal 'choice_made' qui existe dans ton script
-	popups.achat.choice_made.connect(_on_buy_choice_received)
+	# → stoppe le timer dès que le joueur a choisi (acheté OU refusé)
+	popups.achat.choice_made.connect(func(accepted: bool):
+		_stop_timer()
+		_on_buy_choice_received(accepted))
 
 # Fonction de relais pour la GameScene
 func _on_buy_choice_received(accepted: bool):
 	buy_decision_received.emit(accepted)
+
+# ── Helpers timer ─────────────────────────────────────────────────────────────
+
+## Démarre le compte à rebours avec un callback "action par défaut".
+func _start_timer(default_callback: Callable) -> void:
+	if _turn_timer:
+		_turn_timer.start(default_callback)
+
+## Stoppe le timer (joueur a agi à temps).
+func _stop_timer() -> void:
+	if _turn_timer:
+		_turn_timer.stop()
 
 # --- RESTE DU CODE (SANS CHANGEMENT) ---
 
@@ -111,6 +160,17 @@ func update_prison_ui(tours: int, has_card: bool):
 	btn_containers.jail_card.visible = has_card and (tours > 1)
 	popups.prison.show()
 
+	# ── Timer prison : action par défaut = lancer les dés (ou payer si dernier tour) ──
+	if tours > 1:
+		_start_timer(func():
+			_stop_timer()
+			roll_dice_pressed.emit())
+	else:
+		# Dernier tour en prison : payer obligatoire
+		_start_timer(func():
+			_stop_timer()
+			jail_pay_pressed.emit())
+
 func text_tour_change(text: String):
 	label_turn.text = text
 	label_turn.show()
@@ -135,12 +195,22 @@ func show_move_preview(steps: int, dest_name: String, direction: String = "") ->
 
 func set_controls(can_roll: bool, can_end: bool):
 	btn_containers.roll.visible = can_roll
-	btn_containers.end.visible = can_end
+	btn_containers.end.visible  = can_end
+
+	# ── Timer : démarre si un bouton devient actif, s'arrête sinon ──────────
+	if can_roll:
+		# Action par défaut : lancer les dés automatiquement
+		_start_timer(func(): roll_dice_pressed.emit())
+	elif can_end:
+		# Action par défaut : fin de tour automatique
+		_start_timer(func(): end_turn_pressed.emit())
+	else:
+		_stop_timer()
 
 func show_popup(type: String, data = null):
 	if not popups.has(type):
 		return
-		
+
 	if type == "achat":
 		popups.achat.show_property(data)
 	elif type  == "chance":
@@ -148,9 +218,16 @@ func show_popup(type: String, data = null):
 	elif type == "community":
 		SoundManager.play_coffre()
 		popups[type].show_card(data)
-		
-	
+
+
 	popups[type].show()
+
+	# ── Timer pour le popup d'achat uniquement ───────────────────────────────
+	if type == "achat":
+		# Action par défaut : refuser l'achat (passer)
+		_start_timer(func():
+			if popups.achat.visible:
+				popups.achat._on_btn_deny_pressed())
 
 	# LOGIQUE AUTO-HIDE :
 	# Si c'est une taxe ou une carte, on attend 4s puis on cache
@@ -160,6 +237,7 @@ func show_popup(type: String, data = null):
 		popup_finished.emit() # On prévient que le temps est écoulé
 
 func hide_all_popups():
+	_stop_timer()
 	for p in popups.values():
 		p.hide()
 		
@@ -181,6 +259,11 @@ func show_popup_maison(prop_id: int):
 	_current_prop_house_price = prop.get("house_cost",0)
 	_refresh_maison_ui()
 	popups.achat_maison.show()
+
+	# ── Timer maison : action par défaut = passer (ne rien acheter) ──────────
+	_start_timer(func():
+		if popups.achat_maison.visible:
+			popups.achat_maison.hide())
 
 func _refresh_maison_ui():
 	nb_maisons_current.text = str(_maisons_actuelles) + " → " + str(_maisons_actuelles + _maison_compteur)
