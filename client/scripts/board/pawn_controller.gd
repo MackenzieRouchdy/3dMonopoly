@@ -110,6 +110,7 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	await return_tw.finished
 
 	is_moving = false
+	Global.pion_animation = 1
 	movement_finished.emit(current_square)
 
 func _valid(sq: int) -> bool:

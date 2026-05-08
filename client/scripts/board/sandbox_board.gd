@@ -406,7 +406,6 @@ func _on_pion_step(sq: int, client_id: int) -> void:
 
 func _on_pion_finished(sq: int, client_id: int) -> void:
 	print("✅ Joueur %d arrivé à la case %d" % [client_id, sq])
-	Global.pion_animation = 1
 
 
 func _get_pawn(client_id: int):
