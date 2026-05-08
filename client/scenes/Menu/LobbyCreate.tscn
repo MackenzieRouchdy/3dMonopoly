@@ -119,10 +119,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=1697448869]
 custom_minimum_size = Vector2(60, 100)
@@ -159,10 +155,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1690946027]
 custom_minimum_size = Vector2(60, 100)
@@ -216,10 +208,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/ilimite" unique_id=889183519]
 layout_mode = 1
@@ -265,10 +253,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/20tours" unique_id=1307672031]
 layout_mode = 1
@@ -312,10 +296,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/30tours" unique_id=2063456964]
 layout_mode = 1
@@ -359,10 +339,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/40tours" unique_id=145245435]
 layout_mode = 1
@@ -406,10 +382,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ToursSection/ToursContainer/50tours" unique_id=1437991944]
 layout_mode = 1
@@ -470,10 +442,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1000" unique_id=948792044]
 layout_mode = 1
@@ -517,10 +485,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent1500" unique_id=510306600]
 layout_mode = 1
@@ -564,10 +528,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent200" unique_id=934038275]
 layout_mode = 1
@@ -611,10 +571,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/ArgentSection/ArgentContainer/argent3000" unique_id=844889540]
 layout_mode = 1
@@ -659,10 +615,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/CreateButton" unique_id=1913589308]
 layout_mode = 1
@@ -706,10 +658,6 @@ script = ExtResource("7_3wi6f")
 normal_scale = null
 hover_scale = null
 pressed_scale = null
-normal_color = null
-hover_color = null
-pressed_color = null
-selected_color = null
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/Content/Leave" unique_id=1790408261]
 layout_mode = 1
