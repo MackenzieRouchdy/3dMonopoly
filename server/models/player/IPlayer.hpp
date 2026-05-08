@@ -13,6 +13,7 @@ protected:
     bool inJail = false;
     int jailTime = 0;
     bool isEliminated = false;
+    int rank = 0;
     bool eliminationHandled = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
@@ -47,6 +48,9 @@ public:
     virtual bool getIsEliminated() const;
     virtual bool getIsEliminationHandled() const;
     virtual void setEliminationHandled(bool state);
+
+    virtual int getRank() const { return rank; }
+    virtual void setRank(int r) { rank = r; }
 
     virtual int getPosition() const;
     virtual void setPosition(int pos);

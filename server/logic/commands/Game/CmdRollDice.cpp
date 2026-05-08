@@ -42,7 +42,8 @@ namespace Monopoly::Game {
                 applyConsequences(match, msg.clientID, d1, d2, &cardID);
 
             match->setTurnPhase(nextPhase);
-            std::vector<int> eliminated = match->refreshMatchState();
+            RefreshResult refresh = match->refreshMatchState();
+            std::vector<int> eliminated = refresh.newlyEliminated;
 
             std::vector<int> allPlayers = match->getAllClientID();
             json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, {
@@ -58,6 +59,11 @@ namespace Monopoly::Game {
                 if (!eliminated.empty()) {
                     json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
                     o->update(elimMsg, allPlayers);
+                }
+
+                if (refresh.turnChanged) {
+                    json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {{"currentClientID", match->getCurrentPlayerID()}});
+                    o->update(turnMsg, allPlayers);
                 }
             }
 

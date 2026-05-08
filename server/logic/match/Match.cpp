@@ -544,15 +544,29 @@ bool Match::isGameFinishedCondition() const {
     return activePlayers <= 1;
 }
 
-std::vector<int> Match::refreshMatchState() {
-    std::vector<int> newlyEliminated;
+RefreshResult Match::refreshMatchState() {
+    RefreshResult result;
     const auto& players = gameState.getPlayers();
     const auto& board = gameState.getBoard();
+    int currentPlayerBefore = getCurrentPlayerID();
 
     for (const auto& player : players) {
         if (player->isBankrupt() && !player->getIsEliminationHandled()) {
-            newlyEliminated.push_back(player->getId());
+            result.newlyEliminated.push_back(player->getId());
             player->setEliminationHandled(true);
+
+            if (player->getId() == currentPlayerBefore) {
+                result.turnChanged = true;
+            }
+
+            // Calculate rank: number of players alive yet + 1
+            int aliveCount = 0;
+            for (const auto& p : players) {
+                if (!p->isBankrupt()) {
+                    aliveCount++;
+                }
+            }
+            player->setRank(aliveCount + 1);
 
             // Give properties back to the bank and remove houses
             for (auto& tile : board) {
@@ -566,6 +580,13 @@ std::vector<int> Match::refreshMatchState() {
                 }
             }
         }
+    }
+
+    if (result.turnChanged && !isGameFinishedCondition()) {
+        nextTurn();
+        beginTurn();
+    } else {
+        result.turnChanged = false;
     }
 
     bool turnsFinished = (numberTurn > 0);
@@ -582,7 +603,7 @@ std::vector<int> Match::refreshMatchState() {
         setState(std::make_unique<StateFinished>());
     }
 
-    return newlyEliminated;
+    return result;
 }
 
 json Match::getLeaderboard() const {
@@ -613,9 +634,16 @@ json Match::getLeaderboard() const {
         scores.push_back({p->getId(), p->getName(), p->getMoney(), nw, p->isBankrupt()});
     }
 
-    std::sort(scores.begin(), scores.end(), [](const PlayerScore& a, const PlayerScore& b) {
+    std::sort(scores.begin(), scores.end(), [&](const PlayerScore& a, const PlayerScore& b) {
         if (a.isBankrupt != b.isBankrupt) {
             return !a.isBankrupt;
+        }
+        if (a.isBankrupt) {
+            int rankA = gameState.getPlayer(a.clientID).getRank();
+            int rankB = gameState.getPlayer(b.clientID).getRank();
+            if (rankA != rankB && rankA != 0 && rankB != 0) {
+                return rankA < rankB;
+            }
         }
         return a.netWorth > b.netWorth;
     });

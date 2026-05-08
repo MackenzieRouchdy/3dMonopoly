@@ -12,6 +12,11 @@
 
 using json = nlohmann::json;
 
+struct RefreshResult {
+    std::vector<int> newlyEliminated;
+    bool turnChanged = false;
+};
+
 class Match {
 private:
     int id;
@@ -71,7 +76,7 @@ public:
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
     void incrementPlayerTurn(int clientID);
-    std::vector<int> refreshMatchState();
+    RefreshResult refreshMatchState();
     json getLeaderboard() const;
 
     // Validation & Helpers

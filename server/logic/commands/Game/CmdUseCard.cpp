@@ -14,7 +14,8 @@ namespace Monopoly::Game {
 
             routeCardEffect(match, msg.clientID, cardID);
 
-            std::vector<int> eliminated = match->refreshMatchState();
+            RefreshResult refresh = match->refreshMatchState();
+            std::vector<int> eliminated = refresh.newlyEliminated;
 
             std::vector<int> allPlayers = match->getAllClientID();
 
@@ -32,6 +33,11 @@ namespace Monopoly::Game {
                 if (!eliminated.empty()) {
                     json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
                     o->update(elimMsg, allPlayers);
+                }
+
+                if (refresh.turnChanged) {
+                    json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {{"currentClientID", match->getCurrentPlayerID()}});
+                    o->update(turnMsg, allPlayers);
                 }
             }
 
