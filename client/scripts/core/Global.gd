@@ -43,3 +43,17 @@ var pion_animation = 0
 signal request_camera_global_view
 signal request_camera_pion_view
 var is_global_view: bool = true
+
+# ── Statistiques de fin de partie ─────────────────────────────────────────────
+var loyer_total_percu  : Dictionary = {}   # { client_id: int }  loyer encaissé
+var nb_passages_prison : Dictionary = {}   # { client_id: int }  fois envoyé en prison
+
+func reset_stats() -> void:
+	loyer_total_percu.clear()
+	nb_passages_prison.clear()
+
+func add_loyer(client_id: int, montant: int) -> void:
+	loyer_total_percu[client_id] = loyer_total_percu.get(client_id, 0) + montant
+
+func add_prison(client_id: int) -> void:
+	nb_passages_prison[client_id] = nb_passages_prison.get(client_id, 0) + 1

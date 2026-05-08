@@ -48,7 +48,10 @@ func _ready():
 	Reseau.sorti_de_prison.connect(_on_sorti_de_prison)
 	Reseau.maison_construite.connect(_on_maison_construite)
 	Reseau.fin_tour.connect(_fin_tour)
-	Reseau.carte_utilisee.connect(_sortir_prison)
+	# FIX : était connecté à _sortir_prison (1 param) → le signal envoie 2 params,
+	# et _sortir_prison ne nettoyait pas Global.cartes_prison.
+	# On connecte maintenant à _on_use_card qui gère les deux arguments correctement.
+	Reseau.carte_utilisee.connect(_on_use_card)
 	SoundManager.play_music("music", SoundManager.lvl_music_settings)
 	Reseau.jeu_termine.connect(_on_jeu_termine)
 	Reseau.joueur_en_faillite.connect(_on_joueur_eliminé)
@@ -271,6 +274,7 @@ func _analyser_case(pos: int, dice_sum: int):
 				SoundManager.play_loyer()
 				ui.update_money(current_player_id, -rent)
 				ui.update_money(owner, rent)
+				Global.add_loyer(owner, rent)   # ← stat : loyer encaissé
 				log.log_payer_loyer(get_username(current_player_id), get_username(owner), GameData.PROPERTIES.get(pos, {}).get("name", "?"), rent, current_player_id, owner, pos)
 				await get_tree().create_timer(1.5).timeout
 			else:
@@ -413,6 +417,7 @@ func _teleport_jail():
 	var id_prisonnier = current_player_id
 	Global.etat_prison[id_prisonnier] = {"in_prison": true, "tours_restants": 3}
 	Global.positions_joueurs[id_prisonnier] = 10
+	Global.add_prison(id_prisonnier)   # ← stat : passage en prison
 	await board.play_prison_animation(id_prisonnier)
 	
 	if my_turn:
@@ -421,64 +426,84 @@ func _teleport_jail():
 		ui.set_controls(false, true)
 		
 		
-# --- Use card suite à push server (pour l'instant la seule carte utilisable est sortie de prison) ---
-func _on_use_card(clientID: int,cardID: int):
+# --- Use card suite à push server ---
+func _on_use_card(clientID: int, cardID: int):
+	# Toute carte de sortie de prison (Chance 103, Caisse de Communauté 203)
+	# déclenche la libération. On garde la vérification au cas où d'autres
+	# types de cartes utilisables seraient ajoutés plus tard.
 	if cardID == 103 or cardID == 203:
-		_sortir_prison(clientID)
+		_sortir_prison(clientID, cardID)
 	else:
-		return
-	
-# --- Sortir de prison (Sortie de prison par carte suite à push server) ---
-func _sortir_prison(clientID:int):
-	Global.etat_prison[clientID] = {"in_prison":false,"tours_restants":0}
+		print("Carte utilisée non gérée côté client : cardID=", cardID)
+
+# --- Sortir de prison par carte (push serveur) ---
+func _sortir_prison(clientID: int, _cardID: int = -1):
+	# 1. Nettoyer l'état prison
+	Global.etat_prison.erase(clientID)          # FIX : erase() au lieu de set à false
+	# 2. Retirer la carte de la main du joueur
+	Global.cartes_prison.erase(clientID)        # FIX : la carte est consommée
+	# 3. Mettre à jour l'icône HUD
 	log.update_prison_card_icon(clientID, false)
-	if my_turn:
+	if my_turn and clientID == Global.my_client_id:
 		ui.hide_all_popups()
 		des_deja_lances = false
-		ui.set_controls(true,false)
+		_refresh_ui_state()   # FIX : utiliser _refresh_ui_state() pour remettre les boutons proprement
 		
 # --- Elimination d'un joueur ---
-func _on_joueur_eliminé(client_id:int):
-	elimination = elimination +1
-	while 	Global.pion_animation == 0:
+func _on_joueur_eliminé(client_id: int):
+	elimination += 1
+	# Attendre que le pion ait fini son déplacement courant
+	while Global.pion_animation == 0:
 		await get_tree().create_timer(0.1).timeout
-		
-	await get_tree().create_timer(5).timeout
+
+	# Bloquer l'UI si c'est le joueur local
 	if client_id == Global.my_client_id:
 		ui.set_controls(false, false)
 		ui.hide_all_popups()
 
-		
 	log.log_faillite(get_username(client_id), client_id)
+
+	# ── Animation de faillite (nouveau) ──────────────────────────────────────
+	await board.play_bankruptcy_animation(client_id)
+
+	# Nettoyer propriétés et bâtiments
 	for property_id in Global.proprietes_joueurs.keys():
 		if Global.proprietes_joueurs[property_id] == client_id:
 			board.clear_property_highlight(property_id)
 			board.clear_buildings(property_id)
 
-	board._pawns[client_id].queue_free()
-	board._pawns.erase(client_id)
+	# Supprimer le pion (le nœud a déjà été enfoncé dans le sol par l'animation)
+	if board._pawns.has(client_id):
+		board._pawns[client_id].queue_free()
+		board._pawns.erase(client_id)
 	board._pawn_indices.erase(client_id)
-	
+
 	MonopolyLogic.cleanup_player(client_id)
-	# Trouver l'index dans lobby_players
-	var player_index = -1
+
+	# Masquer le slot HUD du joueur éliminé
+	var player_index := -1
 	for i in range(Global.lobby_players.size()):
 		if Global.lobby_players[i].get("clientID") == client_id:
 			player_index = i
 			break
-
-	# Masquer le bon container
 	if player_index != -1 and player_index < player_containers.size():
 		player_containers[player_index].visible = false
-	elimination = elimination -1
+
+	elimination -= 1
 # --- Fin du jeu ---
-func _on_jeu_termine(winner_id: int,classement : Array):
-	#On bloque les controles
-	ui.set_controls(false,false)
+func _on_jeu_termine(winner_id: int, classement: Array):
+	ui.set_controls(false, false)
 	ui.hide_all_popups()
 	Global.classement_final = classement
-	
-	#A implémenter pour de vrai quand j'aurai la scène
-	var winner_name = get_username(winner_id)
-	print(winner_name)
+
+	# 1. Séquence cinématique 3D (lumières dorées, zoom, rebonds)
+	await board.play_victory_sequence(winner_id)
+
+	# 2. Afficher l'écran de fin 2D
+	var EndGameScript = load("res://scripts/ui/EndGameScreen.gd")
+	var end_screen    = EndGameScript.new()
+	end_screen.winner_id  = winner_id
+	end_screen.classement = classement
+	end_screen.scene_ref  = self
+	add_child(end_screen)
 	

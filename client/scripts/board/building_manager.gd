@@ -124,3 +124,23 @@ func _get_side(sq: int) -> int:
 	if sq < 20: return 1
 	if sq < 30: return 2
 	return 3
+
+# ── Séquence de victoire : teinte dorée + scale-up des bâtiments du gagnant ──
+func glorify_player_buildings(winner_client_id: int) -> void:
+	for prop_id in _buildings.keys():
+		if Global.proprietes_joueurs.get(prop_id, -1) != winner_client_id:
+			continue
+		for node in _buildings[prop_id]:
+			if not is_instance_valid(node):
+				continue
+			# Teinte dorée sur le mesh
+			var mesh_node : MeshInstance3D = node.get_node_or_null("HouseMesh")
+			if mesh_node:
+				var mat := StandardMaterial3D.new()
+				mat.albedo_color      = Color(1.0, 0.82, 0.1)   # or
+				mat.emission_enabled  = true
+				mat.emission          = Color(1.0, 0.72, 0.0) * 0.6
+				mesh_node.material_override = mat
+			# Scale-up vers le haut avec rebond
+			var tw := node.create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+			tw.tween_property(node, "scale", node.scale * 2.2, 0.8)

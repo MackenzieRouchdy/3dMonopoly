@@ -383,6 +383,94 @@ func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_cl
 func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
 
+# ── Animation de faillite : pion tourne, s'enfonce, disparaît ────────────────
+func play_bankruptcy_animation(client_id: int) -> void:
+	var pawn = _get_pawn(client_id)
+	if pawn == null:
+		return
+
+	_animations_running = true
+
+	# 1. Caméra sur le pion condamné
+	focus_camera_on_player(client_id)
+
+	# 2. Flash écran noir (réutilise le mécanisme de rent_hurt)
+	var canvas := CanvasLayer.new()
+	var rect   := ColorRect.new()
+	rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(rect)
+	get_tree().root.add_child(canvas)
+	var flash_tw := canvas.create_tween()
+	flash_tw.tween_property(rect, "color:a", 0.6,  0.3).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_property(rect, "color:a", 0.0,  1.2).set_trans(Tween.TRANS_QUAD)
+
+	# 3. Pion : spin rapide + enfoncement simultanés (parallel tween)
+	var origin_y    : float   = pawn.global_position.y
+	var sink_target : Vector3 = pawn.global_position + Vector3(0, -2.5, 0)
+
+	var motion_tw := pawn.create_tween().set_parallel(true)
+	# rotation Y × 4 tours en 1.5 s
+	motion_tw.tween_property(pawn, "rotation:y",
+		pawn.rotation.y + TAU * 4.0, 1.5) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	# enfoncement progressif
+	motion_tw.tween_property(pawn, "global_position", sink_target, 1.8) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	await motion_tw.finished
+
+	# 4. Nettoyage canvas flash
+	await flash_tw.finished
+	canvas.queue_free()
+
+	_animations_running = false
+
+# ── Séquence de victoire : lumières dorées + bâtiments glorifiés ─────────────
+func play_victory_sequence(winner_id: int) -> void:
+	_animations_running = true
+
+	# 1. Shake de caméra
+	if _camera.has_method("shake"):
+		_camera.shake(1.2, 0.5)
+
+	# 2. Flash doré bref
+	var canvas := CanvasLayer.new()
+	var rect   := ColorRect.new()
+	rect.color = Color(1.0, 0.85, 0.0, 0.0)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(rect)
+	get_tree().root.add_child(canvas)
+	var flash_tw := canvas.create_tween()
+	flash_tw.tween_property(rect, "color:a", 0.45, 0.25).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_property(rect, "color:a", 0.0,  0.8).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_callback(canvas.queue_free)
+
+	# 3. Surbrillance dorée de toutes les propriétés du gagnant
+	for prop_id in Global.proprietes_joueurs.keys():
+		if Global.proprietes_joueurs[prop_id] == winner_id:
+			var nb_h := Global.maisons_proprietes.get(prop_id, 0)
+			_highlighter.highlight_property(prop_id, winner_id, nb_h)
+
+	# 4. Scale-up des bâtiments du gagnant (effet "empire")
+	_building_manager.glorify_player_buildings(winner_id)
+
+	# 5. Zoom caméra sur le pion gagnant
+	await get_tree().create_timer(0.5).timeout
+	focus_camera_on_player(winner_id)
+
+	# 6. Rebond de victoire du pion gagnant
+	var pawn = _get_pawn(winner_id)
+	if pawn != null:
+		var base_y : float = pawn.global_position.y
+		for _i in range(3):
+			var bounce_tw := pawn.create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			bounce_tw.tween_property(pawn, "global_position:y", base_y + 0.6, 0.25)
+			bounce_tw.tween_property(pawn, "global_position:y", base_y,       0.35)
+			await bounce_tw.finished
+
+	_animations_running = false
+
 func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
 	var pawn = _get_pawn(victim_id)
 	if pawn == null:

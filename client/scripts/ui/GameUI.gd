@@ -61,8 +61,8 @@ func _ready():
 	_turn_timer.anchor_bottom = 1.0
 	_turn_timer.offset_left   = -34.0   # moitié de la largeur (~68 px)
 	_turn_timer.offset_right  =  34.0
-	_turn_timer.offset_top    = -155.0  # au-dessus des boutons bas
-	_turn_timer.offset_bottom = -87.0
+	_turn_timer.offset_top    = -72.0   # juste SOUS les boutons bas
+	_turn_timer.offset_bottom = -4.0
 	_turn_timer.z_index       = 10      # toujours devant le HUD
 	$Control.add_child(_turn_timer)
 
