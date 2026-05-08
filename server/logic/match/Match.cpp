@@ -101,7 +101,7 @@ void Match::setPlayerReadyToStartGame(int clientID) {
 bool Match::areAllPlayersReady() const {
     const auto& playerList = gameState.getPlayers();
     for (const auto& p : playerList) {
-        if (!p->checkIsReady()) {
+        if (!p->getIsEliminated() && !p->checkIsReady()) {
             return false;
         }
     }
@@ -112,7 +112,7 @@ bool Match::areAllPlayersReady() const {
 bool Match::areAllPlayersReadyToPlay() const {
     const auto& playerList = gameState.getPlayers();
     for (const auto& p : playerList) {
-        if (!p->checkIsReadyToStartGame()) {
+        if (!p->getIsEliminated() && !p->checkIsReadyToStartGame()) {
             return false;
         }
     }
