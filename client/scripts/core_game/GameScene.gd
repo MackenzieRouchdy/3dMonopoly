@@ -442,7 +442,8 @@ func _on_joueur_eliminé(client_id:int):
 	elimination = elimination +1
 	while 	Global.pion_animation == 0:
 		await get_tree().create_timer(0.1).timeout
-	await get_tree().create_timer(4).timeout
+		
+	await get_tree().create_timer(5).timeout
 	if client_id == Global.my_client_id:
 		ui.set_controls(false, false)
 		ui.hide_all_popups()
