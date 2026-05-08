@@ -39,7 +39,7 @@ var cartes_prison: Dictionary = {} # {client_id : card_id}
 
 var current_client_id: int
 var classement_final: Array = []
-
+var pion_animation = 0
 signal request_camera_global_view
 signal request_camera_pion_view
 var is_global_view: bool = true

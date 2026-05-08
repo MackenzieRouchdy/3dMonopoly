@@ -65,6 +65,7 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	if not _valid(from_sq) or not _valid(to_sq):
 		push_error("PawnController.move_to : indices invalides (%d → %d)" % [from_sq, to_sq])
 		return
+	Global.pion_animation = 0
 	if is_moving:
 		await movement_finished
 

@@ -434,6 +434,10 @@ func _sortir_prison(clientID:int):
 		
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id:int):
+	while 	Global.pion_animation == 0:
+		await get_tree().create_timer(0.1).timeout
+
+
 	log.log_faillite(get_username(client_id), client_id)
 	for property_id in Global.proprietes_joueurs.keys():
 		if Global.proprietes_joueurs[property_id] == client_id:
