@@ -108,33 +108,30 @@ func _build_ui() -> void:
 	stats_grid.add_theme_constant_override("v_separation", 6)
 	vbox.add_child(stats_grid)
 
-	for header : String in ["Joueur", "Loyer encaissé", "Prisons"]:
+	for header : String in ["Joueur", "Argent", "Valeur nette"]:
 		stats_grid.add_child(_make_label(header, FONT_SMALL, Color(0.8, 0.8, 0.8), true))
 
-	# Construire la liste d'IDs typée pour éviter int(Variant)
-	var display_ids : Array[int] = []
-	var source : Array = classement if classement.size() > 0 else [winner_id]
-	for raw in source:
-		# raw vient du JSON → peut être int ou float ; on force en int via l'assignation typée
-		var typed_id : int = raw
-		display_ids.append(typed_id)
+	# classement est un Array de Dictionary :
+	# { "rank": int, "clientID": int, "username": string, "money": int, "netWorth": int }
+	var entries : Array = classement if classement.size() > 0 else []
 
 	var rank_icons : Array[String] = ["🥇", "🥈", "🥉", "4️⃣"]
-	for i in range(display_ids.size()):
-		var pid        : int    = display_ids[i]
-		var name_str   : String = _get_username(pid)
-		var loyer_str  : String = str(Global.loyer_total_percu.get(pid, 0)) + " M"
-		var prison_str : String = str(Global.nb_passages_prison.get(pid, 0)) + "x"
+	for i in range(entries.size()):
+		var entry      : Dictionary = entries[i]
+		var pid        : int    = int(entry.get("clientID", -1))
+		var name_str   : String = str(entry.get("username", "Joueur " + str(pid)))
+		var money_str  : String = str(int(entry.get("money",    0))) + " M"
+		var worth_str  : String = str(int(entry.get("netWorth", 0))) + " M"
 		var row_color  : Color  = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
 		var icon       : String = rank_icons[i] if i < rank_icons.size() else "  "
 
 		stats_grid.add_child(_make_label(icon + " " + name_str, FONT_BODY, row_color, false))
-		stats_grid.add_child(_make_label(loyer_str,  FONT_BODY, row_color, false))
-		stats_grid.add_child(_make_label(prison_str, FONT_BODY, row_color, false))
+		stats_grid.add_child(_make_label(money_str, FONT_BODY, row_color, false))
+		stats_grid.add_child(_make_label(worth_str, FONT_BODY, row_color, false))
 
 	vbox.add_child(_make_separator())
 
-	if display_ids.size() > 1:
+	if entries.size() > 1:
 		var loser_msg : String = LOSER_MESSAGES[randi() % LOSER_MESSAGES.size()]
 		vbox.add_child(_make_label("💬  " + loser_msg, FONT_SMALL, Color(0.55, 0.55, 0.55), false))
 
@@ -227,8 +224,11 @@ func _add_border(parent: Control, color: Color, thickness: int) -> void:
 
 # ═════════════════════════════════════════════════════════════════════════════
 func _get_username(client_id: int) -> String:
-	if scene_ref and scene_ref.has_method("get_username"):
-		return scene_ref.get_username(client_id)
+	# Cherche d'abord dans le classement reçu du serveur
+	for entry in classement:
+		if entry is Dictionary and int(entry.get("clientID", -1)) == client_id:
+			return str(entry.get("username", "Joueur " + str(client_id)))
+	# Fallback : lobby_players local
 	for p : Dictionary in Global.lobby_players:
 		if int(p.get("clientID", -1)) == client_id:
 			return str(p.get("username", "Joueur ?"))
@@ -237,11 +237,11 @@ func _get_username(client_id: int) -> String:
 func _compute_victory_margin() -> int:
 	if classement.size() < 2:
 		return 9999
-	var id0 : int = classement[0]   # Variant → int : conversion automatique GDScript
-	var id1 : int = classement[1]
-	var first_money  : int = Global.loyer_total_percu.get(id0, 0)
-	var second_money : int = Global.loyer_total_percu.get(id1, 0)
-	return first_money - second_money
+	var e0 : Dictionary = classement[0]
+	var e1 : Dictionary = classement[1]
+	var first_worth  : int = int(e0.get("netWorth", 0))
+	var second_worth : int = int(e1.get("netWorth", 0))
+	return first_worth - second_worth
 
 func _on_return_pressed() -> void:
 	Global.reset_stats()
