@@ -437,7 +437,11 @@ func _on_joueur_eliminé(client_id:int):
 	while 	Global.pion_animation == 0:
 		await get_tree().create_timer(0.1).timeout
 
+	if client_id == Global.my_client_id:
+		ui.set_controls(false, false)
+		ui.hide_all_popups()
 
+		
 	log.log_faillite(get_username(client_id), client_id)
 	for property_id in Global.proprietes_joueurs.keys():
 		if Global.proprietes_joueurs[property_id] == client_id:
