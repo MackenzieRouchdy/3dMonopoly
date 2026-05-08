@@ -119,7 +119,7 @@ func _build_ui() -> void:
 	for i in range(entries.size()):
 		var entry      : Dictionary = entries[i]
 		var pid        : int    = int(entry.get("clientID", -1))
-		var name_str   : String = str(entry.get("username", "Joueur " + str(pid)))
+		var name_str   : String = _get_username(pid)
 		var money_str  : String = str(int(entry.get("money",    0))) + " M"
 		var worth_str  : String = str(int(entry.get("netWorth", 0))) + " M"
 		var row_color  : Color  = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
@@ -224,14 +224,19 @@ func _add_border(parent: Control, color: Color, thickness: int) -> void:
 
 # ═════════════════════════════════════════════════════════════════════════════
 func _get_username(client_id: int) -> String:
-	# Cherche d'abord dans le classement reçu du serveur
+	# 1. Classement reçu du serveur (source la plus fiable)
 	for entry in classement:
 		if entry is Dictionary and int(entry.get("clientID", -1)) == client_id:
-			return str(entry.get("username", "Joueur " + str(client_id)))
-	# Fallback : lobby_players local
+			var uname : String = str(entry.get("username", ""))
+			if uname != "":
+				return uname
+	# 2. Lobby local — essaie "username" puis "pseudo"
 	for p : Dictionary in Global.lobby_players:
 		if int(p.get("clientID", -1)) == client_id:
-			return str(p.get("username", "Joueur ?"))
+			var uname : String = str(p.get("username", p.get("pseudo", "")))
+			if uname != "":
+				return uname
+	# 3. Dernier recours
 	return "Joueur " + str(client_id)
 
 func _compute_victory_margin() -> int:

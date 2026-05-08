@@ -452,9 +452,11 @@ func _sortir_prison(clientID: int, _cardID: int = -1):
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id: int):
 	elimination += 1
-	# Attendre que le pion ait fini son déplacement courant
-	while Global.pion_animation == 0:
-		await get_tree().create_timer(0.1).timeout
+	# Attendre que le pion du voleur ait fini d'arriver sur la case
+	# (le message JOUEUR_ELIMINÉ peut arriver avant que move_pion ait démarré)
+	await get_tree().create_timer(0.15).timeout   # laisse move_pion() commencer
+	while board._animations_running:
+		await get_tree().create_timer(0.05).timeout
 
 	# Bloquer l'UI si c'est le joueur local
 	if client_id == Global.my_client_id:
