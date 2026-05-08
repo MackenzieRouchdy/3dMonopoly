@@ -126,9 +126,11 @@ func get_username(client_id: int) -> String:
 
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
+	var a_eu_faillite = (elimination > 0)
 	while elimination != 0:
 		await get_tree().process_frame
-	await get_tree().create_timer(5).timeout
+	if a_eu_faillite:
+		await get_tree().create_timer(5).timeout
 	current_player_id = new_id
 	Global.current_client_id = current_player_id
 	my_turn = (new_id == Global.my_client_id)
