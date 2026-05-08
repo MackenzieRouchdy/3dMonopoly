@@ -406,10 +406,10 @@ func play_bankruptcy_animation(client_id: int) -> void:
 	flash_tw.tween_property(rect, "color:a", 0.0,  1.2).set_trans(Tween.TRANS_QUAD)
 
 	# 3. Pion : spin rapide + enfoncement simultanés (parallel tween)
-	var origin_y    : float   = pawn.global_position.y
 	var sink_target : Vector3 = pawn.global_position + Vector3(0, -2.5, 0)
 
-	var motion_tw := pawn.create_tween().set_parallel(true)
+	var motion_tw : Tween = pawn.create_tween()
+	motion_tw.set_parallel(true)
 	# rotation Y × 4 tours en 1.5 s
 	motion_tw.tween_property(pawn, "rotation:y",
 		pawn.rotation.y + TAU * 4.0, 1.5) \
@@ -449,7 +449,7 @@ func play_victory_sequence(winner_id: int) -> void:
 	# 3. Surbrillance dorée de toutes les propriétés du gagnant
 	for prop_id in Global.proprietes_joueurs.keys():
 		if Global.proprietes_joueurs[prop_id] == winner_id:
-			var nb_h := Global.maisons_proprietes.get(prop_id, 0)
+			var nb_h : int = Global.maisons_proprietes.get(prop_id, 0)
 			_highlighter.highlight_property(prop_id, winner_id, nb_h)
 
 	# 4. Scale-up des bâtiments du gagnant (effet "empire")
@@ -460,11 +460,12 @@ func play_victory_sequence(winner_id: int) -> void:
 	focus_camera_on_player(winner_id)
 
 	# 6. Rebond de victoire du pion gagnant
-	var pawn = _get_pawn(winner_id)
+	var pawn : Node3D = _get_pawn(winner_id)
 	if pawn != null:
 		var base_y : float = pawn.global_position.y
 		for _i in range(3):
-			var bounce_tw := pawn.create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			var bounce_tw : Tween = pawn.create_tween()
+			bounce_tw.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 			bounce_tw.tween_property(pawn, "global_position:y", base_y + 0.6, 0.25)
 			bounce_tw.tween_property(pawn, "global_position:y", base_y,       0.35)
 			await bounce_tw.finished
