@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
 
-[ext_resource type="Texture2D" uid="uid://cnehsejpa4v37" path="res://design_raw/ui_ux/login_screen/background.png" id="1_6qx5y"]
-[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
+[ext_resource type="Texture2D" uid="uid://bjcjl2s4jk0v3" path="res://design_raw/ui_ux/login_screen/background.png" id="1_6qx5y"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="3_41j0t"]
-[ext_resource type="Texture2D" uid="uid://b7uw8jfvqduav" path="res://design_raw/ui_ux/login_screen/btn.png" id="3_sxi1f"]
+[ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="3_sxi1f"]
 [ext_resource type="Texture2D" uid="uid://xmknkt67qbne" path="res://design_raw/ui_ux/login_screen/input.png" id="4_57ur2"]
 [ext_resource type="Script" uid="uid://cef7gyxdpbx31" path="res://scripts/Connexion/login.gd" id="4_g270c"]
 [ext_resource type="Texture2D" uid="uid://c1q3ceuxuv8hq" path="res://design_raw/ui_ux/login_screen/login_focus.png" id="5_6ty50"]
 [ext_resource type="Script" uid="uid://b6mjqexj5eiuh" path="res://scripts/Connexion/register.gd" id="5_np7ol"]
 [ext_resource type="FontFile" uid="uid://cccvsrhc6dmfr" path="res://design_raw/font/upheavtt.ttf" id="7_41j0t"]
-[ext_resource type="Texture2D" uid="uid://d101m40v00ne5" path="res://design_raw/ui_ux/login_screen/btn_select.png" id="8_6ty50"]
-[ext_resource type="Texture2D" uid="uid://drnkswa5xk7ld" path="res://design_raw/ui_ux/login_screen/btn_press.png" id="8_41j0t"]
-[ext_resource type="Texture2D" uid="uid://dtev7enq1fjlp" path="res://design_raw/ui_ux/login_screen/windows.png" id="8_q788x"]
+[ext_resource type="Texture2D" uid="uid://drvtojpb5ia6h" path="res://design_raw/ui_ux/login_screen/btn_select.png" id="8_6ty50"]
+[ext_resource type="Texture2D" uid="uid://dksnkc2e2tu4j" path="res://design_raw/ui_ux/login_screen/btn_press.png" id="8_41j0t"]
+[ext_resource type="Texture2D" uid="uid://bqawjq43rcpc3" path="res://design_raw/ui_ux/login_screen/windows.png" id="8_q788x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ty50"]
 texture = ExtResource("4_57ur2")

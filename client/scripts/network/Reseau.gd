@@ -266,15 +266,22 @@ func _handle_event(event_type: int, payload: Dictionary):
 			carte_utilisee.emit(payload.get("clientID", -1), payload.get("cardID", -1))
 
 		# --- Fin de partie ---
-		13:
-			joueur_en_faillite.emit(payload.get("clientID", -1))
-
+		13: # PLAYER_ELIMINATED
+					var eliminated_ids = payload.get("clientID", [])
+					
+					# Puisque c'est toujours un tableau, on boucle directement
+					for id in eliminated_ids:
+						# On force la conversion en int au cas où le JSON envoie un float
+						var cid = int(id)
+						joueur_en_faillite.emit(cid)
+						print("🔧 Signal Faillite émis pour le joueur : ", cid)
 		#"GAME_ENDED"
 		11:
 			jeu_termine.emit(
 				payload.get("winnerID",-1),
 				payload.get("classement",[])
 			)
+			print("GameEnded")
 
 		_:
 			print("eventType inconnu : ", event_type)
