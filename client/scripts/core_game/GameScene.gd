@@ -468,6 +468,7 @@ func _on_joueur_eliminé(client_id:int):
 	if player_index != -1 and player_index < player_containers.size():
 		player_containers[player_index].visible = false
 	elimination = 1
+	Global.pion_animation = 1
 # --- Fin du jeu ---
 func _on_jeu_termine(winner_id: int,classement : Array):
 	#On bloque les controles
