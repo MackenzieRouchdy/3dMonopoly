@@ -142,5 +142,6 @@ func glorify_player_buildings(winner_client_id: int) -> void:
 				mat.emission          = Color(1.0, 0.72, 0.0) * 0.6
 				mesh_node.material_override = mat
 			# Scale-up vers le haut avec rebond
-			var tw := node.create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+			var tw : Tween = node.create_tween()
+			tw.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 			tw.tween_property(node, "scale", node.scale * 2.2, 0.8)
