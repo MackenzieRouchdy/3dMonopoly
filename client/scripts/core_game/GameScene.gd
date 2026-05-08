@@ -28,7 +28,7 @@ var vient_de_sortir_prison : bool = false
 var des_en_cours : bool = false        # verrou animation/achat
 var pending_prison_clear : bool = false
 var intro_en_cours : bool = true       # true tant que l'animation d'intro n'est pas terminée
-
+@onready var  elimination = 1
 func _ready():
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
 	
@@ -126,6 +126,9 @@ func get_username(client_id: int) -> String:
 
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
+	while elimination == 0:
+		await get_tree().create_timer(0.1).timeout
+		
 	current_player_id = new_id
 	Global.current_client_id = current_player_id
 	my_turn = (new_id == Global.my_client_id)
@@ -434,6 +437,7 @@ func _sortir_prison(clientID:int):
 		
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id:int):
+	elimination = 0
 	while 	Global.pion_animation == 0:
 		await get_tree().create_timer(0.1).timeout
 
@@ -463,7 +467,7 @@ func _on_joueur_eliminé(client_id:int):
 	# Masquer le bon container
 	if player_index != -1 and player_index < player_containers.size():
 		player_containers[player_index].visible = false
-		
+	elimination = 1
 # --- Fin du jeu ---
 func _on_jeu_termine(winner_id: int,classement : Array):
 	#On bloque les controles
