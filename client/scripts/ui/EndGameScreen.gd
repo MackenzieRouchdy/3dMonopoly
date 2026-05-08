@@ -166,13 +166,17 @@ func _spawn_bill_rain() -> void:
 		var end_y   : float = screen.size.y + 60.0
 		var rot_end : float = randf_range(-PI * 4.0, PI * 4.0)
 
+		# set_parallel + set_delay : chaque propriété démarre après `delay` secondes,
+		# toutes en parallèle. (tween_interval + set_parallel annulait le délai.)
 		var tw : Tween = bill.create_tween()
-		tw.tween_interval(delay)
 		tw.set_parallel(true)
-		tw.tween_property(bill, "position:y", end_y,  dur).set_trans(Tween.TRANS_QUAD)
-		tw.tween_property(bill, "rotation",   rot_end, dur).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(bill, "position:y", end_y,   dur) \
+			.set_delay(delay).set_trans(Tween.TRANS_QUAD)
+		tw.tween_property(bill, "rotation",   rot_end, dur) \
+			.set_delay(delay).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(bill, "position:x",
-			start_x + randf_range(-120.0, 120.0), dur).set_trans(Tween.TRANS_SINE)
+			start_x + randf_range(-120.0, 120.0), dur) \
+			.set_delay(delay).set_trans(Tween.TRANS_SINE)
 
 
 # ═════════════════════════════════════════════════════════════════════════════
