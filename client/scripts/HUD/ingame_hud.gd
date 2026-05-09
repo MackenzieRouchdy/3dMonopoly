@@ -168,10 +168,10 @@ func play_slot_elimination(client_id: int) -> void:
 	var tw_fade := slot.create_tween()
 	tw_fade.tween_property(slot, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_QUAD)
 	await tw_fade.finished
-
-	slot.hide()
-	slot.modulate.a    = 1.0   # reset pour ne pas polluer un éventuel réaffichage
-	money_lbl.modulate.a = 1.0
+	# On NE cache PAS le slot (pas de hide()) : dans un VBoxContainer, hide() retire
+	# le nœud du layout et les slots en-dessous remontent, volant la couleur du mort.
+	# modulate.a = 0 le rend invisible tout en gardant sa place dans le layout.
+	money_lbl.modulate.a = 1.0  # reset interne au cas où le slot serait réaffiché
 
 
 ############## LOG CODE########################
