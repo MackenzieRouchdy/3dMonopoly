@@ -28,21 +28,23 @@ GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
 }
 
 void GameController::handler(const Message& msg) {
+    std::cout << "[GameController] Handling message SubID: " << msg.subID << " from Client: " << msg.clientID << std::endl;
     if (msg.subID < 0 || msg.subID >= handlers.size()) {
-        std::cerr << "GameyController: SubID hors limites (" << msg.subID << ")\n";
+        std::cerr << "[GameController] Error: SubID hors limites (" << msg.subID << ")\n";
         return;
     }
 
     commandFunc func = handlers[msg.subID];
     if (func == nullptr) {
-    std::cerr << "GameController: no handler for subID " << msg.subID << "\n";
-    return;
+        std::cerr << "[GameController] Error: no handler for subID " << msg.subID << "\n";
+        return;
     }
 
     MatchManager* mm = MatchManager::getInstance();
     Match* currentMatch = mm->getMatchByClientID(msg.clientID);
 
     if (currentMatch == nullptr) {
+        std::cerr << "[GameController] Match not found for client " << msg.clientID << std::endl;
         json errorResponse = MessageBuilder::buildError(
             msg.mainID, msg.subID, Codes::ErrorCode::UNKNOWN_ERROR
         );
@@ -56,8 +58,10 @@ void GameController::handler(const Message& msg) {
     returnExecute returnResult = currentMatch->getState().canExecute(*currentMatch, msg);
 
     if (returnResult.ok) {
+        std::cout << "[GameController] Command execution OK for SubID: " << msg.subID << std::endl;
         func(currentMatch, msg, obs);
     } else {
+        std::cerr << "[GameController] Command execution FAILED for SubID: " << msg.subID << " - Error: " << returnResult.error << std::endl;
         json errorResponse = MessageBuilder::buildError(
             msg.mainID, msg.subID, returnResult.error
         );

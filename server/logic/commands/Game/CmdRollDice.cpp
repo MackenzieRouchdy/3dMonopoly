@@ -11,6 +11,7 @@ namespace Monopoly::Game {
 #endif
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdRollDice] Executing for Client: " << msg.clientID << std::endl;
         try {
             // Initialize Random Number Generator
             std::srand(std::time(nullptr));
@@ -139,6 +140,9 @@ namespace Monopoly::Game {
         int oldPos = match->getPlayerPosition(clientID);
         int newPos = (oldPos + d1 + d2) % 40;
 
+        std::cout << "[CmdRollDice] Client " << clientID << " rolled " << d1 << "+" << d2 
+                  << ". Moving from " << oldPos << " to " << newPos << std::endl;
+
         match->setLastDiceRoll(d1 + d2);
         match->setPlayerPosition(clientID, newPos);
 
@@ -154,9 +158,11 @@ namespace Monopoly::Game {
         }
 
         ETileType tileType = match->getETileType(newPos);
+        std::cout << "[CmdRollDice] Tile type at position " << newPos << " is: " << (int)tileType << std::endl;
 
         if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             *outCardID = match->randomCard(tileType);
+            std::cout << "[CmdRollDice] Drew card: " << *outCardID << std::endl;
             applyCardEffect(match, clientID, *outCardID);
             if (isDouble) {
                 return GameState::TurnPhase::BEFORE_ROLL;

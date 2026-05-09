@@ -5,6 +5,7 @@
 
 namespace Monopoly::Lobby {
     void CmdReady::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdReady] Client " << msg.clientID << " is ready with class ID: " << msg.data["classID"] << std::endl;
         try {
             int classID = msg.data["classID"];
             match->setPlayerClass(msg.clientID, classID);

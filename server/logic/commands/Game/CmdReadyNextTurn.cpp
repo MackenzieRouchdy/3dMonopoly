@@ -4,6 +4,7 @@
 
 namespace Monopoly::Game {
     void CmdReadyNextTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdReadyNextTurn] Client " << msg.clientID << " is ready for the next turn." << std::endl;
         try {
             match->setPlayerReady(msg.clientID);
 

@@ -4,6 +4,7 @@
 
 namespace Monopoly::Game {
     void CmdBuyHouse::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdBuyHouse] Client " << msg.clientID << " buying " << msg.data.at("totalHouses") << " houses for property " << msg.data.at("propertyID") << std::endl;
         try {
             int propertyID = msg.data.at("propertyID");
             int housePrice = match->getHousePrice(propertyID);

@@ -18,7 +18,7 @@ MatchManager* MatchManager::getInstance() {
 int MatchManager::createMatch(int ownerID, std::string username, int mapID, int numberTurn, int moneyStart) {
     int id = nextMatchId++;
     matches[id] = new Match(id, ownerID, username, mapID, numberTurn, moneyStart);
-
+    std::cout << "[MatchManager] Created Match " << id << " for owner " << ownerID << std::endl;
     return id;
 }
 
@@ -45,16 +45,19 @@ void MatchManager::addClientToMatch(int clientID, int matchID) {
     Match* m = getMatchByMatchID(matchID);
     if (m != nullptr) {
         clientToMatch[clientID] = m;
+        std::cout << "[MatchManager] Mapped Client " << clientID << " to Match " << matchID << std::endl;
     }
 }
 
 void MatchManager::removeClient(int clientID) {
+    std::cout << "[MatchManager] Removing Client " << clientID << " from mapping" << std::endl;
     clientToMatch.erase(clientID);
 }
 
 void MatchManager::deleteMatch(int matchId) {
     auto it = matches.find(matchId);
     if (it != matches.end()) {
+        std::cout << "[MatchManager] Deleting Match " << matchId << std::endl;
         delete it->second;
         matches.erase(it);
     }

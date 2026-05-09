@@ -8,6 +8,7 @@ using json = nlohmann::json;
 
 namespace Monopoly::Game {
     void CmdPlayerLeave::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdPlayerLeave] Client " << msg.clientID << " is leaving the game." << std::endl;
         try {
             if (match->getCurrentPlayerID() == msg.clientID) {
                 match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);

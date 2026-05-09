@@ -25,6 +25,8 @@ void LogicDispatcher::run() {
 }
 
 void LogicDispatcher::dispatch(Message msg) {
+    std::cout << "[LogicDispatcher] Dispatching Message: MainID=" << msg.mainID 
+              << ", SubID=" << msg.subID << ", ClientID=" << msg.clientID << std::endl;
     json data;
     json response;
     std::vector<int> recipients;

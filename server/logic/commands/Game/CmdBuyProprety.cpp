@@ -5,9 +5,10 @@
 
 namespace Monopoly::Game {
     void CmdBuyProprety::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
-    try {
-        int propertyID = msg.data.at("propertyID");
-        int propertyPrice = match->getPropertyPrice(propertyID);
+        std::cout << "[CmdBuyProprety] Client " << msg.clientID << " buying property " << msg.data.at("propertyID") << std::endl;
+        try {
+            int propertyID = msg.data.at("propertyID");
+            int propertyPrice = match->getPropertyPrice(propertyID);
 
         match->removePlayerMoney(msg.clientID, propertyPrice);
         match->setPropertyOwner(propertyID, msg.clientID);

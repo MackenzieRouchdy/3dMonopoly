@@ -5,6 +5,7 @@
 
 namespace Monopoly::Game {
     void CmdEndTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdEndTurn] Client " << msg.clientID << " ended their turn." << std::endl;
         try {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
 

@@ -5,6 +5,7 @@
 namespace Monopoly::Game {
 
     void CmdUseCard::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdUseCard] Client " << msg.clientID << " is using card ID: " << msg.data.at("cardID") << std::endl;
         try {
             int cardID = msg.data.at("cardID");
 

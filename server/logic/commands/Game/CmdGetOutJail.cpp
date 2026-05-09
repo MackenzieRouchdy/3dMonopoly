@@ -4,6 +4,7 @@
 
 namespace Monopoly::Game {
     void CmdGetOutJail::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdGetOutJail] Client " << msg.clientID << " is paying to get out of jail." << std::endl;
         try {
             match->removePlayerMoney(msg.clientID, 50);
             match->releasePlayerFromJail(msg.clientID);
