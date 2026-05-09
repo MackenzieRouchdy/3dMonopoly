@@ -96,7 +96,7 @@ func _on_create_lobby_pressed() -> void:
 		"clientID": Global.my_client_id,
 		"data": {
 			"mapID": selected_map_id,
-			"numberTurn": number_turn,
+			"numberTurn": 1,
 			"moneyStart": selected_money,
 			"username": Global.my_username,
 		}
