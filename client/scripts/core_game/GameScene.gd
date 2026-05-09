@@ -193,6 +193,7 @@ func _on_des_lances(payload: Dictionary):
 			Global.etat_prison[current_player_id]["tours_restants"] -= 1
 			des_deja_lances = true
 			des_en_cours = false
+			_movement_active = false   # sortie anticipée : aucun déplacement prévu
 			_refresh_ui_state()
 			return
 	else:
@@ -205,7 +206,6 @@ func _on_des_lances(payload: Dictionary):
 
 	board.flash_destination(move.new_pos, current_player_id)  # fire-and-forget
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
-	_movement_active = false   # pion arrivé à destination
 	Global.positions_joueurs[current_player_id] = move.new_pos
 	log.start_new_turn_log(get_username(current_player_id), d1+d2, GameData.PROPERTIES[move.new_pos]["name"], current_player_id, move.new_pos)
 
@@ -244,7 +244,10 @@ func _on_des_lances(payload: Dictionary):
 	if pending_prison_clear and current_player_id == Global.my_client_id:
 		pending_prison_clear = false
 		Global.etat_prison.erase(current_player_id)
-	
+
+	# Tout le tour est terminé (déplacement + Voleur + analyse case)
+	# → on libère le verrou AVANT de déverrouiller l'UI
+	_movement_active = false
 	des_en_cours = false
 	_refresh_ui_state()
 
@@ -455,12 +458,11 @@ func _sortir_prison(clientID: int, _cardID: int = -1):
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id: int):
 	elimination += 1
-	# PLAYER_ELIMINATED peut arriver AVANT que DICE_ROLLED soit entièrement traité
-	# (les deux messages serveur se suivent de quelques ms, mais les dés prennent
-	# 1-2 s d'animation côté client avant d'appeler move_pion).
-	# On attend donc que _movement_active passe à false, ce qui garantit que le pion
-	# du joueur actif est physiquement arrivé sur la case cible.
-	await get_tree().create_timer(0.3).timeout  # grace period : laisse DICE_ROLLED démarrer
+	# _movement_active est posé à true dès le début de _on_des_lances (avant tout await),
+	# donc il est déjà vrai quand ce handler démarre si DICE_ROLLED est arrivé avant.
+	# Le petit délai couvre le cas extrême où les deux messages WebSocket arriveraient
+	# dans le même frame Godot.
+	await get_tree().create_timer(0.3).timeout
 	while _movement_active:
 		await get_tree().create_timer(0.05).timeout
 
