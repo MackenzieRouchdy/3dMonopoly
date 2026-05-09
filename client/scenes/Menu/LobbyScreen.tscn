@@ -6,11 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_wou2a"]
 [ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="4_p1u3x"]
 [ext_resource type="Texture2D" uid="uid://mb8anckjr8ip" path="res://design_raw/ui_ux/menu/btn_press.png" id="5_r7mjf"]
-[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_i3eaa"]
 [ext_resource type="Script" uid="uid://bbuclcvd0bswk" path="res://scenes/Menu/selection_classe.gd" id="7_wou2a"]
 [ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="8_wou2a"]
 [ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="9_r7mjf"]
 [ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="10_cfg5i"]
+[ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="11_wou2a"]
+[ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="12_r7mjf"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="12_wou2a"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="13_r7mjf"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="14_cfg5i"]
@@ -599,11 +600,25 @@ theme_override_font_sizes/font_size = 38
 text = "LOBBY"
 
 [node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel" unique_id=66578522]
-custom_minimum_size = Vector2(520, 300)
+custom_minimum_size = Vector2(459, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("6_i3eaa")
+texture = ExtResource("11_wou2a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MapPreview" unique_id=834479588]
+custom_minimum_size = Vector2(405, 210)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_r7mjf")
 expand_mode = 1
 stretch_mode = 6
 
