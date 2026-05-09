@@ -15,9 +15,19 @@ namespace Monopoly::Game {
 
                 std::vector<int> allPlayers = match->getAllClientID();
                 json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {{"clientID", msg.clientID}});
-                for (auto* o : obs) {
+
+                RefreshResult refresh = match->refreshMatchState(true);
+                std::vector<int> eliminated = refresh.newlyEliminated;
+
+                for (IObserver* o : obs) {
                     o->update(responseServerPush, allPlayers);
+
+                    if (!eliminated.empty()) {
+                        json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                        o->update(elimMsg, allPlayers);
+                    }
                 }
+
             }
 
             match->queuePlayerLeaver(msg.clientID);
