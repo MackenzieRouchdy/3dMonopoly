@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_3wi6f"]
 [ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
 [ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="4_oumfr"]
+[ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="5_n8t3k"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="6_n8t3k"]
-[ext_resource type="Texture2D" uid="uid://s6wy2v2ndk2n" path="res://ressource/logo/leftarrow.png" id="6_p63lh"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="7_3wi6f"]
-[ext_resource type="Texture2D" uid="uid://cgu0s3gom81ri" path="res://ressource/logo/rightarrow.png" id="7_y55yl"]
+[ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="8_16ws5"]
 [ext_resource type="Texture2D" uid="uid://doa852biixwcs" path="res://design_raw/ui_ux/menu/windows/btn_small.png" id="9_kt053"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="9_n8t3k"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="10_n8t3k"]
@@ -15,6 +15,32 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kt053"]
 texture = ExtResource("2_3wi6f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x6r6l"]
+texture = ExtResource("5_n8t3k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0k1hf"]
+texture = ExtResource("5_n8t3k")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5643l"]
+texture = ExtResource("5_n8t3k")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vpcdf"]
+texture = ExtResource("8_16ws5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plrcw"]
+texture = ExtResource("8_16ws5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ij7dg"]
+texture = ExtResource("8_16ws5")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kt053"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -305,40 +331,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="mapchoice" type="HBoxContainer" parent="MainPanel/Content/MapSection" unique_id=915932877]
-custom_minimum_size = Vector2(560, 200)
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 24
+size_flags_vertical = 6
+theme_override_constants/separation = 40
 
-[node name="Control" type="Control" parent="MainPanel/Content/MapSection/mapchoice" unique_id=511378594]
-custom_minimum_size = Vector2(60, 100)
+[node name="btn_arrow_left" type="Button" parent="MainPanel/Content/MapSection/mapchoice" unique_id=1149259463]
+custom_minimum_size = Vector2(42, 61)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=1697448869]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="LeftArrow" type="TextureButton" parent="MainPanel/Content/MapSection/mapchoice/Control" unique_id=612765996]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 0
-offset_right = 60.0
-offset_bottom = 100.0
-texture_normal = ExtResource("6_p63lh")
-stretch_mode = 5
+theme_override_styles/normal = SubResource("StyleBoxTexture_x6r6l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0k1hf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5643l")
+script = ExtResource("7_3wi6f")
 
 [node name="TextureRect" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice" unique_id=1019955437]
 clip_contents = true
 layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
 texture = ExtResource("6_n8t3k")
 
 [node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice/TextureRect" unique_id=1247763081]
@@ -353,37 +366,14 @@ texture = ExtResource("4_oumfr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Control2" type="Control" parent="MainPanel/Content/MapSection/mapchoice" unique_id=902741550]
-custom_minimum_size = Vector2(60, 110)
+[node name="btn_arrow_right" type="Button" parent="MainPanel/Content/MapSection/mapchoice" unique_id=813101783]
+custom_minimum_size = Vector2(42, 61)
 layout_mode = 2
 size_flags_horizontal = 10
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1690946027]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="RightArrow" type="TextureButton" parent="MainPanel/Content/MapSection/mapchoice/Control2" unique_id=1777138788]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("7_y55yl")
-stretch_mode = 5
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_vpcdf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_plrcw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ij7dg")
 
 [node name="ToursSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=803418957]
 layout_mode = 2
