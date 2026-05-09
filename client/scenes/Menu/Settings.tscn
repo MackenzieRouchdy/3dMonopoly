@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://ccmsiftcldpgc"]
 
-[ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="1_1xst6"]
 [ext_resource type="Script" uid="uid://cc27hhoyflh8o" path="res://scenes/Menu/settings.gd" id="1_vvdcd"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_e6gqk"]
-[ext_resource type="Texture2D" uid="uid://cnbdwbisb1y00" path="res://ressource/logo/slider_grabber_normal.png" id="3_ip0ff"]
-[ext_resource type="Texture2D" uid="uid://df3s2umcrhlt" path="res://ressource/logo/slider_grabber_highlight.png" id="4_1b4nt"]
-[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="5_jua3k"]
-[ext_resource type="Texture2D" uid="uid://d14dax68tt7gx" path="res://design_raw/ui_ux/412x96.png" id="6_vvdcd"]
+[ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_vvdcd"]
+[ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="4_jua3k"]
+[ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="5_vvdcd"]
+[ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="6_wny8d"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ip0ff"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1b4nt"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1b4nt"]
-bg_color = Color(0.26666668, 0.7019608, 0, 1)
+bg_color = Color(0.57925385, 1.973361e-06, 3.85046e-07, 1)
 border_color = Color(0.8537315, 0, 0.41346437, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -21,7 +22,6 @@ expand_margin_top = 8.0
 expand_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jua3k"]
-bg_color = Color(0.19607843, 0.50980395, 0, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -65,7 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.47058824)
+color = Color(1, 1, 1, 0)
 
 [node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=1686925102]
 layout_mode = 1
@@ -74,7 +74,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1xst6")
+texture = ExtResource("2_vvdcd")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=1747666650]
 layout_mode = 1
@@ -87,11 +87,12 @@ offset_right = 307.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 64
+theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 64
 
 [node name="Content" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=1396979045]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 64
@@ -100,20 +101,20 @@ theme_override_constants/separation = 64
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_e6gqk")
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 36
 text = "PARAMETRES"
 
 [node name="Musique" type="Label" parent="MainPanel/MarginContainer/Content" unique_id=2102354455]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_e6gqk")
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_1b4nt")
 text = "VOLUME MUSIQUES"
 horizontal_alignment = 1
 
 [node name="SliderMusique" type="HSlider" parent="MainPanel/MarginContainer/Content" unique_id=1968307034]
 layout_mode = 2
-theme_override_icons/grabber = ExtResource("4_1b4nt")
-theme_override_icons/grabber_highlight = ExtResource("3_ip0ff")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1b4nt")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jua3k")
 max_value = 10.0
@@ -129,87 +130,30 @@ horizontal_alignment = 1
 
 [node name="SliderEffets" type="HSlider" parent="MainPanel/MarginContainer/Content" unique_id=219606579]
 layout_mode = 2
-theme_override_icons/grabber = ExtResource("4_1b4nt")
-theme_override_icons/grabber_highlight = ExtResource("3_ip0ff")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_1b4nt")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jua3k")
 max_value = 10.0
 step = 0.1
 value = 2.0
 
-[node name="Sauvegarder" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=1697005874]
-custom_minimum_size = Vector2(412, 96)
+[node name="Sauvegarder" type="Button" parent="MainPanel/MarginContainer/Content" unique_id=212856865]
+custom_minimum_size = Vector2(250, 96)
 layout_mode = 2
-size_flags_horizontal = 0
-script = ExtResource("5_jua3k")
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/Sauvegarder" unique_id=1393383879]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Sauvegarder" type="TextureButton" parent="MainPanel/MarginContainer/Content/Sauvegarder" unique_id=638045313]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("6_vvdcd")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/Sauvegarder" unique_id=555474317]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_e6gqk")
+size_flags_horizontal = 4
+theme_override_styles/normal = ExtResource("4_jua3k")
+theme_override_styles/pressed = ExtResource("5_vvdcd")
+theme_override_styles/hover = ExtResource("6_wny8d")
 text = "SAUVEGARDER"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Quitter" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=1804790775]
-custom_minimum_size = Vector2(412, 96)
+[node name="Quitter" type="Button" parent="MainPanel/MarginContainer/Content" unique_id=1720170406]
+custom_minimum_size = Vector2(250, 96)
 layout_mode = 2
-size_flags_horizontal = 0
-script = ExtResource("5_jua3k")
+size_flags_horizontal = 4
+theme_override_styles/normal = ExtResource("4_jua3k")
+theme_override_styles/pressed = ExtResource("5_vvdcd")
+theme_override_styles/hover = ExtResource("6_wny8d")
+text = "QUITTER
+"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/Quitter" unique_id=27372644]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="Quitter" type="TextureButton" parent="MainPanel/MarginContainer/Content/Quitter" unique_id=993158104]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("6_vvdcd")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/Content/Quitter" unique_id=226192050]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_e6gqk")
-text = "QUITTER"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/Sauvegarder/Sauvegarder" to="." method="_on_sauvegarder_pressed"]
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/Quitter/Quitter" to="." method="_on_quitter_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/Content/Sauvegarder" to="." method="_on_sauvegarder_pressed"]
+[connection signal="pressed" from="MainPanel/MarginContainer/Content/Quitter" to="." method="_on_quitter_pressed"]
