@@ -502,16 +502,25 @@ func _on_joueur_eliminé(client_id: int):
 	elimination -= 1
 # --- Fin du jeu ---
 func _on_jeu_termine(winner_id: int, classement: Array):
-	# Forcer la fin de tout traitement en cours (débloquer les await pendants)
-	des_en_cours = false
-	_movement_active = false  # sécurité : évite un await infini dans _on_joueur_eliminé
+	des_en_cours = false          # débloque les await sur buy_decision / UI
+	# NE PAS forcer _movement_active = false ici :
+	# si GAME_ENDED arrive en même temps que PLAYER_ELIMINATED, _on_joueur_eliminé
+	# attend que _movement_active repasse à false naturellement (fin du tour).
+	# Forcer false ici court-circuiterait cette attente et jouerait l'animation trop tôt.
 	ui.set_controls(false, false)
 	ui.hide_all_popups()
 	Global.classement_final = classement
 
-	# Attendre uniquement les animations de faillite (avec timeout de sécurité)
+	# 1. Attendre que le tour en cours se termine (déplacement + Voleur + case)
 	var t : float = 0.0
-	while elimination > 0 and t < 8.0:
+	while _movement_active and t < 15.0:
+		await get_tree().create_timer(0.1).timeout
+		t += 0.1
+	_movement_active = false  # sécurité après timeout
+
+	# 2. Attendre que les animations de faillite se jouent (avec timeout de sécurité)
+	t = 0.0
+	while elimination > 0 and t < 10.0:
 		await get_tree().create_timer(0.1).timeout
 		t += 0.1
 
