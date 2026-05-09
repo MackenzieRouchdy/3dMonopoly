@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
 
 [ext_resource type="Texture2D" uid="uid://bjcjl2s4jk0v3" path="res://design_raw/ui_ux/login_screen/background.png" id="1_6qx5y"]
-[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="3_41j0t"]
 [ext_resource type="Script" uid="uid://cef7gyxdpbx31" path="res://scripts/Connexion/login.gd" id="4_g270c"]
+[ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="5_6qx5y"]
 [ext_resource type="Script" uid="uid://b6mjqexj5eiuh" path="res://scripts/Connexion/register.gd" id="5_np7ol"]
-[ext_resource type="FontFile" uid="uid://cccvsrhc6dmfr" path="res://design_raw/font/upheavtt.ttf" id="7_41j0t"]
 [ext_resource type="Texture2D" uid="uid://bqawjq43rcpc3" path="res://design_raw/ui_ux/login_screen/windows.png" id="8_q788x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxi1f"]
+texture = ExtResource("8_q788x")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_41j0t"]
 load_path = "res://.godot/imported/input.png-37361f7277de7a1e4bfb4a227191fb0f.ctex"
@@ -72,15 +75,6 @@ load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c22
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdflb"]
 texture = SubResource("CompressedTexture2D_ftyea")
 
-[sub_resource type="LabelSettings" id="LabelSettings_6mrmg"]
-font = ExtResource("7_41j0t")
-font_size = 33
-font_color = Color(0.92941177, 0.41568628, 0.4117647, 1)
-outline_size = 1
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 5
-shadow_color = Color(0, 0, 0, 1)
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6qx5y"]
 load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
 
@@ -123,40 +117,39 @@ offset_bottom = 691.0
 scale = Vector2(1.6304322, 1.6304322)
 texture = ExtResource("1_6qx5y")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=885162317]
+[node name="TextureRect2" type="Panel" parent="." unique_id=1042833543]
+custom_minimum_size = Vector2(653, 700)
 layout_mode = 0
 offset_left = 562.0
 offset_top = 122.99998
 offset_right = 1215.0
-offset_bottom = 814.0
-scale = Vector2(1.2028482, 1.2028482)
+offset_bottom = 823.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxi1f")
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1677658215]
-layout_mode = 2
-texture = ExtResource("8_q788x")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TextureRect" unique_id=899887008]
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect2" unique_id=899887008]
 layout_mode = 0
 offset_left = 104.75139
 offset_top = 240.26312
 offset_right = 503.27246
 offset_bottom = 428.81976
 scale = Vector2(1.1021829, 1.1612536)
-theme_override_constants/separation = 18
+theme_override_constants/separation = 15
 
-[node name="Pseudo" type="VBoxContainer" parent="VBoxContainer/TextureRect/VBoxContainer" unique_id=1041930496]
+[node name="Pseudo" type="VBoxContainer" parent="TextureRect2/VBoxContainer" unique_id=1041930496]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="VBoxContainer/TextureRect/VBoxContainer/Pseudo" unique_id=1562543674]
+[node name="Label" type="Label" parent="TextureRect2/VBoxContainer/Pseudo" unique_id=1562543674]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_41j0t")
 theme_override_font_sizes/font_size = 22
 text = "PSEUDO"
 
-[node name="inputPseudo" type="LineEdit" parent="VBoxContainer/TextureRect/VBoxContainer/Pseudo" unique_id=1384144367]
+[node name="inputPseudo" type="LineEdit" parent="TextureRect2/VBoxContainer/Pseudo" unique_id=1384144367]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("3_41j0t")
@@ -165,19 +158,21 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ouk8p")
 theme_override_styles/focus = SubResource("StyleBoxTexture_kux1k")
 placeholder_text = "Saisir votre pseudo"
 
-[node name="Password" type="VBoxContainer" parent="VBoxContainer/TextureRect/VBoxContainer" unique_id=1147129049]
+[node name="Password" type="VBoxContainer" parent="TextureRect2/VBoxContainer" unique_id=1147129049]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="VBoxContainer/TextureRect/VBoxContainer/Password" unique_id=906465568]
+[node name="Label" type="Label" parent="TextureRect2/VBoxContainer/Password" unique_id=906465568]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_fonts/font = ExtResource("3_41j0t")
 theme_override_font_sizes/font_size = 22
 text = "MOT DE PASSE"
 
-[node name="inputPassword" type="LineEdit" parent="VBoxContainer/TextureRect/VBoxContainer/Password" unique_id=761697113]
+[node name="inputPassword" type="LineEdit" parent="TextureRect2/VBoxContainer/Password" unique_id=761697113]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("3_41j0t")
@@ -188,69 +183,45 @@ placeholder_text = "Saisir votre mot de passe"
 secret = true
 secret_character = "*"
 
-[node name="Error" type="Label" parent="VBoxContainer/TextureRect" unique_id=619760566]
+[node name="Error" type="Label" parent="TextureRect2/VBoxContainer" unique_id=619760566]
 custom_minimum_size = Vector2(400, 0)
-layout_mode = 0
-offset_left = 107.24545
-offset_top = 473.87524
-offset_right = 507.24548
-offset_bottom = 489.87524
+layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_g270c")
 theme_override_font_sizes/font_size = 15
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TextureRect" unique_id=754551482]
-layout_mode = 0
-offset_left = 84.798744
-offset_top = 498.81598
-offset_right = 124.79874
-offset_bottom = 538.816
-scale = Vector2(12.570629, 1.9677123)
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect2/VBoxContainer" unique_id=754551482]
+custom_minimum_size = Vector2(400, 70)
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="log_in" type="Button" parent="VBoxContainer/TextureRect/HBoxContainer" unique_id=1925356367]
+[node name="log_in" type="Button" parent="TextureRect2/VBoxContainer/HBoxContainer" unique_id=1925356367]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_6qx5y")
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_41j0t")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pwgfm")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xar5p")
 theme_override_styles/focus = SubResource("StyleBoxTexture_bdflb")
+text = "SE CONNECTER"
 script = ExtResource("4_g270c")
 
-[node name="Label" type="Label" parent="VBoxContainer/TextureRect/HBoxContainer/log_in" unique_id=350032703]
-layout_mode = 0
-offset_left = 2.513135
-offset_top = 13.520081
-offset_right = 326.51312
-offset_bottom = 57.52008
-scale = Vector2(0.046273895, 0.3118524)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 9
-theme_override_font_sizes/font_size = 30
-text = "SE CONNECTER"
-label_settings = SubResource("LabelSettings_6mrmg")
-
-[node name="sign_in" type="Button" parent="VBoxContainer/TextureRect/HBoxContainer" unique_id=241514231]
+[node name="sign_in" type="Button" parent="TextureRect2/VBoxContainer/HBoxContainer" unique_id=241514231]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_6qx5y")
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxTexture_q788x")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_57ur2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_i1mb4")
 theme_override_styles/focus = SubResource("StyleBoxTexture_rqv82")
+text = "CREER UN COMPTE"
 script = ExtResource("5_np7ol")
 
-[node name="Label" type="Label" parent="VBoxContainer/TextureRect/HBoxContainer/sign_in" unique_id=1377335855]
-layout_mode = 0
-offset_left = 2.2795632
-offset_top = 13.52008
-offset_right = 326.27957
-offset_bottom = 57.52008
-scale = Vector2(0.046273895, 0.3118524)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 9
-theme_override_font_sizes/font_size = 30
-text = "CREER UN COMPTE"
-label_settings = SubResource("LabelSettings_6mrmg")
-
-[connection signal="pressed" from="VBoxContainer/TextureRect/HBoxContainer/log_in" to="VBoxContainer/TextureRect/HBoxContainer/log_in" method="_on_join_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/TextureRect/HBoxContainer/sign_in" to="VBoxContainer/TextureRect/HBoxContainer/sign_in" method="_on_btn_create_account_pressed"]
+[connection signal="pressed" from="TextureRect2/VBoxContainer/HBoxContainer/log_in" to="TextureRect2/VBoxContainer/HBoxContainer/log_in" method="_on_join_button_pressed"]
+[connection signal="pressed" from="TextureRect2/VBoxContainer/HBoxContainer/sign_in" to="TextureRect2/VBoxContainer/HBoxContainer/sign_in" method="_on_btn_create_account_pressed"]

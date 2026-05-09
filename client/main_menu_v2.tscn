@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://bllw25g5mfjss" path="res://design_raw/ui_ux/menu/leave_button (1).png" id="6_1n8yr"]
 [ext_resource type="Script" uid="uid://bwjyf2mn8pdj2" path="res://main_menu.gd" id="7_4f8ya"]
 [ext_resource type="Texture2D" uid="uid://cmlvkar6j283l" path="res://design_raw/ui_ux/menu/information_button (1).png" id="8_1n8yr"]
+[ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="9_lssi4"]
 [ext_resource type="PackedScene" uid="uid://bu7umf4sk3cl" path="res://scenes/Menu/LobbyCreate.tscn" id="9_vylsh"]
 [ext_resource type="Texture2D" uid="uid://qifj4mqc4wpx" path="res://design_raw/ui_ux/menu/settings_button (1).png" id="9_xlncp"]
 [ext_resource type="PackedScene" uid="uid://b8qcf5j6cpmrn" path="res://scenes/Menu/Lobby_Join.tscn" id="10_p3oxi"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="11_1n8yr"]
-[ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="11_ycwq2"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="12_xlncp"]
 [ext_resource type="Texture2D" uid="uid://bbhvv65dgwafd" path="res://design_raw/ui_ux/900x232.png" id="13_q252r"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="13_ycwq2"]
@@ -134,45 +134,50 @@ custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_lssi4")
 
-[node name="TextureRect" type="TextureRect" parent="MainLayout/LeftPanel" unique_id=1185088417]
-show_behind_parent = true
-layout_mode = 0
-offset_left = -131.0
-offset_right = 625.0
-offset_bottom = 1000.0
-scale = Vector2(1.0799977, 1.0799977)
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/LeftPanel" unique_id=1780751603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 37
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 37
+theme_override_constants/margin_bottom = 37
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/LeftPanel" unique_id=122094386]
-layout_mode = 0
-offset_left = 53.0
-offset_top = 56.0
-offset_right = 453.0
-offset_bottom = 678.0
-theme_override_constants/separation = 125
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/LeftPanel/VBoxContainer" unique_id=1109997579]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainLayout/LeftPanel/MarginContainer" unique_id=122094386]
 layout_mode = 2
+theme_override_constants/separation = 60
 
-[node name="Profile" type="HBoxContainer" parent="MainLayout/LeftPanel/VBoxContainer/HBoxContainer" unique_id=160662186]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer" unique_id=1109997579]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
+
+[node name="Profile" type="HBoxContainer" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=160662186]
+layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 24
 
-[node name="pseudo" type="Label" parent="MainLayout/LeftPanel/VBoxContainer/HBoxContainer/Profile" unique_id=2128694875]
+[node name="pseudo" type="Label" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/HBoxContainer/Profile" unique_id=2128694875]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 55
 text = "PSEUDO"
 
-[node name="3Buttons" type="HBoxContainer" parent="MainLayout/LeftPanel/VBoxContainer" unique_id=1941529710]
+[node name="Control" type="Control" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer" unique_id=1957612153]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="3Buttons" type="HBoxContainer" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer" unique_id=1941529710]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_constants/separation = 24
 alignment = 2
 
-[node name="Exit" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=643341854]
+[node name="Exit" type="Button" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons" unique_id=643341854]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
@@ -181,7 +186,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ifobi")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1n8yr")
 script = ExtResource("4_etfdo")
 
-[node name="Info" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=1725911949]
+[node name="Info" type="Button" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons" unique_id=1725911949]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_ggtgw")
@@ -189,7 +194,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_2nic8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yx2v1")
 script = ExtResource("4_etfdo")
 
-[node name="Setting" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=745550645]
+[node name="Setting" type="Button" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons" unique_id=745550645]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_tf2fn")
@@ -197,34 +202,43 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_sksej")
 theme_override_styles/hover = SubResource("StyleBoxTexture_i7wm2")
 script = ExtResource("4_etfdo")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MainLayout/LeftPanel/VBoxContainer" unique_id=1847165042]
+[node name="Control2" type="Control" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer" unique_id=279261750]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer" unique_id=257821874]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer" unique_id=1847165042]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 2
 theme_override_constants/separation = 45
 
-[node name="btn_create_game" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/VBoxContainer2" unique_id=2052002859]
+[node name="btn_create_game" type="Button" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=2052002859]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("11_ycwq2")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("9_lssi4")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("11_1n8yr")
 theme_override_styles/pressed = ExtResource("12_xlncp")
 theme_override_styles/hover = ExtResource("13_ycwq2")
 text = "CREER UNE PARTIE"
 script = ExtResource("4_etfdo")
 
-[node name="btn_join_game" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/VBoxContainer2" unique_id=1952170900]
+[node name="btn_join_game" type="Button" parent="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=1952170900]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("11_ycwq2")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("9_lssi4")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("11_1n8yr")
 theme_override_styles/pressed = ExtResource("12_xlncp")
 theme_override_styles/hover = ExtResource("13_ycwq2")
@@ -412,7 +426,7 @@ text = "RESTER"
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="MainLayout/LeftPanel/VBoxContainer/3Buttons/Setting" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="MainLayout/LeftPanel/VBoxContainer/VBoxContainer2/btn_create_game" to="." method="_on_create_button_pressed"]
-[connection signal="pressed" from="MainLayout/LeftPanel/VBoxContainer/VBoxContainer2/btn_join_game" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons/Setting" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/btn_create_game" to="." method="_on_create_button_pressed"]
+[connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/btn_join_game" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Rester/Rester" to="MainLayout/CenterContent/QuitterPannel" method="_on_rester_pressed"]
