@@ -1,7 +1,7 @@
 # LobbyJoin.gd
 extends Control
 
-@onready var code_line_edit: LineEdit = $MainPanel/Content/CodeSection/CodeLineEdit
+@onready var code_line_edit: LineEdit = $Panel/Content/CodeSection/CodeLineEdit
 
 func _ready() -> void:
 	# Connexion au signal (qui envoie maintenant tout le dictionnaire "data")

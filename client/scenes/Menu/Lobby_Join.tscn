@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://b8qcf5j6cpmrn"]
 
 [ext_resource type="Script" uid="uid://bur3ulqy3gba5" path="res://scenes/Menu/LobbyJoin.gd" id="1_vq83e"]
-[ext_resource type="Texture2D" uid="uid://bbnykohgm06hd" path="res://design_raw/ui_ux/menu/join_lobby/border_background.png" id="2_mfqi5"]
-[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
+[ext_resource type="Texture2D" uid="uid://jh6bmiak425r" path="res://design_raw/ui_ux/menu/join_lobby/border_background.png" id="2_mfqi5"]
+[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="4_i6kh2"]
-[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="4_nhxme"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nhxme"]
 texture = ExtResource("2_mfqi5")
@@ -120,7 +119,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ack7h")
 theme_override_styles/hover = SubResource("StyleBoxTexture_utbvp")
 theme_override_styles/focus = SubResource("StyleBoxTexture_vjtwo")
 text = "REJOINDRE"
-script = ExtResource("4_nhxme")
 
 [node name="btn_leave" type="Button" parent="Panel/Content/VBoxContainer" unique_id=875597805]
 layout_mode = 2
@@ -134,7 +132,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ack7h")
 theme_override_styles/hover = SubResource("StyleBoxTexture_utbvp")
 theme_override_styles/focus = SubResource("StyleBoxTexture_vjtwo")
 text = "QUITTER"
-script = ExtResource("4_nhxme")
 
 [connection signal="pressed" from="Panel/Content/VBoxContainer/btn_join" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="Panel/Content/VBoxContainer/btn_leave" to="." method="_on_back_button_pressed"]
