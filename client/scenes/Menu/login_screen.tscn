@@ -1,43 +1,76 @@
 [gd_scene format=3 uid="uid://1qjnhxfyiiw8"]
 
 [ext_resource type="Texture2D" uid="uid://bjcjl2s4jk0v3" path="res://design_raw/ui_ux/login_screen/background.png" id="1_6qx5y"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_g270c"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="3_41j0t"]
-[ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="3_sxi1f"]
-[ext_resource type="Texture2D" uid="uid://xmknkt67qbne" path="res://design_raw/ui_ux/login_screen/input.png" id="4_57ur2"]
 [ext_resource type="Script" uid="uid://cef7gyxdpbx31" path="res://scripts/Connexion/login.gd" id="4_g270c"]
-[ext_resource type="Texture2D" uid="uid://c1q3ceuxuv8hq" path="res://design_raw/ui_ux/login_screen/login_focus.png" id="5_6ty50"]
 [ext_resource type="Script" uid="uid://b6mjqexj5eiuh" path="res://scripts/Connexion/register.gd" id="5_np7ol"]
 [ext_resource type="FontFile" uid="uid://cccvsrhc6dmfr" path="res://design_raw/font/upheavtt.ttf" id="7_41j0t"]
-[ext_resource type="Texture2D" uid="uid://drvtojpb5ia6h" path="res://design_raw/ui_ux/login_screen/btn_select.png" id="8_6ty50"]
-[ext_resource type="Texture2D" uid="uid://dksnkc2e2tu4j" path="res://design_raw/ui_ux/login_screen/btn_press.png" id="8_41j0t"]
 [ext_resource type="Texture2D" uid="uid://bqawjq43rcpc3" path="res://design_raw/ui_ux/login_screen/windows.png" id="8_q788x"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ty50"]
-texture = ExtResource("4_57ur2")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_41j0t"]
+load_path = "res://.godot/imported/input.png-37361f7277de7a1e4bfb4a227191fb0f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ouk8p"]
+texture = SubResource("CompressedTexture2D_41j0t")
 texture_margin_left = 20.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eoeli"]
+load_path = "res://.godot/imported/login_focus.png-719b3575ddc02406d511d991fab7088a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kux1k"]
+texture = SubResource("CompressedTexture2D_eoeli")
+texture_margin_left = 20.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_57ur2"]
+load_path = "res://.godot/imported/input.png-37361f7277de7a1e4bfb4a227191fb0f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ty50"]
+texture = SubResource("CompressedTexture2D_57ur2")
+texture_margin_left = 20.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6mrmg"]
+load_path = "res://.godot/imported/login_focus.png-719b3575ddc02406d511d991fab7088a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eoeli"]
+texture = SubResource("CompressedTexture2D_6mrmg")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6ty50"]
+load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_41j0t"]
-texture = ExtResource("5_6ty50")
-texture_margin_left = 20.0
+texture = SubResource("CompressedTexture2D_6ty50")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mrmg"]
-texture = ExtResource("3_sxi1f")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_18qdo"]
+load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pwgfm"]
-texture = ExtResource("8_41j0t")
+texture = SubResource("CompressedTexture2D_18qdo")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18qdo"]
-texture = ExtResource("8_6ty50")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdflb"]
-texture = ExtResource("8_41j0t")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqv82"]
-texture = ExtResource("8_41j0t")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_svsjf"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xar5p"]
-texture = ExtResource("8_6ty50")
+texture = SubResource("CompressedTexture2D_svsjf")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ftyea"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bdflb"]
+texture = SubResource("CompressedTexture2D_ftyea")
 
 [sub_resource type="LabelSettings" id="LabelSettings_6mrmg"]
 font = ExtResource("7_41j0t")
@@ -48,17 +81,29 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svsjf"]
-texture = ExtResource("3_sxi1f")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6qx5y"]
+load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q788x"]
+texture = SubResource("CompressedTexture2D_6qx5y")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sxi1f"]
+load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57ur2"]
+texture = SubResource("CompressedTexture2D_sxi1f")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pwgfm"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i1mb4"]
-texture = ExtResource("8_41j0t")
+texture = SubResource("CompressedTexture2D_pwgfm")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ftyea"]
-texture = ExtResource("8_6ty50")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_53l8x"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53l8x"]
-texture = ExtResource("8_6ty50")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqv82"]
+texture = SubResource("CompressedTexture2D_53l8x")
 
 [node name="Control" type="Control" unique_id=949147591]
 layout_mode = 3
@@ -116,8 +161,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("3_41j0t")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxTexture_6ty50")
-theme_override_styles/focus = SubResource("StyleBoxTexture_41j0t")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ouk8p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_kux1k")
 placeholder_text = "Saisir votre pseudo"
 
 [node name="Password" type="VBoxContainer" parent="VBoxContainer/TextureRect/VBoxContainer" unique_id=1147129049]
@@ -138,7 +183,7 @@ size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("3_41j0t")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_6ty50")
-theme_override_styles/focus = SubResource("StyleBoxTexture_41j0t")
+theme_override_styles/focus = SubResource("StyleBoxTexture_eoeli")
 placeholder_text = "Saisir votre mot de passe"
 secret = true
 secret_character = "*"
@@ -166,12 +211,10 @@ scale = Vector2(12.570629, 1.9677123)
 [node name="log_in" type="Button" parent="VBoxContainer/TextureRect/HBoxContainer" unique_id=1925356367]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxTexture_6mrmg")
+theme_override_styles/normal = SubResource("StyleBoxTexture_41j0t")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pwgfm")
-theme_override_styles/hover = SubResource("StyleBoxTexture_18qdo")
-theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_bdflb")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_rqv82")
-theme_override_styles/focus = SubResource("StyleBoxTexture_xar5p")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xar5p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bdflb")
 script = ExtResource("4_g270c")
 
 [node name="Label" type="Label" parent="VBoxContainer/TextureRect/HBoxContainer/log_in" unique_id=350032703]
@@ -190,10 +233,10 @@ label_settings = SubResource("LabelSettings_6mrmg")
 [node name="sign_in" type="Button" parent="VBoxContainer/TextureRect/HBoxContainer" unique_id=241514231]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/normal = SubResource("StyleBoxTexture_svsjf")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_i1mb4")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ftyea")
-theme_override_styles/focus = SubResource("StyleBoxTexture_53l8x")
+theme_override_styles/normal = SubResource("StyleBoxTexture_q788x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_57ur2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i1mb4")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rqv82")
 script = ExtResource("5_np7ol")
 
 [node name="Label" type="Label" parent="VBoxContainer/TextureRect/HBoxContainer/sign_in" unique_id=1377335855]

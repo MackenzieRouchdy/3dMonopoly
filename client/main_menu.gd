@@ -1,5 +1,5 @@
 extends Control
-@onready var profile_pseudo: Label = $MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/pseudo
+@onready var profile_pseudo: Label = $MainLayout/LeftPanel/VBoxContainer/HBoxContainer/Profile/pseudo
 var animation_player: AnimationPlayer = null
 var cinematic_camera: Camera3D = null
 # Called when the node enters the scene tree for the first time.

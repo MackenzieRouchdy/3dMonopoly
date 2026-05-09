@@ -7,22 +7,22 @@ var selected_money: int = 1500
 var selected_map_id: int = 0
 
 # Références aux TextureButtons (tes chemins exacts)
-@onready var tours_buttons: Array[TextureButton] = [
-	$MainPanel/Content/ToursSection/ToursContainer/ilimite/ilimite_button,
-	$"MainPanel/Content/ToursSection/ToursContainer/20tours/20tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/30tours/30tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/40tours/40tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/50tours/50tours_button"
+@onready var tours_buttons: Array[BaseButton] = [
+	$MainPanel/Content/ToursSection/ToursContainer/btn_ilimite,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_20tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_30tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_40tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_50tours
 ]
 
-@onready var money_buttons: Array[TextureButton] = [
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent1000/1000_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent1500/1500_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent200/2000_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent3000/3000_button"
+@onready var money_buttons: Array[BaseButton] = [
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_1000M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_1500M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_2000M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_3000M
 ]
 
-@onready var create_button: TextureButton = $MainPanel/Content/CreateButton/Create
+@onready var create_button: BaseButton = $MainPanel/Content/CreateButton/Create
 
 func _ready() -> void:
 	update_tours_selection(-1)
@@ -123,3 +123,7 @@ func _on_lobby_cree(match_id: int) -> void:
 	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyScreen.tscn")
 	if err != OK:
 		push_error("❌ Erreur changement de scène : " + str(err))
+
+
+func _on_btn_30_tours_pressed(extra_arg_0: int) -> void:
+	pass # Replace with function body.

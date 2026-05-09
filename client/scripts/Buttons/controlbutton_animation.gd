@@ -14,35 +14,46 @@ var color_rect: ColorRect
 var tween: Tween
 var is_selected := false # On mémorise si ce bouton est le choix actuel
 
-func _ready():
-	await get_tree().process_frame
-	_find_nodes()
-
-	if !button or !color_rect:
-		push_error("Button ou ColorRect introuvable")
-		return
-
-	color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	color_rect.color = normal_color
-
-	button.mouse_entered.connect(func(): _apply(hover_scale, hover_color))
-	button.mouse_exited.connect(func(): _apply(normal_scale, normal_color))
-	button.button_down.connect(func(): _apply(pressed_scale, pressed_color))
-	button.button_up.connect(func():
-		_apply(
-			hover_scale if button.is_hovered() else normal_scale,
-			hover_color if button.is_hovered() else normal_color
-		)
-	)
-
-	pivot_offset = size / 2
-
 func _find_nodes():
+	# On cherche dans les enfants
 	for c in get_children():
 		if c is BaseButton:
 			button = c
 		elif c is ColorRect:
 			color_rect = c
+
+func _ready():
+	# Petit délai pour laisser le temps aux nœuds de se charger
+	await get_tree().process_frame
+	_find_nodes()
+
+	if !button:
+		# Si on n'a toujours pas de bouton, on cherche dans le PARENT
+		# C'est souvent le cas si le script est sur un ColorRect enfant d'un bouton
+		if get_parent() is BaseButton:
+			button = get_parent()
+
+	if !button:
+		push_error("ERREUR : Aucun bouton trouvé pour le script sur : " + name)
+		return
+
+	# Très important pour l'effet d'échelle (Shadow/Scale)
+	pivot_offset = size / 2 
+	
+	# Si tu as un ColorRect pour le fond
+	if color_rect:
+		color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		color_rect.color = normal_color
+
+	# Connexions sécurisées
+	button.mouse_entered.connect(func(): _apply(hover_scale, hover_color))
+	button.mouse_exited.connect(func(): _apply(normal_scale, normal_color))
+	button.button_down.connect(func(): _apply(pressed_scale, pressed_color))
+	button.button_up.connect(func():
+		var target_s = hover_scale if button.is_hovered() else normal_scale
+		var target_c = hover_color if button.is_hovered() else normal_color
+		_apply(target_s, target_c)
+	)
 
 func _apply(s: Vector2, col: Color):
 	if tween:
