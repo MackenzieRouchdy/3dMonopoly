@@ -225,7 +225,10 @@ func _on_des_lances(payload: Dictionary):
 						await ui.update_money(current_player_id, 200)
 						await ui.update_money(other_id, -200)
 						log.log_effet_classe(get_username(current_player_id), "Voleur : vole 200 M à " + get_username(other_id) + " !", current_player_id)
-			
+						if ui.has_negative_balance():
+							_movement_active = false
+							des_en_cours = false
+							
 	# Passage par la case Départ
 	if move.passed_start:
 		var go_amount : int = Global.loyer_go + (75 if Global.classe3.has(current_player_id) else 0)

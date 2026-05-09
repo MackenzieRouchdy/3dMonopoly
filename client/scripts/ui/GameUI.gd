@@ -154,6 +154,13 @@ func update_money(client_id: int, delta: int):
 	# 3. LIBÉRATION
 	_is_updating = false
 
+
+func has_negative_balance() -> int:
+	for balance in player_money_values.values():
+		if balance < 0:
+			return 1
+	return 0
+
 func update_prison_ui(tours: int, has_card: bool):
 	prison_turns_label.text = "Tours restants : " + str(tours)
 	btn_containers.jail_roll.visible = (tours > 1)
