@@ -29,7 +29,7 @@ GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
 
 void GameController::handler(const Message& msg) {
     std::cout << "[GameController] Handling message SubID: " << msg.subID << " from Client: " << msg.clientID << std::endl;
-    if (msg.subID < 0 || msg.subID >= handlers.size()) {
+    if (msg.subID < 0 || 11 < msg.subID) {
         std::cerr << "[GameController] Error: SubID hors limites (" << msg.subID << ")\n";
         return;
     }

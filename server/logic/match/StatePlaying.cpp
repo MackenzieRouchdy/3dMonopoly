@@ -70,6 +70,9 @@ returnExecute StatePlaying::canExecute(const Match& match, const Message& msg) {
         case Codes::SubID::Game::READY_NEXT_TURN:
             return canReadyNextTurn(match, msg.clientID);
 
+        case Codes::SubID::Game::PLAYER_LEAVE:
+            return returnExecute::success();
+
         default:
             return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
     }
