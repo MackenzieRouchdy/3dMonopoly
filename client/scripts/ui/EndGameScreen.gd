@@ -250,4 +250,4 @@ func _compute_victory_margin() -> int:
 
 func _on_return_pressed() -> void:
 	Global.reset_stats()
-	get_tree().change_scene_to_file("res://scenes/Menu/main_menu_v2.tscn")
+	get_tree().change_scene_to_file("res://main_menu_v2.tscn")
