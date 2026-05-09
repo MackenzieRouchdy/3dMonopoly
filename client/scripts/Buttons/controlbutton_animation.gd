@@ -83,6 +83,7 @@ func set_selected(selected: bool) -> void:
 
 func _on_button_leave_pressed()-> void:
 	SoundManager.play_clique()
+	
 	$"../../../../QuitterPannel".show()
 	
 func _on_button_info()-> void:
@@ -104,4 +105,6 @@ func _on_camera_pressed()-> void:
 
 func _on_quitterbutton_pressed() -> void:
 	SoundManager.play_clique_negatif()
+	ReseauManager._send_action(11)
+	get_tree().change_scene_to_file("res://main_menu_v2.tscn")
 	pass # Replace with function body.
