@@ -1,34 +1,12 @@
 # LobbyJoin.gd
 extends Control
 
-@onready var code_line_edit: LineEdit = $MainPanel/MarginContainer/Content/CodeSection/CodeLineEdit
+@onready var code_line_edit: LineEdit = $MainPanel/Content/CodeSection/CodeLineEdit
 
 func _ready() -> void:
 	# Connexion au signal (qui envoie maintenant tout le dictionnaire "data")
 	if not Reseau.lobby_rejoint.is_connected(_on_lobby_rejoint):
 		Reseau.lobby_rejoint.connect(_on_lobby_rejoint)
-
-	# ── Style du champ de code : fond sombre, bordure dorée, coins arrondis ──
-	var style := StyleBoxFlat.new()
-	style.bg_color                   = Color(0.07, 0.07, 0.11, 0.95)
-	style.border_color               = Color(0.95, 0.78, 0.10)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left        = 14
-	style.content_margin_right       = 14
-	style.content_margin_top         = 10
-	style.content_margin_bottom      = 10
-	code_line_edit.add_theme_stylebox_override("normal", style)
-
-	var style_focus := style.duplicate() as StyleBoxFlat
-	style_focus.border_color = Color(1.0, 0.92, 0.35)
-	style_focus.set_border_width_all(3)
-	code_line_edit.add_theme_stylebox_override("focus", style_focus)
-
-	code_line_edit.add_theme_color_override("font_color",             Color(1.0, 1.0, 1.0))
-	code_line_edit.add_theme_color_override("font_placeholder_color", Color(0.55, 0.55, 0.55))
-
-	code_line_edit.grab_focus()
 
 # ==================== BOUTON REJOINDRE ====================
 func _on_join_button_pressed() -> void:

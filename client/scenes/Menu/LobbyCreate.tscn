@@ -235,35 +235,35 @@ expand_margin_top = 2.0
 expand_margin_right = 3.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2xw17"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ltkda"]
 load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_51jiu"]
+texture = SubResource("CompressedTexture2D_ltkda")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6mjyx"]
+load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_firjl"]
+texture = SubResource("CompressedTexture2D_6mjyx")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2xw17"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbl4b"]
 texture = SubResource("CompressedTexture2D_2xw17")
 expand_margin_left = 30.0
 expand_margin_right = 30.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_plrcw"]
-load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_firjl"]
-texture = SubResource("CompressedTexture2D_plrcw")
-expand_margin_left = 30.0
-expand_margin_right = 30.0
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ij7dg"]
-load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbl4b"]
-texture = SubResource("CompressedTexture2D_ij7dg")
-expand_margin_left = 30.0
-expand_margin_right = 30.0
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_llpk7"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hv24w"]
 load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p8eh0"]
-texture = SubResource("CompressedTexture2D_llpk7")
+texture = SubResource("CompressedTexture2D_hv24w")
 expand_margin_left = 30.0
 expand_margin_right = 30.0
 

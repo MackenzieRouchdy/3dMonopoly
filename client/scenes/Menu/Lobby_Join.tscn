@@ -1,12 +1,57 @@
 [gd_scene format=3 uid="uid://b8qcf5j6cpmrn"]
 
 [ext_resource type="Script" uid="uid://bur3ulqy3gba5" path="res://scenes/Menu/LobbyJoin.gd" id="1_vq83e"]
-[ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="2_mfqi5"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
-[ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="3_rx3wp"]
+[ext_resource type="Texture2D" uid="uid://bbnykohgm06hd" path="res://design_raw/ui_ux/menu/join_lobby/border_background.png" id="2_mfqi5"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_y2kgw"]
+[ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="4_i6kh2"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="4_nhxme"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mfqi5"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nhxme"]
+texture = ExtResource("2_mfqi5")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mfqi5"]
+load_path = "res://.godot/imported/input.png-37361f7277de7a1e4bfb4a227191fb0f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i6kh2"]
+texture = SubResource("CompressedTexture2D_mfqi5")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n3g2l"]
+load_path = "res://.godot/imported/login_focus.png-719b3575ddc02406d511d991fab7088a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_srjrd"]
+texture = SubResource("CompressedTexture2D_n3g2l")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0lkjr"]
+load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n3g2l"]
+texture = SubResource("CompressedTexture2D_0lkjr")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_srjrd"]
+load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ack7h"]
+texture = SubResource("CompressedTexture2D_srjrd")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iiqx4"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utbvp"]
+texture = SubResource("CompressedTexture2D_iiqx4")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m6k23"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjtwo"]
+texture = SubResource("CompressedTexture2D_m6k23")
 
 [node name="LobbyJoin" type="Control" unique_id=473474588]
 layout_mode = 3
@@ -17,170 +62,79 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vq83e")
 
-[node name="MainPanel" type="Panel" parent="." unique_id=1470608403]
-custom_minimum_size = Vector2(680, 800)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -275.0
-offset_top = -400.0
-offset_right = 275.0
-offset_bottom = 400.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_mfqi5")
+[node name="Panel" type="Panel" parent="." unique_id=656301727]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 358.0
+offset_right = 961.0
+offset_bottom = 719.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_nhxme")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel" unique_id=1532700625]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.47058824)
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=503742276]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 57.000008
+offset_right = 537.0
+offset_bottom = 322.0
+theme_override_constants/separation = 35
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=1670458355]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_mfqi5")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=732049577]
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -307.0
-offset_right = 307.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 64
-theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 64
-
-[node name="Content" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=503742276]
-layout_mode = 2
-theme_override_constants/separation = 64
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="MainPanel/MarginContainer/Content" unique_id=1391277572]
+[node name="TitleLabel" type="Label" parent="Panel/Content" unique_id=1391277572]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_y2kgw")
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 30
 text = "REJOINDRE UN LOBBY"
 
-[node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=1810183361]
+[node name="CodeSection" type="VBoxContainer" parent="Panel/Content" unique_id=615889823]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 10
 
-[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/Content/CodeSection" unique_id=1551377002]
+[node name="CodeLabel" type="Label" parent="Panel/Content/CodeSection" unique_id=1551377002]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_y2kgw")
 theme_override_font_sizes/font_size = 24
 text = "CODE DU LOBBY :"
 
-[node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/Content/CodeSection" unique_id=1824570636]
+[node name="CodeLineEdit" type="LineEdit" parent="Panel/Content/CodeSection" unique_id=1824570636]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_i6kh2")
+theme_override_styles/focus = SubResource("StyleBoxTexture_srjrd")
 placeholder_text = "ex: 123456"
 alignment = 1
 
-[node name="JoinControl" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=2144556102]
-custom_minimum_size = Vector2(550, 80)
+[node name="VBoxContainer" type="HBoxContainer" parent="Panel/Content" unique_id=407846262]
+custom_minimum_size = Vector2(0, 65)
 layout_mode = 2
-script = ExtResource("4_nhxme")
+theme_override_constants/separation = 30
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=86864748]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.13333334)
-
-[node name="JoinButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=276944087]
-custom_minimum_size = Vector2(550, 80)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -40.0
-offset_right = 210.0
-offset_bottom = 40.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_rx3wp")
-
-[node name="Join" type="Label" parent="MainPanel/MarginContainer/Content/JoinControl" unique_id=50713211]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_y2kgw")
-theme_override_font_sizes/font_size = 32
+[node name="btn_join" type="Button" parent="Panel/Content/VBoxContainer" unique_id=1988287652]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_i6kh2")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_n3g2l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ack7h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_utbvp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vjtwo")
 text = "REJOINDRE"
-
-[node name="BackControl" type="Control" parent="MainPanel/MarginContainer/Content" unique_id=183627660]
-custom_minimum_size = Vector2(550, 80)
-layout_mode = 2
 script = ExtResource("4_nhxme")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=42631028]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=1369181758]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-texture_normal = ExtResource("3_rx3wp")
-
-[node name="Back" type="Label" parent="MainPanel/MarginContainer/Content/BackControl" unique_id=315092471]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -16.0
-offset_right = 40.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_y2kgw")
-theme_override_font_sizes/font_size = 32
+[node name="btn_leave" type="Button" parent="Panel/Content/VBoxContainer" unique_id=875597805]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_i6kh2")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_n3g2l")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ack7h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_utbvp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vjtwo")
 text = "QUITTER"
+script = ExtResource("4_nhxme")
 
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/JoinControl/JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="MainPanel/MarginContainer/Content/BackControl/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Panel/Content/VBoxContainer/btn_join" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="Panel/Content/VBoxContainer/btn_leave" to="." method="_on_back_button_pressed"]
