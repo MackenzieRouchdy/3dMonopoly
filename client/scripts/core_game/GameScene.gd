@@ -473,8 +473,9 @@ func _on_joueur_eliminé(client_id: int):
 
 	log.log_faillite(get_username(client_id), client_id)
 
-	# ── Animation de faillite (nouveau) ──────────────────────────────────────
-	await board.play_bankruptcy_animation(client_id)
+	# ── Animations simultanées : pion 3D + slot HUD (fire-and-forget pour le HUD)
+	log.play_slot_elimination(client_id)          # HUD : flashs + skull + fondu
+	await board.play_bankruptcy_animation(client_id)  # 3D  : spin + enfoncement
 
 	# Nettoyer propriétés et bâtiments
 	for property_id in Global.proprietes_joueurs.keys():
@@ -482,22 +483,13 @@ func _on_joueur_eliminé(client_id: int):
 			board.clear_property_highlight(property_id)
 			board.clear_buildings(property_id)
 
-	# Supprimer le pion (le nœud a déjà été enfoncé dans le sol par l'animation)
+	# Supprimer le pion (déjà enfoncé dans le sol par l'animation 3D)
 	if board._pawns.has(client_id):
 		board._pawns[client_id].queue_free()
 		board._pawns.erase(client_id)
 	board._pawn_indices.erase(client_id)
 
 	MonopolyLogic.cleanup_player(client_id)
-
-	# Masquer le slot HUD du joueur éliminé
-	var player_index := -1
-	for i in range(Global.lobby_players.size()):
-		if Global.lobby_players[i].get("clientID") == client_id:
-			player_index = i
-			break
-	if player_index != -1 and player_index < player_containers.size():
-		player_containers[player_index].visible = false
 
 	elimination -= 1
 # --- Fin du jeu ---
