@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_e6gqk"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_vvdcd"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="4_jua3k"]
+[ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="4_vvdcd"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="5_vvdcd"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="6_wny8d"]
 
@@ -144,6 +145,7 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(250, 96)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_vvdcd")
 theme_override_styles/normal = ExtResource("4_jua3k")
 theme_override_styles/pressed = ExtResource("5_vvdcd")
 theme_override_styles/hover = ExtResource("6_wny8d")
@@ -153,6 +155,7 @@ text = "SAUVEGARDER"
 custom_minimum_size = Vector2(250, 96)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_vvdcd")
 theme_override_styles/normal = ExtResource("4_jua3k")
 theme_override_styles/pressed = ExtResource("5_vvdcd")
 theme_override_styles/hover = ExtResource("6_wny8d")

@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="12_wou2a"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="13_r7mjf"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="14_cfg5i"]
+[ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="14_r7mjf"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="15_8i6uw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b2mx7"]
@@ -595,7 +596,7 @@ alignment = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("2_pa41s")
+theme_override_fonts/font = ExtResource("12_wou2a")
 theme_override_font_sizes/font_size = 38
 text = "LOBBY"
 
@@ -684,7 +685,7 @@ theme_override_font_sizes/font_size = 24
 text = "1234-5678"
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel" unique_id=255459266]
-custom_minimum_size = Vector2(550, 100)
+custom_minimum_size = Vector2(550, 110)
 layout_mode = 2
 size_flags_vertical = 0
 
@@ -696,7 +697,7 @@ size_flags_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("12_wou2a")
+theme_override_fonts/font = ExtResource("14_r7mjf")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("13_r7mjf")
 theme_override_styles/pressed = ExtResource("14_cfg5i")
@@ -725,7 +726,7 @@ size_flags_vertical = 6
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("12_wou2a")
+theme_override_fonts/font = ExtResource("14_r7mjf")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("13_r7mjf")
 theme_override_styles/pressed = ExtResource("14_cfg5i")
