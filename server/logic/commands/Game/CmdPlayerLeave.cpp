@@ -11,24 +11,34 @@ namespace Monopoly::Game {
         std::cout << "[CmdPlayerLeave] Client " << msg.clientID << " is leaving the game." << std::endl;
         try {
             match->queuePlayerLeaver(msg.clientID);
+            bool wasCurrentPlayer = (match->getCurrentPlayerID() == msg.clientID);
 
-            if (match->getCurrentPlayerID() == msg.clientID) {
-                match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
+            // refreshMatchState(true) will process the leaver and potentially change the turn
+            RefreshResult refresh = match->refreshMatchState(wasCurrentPlayer);
+            std::vector<int> eliminated = refresh.newlyEliminated;
+            std::vector<int> allPlayers = match->getAllClientID();
 
-                std::vector<int> allPlayers = match->getAllClientID();
-                json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {{"clientID", msg.clientID}});
-
-                RefreshResult refresh = match->refreshMatchState(true);
-                std::vector<int> eliminated = refresh.newlyEliminated;
-
-                for (IObserver* o : obs) {
-                    o->update(responseServerPush, allPlayers);
-
-                    if (!eliminated.empty()) {
-                        json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
-                        o->update(elimMsg, allPlayers);
-                    }
+            for (IObserver* o : obs) {
+                // Notify elimination
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
                 }
+
+                // If it was the current player, they effectively "ended their turn"
+                if (wasCurrentPlayer) {
+                    json endMsg = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {{"clientID", msg.clientID}});
+                    o->update(endMsg, allPlayers);
+                }
+            }
+
+            // If it was the current player but the turn did NOT change automatically (should not happen if only 1 player left)
+            // or if we want to force a waiting phase, we would handle it here.
+            // But refreshMatchState already handles the transition to next player if current is bankrupt.
+            
+            if (wasCurrentPlayer && !refresh.turnChanged) {
+                // This case handles if for some reason the turn didn't change (e.g. game ended)
+                match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
             }
 
         } catch (const std::exception& e) {
