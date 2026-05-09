@@ -173,7 +173,7 @@ theme_override_constants/separation = 24
 alignment = 2
 
 [node name="Exit" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=643341854]
-custom_minimum_size = Vector2(75, 75)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_ycwq2")
@@ -182,7 +182,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_1n8yr")
 script = ExtResource("4_etfdo")
 
 [node name="Info" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=1725911949]
-custom_minimum_size = Vector2(75, 75)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_ggtgw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2nic8")
@@ -190,7 +190,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_yx2v1")
 script = ExtResource("4_etfdo")
 
 [node name="Setting" type="Button" parent="MainLayout/LeftPanel/VBoxContainer/3Buttons" unique_id=745550645]
-custom_minimum_size = Vector2(75, 75)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_tf2fn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_sksej")

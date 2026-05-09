@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cj0cqipm7vudi"]
 
 [ext_resource type="Script" uid="uid://dm462gdav5del" path="res://scripts/lobby/lobby_screen.gd" id="1_i3eaa"]
+[ext_resource type="Texture2D" uid="uid://cie6b6xboui27" path="res://ressource/background/image (8).jpg" id="2_cfg5i"]
 [ext_resource type="Texture2D" uid="uid://b2b616r5ac2av" path="res://ressource/logo/lobbyplayer_container.png" id="2_m1dqt"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_pa41s"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_wou2a"]
@@ -39,6 +40,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i3eaa")
 
+[node name="textureRect" type="TextureRect" parent="." unique_id=1033252011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cfg5i")
+
 [node name="MainPanel" type="Panel" parent="." unique_id=1828222804]
 custom_minimum_size = Vector2(1400, 800)
 layout_mode = 1
@@ -62,7 +72,7 @@ theme_override_constants/margin_bottom = 64
 
 [node name="Content" type="HBoxContainer" parent="MainPanel/MarginContainer" unique_id=535826902]
 layout_mode = 2
-theme_override_constants/separation = 60
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="PlayersPanel" type="VBoxContainer" parent="MainPanel/MarginContainer/Content" unique_id=1492998419]
@@ -72,7 +82,7 @@ size_flags_horizontal = 0
 alignment = 1
 
 [node name="Panel" type="Panel" parent="MainPanel/MarginContainer/Content/PlayersPanel" unique_id=364685535]
-custom_minimum_size = Vector2(450, 952)
+custom_minimum_size = Vector2(550, 952)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_b2mx7")
 
