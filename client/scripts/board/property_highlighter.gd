@@ -387,20 +387,12 @@ func refresh_all_labels() -> void:
 
 
 func _get_label_color(client_id: int) -> Color:
-	var idx : int = 0
-	if Global.joueurs.size() > 0:
-		idx = Global.joueurs.find(client_id)
-		if idx < 0:
-			idx = 0
+	var idx : int = Global.player_color_index.get(client_id, 0)
 	return PLAYER_LABEL_COLORS[idx % PLAYER_LABEL_COLORS.size()]
 
 
 func _get_player_color(client_id: int) -> Color:
-	var idx : int = 0
-	if Global.joueurs.size() > 0:
-		idx = Global.joueurs.find(client_id)
-		if idx < 0:
-			idx = 0
+	var idx : int = Global.player_color_index.get(client_id, 0)
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
 
 func _get_side(sq: int) -> int:

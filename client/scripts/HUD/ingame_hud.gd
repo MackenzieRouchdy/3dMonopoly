@@ -74,11 +74,7 @@ func _ready() -> void:
 # --- Fonctions Utilitaires ---
 
 func _get_player_color(client_id: int) -> Color:
-	var idx : int = 0
-	# On cherche l'index du joueur dans la liste ordonnée pour lui donner sa couleur constante
-	if Global.joueurs.size() > 0:
-		idx = Global.joueurs.find(client_id)
-		if idx < 0: idx = 0
+	var idx : int = Global.player_color_index.get(client_id, 0)
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
 
 func _setup_avatar_rect(node: TextureRect) -> void:

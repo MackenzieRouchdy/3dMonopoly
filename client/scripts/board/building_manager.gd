@@ -86,11 +86,7 @@ func _spawn_building(property_id: int, pos: Vector3, scale_v: Vector3, color: Co
 	_buildings[property_id].append(node)
 
 func _get_player_color(client_id: int) -> Color:
-	var idx : int = 0
-	if Global.joueurs.size() > 0:
-		idx = Global.joueurs.find(client_id)
-		if idx < 0:
-			idx = 0
+	var idx : int = Global.player_color_index.get(client_id, 0)
 	return PLAYER_COLORS[idx % PLAYER_COLORS.size()]
 
 ## Retourne l'offset vers le bandeau coloré selon le côté de la case

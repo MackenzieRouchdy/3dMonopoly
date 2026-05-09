@@ -300,8 +300,11 @@ func _launch_game() -> void:
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
 	await tree.create_timer(5.0).timeout
 	Global.joueurs.clear()
-	for p in Global.lobby_players:
-		Global.joueurs.append(int(p.clientID))
+	Global.player_color_index.clear()
+	for i in range(Global.lobby_players.size()):
+		var cid : int = int(Global.lobby_players[i].clientID)
+		Global.joueurs.append(cid)
+		Global.player_color_index[cid] = i  # couleur permanente, jamais modifiée
 	
 	# Utilisation de deferred pour laisser le temps au réseau de finir ses calculs
 	

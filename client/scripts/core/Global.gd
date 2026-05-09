@@ -13,6 +13,8 @@ var current_match_id : int = -1
 
 var joueurs: Array = [] #Liste des client ID à récup dans le lobby
 var lobby_players: Array = []
+# Index de couleur permanent par joueur (jamais modifié après le début de partie)
+var player_color_index : Dictionary = {}  # { client_id: int }
 
 
 #gestion classe
