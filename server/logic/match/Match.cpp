@@ -35,6 +35,10 @@ void Match::removePlayer(int clientID) {
     }
 }
 
+void Match::queuePlayerLeaver(int clientID) {
+    pendingLeavers.push_back(clientID);
+}
+
 void Match::setState(std::unique_ptr<IMatchState> newState) {
     state = std::move(newState);
 }
@@ -544,11 +548,20 @@ bool Match::isGameFinishedCondition() const {
     return activePlayers <= 1;
 }
 
-RefreshResult Match::refreshMatchState() {
+RefreshResult Match::refreshMatchState(bool processLeavers) {
     RefreshResult result;
     const auto& players = gameState.getPlayers();
     const auto& board = gameState.getBoard();
     int currentPlayerBefore = getCurrentPlayerID();
+
+    if (processLeavers) {
+        for (int leaverId : pendingLeavers) {
+            if (hasPlayer(leaverId)) {
+                gameState.getPlayer(leaverId).setEliminated(true);
+            }
+        }
+        pendingLeavers.clear();
+    }
 
     for (const auto& player : players) {
         if (player->isBankrupt() && !player->getIsEliminationHandled()) {
@@ -569,16 +582,20 @@ RefreshResult Match::refreshMatchState() {
             player->setRank(aliveCount + 1);
 
             // Give properties back to the bank and remove houses
+            int finalNetWorth = player->getMoney();
             for (auto& tile : board) {
                 if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
                     if (ownable->getOwnerId() == player->getId()) {
+                        finalNetWorth += ownable->getPrice();
                         ownable->setOwnerId(-1);
                         if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            finalNetWorth += street->getHouseCount() * street->getHousePrice();
                             street->resetHouseCount();
                         }
                     }
                 }
             }
+            player->setNetWorth(finalNetWorth);
         }
     }
 
@@ -620,13 +637,18 @@ json Match::getLeaderboard() const {
 
     std::vector<PlayerScore> scores;
     for (const auto& p : players) {
-        int nw = p->getMoney();
-        for (const auto& tile : board) {
-            if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
-                if (ownable->getOwnerId() == p->getId()) {
-                    nw += ownable->getPrice();
-                    if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
-                        nw += street->getHouseCount() * street->getHousePrice();
+        int nw = 0;
+        if (p->getIsEliminationHandled()) {
+            nw = p->getNetWorth();
+        } else {
+            nw = p->getMoney();
+            for (const auto& tile : board) {
+                if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+                    if (ownable->getOwnerId() == p->getId()) {
+                        nw += ownable->getPrice();
+                        if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            nw += street->getHouseCount() * street->getHousePrice();
+                        }
                     }
                 }
             }

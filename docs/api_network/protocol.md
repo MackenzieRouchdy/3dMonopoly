@@ -690,6 +690,33 @@ The client does **not** send a request for this. The server immediately assigns 
 }</code></pre>
       </td>
     </tr>
+    <tr>
+      <td><strong>Leave Game</strong></td>
+      <td><code>11</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 11,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLAYER_ELIMINATED,
+    "payload": {
+      "clientID": [int, int, ...]
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
   </tbody>
 </table>
 

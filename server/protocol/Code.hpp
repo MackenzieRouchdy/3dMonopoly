@@ -53,7 +53,8 @@ namespace Codes {
                 PROPERTY_BOUGHT = 4,
                 HOUSE_BUILT = 5,
                 END_TURN = 6,
-                READY_NEXT_TURN = 7
+                READY_NEXT_TURN = 7,
+                PLAYER_LEAVE = 11
             };
         }
 

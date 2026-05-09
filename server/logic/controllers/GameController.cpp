@@ -7,6 +7,7 @@
 #include "CmdBuyHouse.hpp"
 #include "CmdEndTurn.hpp"
 #include "CmdReadyNextTurn.hpp"
+#include "CmdPlayerLeave.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
 #include <iostream>
@@ -14,7 +15,7 @@
 #include "IMatchState.hpp"
 
 GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
-    handlers.resize(10, nullptr);
+    handlers.resize(11, nullptr);
 
     handlers[Codes::SubID::Game::DICE_ROLLED] = &Monopoly::Game::CmdRollDice::run;
     handlers[Codes::SubID::Game::GOT_OUT_OF_JAIL] = &Monopoly::Game::CmdGetOutJail::run;
@@ -23,6 +24,7 @@ GameController::GameController(std::vector<IObserver*> obs) : IController(obs) {
     handlers[Codes::SubID::Game::HOUSE_BUILT] = &Monopoly::Game::CmdBuyHouse::run;
     handlers[Codes::SubID::Game::END_TURN] = &Monopoly::Game::CmdEndTurn::run;
     handlers[Codes::SubID::Game::READY_NEXT_TURN] = &Monopoly::Game::CmdReadyNextTurn::run;
+    handlers[Codes::SubID::Game::PLAYER_LEAVE] = &Monopoly::Game::CmdPlayerLeave::run;
 }
 
 void GameController::handler(const Message& msg) {

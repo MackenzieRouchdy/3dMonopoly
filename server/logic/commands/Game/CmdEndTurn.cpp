@@ -9,7 +9,7 @@ namespace Monopoly::Game {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
 
             match->incrementPlayerTurn(msg.clientID);
-            RefreshResult refresh = match->refreshMatchState();
+            RefreshResult refresh = match->refreshMatchState(true);
             std::vector<int> eliminated = refresh.newlyEliminated;
 
             std::vector<int> allPlayers = match->getAllClientID();

@@ -4,11 +4,13 @@
 #include "IMatchState.hpp"
 #include "IObserver.hpp"
 #include "EColorGroup.hpp"
+#include "Message.hpp"
 #include "json.hpp"
 #include <memory>
 #include <vector>
 #include <string>
-#include <StateFinished.hpp>
+#include "StateFinished.hpp"
+#include <queue>
 
 using json = nlohmann::json;
 
@@ -27,6 +29,7 @@ private:
     int mapID;
     int numberTurn;
     int moneyStart;
+    std::vector<int> pendingLeavers;
 
     IOwnableTile& getProperty(int propertyID);
     const IOwnableTile& getProperty(int propertyID) const ;
@@ -76,7 +79,8 @@ public:
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
     void incrementPlayerTurn(int clientID);
-    RefreshResult refreshMatchState();
+    RefreshResult refreshMatchState(bool processLeavers = false);
+    void queuePlayerLeaver(int clientID);
     json getLeaderboard() const;
 
     // Validation & Helpers
