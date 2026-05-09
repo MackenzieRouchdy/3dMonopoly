@@ -32,11 +32,18 @@ namespace Monopoly::Game {
                 }
             }
 
-            // If it was the current player but the turn did NOT change automatically (should not happen if only 1 player left)
-            // or if we want to force a waiting phase, we would handle it here.
-            // But refreshMatchState already handles the transition to next player if current is bankrupt.
-            
-            if (wasCurrentPlayer && !refresh.turnChanged) {
+            // Check if game has ended or next turn needs to be started
+            if (match->isFinished()) {
+                json leaderboard = match->getLeaderboard();
+                json endPayload = {
+                    {"winnerID", leaderboard[0]["clientID"]},
+                    {"classement", leaderboard}
+                };
+                json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+                for (IObserver* o : obs) {
+                    o->update(endMsg, allPlayers);
+                }
+            } else if (wasCurrentPlayer && !refresh.turnChanged) {
                 // This case handles if for some reason the turn didn't change (e.g. game ended)
                 match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
             }
