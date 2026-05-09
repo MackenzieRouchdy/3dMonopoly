@@ -10,6 +10,8 @@ namespace Monopoly::Game {
     void CmdPlayerLeave::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         std::cout << "[CmdPlayerLeave] Client " << msg.clientID << " is leaving the game." << std::endl;
         try {
+            match->queuePlayerLeaver(msg.clientID);
+
             if (match->getCurrentPlayerID() == msg.clientID) {
                 match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
 
@@ -27,10 +29,7 @@ namespace Monopoly::Game {
                         o->update(elimMsg, allPlayers);
                     }
                 }
-
             }
-
-            match->queuePlayerLeaver(msg.clientID);
 
         } catch (const std::exception& e) {
             std::cout << "EXCEPTION PLAYER LEAVE: " << e.what() << std::endl;
