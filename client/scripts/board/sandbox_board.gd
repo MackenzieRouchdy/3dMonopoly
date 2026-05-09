@@ -394,16 +394,21 @@ func play_bankruptcy_animation(client_id: int) -> void:
 	# 1. Caméra sur le pion condamné
 	focus_camera_on_player(client_id)
 
-	# 2. Flash écran noir (réutilise le mécanisme de rent_hurt)
+	# 2. Flash écran noir
+	# mouse_filter IGNORE → le rect ne bloque jamais les clics (même transparent).
+	# tween_callback pour queue_free → le canvas se nettoie même si la scène
+	# change avant la fin de l'animation (sinon il reste sur root et bloque le menu).
 	var canvas := CanvasLayer.new()
 	var rect   := ColorRect.new()
-	rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	rect.color        = Color(0.0, 0.0, 0.0, 0.0)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas.add_child(rect)
 	get_tree().root.add_child(canvas)
 	var flash_tw := canvas.create_tween()
 	flash_tw.tween_property(rect, "color:a", 0.6,  0.3).set_trans(Tween.TRANS_QUAD)
 	flash_tw.tween_property(rect, "color:a", 0.0,  1.2).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_callback(canvas.queue_free)  # nettoyage garanti même après changement de scène
 
 	# 3. Pion : spin rapide + enfoncement simultanés (parallel tween)
 	var sink_target : Vector3 = pawn.global_position + Vector3(0, -2.5, 0)
@@ -419,10 +424,6 @@ func play_bankruptcy_animation(client_id: int) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 	await motion_tw.finished
-
-	# 4. Nettoyage canvas flash
-	await flash_tw.finished
-	canvas.queue_free()
 
 	_animations_running = false
 

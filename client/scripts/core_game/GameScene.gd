@@ -26,6 +26,7 @@ var current_player_id : int = -1
 var des_deja_lances : bool = false     # true = déjà lancé ce tour
 var vient_de_sortir_prison : bool = false
 var des_en_cours : bool = false        # verrou animation/achat
+var _movement_active : bool = false    # true pendant que le pion se déplace physiquement
 var pending_prison_clear : bool = false
 var intro_en_cours : bool = true       # true tant que l'animation d'intro n'est pas terminée
 @onready var  elimination = 0
@@ -150,6 +151,7 @@ func _on_tour_change(new_id: int):
 
 # --- Lancer de dés (reçu du serveur) ---
 func _on_des_lances(payload: Dictionary):
+	_movement_active = true   # posé AVANT tout await : PLAYER_ELIMINATED peut déjà être en route
 	des_en_cours = true
 	ui.set_controls(false, false)
 	ui.hide_all_popups()
@@ -203,6 +205,7 @@ func _on_des_lances(payload: Dictionary):
 
 	board.flash_destination(move.new_pos, current_player_id)  # fire-and-forget
 	await board.move_pion(current_player_id, current_pos, move.new_pos)
+	_movement_active = false   # pion arrivé à destination
 	Global.positions_joueurs[current_player_id] = move.new_pos
 	log.start_new_turn_log(get_username(current_player_id), d1+d2, GameData.PROPERTIES[move.new_pos]["name"], current_player_id, move.new_pos)
 
@@ -452,10 +455,13 @@ func _sortir_prison(clientID: int, _cardID: int = -1):
 # --- Elimination d'un joueur ---
 func _on_joueur_eliminé(client_id: int):
 	elimination += 1
-	# Attendre que le pion du voleur ait fini d'arriver sur la case
-	# (le message JOUEUR_ELIMINÉ peut arriver avant que move_pion ait démarré)
-	await get_tree().create_timer(0.15).timeout   # laisse move_pion() commencer
-	while board._animations_running:
+	# PLAYER_ELIMINATED peut arriver AVANT que DICE_ROLLED soit entièrement traité
+	# (les deux messages serveur se suivent de quelques ms, mais les dés prennent
+	# 1-2 s d'animation côté client avant d'appeler move_pion).
+	# On attend donc que _movement_active passe à false, ce qui garantit que le pion
+	# du joueur actif est physiquement arrivé sur la case cible.
+	await get_tree().create_timer(0.3).timeout  # grace period : laisse DICE_ROLLED démarrer
+	while _movement_active:
 		await get_tree().create_timer(0.05).timeout
 
 	# Bloquer l'UI si c'est le joueur local
@@ -496,6 +502,7 @@ func _on_joueur_eliminé(client_id: int):
 func _on_jeu_termine(winner_id: int, classement: Array):
 	# Forcer la fin de tout traitement en cours (débloquer les await pendants)
 	des_en_cours = false
+	_movement_active = false  # sécurité : évite un await infini dans _on_joueur_eliminé
 	ui.set_controls(false, false)
 	ui.hide_all_popups()
 	Global.classement_final = classement
