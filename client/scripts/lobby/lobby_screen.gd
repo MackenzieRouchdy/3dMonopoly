@@ -1,9 +1,9 @@
 extends Control
 
 # ====================== RÉFÉRENCES UI ======================
-@onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CodeValue
-@onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer/TurnValue
-@onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
+@onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameCodeSection/CodeValue
+@onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameSettings/HBoxContainer/TurnValue
+@onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
 
 const ICON_CLASSE_1 = preload("res://design_raw/ui_ux/voleur_classe.png")
 const ICON_CLASSE_2 = preload("res://design_raw/ui_ux/double_classe.png")
@@ -43,11 +43,11 @@ const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/case_depart_classe.png")
 	$"MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3"
 ]
 
-@onready var rdy_button: TextureButton = $MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy
+@onready var rdy_button: Button = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/rdy
 
 # ====================== VARIABLES DE GESTION ======================
 var ready_players: Dictionary = {} # clientID (int) -> bool
-var selected_color = Color(1.0, 0.9, 0.0, 0.9)
+var selected_color = Color(1.0, 0.9, 0.0, 0.2)
 var idle_color = Color(1.0, 0.9, 0.0, 0.0)
 var is_launching: bool = false
 # ====================== INITIALISATION ======================
@@ -84,7 +84,7 @@ func _ready() -> void:
 	
 	# 5. On vérifie si par hasard tout le monde est déjà prêt
 	_check_launch_condition()
-	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
+	$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.hide()
 
 	
 func _setup_avatar_formats() -> void:
@@ -246,9 +246,11 @@ func _on_joueur_ready(c_id_float, class_id_float = 0) -> void:
 # ====================== ACTIONS ET LANCEMENT ======================
 func _on_rdy_button_pressed() -> void:
 	if Global.select_classe == 0:
-		$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.show()
+		SoundManager.play_clique_negatif()
+		$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.show()
 		return
-	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
+	$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.hide()
+	SoundManager.play_clique()
 
 	var request = {
 		"mainID": 2,
