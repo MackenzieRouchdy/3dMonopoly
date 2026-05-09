@@ -30,6 +30,10 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="uid://bk0jn58jrpa0p"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
