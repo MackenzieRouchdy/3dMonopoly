@@ -5,15 +5,20 @@
 [ext_resource type="Texture2D" uid="uid://bllw25g5mfjss" path="res://design_raw/ui_ux/menu/leave_button (1).png" id="3_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://cmlvkar6j283l" path="res://design_raw/ui_ux/menu/information_button (1).png" id="4_qfqqa"]
 [ext_resource type="Texture2D" uid="uid://qifj4mqc4wpx" path="res://design_raw/ui_ux/menu/settings_button (1).png" id="5_yhlje"]
+[ext_resource type="Texture2D" uid="uid://b1j8p7grjue3g" path="res://design_raw/ui_ux/PopUp/HUD/bleu.jpg" id="6_wgwnh"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://454y5w1lxtua" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
+[ext_resource type="Texture2D" uid="uid://cry6u0trkfo6p" path="res://design_raw/ui_ux/PopUp/HUD/jaune.jpg" id="9_7ftrg"]
+[ext_resource type="Texture2D" uid="uid://dj06wofv40qku" path="res://design_raw/ui_ux/PopUp/HUD/rouge.jpg" id="10_hkxga"]
+[ext_resource type="Texture2D" uid="uid://boboew3miai15" path="res://design_raw/ui_ux/menu/rolldice.jpg" id="10_yhlje"]
+[ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="11_4b3jo"]
+[ext_resource type="Texture2D" uid="uid://pf77jdm4onkq" path="res://design_raw/ui_ux/PopUp/HUD/vert.jpg" id="11_cpo6g"]
 [ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="11_e20ic"]
 [ext_resource type="Texture2D" uid="uid://bbhvv65dgwafd" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
+[ext_resource type="Texture2D" uid="uid://bfbpreq5v2626" path="res://design_raw/ui_ux/menu/end_turn.jpg" id="12_wgwnh"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="12_wmuuj"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="12_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="13_7dkb5"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="15_7dkb5"]
 
@@ -199,8 +204,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
-stretch_mode = 2
+texture = ExtResource("6_wgwnh")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1280976119]
 layout_mode = 1
@@ -266,8 +271,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
-stretch_mode = 2
+texture = ExtResource("9_7ftrg")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=1149546489]
 layout_mode = 1
@@ -333,7 +338,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
+texture = ExtResource("10_hkxga")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=330608850]
 layout_mode = 1
@@ -399,7 +405,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
+texture = ExtResource("11_cpo6g")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=908148789]
 layout_mode = 1
@@ -531,6 +538,7 @@ layout_mode = 2
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=358000059]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -545,8 +553,9 @@ offset_right = 320.0
 offset_bottom = 190.0
 grow_horizontal = 2
 grow_vertical = 0
-texture_normal = ExtResource("13_7dkb5")
-stretch_mode = 0
+texture_normal = ExtResource("10_yhlje")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
 layout_mode = 0
@@ -556,7 +565,8 @@ offset_right = 240.0
 offset_bottom = 109.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "ROLL DICE"
+theme_override_fonts/font = ExtResource("11_4b3jo")
+text = "LANCER LES DES"
 
 [node name="ENDTURN" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=288153502]
 custom_minimum_size = Vector2(320, 190)
@@ -564,6 +574,7 @@ layout_mode = 2
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1894629263]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -578,8 +589,9 @@ offset_right = 320.0
 offset_bottom = 190.0
 grow_horizontal = 2
 grow_vertical = 0
-texture_normal = ExtResource("13_7dkb5")
-stretch_mode = 0
+texture_normal = ExtResource("12_wgwnh")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1197094052]
 layout_mode = 0
@@ -589,7 +601,8 @@ offset_right = 240.0
 offset_bottom = 109.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "END TURN"
+theme_override_fonts/font = ExtResource("11_4b3jo")
+text = "FIN TOUR"
 
 [node name="MargeBasDroite" type="MarginContainer" parent="BottomPanel" unique_id=280883704]
 layout_mode = 1
