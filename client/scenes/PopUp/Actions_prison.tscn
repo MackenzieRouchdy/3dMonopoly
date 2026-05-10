@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ckcfvsqxwo5gg"]
 
-[ext_resource type="Texture2D" uid="uid://cp07rb7r67bgi" path="res://ressource/logo/loyer_poup.png" id="1_87bjt"]
+[ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="1_unnkp"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_unnkp"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_unnkp"]
-[ext_resource type="Texture2D" uid="uid://c10hh3dr3wm8h" path="res://ressource/logo/jailaction_frame.png" id="4_4mue6"]
+[ext_resource type="Texture2D" uid="uid://mb8anckjr8ip" path="res://design_raw/ui_ux/menu/btn_press.png" id="4_4mue6"]
 
 [node name="ActionsPrison" type="Control" unique_id=824236961]
 custom_minimum_size = Vector2(520, 450)
@@ -21,6 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1122442538]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +37,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_87bjt")
+texture = ExtResource("1_unnkp")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1189779330]
 layout_mode = 1
@@ -46,12 +48,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1379285964]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 theme_override_constants/separation = 12
 
 [node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1981431004]
@@ -64,13 +68,14 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_unnkp")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 22
 text = "VOUS ÊTES EN PRISON"
 horizontal_alignment = 1
 
 [node name="PriceBlock" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1094476078]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 4
 alignment = 1
 
@@ -83,7 +88,9 @@ text = "Vous avez 3 choix possible :"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1682746737]
+custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
 [node name="rolldice" type="Control" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1965367653]
@@ -108,6 +115,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("4_4mue6")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/rolldice" unique_id=1676849709]
 layout_mode = 1
@@ -124,7 +133,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_unnkp")
 theme_override_font_sizes/font_size = 24
-text = "Tenter votre chance avec les dés"
+text = "Lancer les des"
 
 [node name="pay" type="Control" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=402112623]
 custom_minimum_size = Vector2(0, 60)
@@ -148,6 +157,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("4_4mue6")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/pay" unique_id=667730685]
 layout_mode = 1
@@ -164,7 +175,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_unnkp")
 theme_override_font_sizes/font_size = 24
-text = "Payer 50€ pour sortir"
+text = "Payer 50€"
 
 [node name="card" type="Control" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1845312536]
 custom_minimum_size = Vector2(0, 60)
@@ -188,6 +199,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("4_4mue6")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/card" unique_id=1629371844]
 layout_mode = 1
@@ -204,7 +217,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_unnkp")
 theme_override_font_sizes/font_size = 24
-text = "Utiliser une carte"
+text = "Utiliser carte prison"
 
 [node name="turns" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1953718342]
 layout_mode = 2
