@@ -110,4 +110,4 @@ func _play_card_effect(type: String) -> void:
 # ────────────────────────────────────────
 func _ready() -> void:
 	hide()
-	#show_card(100)   # Test avec la première carte Chance
+	#show_card(101)   # Test avec la première carte Chance

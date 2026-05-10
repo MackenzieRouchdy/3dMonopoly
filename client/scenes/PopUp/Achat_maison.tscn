@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://i14k7mpg8lgc"]
 
-[ext_resource type="Texture2D" uid="uid://cp07rb7r67bgi" path="res://ressource/logo/loyer_poup.png" id="1_i5yng"]
+[ext_resource type="Texture2D" uid="uid://b5v8s0obcb1d8" path="res://design_raw/ui_ux/PopUp/Construction_Maison/Maison_Pop_Up.png" id="1_rqco0"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_u8iax"]
-[ext_resource type="Texture2D" uid="uid://whjam8qmyctm" path="res://ressource/logo/minus_house.png" id="3_rqco0"]
-[ext_resource type="Texture2D" uid="uid://jhdoainkw7em" path="res://ressource/logo/housenumber_frame.png" id="4_cpdsb"]
-[ext_resource type="Texture2D" uid="uid://bf6x3x7a7aiig" path="res://ressource/logo/plus_house.png" id="5_iwk3b"]
+[ext_resource type="Texture2D" uid="uid://cj2dl3r072lsw" path="res://design_raw/ui_ux/PopUp/Construction_Maison/moinsButton.png" id="4_rqco0"]
+[ext_resource type="Texture2D" uid="uid://mb8anckjr8ip" path="res://design_raw/ui_ux/menu/btn_press.png" id="5_j67gm"]
+[ext_resource type="Texture2D" uid="uid://d2578v5o2lige" path="res://design_raw/ui_ux/PopUp/Construction_Maison/plusButton.png" id="6_cpdsb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="6_jn1gb"]
-[ext_resource type="Texture2D" uid="uid://bk04jdjw1pow6" path="res://ressource/logo/buy_or_cancel_button.png" id="7_r03qi"]
 
 [node name="AchatMaison" type="Control" unique_id=1059735512]
 custom_minimum_size = Vector2(520, 450)
@@ -16,21 +15,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -150.0
-offset_right = 260.0
-offset_bottom = 150.0
+offset_left = -423.5
+offset_top = -357.5
+offset_right = 423.5
+offset_bottom = 357.5
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1424698337]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
+size_flags_horizontal = 4
 
 [node name="Frame" type="TextureRect" parent="." unique_id=2088683701]
 layout_mode = 1
@@ -39,7 +30,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_i5yng")
+texture = ExtResource("1_rqco0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=61592216]
 layout_mode = 1
@@ -48,14 +41,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 180
+theme_override_constants/margin_top = 240
+theme_override_constants/margin_right = 170
+theme_override_constants/margin_bottom = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1991372285]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 10
 
 [node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=573630627]
 custom_minimum_size = Vector2(0, 50)
@@ -119,6 +112,7 @@ layout_mode = 2
 script = ExtResource("6_jn1gb")
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/MinusControl" unique_id=1420556404]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,7 +129,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("3_rqco0")
+texture_normal = ExtResource("4_rqco0")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="HouseNumber" type="Control" parent="MarginContainer/VBoxContainer/HouseSelector" unique_id=1286616540]
 custom_minimum_size = Vector2(200, 60)
@@ -148,7 +144,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_cpdsb")
+texture = ExtResource("5_j67gm")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HouseSelector/HouseNumber" unique_id=1245534214]
 layout_mode = 1
@@ -173,6 +169,7 @@ layout_mode = 2
 script = ExtResource("6_jn1gb")
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/HouseSelector/PlusControl" unique_id=26258000]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,7 +186,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_iwk3b")
+texture_normal = ExtResource("6_cpdsb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=2034598718]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1738170290]
 layout_mode = 2
@@ -202,6 +205,7 @@ layout_mode = 2
 script = ExtResource("6_jn1gb")
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/VBoxContainer/AcheterControl" unique_id=2046726554]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -218,7 +222,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("7_r03qi")
+texture_normal = ExtResource("5_j67gm")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/AcheterControl" unique_id=1177122495]
 layout_mode = 1
@@ -242,6 +248,16 @@ custom_minimum_size = Vector2(150, 70)
 layout_mode = 2
 script = ExtResource("6_jn1gb")
 
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=790005078]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
 [node name="Button" type="TextureButton" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=1997708717]
 custom_minimum_size = Vector2(150, 70)
 layout_mode = 1
@@ -250,7 +266,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("7_r03qi")
+texture_normal = ExtResource("5_j67gm")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=1507902140]
 layout_mode = 1
@@ -268,12 +286,3 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_u8iax")
 theme_override_font_sizes/font_size = 24
 text = "Passer"
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/VBoxContainer/PasserControl" unique_id=790005078]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
