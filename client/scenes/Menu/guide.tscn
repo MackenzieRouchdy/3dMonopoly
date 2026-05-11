@@ -1,25 +1,27 @@
 [gd_scene format=3 uid="uid://gcn1h5d0xd4d"]
 
-[ext_resource type="Texture2D" uid="uid://bfofdtpaftw1p" path="res://ressource/logo/joinlobby_frame.png" id="1_2j1c2"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_7sexd"]
-[ext_resource type="Script" uid="uid://cych2entrt6da" path="res://scripts/Buttons/scroll_guide.gd" id="3_2ss4k"]
+[ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="1_4t01k"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_7sexd"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_7rq0y"]
-[ext_resource type="Texture2D" uid="uid://d14dax68tt7gx" path="res://design_raw/ui_ux/412x96.png" id="3_7sexd"]
-[ext_resource type="Texture2D" uid="uid://b1va3hqdw1i7m" path="res://ressource/logo/frame_raccourcis_guide.png" id="3_uny65"]
-[ext_resource type="Texture2D" uid="uid://dviqxdiq8qimg" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
-[ext_resource type="Texture2D" uid="uid://ddgv20jxgjbw4" path="res://ressource/logo/leftarrow.png" id="5_wg128"]
-[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
-[ext_resource type="Texture2D" uid="uid://cn1eepy8gvxc3" path="res://ressource/logo/rightarrow.png" id="7_gv3py"]
-[ext_resource type="Texture2D" uid="uid://bx1tj4yle05k7" path="res://ressource/logo/turnschoice_button.png" id="9_qmtm5"]
-[ext_resource type="Texture2D" uid="uid://cqtfknmlojl7h" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
-[ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
-[ext_resource type="Texture2D" uid="uid://fchaj0ik1a8i" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
-[ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
-[ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
-[ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
-[ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
-[ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
-[ext_resource type="Texture2D" uid="uid://b4lutfsvdsqlo" path="res://ressource/logo/camera_button.png" id="20_uny65"]
+[ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="3_qw1rm"]
+[ext_resource type="Texture2D" uid="uid://3agufpaf5br0" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
+[ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="4_tvtuk"]
+[ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="5_2cwk0"]
+[ext_resource type="Texture2D" uid="uid://s6wy2v2ndk2n" path="res://ressource/logo/leftarrow.png" id="5_wg128"]
+[ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="6_apfnb"]
+[ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
+[ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="7_4t01k"]
+[ext_resource type="Texture2D" uid="uid://cgu0s3gom81ri" path="res://ressource/logo/rightarrow.png" id="7_gv3py"]
+[ext_resource type="Texture2D" uid="uid://ly4mlqdfi0jl" path="res://ressource/logo/turnschoice_button.png" id="9_qmtm5"]
+[ext_resource type="Texture2D" uid="uid://crl2h7h7du8o7" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
+[ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
+[ext_resource type="Texture2D" uid="uid://bt2d8hb1b7j55" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
+[ext_resource type="Texture2D" uid="uid://da6ftexmuvdoa" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
+[ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
+[ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
+[ext_resource type="Texture2D" uid="uid://f2a85jan7qax" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
+[ext_resource type="Texture2D" uid="uid://454y5w1lxtua" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
+[ext_resource type="Texture2D" uid="uid://b2u3tuveeghc0" path="res://ressource/logo/camera_button.png" id="20_uny65"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
 
@@ -51,15 +53,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wg128")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel" unique_id=1974364386]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.47058824)
-
 [node name="TextureRect" type="TextureRect" parent="MainPanel" unique_id=519204490]
 layout_mode = 1
 anchors_preset = 15
@@ -67,7 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_2j1c2")
+texture = ExtResource("1_4t01k")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=729878463]
 layout_mode = 1
@@ -106,131 +99,48 @@ text = "Aller directement à :"
 horizontal_alignment = 1
 
 [node name="boutons_raccourcis" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1879503725]
+custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Raccourcis1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=2092516819]
-custom_minimum_size = Vector2(0, 96)
+[node name="btn_create_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=35849070]
 layout_mode = 2
-script = ExtResource("3_7rq0y")
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8132577, 0.8132577, 0.81325763, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_tvtuk")
+theme_override_styles/pressed = ExtResource("5_2cwk0")
+theme_override_styles/hover = ExtResource("6_apfnb")
+text = "CREER UNE PARTIE"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=2083769956]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="BoutonRacc1" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=1677115473 node_paths=PackedStringArray("scroll_container", "target_label")]
-custom_minimum_size = Vector2(412, 96)
-layout_mode = 0
-offset_right = 700.0
-offset_bottom = 96.0
-texture_normal = ExtResource("3_uny65")
-script = ExtResource("3_2ss4k")
-scroll_container = NodePath("../../../..")
-target_label = NodePath("../../../Rejoindre_une_partie")
-
-[node name="Label1" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis1" unique_id=1153911952]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -0.5
-offset_top = -14.0
-offset_right = 0.5
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Rejoindre une partie"
-
-[node name="Raccourcis2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1885414197]
-custom_minimum_size = Vector2(0, 96)
+[node name="btn_join_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=963095227]
 layout_mode = 2
-script = ExtResource("3_7rq0y")
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_tvtuk")
+theme_override_styles/pressed = ExtResource("5_2cwk0")
+theme_override_styles/hover = ExtResource("6_apfnb")
+text = "REJOINDRE UNE PARTIE"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1044997216]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="BoutonRacc2" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1025866536 node_paths=PackedStringArray("scroll_container", "target_label")]
-custom_minimum_size = Vector2(412, 96)
-layout_mode = 0
-offset_right = 700.0
-offset_bottom = 96.0
-texture_normal = ExtResource("3_uny65")
-script = ExtResource("3_2ss4k")
-scroll_container = NodePath("../../../..")
-target_label = NodePath("../../../Creer_une_partie")
-
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis2" unique_id=1579434462]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -0.5
-offset_top = -14.0
-offset_right = 0.5
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Creer une partie"
-
-[node name="Raccourcis3" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=758100001]
-custom_minimum_size = Vector2(0, 96)
+[node name="btn_join_game2" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1101403004]
 layout_mode = 2
-script = ExtResource("3_7rq0y")
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=32950742]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="BoutonRacc3" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=2058489979 node_paths=PackedStringArray("scroll_container", "target_label")]
-custom_minimum_size = Vector2(412, 96)
-layout_mode = 0
-offset_right = 700.0
-offset_bottom = 96.0
-texture_normal = ExtResource("3_uny65")
-script = ExtResource("3_2ss4k")
-scroll_container = NodePath("../../../..")
-target_label = NodePath("../../../Debut_de_la_partie")
-
-[node name="Label3" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis/Raccourcis3" unique_id=398776568]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -0.5
-offset_top = -14.0
-offset_right = 0.5
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Debut de la partie"
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8117647, 0.8117647, 0.8117647, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_tvtuk")
+theme_override_styles/pressed = ExtResource("5_2cwk0")
+theme_override_styles/hover = ExtResource("6_apfnb")
+text = "DEBUT DE LA PARTIE"
 
 [node name="Rejoindre_une_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=304207337]
 layout_mode = 2
@@ -247,44 +157,6 @@ theme_override_font_sizes/font_size = 32
 text = "Rejoindre une partie : Choisis ce bouton si une partie existe déjà. Tu pourras rejoindre un lobby créé par un autre joueur afin de participer à la partie."
 autowrap_mode = 2
 
-[node name="Control2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=2086921579]
-custom_minimum_size = Vector2(412, 96)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=1905975451]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="JoinGameButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=546297697]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("3_7sexd")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control2" unique_id=148848444]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
-text = "REJOINDRE UNE PARTIE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="join_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=210184817]
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
@@ -294,6 +166,38 @@ text = "Pour rejoindre une partie, entre le code du lobby donné par l’hôte. 
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="button_join" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=811495838]
+custom_minimum_size = Vector2(378, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/button_join" unique_id=954175448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_4t01k")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/button_join" unique_id=482627660]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.5
+offset_top = -10.5
+offset_right = 160.5
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
+text = "REJOINDRE UNE PARTIE"
 
 [node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1453886551]
 layout_mode = 2
@@ -328,42 +232,37 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Control" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1414249200]
-custom_minimum_size = Vector2(412, 96)
+[node name="button_create" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1708131041]
+custom_minimum_size = Vector2(378, 78)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control" unique_id=300841506]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/button_create" unique_id=460552110]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+texture = ExtResource("7_4t01k")
+expand_mode = 1
 
-[node name="CreateGameButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control" unique_id=1180548112]
-custom_minimum_size = Vector2(0, 96)
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/button_create" unique_id=410813479]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -10.5
+offset_right = 128.0
+offset_bottom = 10.5
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("3_7sexd")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control" unique_id=1393818138]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
 text = "CREER UNE PARTIE"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="lobby_create" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1670273972]
 custom_minimum_size = Vector2(700, 0)
