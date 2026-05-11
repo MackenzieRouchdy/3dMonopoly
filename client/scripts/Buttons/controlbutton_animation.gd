@@ -83,14 +83,25 @@ func set_selected(selected: bool) -> void:
 
 func _on_button_leave_pressed()-> void:
 	SoundManager.play_clique()
-	
+	$"../../../../Settings".hide()
+	$"../../../../QuitterPannel".hide()
 	$"../../../../QuitterPannel".show()
-	
+
+var info = 1
 func _on_button_info()-> void:
+	
+	$"../../../../Settings".hide()
+	$"../../../../QuitterPannel".hide()
 	SoundManager.play_clique()
+	if info % 2 == 0:
+		$"../../../../DroitPannel".show()
+	else:
+		$"../../../../DroitPannel".hide()
+	info+=1
 
 
 func _on_button_settings()-> void:
+	$"../../../../QuitterPannel".hide()
 	SoundManager.play_clique()
 	$"../../../../Settings".show()
 

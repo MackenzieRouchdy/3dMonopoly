@@ -5,14 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://bllw25g5mfjss" path="res://design_raw/ui_ux/menu/leave_button (1).png" id="3_6cqqc"]
 [ext_resource type="Texture2D" uid="uid://cmlvkar6j283l" path="res://design_raw/ui_ux/menu/information_button (1).png" id="4_qfqqa"]
 [ext_resource type="Texture2D" uid="uid://qifj4mqc4wpx" path="res://design_raw/ui_ux/menu/settings_button (1).png" id="5_yhlje"]
-[ext_resource type="Texture2D" uid="uid://b1j8p7grjue3g" path="res://design_raw/ui_ux/PopUp/HUD/bleu.jpg" id="6_wgwnh"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="6_yhlje"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://cry6u0trkfo6p" path="res://design_raw/ui_ux/PopUp/HUD/jaune.jpg" id="9_7ftrg"]
-[ext_resource type="Texture2D" uid="uid://dj06wofv40qku" path="res://design_raw/ui_ux/PopUp/HUD/rouge.jpg" id="10_hkxga"]
 [ext_resource type="Texture2D" uid="uid://boboew3miai15" path="res://design_raw/ui_ux/menu/rolldice.jpg" id="10_yhlje"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="11_4b3jo"]
-[ext_resource type="Texture2D" uid="uid://pf77jdm4onkq" path="res://design_raw/ui_ux/PopUp/HUD/vert.jpg" id="11_cpo6g"]
 [ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="11_e20ic"]
 [ext_resource type="Texture2D" uid="uid://bbhvv65dgwafd" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
@@ -204,7 +201,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("6_wgwnh")
+texture = ExtResource("6_yhlje")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1280976119]
@@ -271,7 +268,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("9_7ftrg")
+texture = ExtResource("6_yhlje")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=1149546489]
@@ -338,7 +335,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_hkxga")
+texture = ExtResource("6_yhlje")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=330608850]
@@ -405,7 +402,7 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("11_cpo6g")
+texture = ExtResource("6_yhlje")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=908148789]

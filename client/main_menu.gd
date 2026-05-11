@@ -41,9 +41,22 @@ func _on_join_button_pressed() -> void:
 
 func _on_leave_pressed()-> void:
 	SoundManager.play_clique()
+	$MainLayout/CenterContent/Guide.hide()
+	$MainLayout/CenterContent/Settings.hide()
 	$MainLayout/CenterContent/QuitterPannel.show()
 
 
 func _on_settings_pressed()-> void:
 	SoundManager.play_clique()
+	$MainLayout/CenterContent/Guide.hide()
+	$MainLayout/CenterContent/QuitterPannel.hide()
 	$MainLayout/CenterContent/Settings.show()
+
+
+func on_info_pressed()->void:
+	SoundManager.play_clique()
+	$MainLayout/CenterContent/Settings.hide()
+	$MainLayout/CenterContent/QuitterPannel.hide()
+
+	$MainLayout/CenterContent/Guide.show()
+	

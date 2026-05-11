@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="14_r7717"]
 [ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="15_lssi4"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="16_1n8yr"]
+[ext_resource type="PackedScene" uid="uid://gcn1h5d0xd4d" path="res://scenes/Menu/guide.tscn" id="18_1n8yr"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="18_lssi4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6ltk"]
@@ -422,10 +423,21 @@ theme_override_fonts/font = ExtResource("16_1n8yr")
 theme_override_font_sizes/font_size = 24
 text = "RESTER"
 
+[node name="Guide" parent="MainLayout/CenterContent" unique_id=112582406 instance=ExtResource("18_1n8yr")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
 [node name="Settings" parent="MainLayout/CenterContent" unique_id=1712903750 instance=ExtResource("18_lssi4")]
 visible = false
 layout_mode = 1
 
+[connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons/Exit" to="." method="_on_leave_pressed"]
+[connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons/Info" to="." method="on_info_pressed"]
 [connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/3Buttons/Setting" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/btn_create_game" to="." method="_on_create_button_pressed"]
 [connection signal="pressed" from="MainLayout/LeftPanel/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/btn_join_game" to="." method="_on_join_button_pressed"]
