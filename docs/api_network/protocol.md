@@ -722,7 +722,41 @@ The client does **not** send a request for this. The server immediately assigns 
 
 -----
 
-## 3\. Events (Server Push) - MAIN ID 4
+## 3\. Commands (Client Action) - MAIN ID 5
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>SubID</th>
+      <th>Sent by Client (Full Request)</th>
+      <th>Server Response (Full Response)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Leave</strong></td>
+      <td><code>1</code></td>
+      <td>
+<pre><code>{
+  "mainID": 5,
+  "subID": 1,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>X</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+-----
+
+## 4\. Events (Server Push) - MAIN ID 4
 
 ### ⚡ SubID 1 : SNAPSHOT (Reconnection)
 
