@@ -16,7 +16,8 @@ namespace Codes {
         AUTHENTIFICATION = 1,
         LOBBY = 2,
         GAME = 3,
-        SERVER_PUSH = 4
+        SERVER_PUSH = 4,
+        END_GAME = 5
     };
 
     // SubID
@@ -55,6 +56,14 @@ namespace Codes {
                 END_TURN = 6,
                 READY_NEXT_TURN = 7,
                 PLAYER_LEAVE = 11
+            };
+        }
+
+        // EndGame
+        namespace EndGame {
+            enum {
+                NONE = 0,
+                LEAVE_MATCH = 1,
             };
         }
 
@@ -107,7 +116,8 @@ namespace Codes {
         CANNOT_USE_CARD = 14,
         USERNAME_TAKEN = 15,
         AUTH_INVALID = 16,
-        NO_ERROR = 17
+        NO_ERROR = 17,
+        CANNOT_LEAVE_ENDGAME = 18   
     };
     // Error Message Array
     static constexpr const char* ErrorMessage[] = {
@@ -127,6 +137,7 @@ namespace Codes {
         "Unable to roll the dice.",
         "Unable to use the card.",
         "The username is already taken.",
-        "Invalid authentication credentials."
+        "Invalid authentication credentials.",
+        "Unable to leave the end game."
     };
 }

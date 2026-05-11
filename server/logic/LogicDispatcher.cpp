@@ -6,7 +6,7 @@
 LogicDispatcher::LogicDispatcher
     (ThreadSafeQueue& queue, std::vector<IObserver*> obs)
     : queue(queue), obs(obs),
-    game(obs), lobby(obs), auth(obs) {}
+    game(obs), lobby(obs), auth(obs), endGame(obs) {}
 
 void LogicDispatcher::run() {
     while (true) {
@@ -42,6 +42,10 @@ void LogicDispatcher::dispatch(Message msg) {
 
     case Codes::MainID::GAME:
         game.handler(msg);
+        break;
+
+    case Codes::MainID::END_GAME:
+        endGame.handler(msg);
         break;
 
     default:
