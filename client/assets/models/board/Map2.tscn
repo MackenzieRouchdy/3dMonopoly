@@ -75,7 +75,7 @@ root_node = NodePath("../The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133")
 libraries/ = SubResource("AnimationLibrary_j3b7y")
 
 [node name="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" parent="." index="2" unique_id=513911407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.817, 0.416, -6.845)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.817, -1.3793787, -6.845)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="The_Jungle_Temple_by_awwwd__114_-57_93_to_156_319_133" index="0" unique_id=1010621907]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2.5021634, 9.34888, -14.2829075)
@@ -177,7 +177,7 @@ spot_range = 30.814854
 spot_angle = 78.56
 
 [node name="plateau_gen" parent="." index="3" unique_id=306472077 instance=ExtResource("2_gmstj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.324, 2.929492, -6.355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.324, 1.1341133, -6.355)
 
 [node name="Cases" type="Node3D" parent="." index="4" unique_id=243240508]
 unique_name_in_owner = true
