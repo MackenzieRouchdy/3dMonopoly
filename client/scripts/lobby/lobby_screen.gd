@@ -124,7 +124,11 @@ func setup_lobby_from_server(data: Dictionary) -> void:
 		var is_rdy = bool(p.get("ready", false))
 		var class_id = int(p.get("classID", 0))
 		var username = p.get("username", "Inconnu")
-		
+		var map_name = int(p.get("mapID", 0))
+		if map_name == 0:
+			Global.current_map_name = "Map1"
+		else:
+			Global.current_map_name = "Map2"
 		# Ajout à la liste globale des joueurs
 		Global.lobby_players.append({
 			"clientID": c_id,
