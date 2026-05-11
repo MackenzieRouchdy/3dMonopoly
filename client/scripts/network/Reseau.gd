@@ -170,7 +170,13 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 			if not erreur:
 				var lobby_data = data
 				print("Lobby rejoint ! Joueurs : ", lobby_data)
+				var map_name = int(lobby_data.get("mapID", 0))
+				if map_name == 0:
+					Global.current_map_name = "Map1"
+				else:
+					Global.current_map_name = "Map2"
 				lobby_rejoint.emit(lobby_data)
+
 			else:
 				print("Erreur rejoindre lobby : ", data.get("messageErreur", "Inconnue"))
 		
