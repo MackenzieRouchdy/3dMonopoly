@@ -7,12 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://3agufpaf5br0" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="4_tvtuk"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="5_2cwk0"]
-[ext_resource type="Texture2D" uid="uid://s6wy2v2ndk2n" path="res://ressource/logo/leftarrow.png" id="5_wg128"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="6_apfnb"]
 [ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
 [ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="7_4t01k"]
-[ext_resource type="Texture2D" uid="uid://cgu0s3gom81ri" path="res://ressource/logo/rightarrow.png" id="7_gv3py"]
+[ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="8_qw1rm"]
 [ext_resource type="Texture2D" uid="uid://ly4mlqdfi0jl" path="res://ressource/logo/turnschoice_button.png" id="9_qmtm5"]
+[ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="9_tvtuk"]
+[ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="11_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://crl2h7h7du8o7" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
 [ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
 [ext_resource type="Texture2D" uid="uid://bt2d8hb1b7j55" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
@@ -24,6 +25,52 @@
 [ext_resource type="Texture2D" uid="uid://b2u3tuveeghc0" path="res://ressource/logo/camera_button.png" id="20_uny65"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4t01k"]
+load_path = "res://.godot/imported/input.png-37361f7277de7a1e4bfb4a227191fb0f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qw1rm"]
+texture = SubResource("CompressedTexture2D_4t01k")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tvtuk"]
+load_path = "res://.godot/imported/login_focus.png-719b3575ddc02406d511d991fab7088a.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cwk0"]
+texture = SubResource("CompressedTexture2D_tvtuk")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_apfnb"]
+texture = ExtResource("8_qw1rm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s1tmi"]
+texture = ExtResource("8_qw1rm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0o2j"]
+texture = ExtResource("8_qw1rm")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iexcy"]
+texture = ExtResource("11_2cwk0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fqh7y"]
+texture = ExtResource("11_2cwk0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_56liu"]
+texture = ExtResource("11_2cwk0")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtolc"]
 texture = ExtResource("13_r0k4a")
@@ -70,9 +117,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 64
+theme_override_constants/margin_top = 104
 theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 64
+theme_override_constants/margin_bottom = 32
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainPanel/MarginContainer" unique_id=1271520215]
 layout_mode = 2
@@ -157,16 +204,6 @@ theme_override_font_sizes/font_size = 32
 text = "Rejoindre une partie : Choisis ce bouton si une partie existe déjà. Tu pourras rejoindre un lobby créé par un autre joueur afin de participer à la partie."
 autowrap_mode = 2
 
-[node name="join_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=210184817]
-custom_minimum_size = Vector2(700, 0)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
-text = "Pour rejoindre une partie, entre le code du lobby donné par l’hôte. Le jeu retrouve automatiquement la bonne partie, puis tu peux accéder au lobby avec les autres joueurs."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
 [node name="button_join" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=811495838]
 custom_minimum_size = Vector2(378, 78)
 layout_mode = 2
@@ -199,19 +236,35 @@ theme_override_fonts/font = ExtResource("3_qw1rm")
 theme_override_font_sizes/font_size = 20
 text = "REJOINDRE UNE PARTIE"
 
-[node name="CodeSection" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1453886551]
+[node name="join_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=210184817]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "Pour rejoindre une partie, entre le code du lobby donné par l’hôte. Le jeu retrouve automatiquement la bonne partie, puis tu peux accéder au lobby avec les autres joueurs."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CodeSection" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1114907430]
+custom_minimum_size = Vector2(490, 94)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=2118300615]
 layout_mode = 2
 size_flags_horizontal = 4
-
-[node name="CodeLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=1836455533]
-layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 24
 text = "CODE DU LOBBY :"
 
-[node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=2141059935]
+[node name="CodeLineEdit" type="LineEdit" parent="MainPanel/MarginContainer/ScrollContainer/Content/CodeSection" unique_id=557233357]
 custom_minimum_size = Vector2(300, 60)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_qw1rm")
+theme_override_styles/focus = SubResource("StyleBoxTexture_2cwk0")
 placeholder_text = "ex: 123456"
 alignment = 1
 
@@ -282,74 +335,49 @@ text = "Utilise les flèches gauche et droite pour choisir la carte du plateau.
 Chaque carte peut proposer une ambiance ou une disposition différente."
 autowrap_mode = 2
 
-[node name="mapchoice" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1959789260]
-custom_minimum_size = Vector2(560, 340)
+[node name="mapchoice" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=959153681]
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 24
+size_flags_vertical = 6
+theme_override_constants/separation = 40
 
-[node name="Control" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=198146938]
-custom_minimum_size = Vector2(60, 100)
+[node name="btn_arrow_left" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=1616453605]
+custom_minimum_size = Vector2(42, 61)
 layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_apfnb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s1tmi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g0o2j")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice/Control" unique_id=1692529069]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=1263326223]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+texture = ExtResource("9_tvtuk")
 
-[node name="LeftArrow" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice/Control" unique_id=1781686055]
-custom_minimum_size = Vector2(60, 100)
+[node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice/TextureRect" unique_id=2050300579]
+show_behind_parent = true
 layout_mode = 0
-offset_right = 60.0
-offset_bottom = 340.0
-grow_vertical = 2
-texture_normal = ExtResource("5_wg128")
-stretch_mode = 5
-
-[node name="MapPreview" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=834232248]
-custom_minimum_size = Vector2(480, 280)
-layout_mode = 2
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 494.0
+offset_bottom = 342.0
+scale = Vector2(0.6500274, 0.6500274)
 texture = ExtResource("6_qmtm5")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Control2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=1194575156]
-custom_minimum_size = Vector2(60, 110)
+[node name="btn_arrow_right" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice" unique_id=1224936777]
+custom_minimum_size = Vector2(42, 61)
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice/Control2" unique_id=1363768570]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="RightArrow" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/mapchoice/Control2" unique_id=2021794237]
-custom_minimum_size = Vector2(60, 100)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("7_gv3py")
-stretch_mode = 5
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_iexcy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fqh7y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_56liu")
 
 [node name="choix_tours" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=123674136]
 custom_minimum_size = Vector2(700, 0)
