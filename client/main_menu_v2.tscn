@@ -267,6 +267,7 @@ offset_right = 1117.0
 grow_horizontal = 1
 
 [node name="QuitterPannel" type="Panel" parent="MainLayout/CenterContent" unique_id=740009542]
+visible = false
 custom_minimum_size = Vector2(900, 300)
 layout_mode = 1
 anchors_preset = 8
