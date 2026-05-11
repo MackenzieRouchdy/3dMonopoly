@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qujxncmpfu14"]
 
-[ext_resource type="PackedScene" uid="uid://c37lpfief23u" path="res://assets/models/board/classic_map.glb" id="1_rcs2m"]
+[ext_resource type="PackedScene" uid="uid://dyqub7rudmnuq" path="res://assets/models/board/classic_map.glb" id="1_rcs2m"]
 [ext_resource type="PackedScene" uid="uid://ddiiwpuvuwu3h" path="res://assets/models/board/plateau.tscn" id="2_yvngc"]
 [ext_resource type="Script" uid="uid://de8h0p41ok4xk" path="res://assets/models/board/map_dimensions.gd" id="3_gls3x"]
 
@@ -154,12 +154,12 @@ _data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034, 0, -12.972)
 
 [node name="Camera3D2" type="Camera3D" parent="." index="0" unique_id=1957926931]
-transform = Transform3D(-1, 2.8028868e-08, -8.280773e-08, 0, 0.94721, 0.32061288, 8.742278e-08, 0.32061288, -0.94721, -8.5, 7.1, -17)
+transform = Transform3D(-1, 2.8028866e-08, -8.280773e-08, 0, 0.94720995, 0.32061288, 8.742278e-08, 0.32061288, -0.94720995, -8.5, 7.1, -17)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1170038219]
 libraries/ = SubResource("AnimationLibrary_ek1l5")
 
-[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=348361845]
+[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=348960148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.052399, 0.41571283, 5.994647)
 
 [node name="Boardlight" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="0" unique_id=1631535247]

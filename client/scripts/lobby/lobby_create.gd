@@ -22,7 +22,7 @@ var selected_map_id: int = 0
 	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_3000M
 ]
 
-@onready var create_button: BaseButton = $MainPanel/Content/CreateButton/Create
+@onready var create_button: BaseButton = $MainPanel/Content/VBoxContainer/btn_create
 
 func _ready() -> void:
 	update_tours_selection(-1)
@@ -89,6 +89,7 @@ func _on_create_lobby_pressed() -> void:
 	Global.argent_depart = selected_money
 	Global.number_turn = 999 if selected_tours == -1 else selected_tours
 	Global.is_host = true
+	Global.current_map_name = "Map2"
 	
 	var request_data = {
 		"mainID": 2,
@@ -127,3 +128,39 @@ func _on_lobby_cree(match_id: int) -> void:
 
 func _on_btn_30_tours_pressed(extra_arg_0: int) -> void:
 	pass # Replace with function body.
+
+var id_map: int = 0
+
+@onready var map_preview: TextureRect = $MainPanel/Content/MapSection/mapchoice/TextureRect/MapPreview
+
+# Dictionnaire avec les infos des maps (facile à étendre plus tard)
+var maps = {
+	0: {
+		"name": "Map1",
+		"texture": preload("res://assets/models/board/Map1.png")
+	},
+	1: {
+		"name": "Map2",
+		"texture": preload("res://assets/models/board/Map2.png")
+	}
+}
+
+func _on_fleche_pressed() -> void:
+	id_map = (id_map + 1) % maps.size()   # Cycle automatique entre 0 et 1
+	map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	map_preview.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+	map_preview.ignore_texture_size = true
+	var current = maps[id_map]
+	
+	# Mise à jour de l'image
+	map_preview.texture = current.texture
+	
+	# Mise à jour de la variable globale
+	Global.current_map_name = current.name
+	
+	# Optionnel : petit feedback visuel
+	map_preview.scale = Vector2(1.05, 1.05)
+	var tween = create_tween()
+	tween.tween_property(map_preview, "scale", Vector2(1, 1), 0.2)
+	
+	print("Map sélectionnée : ", current.name)

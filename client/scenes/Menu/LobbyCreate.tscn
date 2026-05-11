@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
 [ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="5_n8t3k"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="6_n8t3k"]
-[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="7_3wi6f"]
 [ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="8_16ws5"]
 [ext_resource type="Texture2D" uid="uid://doa852biixwcs" path="res://design_raw/ui_ux/menu/windows/btn_small.png" id="9_kt053"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="9_n8t3k"]
@@ -28,6 +27,9 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_llpk7"]
+texture = ExtResource("6_n8t3k")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vpcdf"]
 texture = ExtResource("8_16ws5")
@@ -345,26 +347,34 @@ size_flags_vertical = 4
 theme_override_styles/normal = SubResource("StyleBoxTexture_x6r6l")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_0k1hf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_5643l")
-script = ExtResource("7_3wi6f")
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice" unique_id=1019955437]
+[node name="TextureRect" type="Panel" parent="MainPanel/Content/MapSection/mapchoice" unique_id=2029783790]
 clip_contents = true
+custom_minimum_size = Vector2(340, 189)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-texture = ExtResource("6_n8t3k")
+theme_override_styles/panel = SubResource("StyleBoxTexture_llpk7")
 
-[node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice/TextureRect" unique_id=1247763081]
-show_behind_parent = true
-layout_mode = 0
-offset_left = 14.0
-offset_top = 2.0
-offset_right = 494.0
-offset_bottom = 342.0
-scale = Vector2(0.6500274, 0.6500274)
+[node name="MapPreview" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice/TextureRect" unique_id=1130422662]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("4_oumfr")
 expand_mode = 1
-stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/Content/MapSection/mapchoice/TextureRect" unique_id=1618175276]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_n8t3k")
+expand_mode = 1
 
 [node name="btn_arrow_right" type="Button" parent="MainPanel/Content/MapSection/mapchoice" unique_id=813101783]
 custom_minimum_size = Vector2(42, 61)
@@ -548,6 +558,8 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_qbl4b")
 theme_override_styles/focus = SubResource("StyleBoxTexture_p8eh0")
 text = "QUITTER"
 
+[connection signal="pressed" from="MainPanel/Content/MapSection/mapchoice/btn_arrow_left" to="." method="_on_fleche_pressed"]
+[connection signal="pressed" from="MainPanel/Content/MapSection/mapchoice/btn_arrow_right" to="." method="_on_fleche_pressed"]
 [connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/btn_ilimite" to="." method="_on_tours_button_pressed" binds= [-1]]
 [connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/btn_20tours" to="." method="_on_tours_button_pressed" binds= [20]]
 [connection signal="pressed" from="MainPanel/Content/ToursSection/ToursContainer/btn_30tours" to="." method="_on_tours_button_pressed" binds= [30]]

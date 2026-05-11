@@ -300,7 +300,7 @@ func _launch_game() -> void:
 
 	is_launching = true
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
-	await tree.create_timer(5.0).timeout
+	await tree.create_timer(3.0).timeout
 	Global.joueurs.clear()
 	Global.player_color_index.clear()
 	for i in range(Global.lobby_players.size()):
