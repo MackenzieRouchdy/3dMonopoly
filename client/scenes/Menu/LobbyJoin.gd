@@ -50,7 +50,6 @@ func _on_lobby_rejoint(lobby_data: Dictionary) -> void:
 	Global.classe3.clear()
 	
 	# 2. Remplissage des paramètres (Conversion int pour éviter le bug des floats)
-	Global.current_map_name = str(int(lobby_data.get("mapID", 0)))
 	Global.number_turn      = int(lobby_data.get("numberTurn", 999))
 	Global.argent_depart    = int(lobby_data.get("moneyStart", 1500))
 	Global.lobby_players    = lobby_data.get("players", [])
