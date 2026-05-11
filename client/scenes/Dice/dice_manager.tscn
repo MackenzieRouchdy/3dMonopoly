@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyeg73k578s6" path="res://scenes/Dice/dice_manager.gd" id="1_fjhhh"]
 [ext_resource type="PackedScene" uid="uid://bujosk46iicr0" path="res://scenes/Dice/die.tscn" id="2_6qs0w"]
-[ext_resource type="Texture2D" uid="uid://j5jmhw4vsvik" path="res://design_raw/ui_ux/600x400.png" id="2_dmef7"]
+[ext_resource type="Texture2D" uid="uid://cwpreu7u3vdd7" path="res://design_raw/ui_ux/menu/panel/des_fond.png" id="2_dmef7"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_dmef7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dmef7"]
@@ -25,6 +25,7 @@ grow_vertical = 2
 script = ExtResource("1_fjhhh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=937771254]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +69,7 @@ layout_mode = 2
 
 [node name="Die1" parent="MenuFond/MarginContainer/VBoxContainer/DiceContainer/SlotDe1" unique_id=1537685010 instance=ExtResource("2_6qs0w")]
 position = Vector2(130, 130)
-scale = Vector2(16, 16)
+scale = Vector2(12, 12)
 
 [node name="SlotDe2" type="Control" parent="MenuFond/MarginContainer/VBoxContainer/DiceContainer" unique_id=1970392723]
 custom_minimum_size = Vector2(260, 260)
@@ -76,4 +77,4 @@ layout_mode = 2
 
 [node name="Die2" parent="MenuFond/MarginContainer/VBoxContainer/DiceContainer/SlotDe2" unique_id=1875102545 instance=ExtResource("2_6qs0w")]
 position = Vector2(130, 130)
-scale = Vector2(16, 16)
+scale = Vector2(12, 12)

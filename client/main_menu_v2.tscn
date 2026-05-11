@@ -12,11 +12,11 @@
 [ext_resource type="PackedScene" uid="uid://b8qcf5j6cpmrn" path="res://scenes/Menu/Lobby_Join.tscn" id="10_p3oxi"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="11_1n8yr"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="12_xlncp"]
-[ext_resource type="Texture2D" uid="uid://bbhvv65dgwafd" path="res://design_raw/ui_ux/900x232.png" id="13_q252r"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="13_ycwq2"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="14_r7717"]
-[ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="15_lssi4"]
+[ext_resource type="Texture2D" uid="uid://ckoauxjwqadmg" path="res://design_raw/ui_ux/menu/create_lobby/fond quitter.png" id="15_1n8yr"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="16_1n8yr"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="17_1n8yr"]
 [ext_resource type="PackedScene" uid="uid://gcn1h5d0xd4d" path="res://scenes/Menu/guide.tscn" id="18_1n8yr"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="18_lssi4"]
 
@@ -107,7 +107,7 @@ expand_margin_right = 2.0
 expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xlncp"]
-texture = ExtResource("13_q252r")
+texture = ExtResource("15_1n8yr")
 
 [node name="MainMenu_revamp" type="Control" unique_id=960664423]
 layout_mode = 3
@@ -267,8 +267,7 @@ offset_right = 1117.0
 grow_horizontal = 1
 
 [node name="QuitterPannel" type="Panel" parent="MainLayout/CenterContent" unique_id=740009542]
-visible = false
-custom_minimum_size = Vector2(900, 232)
+custom_minimum_size = Vector2(900, 300)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -285,6 +284,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_xlncp")
 script = ExtResource("14_r7717")
 
 [node name="ColorRect" type="ColorRect" parent="MainLayout/CenterContent/QuitterPannel" unique_id=829036266]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -305,16 +305,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
+theme_override_constants/margin_top = 73
 theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_bottom = 40
 
 [node name="Label" type="Label" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer" unique_id=1093936443]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 32
-text = "VOULEZ VOUS VRAIMENT QUITTER LA PARTIE"
+text = "VOULEZ VOUS VRAIMENT QUITTER LE JEU"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer" unique_id=622105010]
@@ -322,56 +322,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 100
-
-[node name="Quitter" type="Control" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer" unique_id=1713221528]
-custom_minimum_size = Vector2(272, 96)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-
-[node name="ColorRect" type="ColorRect" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=177071966]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 1)
-
-[node name="Quitter" type="TextureButton" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=1082836198]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -136.0
-offset_top = -48.0
-offset_right = 136.0
-offset_bottom = 48.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-texture_normal = ExtResource("15_lssi4")
-stretch_mode = 4
-
-[node name="Label" type="Label" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=1742245471]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.0
-offset_top = -12.0
-offset_right = 46.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("16_1n8yr")
-theme_override_font_sizes/font_size = 24
-text = "QUITTER"
 
 [node name="Rester" type="Control" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer" unique_id=530860449]
 custom_minimum_size = Vector2(272, 96)
@@ -403,8 +353,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture_normal = ExtResource("15_lssi4")
-stretch_mode = 4
+texture_normal = ExtResource("17_1n8yr")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Rester" unique_id=1603310228]
 layout_mode = 1
@@ -422,6 +373,57 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("16_1n8yr")
 theme_override_font_sizes/font_size = 24
 text = "RESTER"
+
+[node name="Quitter" type="Control" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer" unique_id=1713221528]
+custom_minimum_size = Vector2(272, 96)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="ColorRect" type="ColorRect" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=177071966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Quitter" type="TextureButton" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=1082836198]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -48.0
+offset_right = 136.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture_normal = ExtResource("17_1n8yr")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MainLayout/CenterContent/QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=1742245471]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -12.0
+offset_right = 46.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("16_1n8yr")
+theme_override_font_sizes/font_size = 24
+text = "QUITTER"
 
 [node name="Guide" parent="MainLayout/CenterContent" unique_id=112582406 instance=ExtResource("18_1n8yr")]
 visible = false
