@@ -99,21 +99,12 @@ func _ready() -> void:
 
 
 func load_map(map_name: String) -> void:
-	if int(Global.current_map_name) == 0:
-		map_name = "Map1"
-		var path     := "res://assets/models/board/" + map_name + ".tscn"
-		var resource := load(path) as PackedScene
-		if resource:
-			add_child(resource.instantiate())
-		else:
-			push_warning("sandbox_board : carte introuvable : " + path)
+	var path     := "res://assets/models/board/" + Global.current_map_name + ".tscn"
+	var resource := load(path) as PackedScene
+	if resource:
+		add_child(resource.instantiate())
 	else:
-		var path     := "res://assets/models/board/" + Global.current_map_name + ".tscn"
-		var resource := load(path) as PackedScene
-		if resource:
-			add_child(resource.instantiate())
-		else:
-			push_warning("sandbox_board : carte introuvable : " + path)
+		push_warning("sandbox_board : carte introuvable : " + path)
 		
 		
 		
