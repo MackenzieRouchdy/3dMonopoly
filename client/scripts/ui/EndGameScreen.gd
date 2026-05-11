@@ -249,5 +249,12 @@ func _compute_victory_margin() -> int:
 	return first_worth - second_worth
 
 func _on_return_pressed() -> void:
+	var paquet = {
+		"mainID": 5,
+		"subID": 1,
+		"clientID": Global.my_client_id,
+		"data": { "matchID": Global.current_match_id }
+	}
+	Reseau.send_data(paquet)
 	Global.reset_stats()
 	get_tree().change_scene_to_file("res://main_menu_v2.tscn")
