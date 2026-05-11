@@ -11,13 +11,15 @@
 [ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
 [ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="7_4t01k"]
 [ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="8_qw1rm"]
-[ext_resource type="Texture2D" uid="uid://ly4mlqdfi0jl" path="res://ressource/logo/turnschoice_button.png" id="9_qmtm5"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="9_tvtuk"]
 [ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="11_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://crl2h7h7du8o7" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
+[ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="12_apfnb"]
 [ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
 [ext_resource type="Texture2D" uid="uid://bt2d8hb1b7j55" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
+[ext_resource type="Texture2D" uid="uid://doa852biixwcs" path="res://design_raw/ui_ux/menu/windows/btn_small.png" id="13_s1tmi"]
 [ext_resource type="Texture2D" uid="uid://da6ftexmuvdoa" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
+[ext_resource type="StyleBox" uid="uid://bndkfqj4pbf71" path="res://design_raw/ui_ux/styleBoxTexture/btn_small/btn_normal.tres" id="14_g0o2j"]
 [ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
 [ext_resource type="Texture2D" uid="uid://f2a85jan7qax" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
@@ -70,6 +72,199 @@ texture = ExtResource("11_2cwk0")
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kt053"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0xfgy"]
+texture = SubResource("CompressedTexture2D_kt053")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_16ws5"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtuje"]
+texture = SubResource("CompressedTexture2D_16ws5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g2axa"]
+texture = ExtResource("13_s1tmi")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kdq6n"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u4rgl"]
+texture = SubResource("CompressedTexture2D_kdq6n")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n8t3k"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgdey"]
+texture = SubResource("CompressedTexture2D_n8t3k")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tgqwl"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ir2v"]
+texture = SubResource("CompressedTexture2D_tgqwl")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i4l36"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhmwc"]
+texture = SubResource("CompressedTexture2D_i4l36")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o2i1p"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e76x8"]
+texture = SubResource("CompressedTexture2D_o2i1p")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mpq5w"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l47a5"]
+texture = SubResource("CompressedTexture2D_mpq5w")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vw4d4"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0b7rh"]
+texture = SubResource("CompressedTexture2D_vw4d4")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fhj6f"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_18ac8"]
+texture = SubResource("CompressedTexture2D_fhj6f")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_x6r6l"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfn1j"]
+texture = SubResource("CompressedTexture2D_x6r6l")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ova5w"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8hw14"]
+texture = SubResource("CompressedTexture2D_ova5w")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qt465"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2j31j"]
+texture = SubResource("CompressedTexture2D_qt465")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3wi6f"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vehnd"]
+texture = SubResource("CompressedTexture2D_3wi6f")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t4wfq"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1vm5f"]
+texture = SubResource("CompressedTexture2D_t4wfq")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8gpns"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phjsb"]
+texture = SubResource("CompressedTexture2D_8gpns")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wwu2f"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u1n7h"]
+texture = SubResource("CompressedTexture2D_wwu2f")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8kl3o"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rx7fi"]
+texture = SubResource("CompressedTexture2D_8kl3o")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7p65h"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c756v"]
+texture = SubResource("CompressedTexture2D_7p65h")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uh2cd"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fgcgh"]
+texture = SubResource("CompressedTexture2D_uh2cd")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vy43q"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dx7b7"]
+texture = SubResource("CompressedTexture2D_vy43q")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3fg5n"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dl8a2"]
+texture = SubResource("CompressedTexture2D_3fg5n")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ovnjn"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8erfw"]
+texture = SubResource("CompressedTexture2D_ovnjn")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vpcdf"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utsaa"]
+texture = SubResource("CompressedTexture2D_vpcdf")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0k1hf"]
+load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ii8mv"]
+texture = SubResource("CompressedTexture2D_0k1hf")
+expand_margin_left = 3.0
+expand_margin_top = 2.0
+expand_margin_right = 3.0
 expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtolc"]
@@ -389,207 +584,82 @@ En mode illimité, la partie continue jusqu’à ce qu’il ne reste qu’un jou
 Avec un nombre de tours limité, la partie s’arrête à la fin du nombre de tours choisi, et le joueur le plus riche gagne."
 autowrap_mode = 2
 
-[node name="ToursContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=972686784]
+[node name="ToursSection" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=693790363]
 layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
+theme_override_constants/separation = 30
 
-[node name="ilimite" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer" unique_id=1802470201]
-custom_minimum_size = Vector2(110, 68)
+[node name="ToursLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection" unique_id=1491847715]
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/ilimite" unique_id=1577484870]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="ilimite_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/ilimite" unique_id=945427074]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/ilimite" unique_id=626417331]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -33.5
-offset_top = -16.5
-offset_right = 33.5
-offset_bottom = 16.5
-grow_horizontal = 2
-grow_vertical = 2
+size_flags_horizontal = 6
 theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "Ilimité"
+theme_override_font_sizes/font_size = 32
+text = "NOMBRE DE TOURS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="20tours" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer" unique_id=1822401014]
-custom_minimum_size = Vector2(110, 68)
+[node name="ToursContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection" unique_id=746607305]
+custom_minimum_size = Vector2(610, 55)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/20tours" unique_id=680257567]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="20tours_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/20tours" unique_id=2052405856]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/20tours" unique_id=1496642777]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -47.5
-offset_top = -12.0
-offset_right = 47.5
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "20 tours"
-
-[node name="30tours" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer" unique_id=1063998218]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_ilimite" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection/ToursContainer" unique_id=845286133]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxTexture_0xfgy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dtuje")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g2axa")
+text = "Ilimité"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/30tours" unique_id=2017550850]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="30tours_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/30tours" unique_id=585119542]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/30tours" unique_id=1676449451]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -47.5
-offset_top = -12.0
-offset_right = 47.5
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "30 tours"
-
-[node name="40tours" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer" unique_id=773311746]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_20tours" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection/ToursContainer" unique_id=1276702830]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_u4rgl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rgdey")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0ir2v")
+text = "20 TOURS"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/40tours" unique_id=1079339718]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="40tours_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/40tours" unique_id=927642119]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/40tours" unique_id=837154640]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.5
-offset_top = -12.0
-offset_right = 48.5
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "40 tours"
-
-[node name="50tours" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer" unique_id=1531853453]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_30tours" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection/ToursContainer" unique_id=647073935]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_jhmwc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e76x8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l47a5")
+text = "30 TOURS"
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/50tours" unique_id=510819474]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
+[node name="btn_40tours" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection/ToursContainer" unique_id=492090469]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_0b7rh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_18ac8")
+theme_override_styles/hover = ExtResource("14_g0o2j")
+text = "40 TOURS"
 
-[node name="50tours_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/50tours" unique_id=529443235]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursContainer/50tours" unique_id=1082955178]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -49.0
-offset_top = -12.0
-offset_right = 49.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
-text = "50 tours"
+[node name="btn_50tours" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ToursSection/ToursContainer" unique_id=84159837]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_yfn1j")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8hw14")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2j31j")
+text = "50 TOURS"
 
 [node name="choix_argent" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=771141402]
 custom_minimum_size = Vector2(700, 0)
@@ -600,165 +670,69 @@ text = "Choisis l’argent de départ de chaque joueur.
 Plus le montant est élevé, plus les joueurs peuvent acheter rapidement des propriétés au début de la partie."
 autowrap_mode = 2
 
-[node name="ArgentContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=820322084]
+[node name="ArgentSection" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1990222176]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 20
+
+[node name="ArgentLabel" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection" unique_id=1033766795]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_font_sizes/font_size = 32
+text = "ARGENT DE DEPART"
+horizontal_alignment = 1
+
+[node name="ArgentsContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection" unique_id=816212342]
+custom_minimum_size = Vector2(610, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 15
 alignment = 1
 
-[node name="argent1000" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer" unique_id=1661566431]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_1000M" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection/ArgentsContainer" unique_id=510060503]
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1000" unique_id=521548067]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="1000_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1000" unique_id=223076755]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1000" unique_id=1665050435]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -37.5
-offset_top = -12.0
-offset_right = 37.5
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_vehnd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1vm5f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_phjsb")
 text = "1000 M"
 
-[node name="argent1500" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer" unique_id=1292799761]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_1500M" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection/ArgentsContainer" unique_id=2029701226]
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1500" unique_id=1331510526]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="1500_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1500" unique_id=1614156854]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent1500" unique_id=933005152]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -39.0
-offset_top = -12.0
-offset_right = 39.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_u1n7h")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rx7fi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c756v")
 text = "1500 M"
 
-[node name="argent200" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer" unique_id=162696424]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_2000M" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection/ArgentsContainer" unique_id=189125638]
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent200" unique_id=80299097]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="2000_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent200" unique_id=1761990052]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent200" unique_id=203685517]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -39.0
-offset_top = -12.0
-offset_right = 39.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_fgcgh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dx7b7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dl8a2")
 text = "2000 M"
 
-[node name="argent3000" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer" unique_id=2128908975]
-custom_minimum_size = Vector2(110, 68)
+[node name="btn_3000M" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentSection/ArgentsContainer" unique_id=783976810]
 layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent3000" unique_id=1442792345]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="3000_button" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent3000" unique_id=660807084]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("9_qmtm5")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/ArgentContainer/argent3000" unique_id=167362961]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -27.0
-offset_top = -12.0
-offset_right = 27.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxTexture_8erfw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_utsaa")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ii8mv")
 text = "3000 M"
 
 [node name="create_game" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=742847203]
@@ -768,6 +742,38 @@ theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 32
 text = "Une fois les paramètres choisis, clique sur Créer la partie pour ouvrir le lobby et permettre aux autres joueurs de rejoindre."
 autowrap_mode = 2
+
+[node name="create_game2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=2033285356]
+custom_minimum_size = Vector2(291, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/create_game2" unique_id=738520583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_4t01k")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/create_game2" unique_id=619794160]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.5
+offset_top = -10.5
+offset_right = 119.5
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_qw1rm")
+theme_override_font_sizes/font_size = 20
+text = "CREER LA PARTIE"
 
 [node name="players_lobbyscreen" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=275111197]
 custom_minimum_size = Vector2(700, 0)
