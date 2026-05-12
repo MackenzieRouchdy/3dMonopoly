@@ -396,8 +396,8 @@ bool Match::isPlayerActive(int playerId) const
         return false;
     }
 
-    const IPlayer& player = gameState.getPlayer(playerId);
-    return !player.isBankrupt();
+   const IPlayer& player = gameState.getPlayer(playerId);
+    return !player.getHasLeftGame();
 }
 
 bool Match::isPlaying() const
@@ -558,14 +558,15 @@ void Match::beginTurn() {
 bool Match::isGameFinishedCondition() const {
     const auto& players = gameState.getPlayers();
 
-    int activePlayers = 0;
+    int nonBankruptPlayers = 0;
+
     for (const auto& player : players) {
         if (!player->isBankrupt()) {
-            ++activePlayers;
+            ++nonBankruptPlayers;
         }
     }
 
-    return activePlayers <= 1;
+    return nonBankruptPlayers <= 1;
 }
 
 RefreshResult Match::refreshMatchState(bool processLeavers) {

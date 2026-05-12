@@ -65,25 +65,48 @@ GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
 }
 
 void GameState::nextTurn() {
-    if (players.empty()) return;
+    if (players.empty()) {
+        currentPlayerID = -1;
+        return;
+    }
+
     for (auto& p : players) {
         p->setNotReady();
         p->setHasRolledDice(false);
     }
+
     int currentIdx = -1;
-    for (int i = 0; i < (int)players.size(); i++) {
+
+    for (int i = 0; i < static_cast<int>(players.size()); i++) {
         if (players[i]->getId() == currentPlayerID) {
             currentIdx = i;
             break;
         }
     }
-    for (int i = 1; i <= (int)players.size(); i++) {
+
+    /*
+        Si currentPlayerID n'est pas trouvé, on repart depuis le début.
+        Ça évite un comportement bizarre si le joueur courant a été supprimé
+        ou si currentPlayerID vaut -1.
+    */
+    if (currentIdx == -1) {
+        currentIdx = 0;
+    }
+
+    for (int i = 1; i <= static_cast<int>(players.size()); i++) {
         int nextIdx = (currentIdx + i) % players.size();
-        if (!players[nextIdx]->getIsEliminated()) {
+
+        /*
+            Un joueur failli reste peut-être "actif" dans la session,
+            mais il ne doit plus recevoir de tour.
+            Un joueur qui a quitté ne doit plus recevoir de tour non plus.
+        */
+        if (!players[nextIdx]->isBankrupt() && !players[nextIdx]->getHasLeftGame()) {
             currentPlayerID = players[nextIdx]->getId();
             return;
         }
     }
+
     currentPlayerID = -1;
 }
 
