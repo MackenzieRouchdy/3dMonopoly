@@ -16,6 +16,7 @@ protected:
     int rank = 0;
     int netWorth = 0;
     bool eliminationHandled = false;
+    bool leftGame = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
     int turnCount = 0;
@@ -56,6 +57,9 @@ public:
 
     virtual int getNetWorth() const { return netWorth; }
     virtual void setNetWorth(int nw) { netWorth = nw; }
+
+    virtual bool getHasLeftGame() const { return leftGame; }
+    virtual void setLeftGame(bool state) { leftGame = state; }
 
     virtual int getPosition() const;
     virtual void setPosition(int pos);

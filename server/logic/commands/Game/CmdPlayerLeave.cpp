@@ -17,8 +17,9 @@ namespace Monopoly::Game {
             // refreshMatchState(true) will process the leaver and potentially change the turn
             RefreshResult refresh = match->refreshMatchState(wasCurrentPlayer);
             std::vector<int> eliminated = refresh.newlyEliminated;
-            std::vector<int> allPlayers = match->getAllClientID();
             MatchManager::getInstance()->removeClient(msg.clientID);
+            match->getGameState().getPlayer(msg.clientID).setLeftGame(true);
+            std::vector<int> allPlayers = match->getActivePlayerIDs();
 
             for (IObserver* o : obs) {
                 // Notify elimination

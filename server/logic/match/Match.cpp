@@ -90,6 +90,19 @@ std::vector<int> Match::getAllClientID() {
     return result;
 }
 
+std::vector<int> Match::getActivePlayerIDs() {
+    std::vector<int> result;
+    const std::vector<std::unique_ptr<IPlayer>>& playerList = gameState.getPlayers();
+
+    for (const auto& p : playerList) {
+        if (!p->getHasLeftGame()) {
+            result.push_back(p->getId());
+        }
+    }
+
+    return result;
+}
+
 void Match::removePlayerMoney(int clientID, int money) {
     gameState.getPlayer(clientID).removeMoney(money);
 }
@@ -557,7 +570,9 @@ RefreshResult Match::refreshMatchState(bool processLeavers) {
     if (processLeavers) {
         for (int leaverId : pendingLeavers) {
             if (hasPlayer(leaverId)) {
-                gameState.getPlayer(leaverId).setEliminated(true);
+                IPlayer& p = gameState.getPlayer(leaverId);
+                p.setEliminated(true);
+                p.setLeftGame(true);
             }
         }
         pendingLeavers.clear();

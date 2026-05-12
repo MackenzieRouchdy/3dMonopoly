@@ -22,7 +22,7 @@ namespace Monopoly::Game {
         RefreshResult refresh = match->refreshMatchState();
         std::vector<int> eliminated = refresh.newlyEliminated;
 
-        std::vector<int> allPlayers = match->getAllClientID();
+        std::vector<int> allPlayers = match->getActivePlayerIDs();
 
         json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::PROPERTY_BOUGHT, {
             {"clientID", msg.clientID},

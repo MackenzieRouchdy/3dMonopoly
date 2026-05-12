@@ -55,6 +55,7 @@ public:
     // Lobby Actions
     void removePlayer(int clientID);
     std::vector<int> getAllClientID();
+    std::vector<int> getActivePlayerIDs();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
     void setPlayerReadyToStartGame(int clinetID);

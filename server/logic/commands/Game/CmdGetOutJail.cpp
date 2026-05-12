@@ -13,7 +13,7 @@ namespace Monopoly::Game {
             RefreshResult refresh = match->refreshMatchState();
             std::vector<int> eliminated = refresh.newlyEliminated;
 
-            std::vector<int> allPlayers = match->getAllClientID();
+            std::vector<int> allPlayers = match->getActivePlayerIDs();
 
             json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::GOT_OUT_OF_JAIL, {
                 {"clientID", msg.clientID}
