@@ -478,7 +478,10 @@ bool Match::isPlayerOnProperty(int playerId, int propertyId) const {
 
 bool Match::isValidCardId(int cardId) const {
     const auto& cards = gameState.getCards();
-    return cardId >= 0 && cardId < static_cast<int>(cards.size());
+    for (int c : cards) {
+        if (c == cardId) return true;
+    }
+    return false;
 }
 
 bool Match::isWaiting() const

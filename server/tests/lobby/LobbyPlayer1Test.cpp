@@ -1,9 +1,10 @@
 #include "LobbyPlayer1Test.hpp"
 #include "Player1Context.hpp"
 #include "Player2Context.hpp"
+#include "Player3Context.hpp"
 #include "Match.hpp"
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "Code.hpp"
 #include <UnitTest++/UnitTest++.h>
 #include <iostream>
@@ -61,7 +62,7 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
             printf("  [P1 LOBBY] ID lobby=%d | Joueurs: %zu\n", 
                    mID, match->getPlayers().size());
             CHECK(match->hasPlayer(Player1Context::id));
-            const Player& p1 = match->getPlayer(Player1Context::id);
+            const IPlayer& p1 = match->getGameState().getPlayer(Player1Context::id);
             CHECK_EQUAL(1500, p1.getMoney());
             CHECK(!p1.checkIsReady());
             printf("  [SERVEUR] Match id=%d | joueurs=%zu | isWaiting=%d | P1 argent=%d | P1 prêt=%d\n",
@@ -73,7 +74,7 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     // ─── ÉTAPE 2 : Attendre que P2 rejoigne ───────────────────────────────
     p1Poll(60, 50, [&]() {
         json event = Player1Context::findEvent(Codes::EventType::LOBBY_PLAYER_JOINED);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() != Player1Context::id;
+        return !event.empty() && event["data"].contains("payload") && event["data"]["payload"].contains("clientID") && event["data"]["payload"]["clientID"].get<int>() != Player1Context::id;
     });
     printf("[P1] Étape 2 – Joueur 2 a rejoint\n");
 
@@ -82,11 +83,11 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
             printf("  [SERVEUR] Nombre de joueurs dans le match: %zu\n", match->getPlayers().size());
-            for (const Player& p : match->getPlayers()) {
+            for (const auto& p : match->getPlayers()) {
                 printf("  [SERVEUR] Joueur clientID=%d | nom=%s | argent=%d | prêt=%d\n",
-                    p.getId(), p.playerName.c_str(), p.getMoney(), (int)p.checkIsReady());
-                CHECK_EQUAL(1500, p.getMoney());
-                CHECK(!p.checkIsReady());
+                    p->getId(), p->getName().c_str(), p->getMoney(), (int)p->checkIsReady());
+                CHECK_EQUAL(1500, p->getMoney());
+                CHECK(!p->checkIsReady());
             }
         }
     }
@@ -95,14 +96,14 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     json p1Ready = {
         {"mainID", 2}, {"subID", 4},
         {"clientID", Player1Context::id},
-        {"data", { {"matchID", mID} }}
+        {"data", { {"matchID", mID}, {"classID", Codes::PlayerClass::GREEDY} }}
     };
     Player1Context::c->send(Player1Context::h, p1Ready.dump(), websocketpp::frame::opcode::text);
 
     // Attendre l'événement ET_READY (mainID 4, subID 2) pour P1
     bool eventReadyP1 = p1Poll(40, 50, [&]() {
         json event = Player1Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() == Player1Context::id;
+        return !event.empty() && event["data"].contains("payload") && event["data"]["payload"].contains("clientID") && event["data"]["payload"]["clientID"].get<int>() == Player1Context::id;
     });
     printf("[P1] Étape 3 – Événement ET_READY reçu pour P1 (ok=%d)\n", (int)eventReadyP1);
 
@@ -114,21 +115,35 @@ void runPlayer1LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
         }
     }
 
-    // ─── ÉTAPE 4 : Attendre l'événement ET_READY pour P2 ──────────────────
+    // ─── ÉTAPE 4 : Attendre ET_READY pour P2 et P3 ──────────────────
     p1Poll(60, 50, [&]() {
         json event = Player1Context::findEvent(Codes::EventType::ET_READY);
         if (event.empty()) return false;
         return event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
     });
     printf("[P1] Étape 4 – Événement ET_READY reçu pour P2\n");
-
-    // >>> Vérification serveur : P2 (optionnel)
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match && match->isWaiting()) {
             printf("  [SERVEUR] P2 (clientID=%d) a envoyé Ready\n", Player2Context::id);
         }
     }
+
+    // ─── ÉTAPE 4b : Attendre ET_READY pour P3 ─────────────────────────────
+    p1Poll(60, 50, [&]() {
+        auto& msgs = Player1Context::messages;
+        int readyCount = 0;
+        for (auto& msg : msgs) {
+            if (msg.contains("mainID") && msg["mainID"].get<int>() == 4 &&
+                msg["data"].contains("eventType") &&
+                msg["data"]["eventType"].get<int>() == Codes::EventType::ET_READY) {
+                int cid = msg["data"]["payload"]["clientID"].get<int>();
+                if (cid == Player2Context::id || cid == Player3Context::id) readyCount++;
+            }
+        }
+        return readyCount >= 2;
+    });
+    printf("[P1] Étape 4b – Événement ET_READY reçu pour P3\n");
 
     // ─── ÉTAPE 5 : Lancer la partie ───────────────────────────────────────
     json startMsg = {

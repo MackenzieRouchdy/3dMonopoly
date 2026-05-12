@@ -5,25 +5,34 @@
 namespace Monopoly::Game {
     void CmdReadyNextTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         try {
-            match->setPlayerReady(msg.clientID);
+            // Seul le joueur actuel peut changer le tour
+            if (match->getCurrentPlayerID() != msg.clientID) {
+                return;
+            }
 
-            if (match->areAllPlayersReady()) {
-                match->resetAllPlayersReady();
-                match->nextTurn();
-                match->beginTurn();
-                match->refreshMatchState();
+            json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
+            std::vector<int> asker = {msg.clientID};
 
-                json payload = {
-                    {"currentClientID", match->getCurrentPlayerID()}
-                };
+            for (IObserver* o : obs) {
+                o->update(response, asker);
+            }
 
-                json responseServerPush =
-                    MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
+            match->resetAllPlayersReady();
+            match->nextTurn();
+            match->beginTurn();
+            match->refreshMatchState();
 
-                std::vector<int> allPlayers = match->getAllClientID();
-                for (IObserver* o : obs) {
-                    o->update(responseServerPush, allPlayers);
-                }
+            json payload = {
+                {"currentClientID", match->getCurrentPlayerID()}
+            };
+
+            json responseServerPush =
+                MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);
+
+            std::vector<int> allPlayers = match->getAllClientID();
+
+            for (IObserver* o : obs) {
+                o->update(responseServerPush, allPlayers);
             }
 
         } catch (const std::exception& e) {
@@ -36,12 +45,13 @@ namespace Monopoly::Game {
             );
 
             std::vector<int> asker = {msg.clientID};
+
             for (IObserver* o : obs) {
                 o->update(errorResponse, asker);
             }
         }
     }
-    
+
     void CmdReadyNextTurn::run(Match* match, const Message& msg, std::vector<IObserver*> obs) {
         CmdReadyNextTurn cmd;
         cmd.execute(match, msg, obs);

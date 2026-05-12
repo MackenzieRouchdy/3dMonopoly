@@ -3,7 +3,7 @@
 #include "Player2Context.hpp"
 #include "Match.hpp"
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "Code.hpp"
 #include <UnitTest++/UnitTest++.h>
 #include <iostream>
@@ -75,9 +75,9 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     {
         Match* match = mm->getMatchByMatchID(mID);
         if (match) {
-            CHECK_EQUAL(2, match->getPlayers().size());
+            CHECK_EQUAL(3, match->getPlayers().size());
             CHECK(match->hasPlayer(Player2Context::id));
-            const Player& p2 = match->getPlayer(Player2Context::id);
+            const IPlayer& p2 = match->getGameState().getPlayer(Player2Context::id);
             CHECK_EQUAL(1500, p2.getMoney());
             CHECK(!p2.checkIsReady());
             printf("  [SERVEUR] Joueurs dans match=%zu | P2 argent=%d | P2 prêt=%d\n",
@@ -88,7 +88,7 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     // ─── ÉTAPE 3 : Attendre le server push ET_READY de P1 ─────────────────
     p2Poll(60, 50, [&]() {
         json event = Player2Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() != Player2Context::id;
+        return !event.empty() && event["data"].contains("payload") && event["data"]["payload"].contains("clientID") && event["data"]["payload"]["clientID"].get<int>() != Player2Context::id;
     });
     printf("[P2] Étape 3 – Joueur 1 est prêt\n");
 
@@ -105,14 +105,14 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     json p2Ready = {
         {"mainID", 2}, {"subID", 4},
         {"clientID", Player2Context::id},
-        {"data", { {"matchID", mID} }}
+        {"data", { {"matchID", mID}, {"classID", Codes::PlayerClass::LUCKY} }}
     };
     Player2Context::c->send(Player2Context::h, p2Ready.dump(), websocketpp::frame::opcode::text);
 
     // Attendre l'événement ET_READY pour P2
     bool eventReadyP2 = p2Poll(30, 50, [&]() {
         json event = Player2Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
+        return !event.empty() && event["data"].contains("payload") && event["data"]["payload"].contains("clientID") && event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
     });
     printf("[P2] Étape 4 – Événement ET_READY reçu pour P2 (ok=%d)\n", (int)eventReadyP2);
 
@@ -131,10 +131,13 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
         {"data", { {"matchID", mID} }}
     };
     Player2Context::c->send(Player2Context::h, startMsg.dump(), websocketpp::frame::opcode::text);
-    p2Poll(30, 50, [&]() {
-        json event = Player2Context::findEvent(Codes::EventType::TURN_CHANGED);
-        return !event.empty();
-    });
+    // Attendre que la partie démarre vraiment
+    for (int i = 0; i < 100; i++) {
+        Player2Context::c->poll();
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        Match* m = mm->getMatchByMatchID(mID);
+        if (m && m->isPlaying()) break;
+    }
 
     // >>> Vérification serveur finale : partie en cours
     {

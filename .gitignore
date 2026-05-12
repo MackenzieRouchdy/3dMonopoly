@@ -4,10 +4,10 @@ build/
 *.exe
 .env
 .DS_Store
+.DS_Store
+.DS_Store
 server/build/
 .godot/
 server.key
 server.crt
-# Godot 4+ specific ignores
-.godot/
-/android/
+.env

@@ -1,24 +1,24 @@
 #include <UnitTest++/UnitTest++.h>
 #include "ConnexionPlayer1Test.hpp"
 #include "ConnexionPlayer2Test.hpp"
+#include "ConnexionPlayer3Test.hpp"
 #include <thread>
 #include <chrono>
 
 SUITE(MonopolyServerTests) {
-
-    // ==========================================
-    // NOUVEAU SYSTÈME DE TESTS THREADÉS ET ISOLÉS
-    // ==========================================
     TEST(Test_00_Threaded_Connexion) {
         printf("\n--- DÉBUT DU TEST CONNEXION THREADÉ ---\n");
 
-        // Lancement des deux clients de manière 100% isolée via threads
+        // Séquentiel pour garantir P1=ID1, P2=ID2, P3=ID3
         std::thread t1(runPlayer1ConnexionSequence);
-        std::thread t2(runPlayer2ConnexionSequence);
-
         t1.join();
+
+        std::thread t2(runPlayer2ConnexionSequence);
         t2.join();
 
-        printf("--- FIN DU TEST CONNEXION THREADÉ ---\n");
+        std::thread t3(runPlayer3ConnexionSequence);
+        t3.join();
+
+        printf("[OK] Test connexion threadé terminé.\n");
     }
 }
