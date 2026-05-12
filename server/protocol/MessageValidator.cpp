@@ -3,7 +3,7 @@
 
 bool MessageValidator::validate(const Message& msg) {
     // mainID must be between 1 and 3
-    if (msg.mainID < 1 || msg.mainID > 3) {
+    if (msg.mainID < 1 || 5 < msg.mainID || msg.mainID != 4) {
         std::cerr << "[MessageValidator] Invalid mainID: " << msg.mainID << "\n";
         return false;
     }
@@ -12,7 +12,19 @@ bool MessageValidator::validate(const Message& msg) {
     if (msg.mainID == 1) return validateAuth(msg);
     if (msg.mainID == 2) return validateLobby(msg);
     if (msg.mainID == 3) return validateGame(msg);
+    if (msg.mainID == 5) return validateEndGame(msg);
 
+    return true;
+}
+
+bool MessageValidator::validateEndGame(const Message& msg) {
+    if (msg.subID != 1) {
+        return false;
+    }
+    if (!msg.data.contains("matchID")) {
+        return false;
+    }
+    
     return true;
 }
 
