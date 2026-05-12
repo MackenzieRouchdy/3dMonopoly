@@ -13,13 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="8_qw1rm"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="9_tvtuk"]
 [ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="11_2cwk0"]
-[ext_resource type="Texture2D" uid="uid://crl2h7h7du8o7" path="res://ressource/logo/lobby_playercontainer.png" id="11_5qdtt"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="12_apfnb"]
 [ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="12_vcrrh"]
-[ext_resource type="Texture2D" uid="uid://bt2d8hb1b7j55" path="res://design_raw/ui_ux/512x152.png" id="13_r0k4a"]
 [ext_resource type="Texture2D" uid="uid://doa852biixwcs" path="res://design_raw/ui_ux/menu/windows/btn_small.png" id="13_s1tmi"]
 [ext_resource type="Texture2D" uid="uid://da6ftexmuvdoa" path="res://design_raw/ui_ux/voleur_classe.png" id="14_2ss4k"]
 [ext_resource type="StyleBox" uid="uid://bndkfqj4pbf71" path="res://design_raw/ui_ux/styleBoxTexture/btn_small/btn_normal.tres" id="14_g0o2j"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="15_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
 [ext_resource type="Texture2D" uid="uid://f2a85jan7qax" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
@@ -267,8 +266,7 @@ expand_margin_top = 2.0
 expand_margin_right = 3.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtolc"]
-texture = ExtResource("13_r0k4a")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2cwk0"]
 
 [node name="Guide" type="Control" unique_id=112582406]
 layout_mode = 3
@@ -784,7 +782,7 @@ text = "Le panneau Joueurs affiche les joueurs présents dans le lobby. Il perme
 autowrap_mode = 2
 
 [node name="Player2" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=913899746]
-custom_minimum_size = Vector2(0, 128)
+custom_minimum_size = Vector2(316, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -796,9 +794,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("11_5qdtt")
+texture = ExtResource("15_2cwk0")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2" unique_id=1914720016]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2" unique_id=829645369]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -810,28 +808,28 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer" unique_id=542481879]
+[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer" unique_id=1895972934]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=810960736]
+[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=1195973893]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+size_flags_horizontal = 4
 texture = ExtResource("12_vcrrh")
-expand_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=406880692]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer" unique_id=1466139928]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=569744292]
+[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=774521659]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 24
 text = "Player 1"
 
-[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=493105360]
+[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player2/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=504691491]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
 theme_override_font_sizes/font_size = 24
@@ -845,12 +843,13 @@ theme_override_font_sizes/font_size = 32
 text = "Avant de lancer la partie, chaque joueur choisit une classe. Chaque classe donne un avantage spécial qui peut influencer la stratégie pendant la partie."
 autowrap_mode = 2
 
-[node name="Classe 1" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=182323205]
-custom_minimum_size = Vector2(512, 152)
+[node name="Classe 1" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1007565849]
+custom_minimum_size = Vector2(500, 180)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_dtolc")
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=326024961]
+[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=200478044]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -861,17 +860,24 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+texture = ExtResource("15_2cwk0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=1447833896]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=2048214198]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/HBoxContainer" unique_id=892789368]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/MarginContainer" unique_id=1717571041]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/MarginContainer/HBoxContainer" unique_id=604367179]
 custom_minimum_size = Vector2(150, 140)
 layout_mode = 2
 size_flags_vertical = 4
@@ -879,13 +885,13 @@ texture = ExtResource("14_2ss4k")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/HBoxContainer" unique_id=1095405100]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/MarginContainer/HBoxContainer" unique_id=626533136]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/HBoxContainer/VBoxContainer" unique_id=993510279]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/MarginContainer/HBoxContainer/VBoxContainer" unique_id=59887308]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -894,7 +900,7 @@ text = "LE VOLEUR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/HBoxContainer/VBoxContainer" unique_id=1142975948]
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1226332728]
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -902,12 +908,13 @@ theme_override_font_sizes/font_size = 15
 text = "Chaque fois que vous atterrissez sur une case occupée par un adversaire, vous lui dérobez un montant 200M"
 autowrap_mode = 2
 
-[node name="Classe 2" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1103631767]
-custom_minimum_size = Vector2(512, 152)
+[node name="Classe 2" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1929721504]
+custom_minimum_size = Vector2(500, 180)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_dtolc")
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=1892588998]
+[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=658888606]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -918,18 +925,25 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+texture = ExtResource("15_2cwk0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=1706631087]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=1647552629]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/HBoxContainer" unique_id=628765047]
-custom_minimum_size = Vector2(160, 120)
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/MarginContainer" unique_id=1047732736]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/MarginContainer/HBoxContainer" unique_id=160523624]
+custom_minimum_size = Vector2(144, 108)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
@@ -937,13 +951,13 @@ texture = ExtResource("15_o2mdy")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/HBoxContainer" unique_id=1798056602]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/MarginContainer/HBoxContainer" unique_id=754692966]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/HBoxContainer/VBoxContainer" unique_id=1880591942]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1766826167]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -952,7 +966,7 @@ text = "LE CHANCEUX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/HBoxContainer/VBoxContainer" unique_id=615264915]
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2/MarginContainer/HBoxContainer/VBoxContainer" unique_id=825845693]
 custom_minimum_size = Vector2(327, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -960,12 +974,13 @@ theme_override_font_sizes/font_size = 15
 text = "Vous maîtrisez l'art du hasard. À chaque fois que vous réalisez un double aux dés, la Banque vous verse 25M."
 autowrap_mode = 2
 
-[node name="Classe 3" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=2082015277]
-custom_minimum_size = Vector2(512, 152)
+[node name="Classe 3" type="Panel" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1723821318]
+custom_minimum_size = Vector2(500, 180)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_dtolc")
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1356024240]
+[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1774313007]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -976,31 +991,38 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+texture = ExtResource("15_2cwk0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1724364780]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1563146038]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
 
-[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/HBoxContainer" unique_id=575997970]
-custom_minimum_size = Vector2(150, 140)
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/MarginContainer" unique_id=1025530204]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/MarginContainer/HBoxContainer" unique_id=269184762]
+custom_minimum_size = Vector2(135, 126)
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("16_uny65")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/HBoxContainer" unique_id=1958358849]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/MarginContainer/HBoxContainer" unique_id=842011310]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/HBoxContainer/VBoxContainer" unique_id=1341595540]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2099880229]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -1009,7 +1031,7 @@ text = "LE BANQUIER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/HBoxContainer/VBoxContainer" unique_id=1125858221]
+[node name="Label2" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3/MarginContainer/HBoxContainer/VBoxContainer" unique_id=606738684]
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
@@ -1033,48 +1055,38 @@ theme_override_font_sizes/font_size = 32
 text = "Une fois ta classe choisie, clique sur Prêt. La partie démarre lorsque tous les joueurs sont prêts."
 autowrap_mode = 2
 
-[node name="Control3" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1976738759]
-custom_minimum_size = Vector2(550, 80)
+[node name="bouton_ready" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=39003459]
+custom_minimum_size = Vector2(350, 70)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 0
+size_flags_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control3" unique_id=1753129655]
+[node name="TextureRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/bouton_ready" unique_id=34029494]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
+texture = ExtResource("7_4t01k")
+expand_mode = 1
 
-[node name="Rdy" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control3" unique_id=832023495]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("4_5kshn")
-
-[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Control3" unique_id=2044315226]
+[node name="Label" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/bouton_ready" unique_id=172802528]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -42.0
-offset_top = -12.0
-offset_right = 42.0
-offset_bottom = 12.0
+offset_left = -47.5
+offset_top = -11.5
+offset_right = 47.5
+offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
+theme_override_fonts/font = ExtResource("3_qw1rm")
 theme_override_font_sizes/font_size = 24
-text = "PRET"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "JE SUIS PRET"
 
 [node name="Debut_de_la_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1644586511]
 layout_mode = 2
