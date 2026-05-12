@@ -39,6 +39,13 @@ void Match::queuePlayerLeaver(int clientID) {
     pendingLeavers.push_back(clientID);
 }
 
+void Match::setPlayerLeft(int clientID) {
+    if (hasPlayer(clientID)) {
+        gameState.getPlayer(clientID).setLeftGame(true);
+        gameState.getPlayer(clientID).setEliminated(true);
+    }
+}
+
 void Match::setState(std::unique_ptr<IMatchState> newState) {
     state = std::move(newState);
 }

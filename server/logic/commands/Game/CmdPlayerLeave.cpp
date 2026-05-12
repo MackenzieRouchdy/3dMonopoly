@@ -18,7 +18,7 @@ namespace Monopoly::Game {
             RefreshResult refresh = match->refreshMatchState(wasCurrentPlayer);
             std::vector<int> eliminated = refresh.newlyEliminated;
             MatchManager::getInstance()->removeClient(msg.clientID);
-            match->getGameState().getPlayer(msg.clientID).setLeftGame(true);
+            match->setPlayerLeft(msg.clientID);
             std::vector<int> allPlayers = match->getActivePlayerIDs();
 
             for (IObserver* o : obs) {

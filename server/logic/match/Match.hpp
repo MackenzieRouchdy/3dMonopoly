@@ -82,6 +82,7 @@ public:
     void incrementPlayerTurn(int clientID);
     RefreshResult refreshMatchState(bool processLeavers = false);
     void queuePlayerLeaver(int clientID);
+    void setPlayerLeft(int clientID);
     json getLeaderboard() const;
 
     // Validation & Helpers
