@@ -5,6 +5,7 @@
 
 namespace Monopoly::Lobby {
     void CmdStartGame::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdStartGame] Client " << msg.clientID << " requested to start the game." << std::endl;
         json responseServerPush;
         json response = MessageBuilder::buildResponse(msg.mainID, msg.subID, json::object());
 
@@ -14,6 +15,7 @@ namespace Monopoly::Lobby {
 
             // Check if ALL players are ready
             if (match->areAllPlayersReadyToPlay()) {
+                std::cout << "[CmdStartGame] ALL players are ready. Starting game!" << std::endl;
                 // Start the game (update the state inside the Match object)
                 match->start();
 

@@ -69,6 +69,7 @@ void NetworkServer::configureOnMessage() {
         try {
             // rawdata
             std::string rawdata = msg->get_payload();
+            std::cout << "[NetworkServer] Received raw message: " << rawdata << std::endl;
 
             // Conversion into the class Message
             Message m = MessageParser::parse(rawdata);
