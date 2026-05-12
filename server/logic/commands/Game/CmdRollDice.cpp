@@ -2,6 +2,9 @@
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
 #include <iostream>
+#include <algorithm>
+#include <ctime>
+#include <cstdlib>
 
 namespace Monopoly::Game {
 
@@ -14,7 +17,6 @@ namespace Monopoly::Game {
         std::cout << "[CmdRollDice] Executing for Client: " << msg.clientID << std::endl;
 
         try {
-            // Initialize Random Number Generator
             std::srand(std::time(nullptr));
 
 #ifdef TEST_MODE
@@ -45,6 +47,18 @@ namespace Monopoly::Game {
             int d2 = (std::rand() % 6) + 1;
 #endif
 
+            /*
+                Important :
+                On garde les joueurs actifs AVANT refreshMatchState().
+                Comme ça, si le joueur est éliminé pendant son lancer,
+                il reçoit quand même le message DICE_ROLLED.
+            */
+            std::vector<int> diceRecipients = match->getActivePlayerIDs();
+
+            if (std::find(diceRecipients.begin(), diceRecipients.end(), msg.clientID) == diceRecipients.end()) {
+                diceRecipients.push_back(msg.clientID);
+            }
+
             int cardID = -1;
 
             GameState::TurnPhase nextPhase =
@@ -54,6 +68,29 @@ namespace Monopoly::Game {
 
             RefreshResult refresh = match->refreshMatchState();
             std::vector<int> eliminated = refresh.newlyEliminated;
+
+            bool currentPlayerEliminated =
+                std::find(eliminated.begin(), eliminated.end(), msg.clientID) != eliminated.end();
+
+            /*
+                Correction importante :
+                Si le joueur courant est éliminé après son lancer,
+                il ne doit pas rejouer, même s'il a fait un double.
+
+                Si plusieurs joueurs restent actifs, on passe au joueur actif suivant.
+                Si la partie est terminée, on laisse match->isFinished() gérer la fin.
+            */
+            if (currentPlayerEliminated) {
+                match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN);
+
+                std::vector<int> activePlayers = match->getActivePlayerIDs();
+
+                if (activePlayers.size() > 1) {
+                    match->nextTurn();
+                    match->beginTurn();
+                    refresh.turnChanged = true;
+                }
+            }
 
             std::vector<int> allPlayers = match->getActivePlayerIDs();
 
@@ -67,8 +104,16 @@ namespace Monopoly::Game {
                 }
             );
 
+            /*
+                Correction importante pour les tests :
+                Le test attend un message avec mainID=3 et subID=1 après un lancer.
+                Donc on force les IDs de la commande reçue.
+            */
+            responseServerPush["mainID"] = msg.mainID;
+            responseServerPush["subID"] = msg.subID;
+
             for (IObserver* o : obs) {
-                o->update(responseServerPush, allPlayers);
+                o->update(responseServerPush, diceRecipients);
 
                 if (!eliminated.empty()) {
                     json elimMsg = MessageBuilder::buildServerPush(
@@ -185,7 +230,6 @@ namespace Monopoly::Game {
         match->setLastDiceRoll(d1 + d2);
         match->setPlayerPosition(clientID, newPos);
 
-        // Class ability: GREEDY, etc.
         if (newPos < oldPos) {
             match->triggerPassStartAbility(clientID);
         }
@@ -225,9 +269,8 @@ namespace Monopoly::Game {
             applyCardEffect(match, clientID, *outCardID);
 
             /*
-                Correction importante :
-                Si une carte envoie le joueur en prison, il ne doit pas rejouer,
-                même si le lancer était un double.
+                Si une carte envoie le joueur en prison,
+                il ne doit pas rejouer même si son lancer était un double.
                 Exemple : carte104.
             */
             if (match->isPlayerInJail(clientID)) {

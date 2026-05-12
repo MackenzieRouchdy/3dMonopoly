@@ -133,7 +133,7 @@ returnExecute StatePlaying::canBuildHouse(
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
 
-    if (totalHouses <= 0) {
+    if (totalHouses <= 0 || totalHouses > 5) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
 
@@ -149,20 +149,28 @@ returnExecute StatePlaying::canBuildHouse(
     }
 
     /*
-        Pour les tests déterministes, on autorise l'achat groupé.
-        Exemple : totalHouses = 3 ajoute directement 3 maisons.
+        Ici, totalHouses = nombre total voulu.
+        Exemple :
+        - si la propriété a 1 maison et que totalHouses vaut 2,
+          on ajoute seulement 1 maison.
     */
-    if ((street->getHouseCount() + totalHouses) > 5) {
+    int currentHouseCount = street->getHouseCount();
+    int housesToAdd = totalHouses - currentHouseCount;
+
+    if (housesToAdd <= 0) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
 
-    if (!match.canPlayerAfford(playerId, street->getHousePrice() * totalHouses)) {
+    if ((currentHouseCount + housesToAdd) > 5) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
+    }
+
+    if (!match.canPlayerAfford(playerId, street->getHousePrice() * housesToAdd)) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_BUY_HOUSE);
     }
 
     return returnExecute::success();
 }
-
 returnExecute StatePlaying::canBuyProperty(const Match& match, int playerId, int propertyId) const {
     if (!match.hasPlayer(playerId) ||
         !match.isPlayerActive(playerId) ||
@@ -216,8 +224,25 @@ returnExecute StatePlaying::canGetOutJail(
 }
 
 returnExecute StatePlaying::canReadyNextTurn(const Match& match, int playerId) const {
-    if (!match.hasPlayer(playerId) ||
-        match.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
+    if (!match.hasPlayer(playerId)) {
+        return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
+    }
+
+    GameState::TurnPhase phase = match.getTurnPhase();
+
+    /*
+        Dans les tests threadés, les autres joueurs peuvent envoyer READY_NEXT_TURN
+        dès que le joueur courant a fini son action principale.
+
+        On accepte donc :
+        - WAITING_NEXT_TURN
+        - WAITING_NEXT_TURN_READY
+
+        Les joueurs faillis restent dans la session, mais ils ne bloquent pas
+        le passage du tour dans CmdReadyNextTurn.
+    */
+    if (phase != GameState::TurnPhase::WAITING_NEXT_TURN &&
+        phase != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
     }
 

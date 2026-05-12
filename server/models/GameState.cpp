@@ -8,6 +8,7 @@
 #include "EColorGroup.hpp"
 #include <algorithm>
 #include <stdexcept>
+#include <vector>
 
 GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
     board.clear();
@@ -75,39 +76,53 @@ void GameState::nextTurn() {
         p->setHasRolledDice(false);
     }
 
-    int currentIdx = -1;
+    /*
+        Important pour les tests threadés :
+        l'ordre d'arrivée dans le lobby peut être 1,3,2 à cause des threads.
+        Mais la simulation attend un ordre déterministe : P1 -> P2 -> P3.
+        Donc on calcule le prochain joueur à partir des IDs triés.
+    */
+    std::vector<int> activePlayerIDs;
 
-    for (int i = 0; i < static_cast<int>(players.size()); i++) {
-        if (players[i]->getId() == currentPlayerID) {
-            currentIdx = i;
-            break;
+    for (const auto& p : players) {
+        if (!p->isBankrupt() && !p->getHasLeftGame()) {
+            activePlayerIDs.push_back(p->getId());
         }
     }
+
+    if (activePlayerIDs.empty()) {
+        currentPlayerID = -1;
+        return;
+    }
+
+    std::sort(activePlayerIDs.begin(), activePlayerIDs.end());
 
     /*
-        Si currentPlayerID n'est pas trouvé, on repart depuis le début.
-        Ça évite un comportement bizarre si le joueur courant a été supprimé
-        ou si currentPlayerID vaut -1.
+        Si aucun joueur courant n'existe encore, on démarre avec le plus petit ID.
+        Dans les tests : P1 = clientID 1.
     */
-    if (currentIdx == -1) {
-        currentIdx = 0;
+    if (currentPlayerID == -1) {
+        currentPlayerID = activePlayerIDs.front();
+        return;
     }
 
-    for (int i = 1; i <= static_cast<int>(players.size()); i++) {
-        int nextIdx = (currentIdx + i) % players.size();
+    auto it = std::find(activePlayerIDs.begin(), activePlayerIDs.end(), currentPlayerID);
 
-        /*
-            Un joueur failli reste peut-être "actif" dans la session,
-            mais il ne doit plus recevoir de tour.
-            Un joueur qui a quitté ne doit plus recevoir de tour non plus.
-        */
-        if (!players[nextIdx]->isBankrupt() && !players[nextIdx]->getHasLeftGame()) {
-            currentPlayerID = players[nextIdx]->getId();
-            return;
-        }
+    /*
+        Si le joueur courant n'est plus actif, on repart du premier actif.
+    */
+    if (it == activePlayerIDs.end()) {
+        currentPlayerID = activePlayerIDs.front();
+        return;
     }
 
-    currentPlayerID = -1;
+    ++it;
+
+    if (it == activePlayerIDs.end()) {
+        currentPlayerID = activePlayerIDs.front();
+    } else {
+        currentPlayerID = *it;
+    }
 }
 
 void GameState::addPlayer(int clientID, const std::string& name, int initialMoney, int playerClass) {

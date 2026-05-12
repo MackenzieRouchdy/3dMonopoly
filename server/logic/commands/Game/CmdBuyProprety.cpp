@@ -44,6 +44,28 @@ namespace Monopoly::Game {
 
             std::vector<int> allPlayers = match->getActivePlayerIDs();
 
+            /*
+                Réponse directe au joueur qui achète.
+                Les tests p1BuyProperty / p2BuyProperty attendent une réponse
+                avec le même mainID/subID que la requête, donc subID == PROPERTY_BOUGHT.
+            */
+            json response = MessageBuilder::buildResponse(
+                msg.mainID,
+                msg.subID,
+                {
+                    {"clientID", msg.clientID},
+                    {"propertyID", propertyID},
+                    {"ownerID", buyerBankrupt ? -1 : msg.clientID},
+                    {"newBalance", match->getPlayerMoney(msg.clientID)}
+                }
+            );
+
+            std::vector<int> asker = {msg.clientID};
+
+            for (IObserver* o : obs) {
+                o->update(response, asker);
+            }
+
             json responseServerPush = MessageBuilder::buildServerPush(
                 Codes::EventType::PROPERTY_BOUGHT,
                 {

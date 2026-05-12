@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # --- 1) RECHERCHE DES DÉPENDANCES SYSTÈME ---
-# On fait cela AVANT d'ajouter des flags exotiques (ASAN, Mold) 
+# On fait cela AVANT d'ajouter des flags exotiques (ASAN, Mold)
 # pour ne pas casser les tests internes de compilation de CMake
 set(CMAKE_THREAD_PREFER_PTHREAD TRUE)
 set(THREADS_PREFER_PTHREAD_FLAG TRUE)
@@ -42,10 +42,12 @@ else()
     message(STATUS "AddressSanitizer désactivé pour plus de rapidité.")
 endif()
 
-# TEST_MODE : Active les dés truqués et hooks de test (désactivé par défaut)
+# TEST_MODE : Active les dés truqués et hooks de test
+# Important : on le garde optionnel pour le serveur,
+# mais on l'active automatiquement pour monopoly_lib dès qu'on compile MonopolyTests.
 option(USE_TEST_MODE "Activer le mode TEST_MODE (dés truqués, etc.)" OFF)
 if(USE_TEST_MODE)
-    message(STATUS "Mode TEST_MODE activé (DANGER: dés truqués activés !)")
+    message(STATUS "Mode TEST_MODE activé explicitement.")
 endif()
 
 # On ignore les alertes de dépréciation OpenSSL 3.0
@@ -66,12 +68,12 @@ set(PCH_HEADERS
 )
 
 # --- 3) LIBRAIRIE INTERNE (monopoly_lib) ---
-file(GLOB_RECURSE LIB_SOURCES 
-    "server/core/*.cpp" 
-    "server/logic/*.cpp" 
-    "server/models/*.cpp" 
-    "server/network/*.cpp" 
-    "server/protocol/*.cpp" 
+file(GLOB_RECURSE LIB_SOURCES
+    "server/core/*.cpp"
+    "server/logic/*.cpp"
+    "server/models/*.cpp"
+    "server/network/*.cpp"
+    "server/protocol/*.cpp"
     "database/access/*.cpp"
 )
 
@@ -98,15 +100,16 @@ target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/json
 )
 
-target_link_libraries(monopoly_lib PUBLIC 
-    Threads::Threads 
-    pqxx 
-    pq 
-    OpenSSL::SSL 
+target_link_libraries(monopoly_lib PUBLIC
+    Threads::Threads
+    pqxx
+    pq
+    OpenSSL::SSL
     OpenSSL::Crypto
 )
 
-# Active TEST_MODE si l'option est cochée
+# Active TEST_MODE si l'option est cochée.
+# Cela permet aussi de compiler le serveur avec les hooks de test si besoin.
 if(USE_TEST_MODE)
     target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
 endif()
@@ -123,12 +126,25 @@ file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/server/tests/*.cpp")
 
 if(TEST_SOURCES)
     message(STATUS "Tests trouvés : ${TEST_SOURCES}")
+
+    # Correction importante :
+    # Les tests utilisent Match::setForcedCard(...) et CmdRollDice::setForcedDice(...).
+    # Ces fonctions dépendent de variables statiques définies seulement sous TEST_MODE.
+    #
+    # Donc monopoly_lib DOIT aussi être compilée avec TEST_MODE quand les tests existent,
+    # sinon le linker ne trouve pas :
+    # - Match::forcedCardID
+    # - Match::hasForcedCard
+    # - CmdRollDice::forcedDiceMap
+    # - CmdRollDice::diceMtx
+    target_compile_definitions(monopoly_lib PUBLIC TEST_MODE)
     add_executable(MonopolyTests ${TEST_SOURCES})
     target_precompile_headers(MonopolyTests PRIVATE ${PCH_HEADERS})
 
     target_include_directories(MonopolyTests PRIVATE
         ${CMAKE_SOURCE_DIR}/server/core
         ${CMAKE_SOURCE_DIR}/server/models
+        ${CMAKE_SOURCE_DIR}/server/models/player
         ${CMAKE_SOURCE_DIR}/server/models/tile
         ${CMAKE_SOURCE_DIR}/server/network
         ${CMAKE_SOURCE_DIR}/server/protocol
@@ -137,6 +153,7 @@ if(TEST_SOURCES)
         ${CMAKE_SOURCE_DIR}/server/logic/commands
         ${CMAKE_SOURCE_DIR}/server/logic/commands/Game
         ${CMAKE_SOURCE_DIR}/server/logic/commands/Lobby
+        ${CMAKE_SOURCE_DIR}/server/logic/commands/EndGame
         ${CMAKE_SOURCE_DIR}/server/logic/controllers
         ${CMAKE_SOURCE_DIR}/server/logic/match
         ${CMAKE_SOURCE_DIR}/server/tests/
@@ -151,22 +168,22 @@ if(TEST_SOURCES)
         ${CMAKE_SOURCE_DIR}/server/libs/json
     )
 
-    target_link_libraries(MonopolyTests PRIVATE 
-        monopoly_lib 
+    target_link_libraries(MonopolyTests PRIVATE
+        monopoly_lib
         UnitTest++
-        OpenSSL::SSL 
+        OpenSSL::SSL
         OpenSSL::Crypto
         Threads::Threads
     )
 
-    # Active le mode test : dés truqués, hooks de test, etc.
+    # Active aussi TEST_MODE explicitement pour les fichiers de tests.
     target_compile_definitions(MonopolyTests PRIVATE TEST_MODE)
 
     # Alias pour compiler uniquement les tests avec 'make test'
     add_custom_target(test DEPENDS MonopolyTests)
 
     # Alias existant 'make tests' qui compile ET lance les tests
-    add_custom_target(tests 
+    add_custom_target(tests
         COMMAND ./MonopolyTests
         DEPENDS MonopolyTests
         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}

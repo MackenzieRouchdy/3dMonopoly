@@ -9,38 +9,27 @@ namespace Monopoly::Game {
         std::cout << "[CmdReadyNextTurn] Client " << msg.clientID << " is ready for next turn." << std::endl;
 
         try {
-            /*
-                Un joueur qui n'est pas dans le match ne doit pas pouvoir
-                participer au passage du tour.
-            */
             if (!match->hasPlayer(msg.clientID)) {
                 throw std::runtime_error("Player not in match");
             }
 
-            /*
-                Même si un joueur failli reste "actif" dans la session,
-                il ne doit pas être nécessaire pour passer au prochain tour.
-                Mais s'il envoie READY, ce n'est pas grave : on l'ignore
-                dans le calcul allReady.
-            */
             match->setPlayerReady(msg.clientID);
 
             /*
-                getActivePlayerIDs() sert ici aux notifications.
-                Dans notre conception, un joueur failli reste actif,
-                donc cette liste doit exclure seulement les joueurs qui ont quitté.
+                On répond seulement au joueur qui a envoyé READY.
+                On n'utilise pas NEXT_TURN_READY car cet EventType n'existe pas
+                dans votre Code.hpp.
             */
-            std::vector<int> allPlayers = match->getActivePlayerIDs();
-
-            json responseServerPush = MessageBuilder::buildServerPush(
-                Codes::EventType::NEXT_TURN_READY,
-                {
-                    {"clientID", msg.clientID}
-                }
+            json response = MessageBuilder::buildResponse(
+                msg.mainID,
+                msg.subID,
+                json::object()
             );
 
+            std::vector<int> asker = {msg.clientID};
+
             for (IObserver* o : obs) {
-                o->update(responseServerPush, allPlayers);
+                o->update(response, asker);
             }
 
             /*
@@ -48,6 +37,9 @@ namespace Monopoly::Game {
                 doivent être prêts :
                 - pas bankrupt
                 - pas leftGame
+
+                Les joueurs faillis peuvent rester actifs dans la session,
+                mais ils ne doivent pas bloquer le passage au tour suivant.
             */
             bool allReady = true;
 
@@ -66,13 +58,14 @@ namespace Monopoly::Game {
                 return;
             }
 
+            match->resetAllPlayersReady();
             match->nextTurn();
-            match->setTurnPhase(GameState::TurnPhase::BEFORE_ROLL);
+            match->beginTurn();
 
             RefreshResult refresh = match->refreshMatchState();
             std::vector<int> eliminated = refresh.newlyEliminated;
 
-            allPlayers = match->getActivePlayerIDs();
+            std::vector<int> allPlayers = match->getActivePlayerIDs();
 
             for (IObserver* o : obs) {
                 if (!eliminated.empty()) {

@@ -408,17 +408,15 @@ bool Match::isCurrentPlayer(int playerId) const {
     return getCurrentPlayerID() == playerId;
 }
 
-bool Match::isPlayerActive(int playerId) const {
+bool Match::isPlayerActive(int playerId) const
+{
     if (!hasPlayer(playerId)) {
         return false;
     }
 
-    /*
-        Actif = encore présent dans la session.
-        Un joueur failli peut rester actif tant qu'il n'a pas quitté.
-    */
     const IPlayer& player = gameState.getPlayer(playerId);
-    return !player.getHasLeftGame();
+
+    return !player.isBankrupt() && !player.getHasLeftGame();
 }
 
 bool Match::isPlaying() const {
