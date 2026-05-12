@@ -1,28 +1,15 @@
 stages:
-  - build
   - test
 
-build_project:
-  stage: build
-  image: gcc:latest
-
-  before_script:
-    - apt-get update
-    - apt-get install -y cmake make g++ libpq-dev libpqxx-dev openssl libssl-dev
-
-  script:
-    - cmake -S . -B build
-    - cmake --build build
-
-test_project:
+test_server:
   stage: test
   image: gcc:latest
 
   before_script:
     - apt-get update
-    - apt-get install -y cmake make g++ libpq-dev libpqxx-dev openssl libssl-dev
+    - apt-get install -y cmake make g++ libpq-dev libpqxx-dev openssl libssl-dev libunittest++-dev
 
   script:
     - cmake -S . -B build
     - cmake --build build
-    - ./build/MonopolyTests     
+    - ./build/MonopolyTests
