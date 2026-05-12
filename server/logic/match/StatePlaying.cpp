@@ -70,6 +70,9 @@ returnExecute StatePlaying::canExecute(const Match& match, const Message& msg) {
         case Codes::SubID::Game::READY_NEXT_TURN:
             return canReadyNextTurn(match, msg.clientID);
 
+        case Codes::SubID::Game::PLAYER_LEAVE:
+            return returnExecute::success();
+
         default:
             return returnExecute::failure(Codes::ErrorCode::UNKNOWN_ERROR);
     }
@@ -174,9 +177,7 @@ returnExecute StatePlaying::canGetOutJail(const Match& match, int playerId, cons
 
 returnExecute StatePlaying::canReadyNextTurn(const Match& match, int playerId) const {
     if (!match.hasPlayer(playerId) ||
-        !match.isPlayerActive(playerId) ||
-        match.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY ||
-        match.isPlayerReady(playerId)) {
+        match.getTurnPhase() != GameState::TurnPhase::WAITING_NEXT_TURN_READY) {
         return returnExecute::failure(Codes::ErrorCode::CANNOT_READY_NEXT_TURN);
     }
 

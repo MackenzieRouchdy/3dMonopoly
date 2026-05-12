@@ -4,7 +4,9 @@
 
 class StateFinished : public IMatchState {
 private:
-    Codes::ErrorCode errorForGameCommand(int id);
+    Codes::ErrorCode errorForEndGameCommand(int id);
+    returnExecute canLeaveEndGame(const Match& match, int playerId) const;
+
 public:
     returnExecute canExecute(const Match& match, const Message& msg);
 };

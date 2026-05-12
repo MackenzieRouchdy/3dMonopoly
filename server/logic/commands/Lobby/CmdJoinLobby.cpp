@@ -5,6 +5,7 @@
 
 namespace Monopoly::Lobby {
     void CmdJoinLobby::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdJoinLobby] Client " << msg.clientID << " attempting to join Match ID: " << msg.data["matchID"] << std::endl;
         json response, responseServerPush;
         bool joinSuccess = false;
         std::vector<int> otherPlayers;
@@ -16,6 +17,7 @@ namespace Monopoly::Lobby {
             match->addPlayer(msg.clientID, msg.data["username"]);
             MatchManager* mm = MatchManager::getInstance();
             mm->addClientToMatch(msg.clientID, msg.data.at("matchID"));
+            std::cout << "[CmdJoinLobby] Client " << msg.clientID << " (" << msg.data["username"] << ") successfully joined match " << msg.data["matchID"] << std::endl;
 
             // Response
             json data = {

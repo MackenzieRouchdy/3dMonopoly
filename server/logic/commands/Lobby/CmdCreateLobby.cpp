@@ -2,9 +2,11 @@
 #include "MatchManager.hpp"
 #include "MessageBuilder.hpp"
 #include "Code.hpp"
+#include <iostream>
 
 namespace Monopoly::Lobby {
     void CmdCreateLobby::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdCreateLobby] Executing for Client: " << msg.clientID << " (User: " << msg.data["username"] << ")" << std::endl;
         json response;
 
         try {
@@ -13,6 +15,7 @@ namespace Monopoly::Lobby {
             // Create a Match
             int matchID = mm->createMatch(msg.clientID, msg.data["username"], msg.data["mapID"], msg.data["numberTurn"], msg.data["moneyStart"]);
             mm->addClientToMatch(msg.clientID, matchID);
+            std::cout << "[CmdCreateLobby] Match created with ID: " << matchID << std::endl;
 
             // Response
             json data = {{"matchID", matchID}};

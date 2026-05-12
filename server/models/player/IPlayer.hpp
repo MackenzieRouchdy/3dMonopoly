@@ -13,8 +13,13 @@ protected:
     bool inJail = false;
     int jailTime = 0;
     bool isEliminated = false;
+    int rank = 0;
+    int netWorth = 0;
+    bool eliminationHandled = false;
+    bool leftGame = false;
     bool hasRolledDice = false;
     int doubleCount = 0;
+    int turnCount = 0;
     std::unique_ptr<IPlayerAbility> abilityState;
 
     std::string playerName;
@@ -25,6 +30,9 @@ public:
 
     IPlayer(int id, const std::string& name, int moneyStart);
     virtual ~IPlayer() = default;
+
+    virtual int getTurnCount() const { return turnCount; }
+    virtual void incrementTurnCount() { turnCount++; }
 
     virtual int getId() const { return id; }
     virtual std::string getName() const { return playerName; }
@@ -40,6 +48,18 @@ public:
     virtual void removeMoney(int amount);
     virtual bool isBankrupt() const;
     virtual bool getIsEliminated() const;
+    virtual bool getIsEliminationHandled() const;
+    virtual void setEliminationHandled(bool state);
+    virtual void setEliminated(bool state);
+
+    virtual int getRank() const { return rank; }
+    virtual void setRank(int r) { rank = r; }
+
+    virtual int getNetWorth() const { return netWorth; }
+    virtual void setNetWorth(int nw) { netWorth = nw; }
+
+    virtual bool getHasLeftGame() const { return leftGame; }
+    virtual void setLeftGame(bool state) { leftGame = state; }
 
     virtual int getPosition() const;
     virtual void setPosition(int pos);

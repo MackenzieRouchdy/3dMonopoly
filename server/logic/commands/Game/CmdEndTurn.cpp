@@ -5,19 +5,44 @@
 
 namespace Monopoly::Game {
     void CmdEndTurn::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdEndTurn] Client " << msg.clientID << " ended their turn." << std::endl;
         try {
             match->setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
-            match->refreshMatchState();
 
-            json payload = {
+            match->incrementPlayerTurn(msg.clientID);
+            RefreshResult refresh = match->refreshMatchState(true);
+            std::vector<int> eliminated = refresh.newlyEliminated;
+
+            std::vector<int> allPlayers = match->getActivePlayerIDs();
+
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {
                 {"clientID", msg.clientID}
-            };
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::END_TURN, payload);
+            });
 
-            std::vector<int> allPlayers = match->getAllClientID();
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
+
+                if (refresh.turnChanged) {
+                    json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {{"currentClientID", match->getCurrentPlayerID()}});
+                    o->update(turnMsg, allPlayers);
+                }
+            }
+
+            if (match->isFinished()) {
+                json leaderboard = match->getLeaderboard();
+                json endPayload = {
+                    {"winnerID", leaderboard[0]["clientID"]},
+                    {"classement", leaderboard}
+                };
+                json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+                for (IObserver* o : obs) {
+                    o->update(endMsg, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {

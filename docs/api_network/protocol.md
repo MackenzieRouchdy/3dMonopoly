@@ -544,7 +544,8 @@ The client does **not** send a request for this. The server immediately assigns 
     "payload": {
       "clientID": int,
       "propertyID": int,
-      "totalHouses": int
+      "totalHouses": int,
+      "newBalance": int
     }
   }
 }</code></pre>
@@ -689,12 +690,73 @@ The client does **not** send a request for this. The server immediately assigns 
 }</code></pre>
       </td>
     </tr>
+    <tr>
+      <td><strong>Leave Game</strong></td>
+      <td><code>11</code></td>
+      <td>
+<pre><code>{
+  "mainID": 3,
+  "subID": 11,
+  "clientID": int,
+  "data": {
+    "matchID": int
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre style="border: 2px solid rgba(255, 252, 53, 0.72);"><code>{
+  "mainID": 4,
+  "subID": 2,
+  "erreur": false,
+  "data": {
+    "eventType": PLAYER_ELIMINATED,
+    "payload": {
+      "clientID": [int, int, ...]
+    }
+  }
+}</code></pre>
+      </td>
+    </tr>
   </tbody>
 </table>
 
 -----
 
-## 3\. Events (Server Push) - MAIN ID 4
+## 3\. Commands (Client Action) - MAIN ID 5
+
+<table>
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>SubID</th>
+      <th>Sent by Client (Full Request)</th>
+      <th>Server Response (Full Response)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Leave</strong></td>
+      <td><code>1</code></td>
+      <td>
+<pre><code>{
+  "mainID": 5,
+  "subID": 1,
+  "clientID": int,
+  "data": {
+    "matchID": int,
+  }
+}</code></pre>
+      </td>
+      <td>
+<pre><code>X</code></pre>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+-----
+
+## 4\. Events (Server Push) - MAIN ID 4
 
 ### ⚡ SubID 1 : SNAPSHOT (Reconnection)
 
@@ -891,7 +953,11 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": USE_CARD,
     "payload": {
-      "clientID": int
+      "clientID" : int,
+      "cardID" : int,
+      "newBalance" : int,
+      "newPosition" : int,
+      "inJail" : bool
     }
   }
 }</code></pre>
@@ -1004,7 +1070,7 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": PLAYER_ELIMINATED,
     "payload": {
-      "clientID": int
+      "clientID": [int, int, ...]
     }
   }
 }</code></pre>
@@ -1027,8 +1093,6 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
         {
           "rank": int,
           "clientID": int,
-          "username": "string",
-          "money": int,
           "netWorth": int
         }
       ]

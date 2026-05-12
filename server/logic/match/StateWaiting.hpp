@@ -6,7 +6,6 @@
 class StateWaiting : public IMatchState {
 private:
   Codes::ErrorCode errorForLobbyCommand(int subID);
-  Codes::ErrorCode errorForGameCommand(int subID);
 
 public:
   returnExecute canExecute(const Match &match, const Message &msg);

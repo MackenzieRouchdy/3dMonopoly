@@ -90,6 +90,7 @@ target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Game
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Lobby
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/EndGame
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/controllers
     ${CMAKE_CURRENT_SOURCE_DIR}/server/libs
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match
