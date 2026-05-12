@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="15_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
+[ext_resource type="Texture2D" uid="uid://b2yjne6o7itbo" path="res://design_raw/ui_ux/PopUp/HUD/frame_classe_containers.png" id="17_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://f2a85jan7qax" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
 [ext_resource type="Texture2D" uid="uid://454y5w1lxtua" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://b2u3tuveeghc0" path="res://ressource/logo/camera_button.png" id="20_uny65"]
@@ -849,7 +850,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=200478044]
+[node name="frame" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=200478044]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -860,7 +861,7 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("15_2cwk0")
+texture = ExtResource("17_2cwk0")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 1" unique_id=2048214198]
 layout_mode = 1
@@ -914,7 +915,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=658888606]
+[node name="frame" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=658888606]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -925,7 +926,7 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("15_2cwk0")
+texture = ExtResource("17_2cwk0")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 2" unique_id=1647552629]
 layout_mode = 1
@@ -980,7 +981,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2cwk0")
 
-[node name="ColorRect" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1774313007]
+[node name="frame" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1774313007]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -991,7 +992,7 @@ offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("15_2cwk0")
+texture = ExtResource("17_2cwk0")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Classe 3" unique_id=1563146038]
 layout_mode = 1

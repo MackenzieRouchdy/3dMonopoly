@@ -3,16 +3,18 @@
 [ext_resource type="Script" uid="uid://dm462gdav5del" path="res://scripts/lobby/lobby_screen.gd" id="1_i3eaa"]
 [ext_resource type="Texture2D" uid="uid://cie6b6xboui27" path="res://ressource/background/image (8).jpg" id="2_cfg5i"]
 [ext_resource type="Texture2D" uid="uid://b2b616r5ac2av" path="res://ressource/logo/lobbyplayer_container.png" id="2_m1dqt"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_pa41s"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_pa41s"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_wou2a"]
 [ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="4_p1u3x"]
 [ext_resource type="Texture2D" uid="uid://mb8anckjr8ip" path="res://design_raw/ui_ux/menu/btn_press.png" id="5_r7mjf"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="6_8i6uw"]
 [ext_resource type="Script" uid="uid://bbuclcvd0bswk" path="res://scenes/Menu/selection_classe.gd" id="7_wou2a"]
-[ext_resource type="Texture2D" uid="uid://bfs7hph4yws2i" path="res://design_raw/ui_ux/voleur_classe.png" id="8_wou2a"]
-[ext_resource type="Texture2D" uid="uid://iam23p6uy66h" path="res://design_raw/ui_ux/case_depart_classe.png" id="9_r7mjf"]
-[ext_resource type="Texture2D" uid="uid://d2jv0jbit3jft" path="res://design_raw/ui_ux/double_classe.png" id="10_cfg5i"]
+[ext_resource type="Texture2D" uid="uid://da6ftexmuvdoa" path="res://design_raw/ui_ux/voleur_classe.png" id="8_wou2a"]
+[ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="9_r7mjf"]
+[ext_resource type="Texture2D" uid="uid://b2yjne6o7itbo" path="res://design_raw/ui_ux/PopUp/HUD/frame_classe_containers.png" id="9_s0tja"]
+[ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="10_cfg5i"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="11_wou2a"]
-[ext_resource type="Texture2D" uid="uid://bw145akbpth2w" path="res://ressource/background/ingame_board.png" id="12_r7mjf"]
+[ext_resource type="Texture2D" uid="uid://ccdmast3nay3g" path="res://ressource/background/ingame_board.png" id="12_r7mjf"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="12_wou2a"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="13_r7mjf"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="14_cfg5i"]
@@ -25,8 +27,11 @@ texture = ExtResource("2_wou2a")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8i6uw"]
 texture = ExtResource("2_wou2a")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uqvid"]
+texture = ExtResource("9_s0tja")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s0tja"]
-texture = ExtResource("5_r7mjf")
+texture = ExtResource("9_s0tja")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ckx8f"]
 texture = ExtResource("2_wou2a")
@@ -146,7 +151,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_r7mjf")
+texture = ExtResource("6_8i6uw")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player1" unique_id=2141092806]
 layout_mode = 1
@@ -208,7 +213,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_r7mjf")
+texture = ExtResource("6_8i6uw")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player2" unique_id=194774243]
 layout_mode = 1
@@ -269,7 +274,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_r7mjf")
+texture = ExtResource("6_8i6uw")
 
 [node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/Content/PlayersPanel/Panel/MarginContainer/PlayersContainer/Player3" unique_id=1430465955]
 layout_mode = 1
@@ -408,7 +413,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(500, 180)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxTexture_s0tja")
+theme_override_styles/panel = SubResource("StyleBoxTexture_uqvid")
 
 [node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 1" unique_id=2037404511]
 layout_mode = 1

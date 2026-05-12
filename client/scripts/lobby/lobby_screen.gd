@@ -47,7 +47,7 @@ const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/case_depart_classe.png")
 
 # ====================== VARIABLES DE GESTION ======================
 var ready_players: Dictionary = {} # clientID (int) -> bool
-var selected_color = Color(1.0, 0.9, 0.0, 0.2)
+var selected_color = Color(1.0, 0.9, 0.0, 0.55)
 var idle_color = Color(1.0, 0.9, 0.0, 0.0)
 var is_launching: bool = false
 # ====================== INITIALISATION ======================

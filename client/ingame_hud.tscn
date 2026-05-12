@@ -8,13 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="6_yhlje"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://boboew3miai15" path="res://design_raw/ui_ux/menu/rolldice.jpg" id="10_yhlje"]
+[ext_resource type="Texture2D" uid="uid://dhk1p7njtrs07" path="res://design_raw/ui_ux/PopUp/HUD/roll_dice_button.png" id="10_qfqqa"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="11_4b3jo"]
 [ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="11_e20ic"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://bfbpreq5v2626" path="res://design_raw/ui_ux/menu/end_turn.jpg" id="12_wgwnh"]
+[ext_resource type="Texture2D" uid="uid://d02ltbnu4nwpp" path="res://design_raw/ui_ux/PopUp/HUD/endtime_button.png" id="12_qfqqa"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="12_wxyp2"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
 [ext_resource type="Texture2D" uid="uid://ckoauxjwqadmg" path="res://design_raw/ui_ux/menu/create_lobby/fond quitter.png" id="14_qfqqa"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="15_7dkb5"]
 
@@ -529,44 +529,54 @@ theme_override_constants/separation = 32
 alignment = 1
 
 [node name="ROLLDICE" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=2042562868]
-custom_minimum_size = Vector2(320, 190)
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=358000059]
-visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 38.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="BoutonRollDice" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
-
-[node name="BoutonRollDice" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("10_yhlje")
+texture_normal = ExtResource("10_qfqqa")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -14.5
+offset_right = 129.0
+offset_bottom = 14.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("11_4b3jo")
 text = "LANCER LES DES"
 
 [node name="ENDTURN" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=288153502]
-custom_minimum_size = Vector2(320, 190)
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1894629263]
@@ -580,21 +590,27 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="BoutonEndTurn" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=945752802]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("12_wgwnh")
+grow_vertical = 2
+texture_normal = ExtResource("12_qfqqa")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1197094052]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -14.5
+offset_right = 80.0
+offset_bottom = 14.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("11_4b3jo")
