@@ -89,7 +89,6 @@ func _on_create_lobby_pressed() -> void:
 	Global.argent_depart = selected_money
 	Global.number_turn = 999 if selected_tours == -1 else selected_tours
 	Global.is_host = true
-	Global.current_map_name = "Map2"
 	
 	var request_data = {
 		"mainID": 2,

@@ -99,7 +99,7 @@ func _ready() -> void:
 
 
 func load_map(map_name: String) -> void:
-	var path     := "res://assets/models/board/" + Global.current_map_name + ".tscn"
+	var path : String = "res://assets/models/board/" + Global.current_map_name + ".tscn"
 	var resource := load(path) as PackedScene
 	if resource:
 		add_child(resource.instantiate())

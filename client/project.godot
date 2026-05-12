@@ -41,3 +41,4 @@ theme/custom_font="uid://bk0jn58jrpa0p"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+lights_and_shadows/positional_shadow/atlas_size.mobile=256
