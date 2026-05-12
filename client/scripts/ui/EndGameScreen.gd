@@ -21,6 +21,20 @@ const FONT_SUB     : int = 30
 const FONT_BODY    : int = 22
 const FONT_SMALL   : int = 17
 
+# ── Assets UI ─────────────────────────────────────────────────────────────────
+const PATH_PANEL   : String = "res://design_raw/ui_ux/PopUp/Construction_Maison/fond achat.png"
+const PATH_BTN     : String = "res://design_raw/ui_ux/login_screen/btn.png"
+const PATH_BTN_PRE : String = "res://design_raw/ui_ux/login_screen/btn_press.png"
+
+# ── Couleurs et labels des positions (sans emoji) ─────────────────────────────
+const RANK_LABELS  : Array[String] = ["1.", "2.", "3.", "4."]
+const RANK_COLORS  : Array         = [
+	Color(1.00, 0.82, 0.10),   # or    — 1er
+	Color(0.75, 0.75, 0.78),   # argent — 2e
+	Color(0.80, 0.50, 0.20),   # bronze — 3e
+	Color(0.55, 0.55, 0.55),   # gris   — 4e
+]
+
 const LOSER_MESSAGES : Array = [
 	"Ne vous inquiétez pas, le Parking Gratuit reste ouvert... pour pleurer.",
 	"Consolation : vous avez enrichi quelqu'un. C'est du bénévolat fiscal.",
@@ -65,10 +79,13 @@ func _ready() -> void:
 
 # ═════════════════════════════════════════════════════════════════════════════
 func _build_ui() -> void:
-	var bg := _make_panel(Color(0.08, 0.06, 0.04, 0.97))
-	_container.add_child(bg)
-
-	_add_border(_container, Color(1.0, 0.82, 0.1, 0.9), 3)
+	# ── Fond texturé ──────────────────────────────────────────────────────────
+	var bg_tex := TextureRect.new()
+	bg_tex.texture     = load(PATH_PANEL)
+	bg_tex.stretch_mode  = TextureRect.STRETCH_SCALE
+	bg_tex.expand_mode   = TextureRect.EXPAND_IGNORE_SIZE
+	bg_tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_container.add_child(bg_tex)
 
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -86,13 +103,13 @@ func _build_ui() -> void:
 	var title_text  : String
 	var title_color : Color
 	if victory_margin > 1500:
-		title_text  = "🏆  NOUVEAU MAÎTRE DU MONDE"
+		title_text  = "NOUVEAU MAITRE DU MONDE"
 		title_color = Color(1.0, 0.82, 0.1)
 	elif victory_margin > 500:
-		title_text  = "🥇  TYRAN DE LA RUE DE LA PAIX"
+		title_text  = "TYRAN DE LA RUE DE LA PAIX"
 		title_color = Color(1.0, 0.75, 0.15)
 	else:
-		title_text  = "🎲  VICTOIRE SUR LE FIL !"
+		title_text  = "VICTOIRE SUR LE FIL !"
 		title_color = Color(0.6, 0.95, 0.4)
 
 	vbox.add_child(_make_label(title_text, FONT_TITLE, title_color, true))
@@ -100,49 +117,73 @@ func _build_ui() -> void:
 	vbox.add_child(_make_separator())
 
 	# ── Stats ─────────────────────────────────────────────────────────────────
-	vbox.add_child(_make_label("📜  ACTE DE PROPRIÉTÉ", FONT_BODY, Color(1.0, 0.82, 0.1), true))
+	vbox.add_child(_make_label("CLASSEMENT FINAL", FONT_BODY, Color(1.0, 0.82, 0.1), true))
 
 	var stats_grid := GridContainer.new()
-	stats_grid.columns = 3
-	stats_grid.add_theme_constant_override("h_separation", 28)
+	stats_grid.columns = 4
+	stats_grid.add_theme_constant_override("h_separation", 20)
 	stats_grid.add_theme_constant_override("v_separation", 6)
 	vbox.add_child(stats_grid)
 
-	for header : String in ["Joueur", "Argent", "Valeur nette"]:
+	for header : String in ["#", "Joueur", "Argent", "Valeur nette"]:
 		stats_grid.add_child(_make_label(header, FONT_SMALL, Color(0.8, 0.8, 0.8), true))
 
 	# classement est un Array de Dictionary :
 	# { "rank": int, "clientID": int, "username": string, "money": int, "netWorth": int }
 	var entries : Array = classement if classement.size() > 0 else []
 
-	var rank_icons : Array[String] = ["🥇", "🥈", "🥉", "4️⃣"]
 	for i in range(entries.size()):
 		var entry      : Dictionary = entries[i]
 		var pid        : int    = int(entry.get("clientID", -1))
 		var name_str   : String = _get_username(pid)
 		var money_str  : String = str(int(entry.get("money",    0))) + " M"
 		var worth_str  : String = str(int(entry.get("netWorth", 0))) + " M"
-		var row_color  : Color  = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
-		var icon       : String = rank_icons[i] if i < rank_icons.size() else "  "
+		var name_color : Color  = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
+		var rank_color : Color  = RANK_COLORS[i] if i < RANK_COLORS.size() else Color(0.55, 0.55, 0.55)
+		var rank_lbl   : String = RANK_LABELS[i] if i < RANK_LABELS.size() else str(i + 1) + "."
 
-		stats_grid.add_child(_make_label(icon + " " + name_str, FONT_BODY, row_color, false))
-		stats_grid.add_child(_make_label(money_str, FONT_BODY, row_color, false))
-		stats_grid.add_child(_make_label(worth_str, FONT_BODY, row_color, false))
+		stats_grid.add_child(_make_label(rank_lbl,   FONT_BODY, rank_color,  true))
+		stats_grid.add_child(_make_label(name_str,   FONT_BODY, name_color,  false))
+		stats_grid.add_child(_make_label(money_str,  FONT_BODY, name_color,  false))
+		stats_grid.add_child(_make_label(worth_str,  FONT_BODY, name_color,  false))
 
 	vbox.add_child(_make_separator())
 
 	if entries.size() > 1:
 		var loser_msg : String = LOSER_MESSAGES[randi() % LOSER_MESSAGES.size()]
-		vbox.add_child(_make_label("💬  " + loser_msg, FONT_SMALL, Color(0.55, 0.55, 0.55), false))
+		vbox.add_child(_make_label(loser_msg, FONT_SMALL, Color(0.55, 0.55, 0.55), false))
 
 	vbox.add_child(_make_separator())
 
+	# ── Bouton texturé ────────────────────────────────────────────────────────
 	var btn := Button.new()
 	btn.text                  = "Retour au menu principal"
 	btn.custom_minimum_size   = Vector2(300, 48)
 	btn.add_theme_font_size_override("font_size", FONT_BODY)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn.pressed.connect(_on_return_pressed)
+
+	var sbox_normal  := StyleBoxTexture.new()
+	sbox_normal.texture  = load(PATH_BTN)
+	sbox_normal.set_texture_margin_all(8.0)
+
+	var sbox_pressed := StyleBoxTexture.new()
+	sbox_pressed.texture = load(PATH_BTN_PRE)
+	sbox_pressed.set_texture_margin_all(8.0)
+
+	var sbox_hover := StyleBoxTexture.new()
+	sbox_hover.texture   = load(PATH_BTN)
+	sbox_hover.set_texture_margin_all(8.0)
+	sbox_hover.modulate_color = Color(1.15, 1.15, 1.15, 1.0)
+
+	btn.add_theme_stylebox_override("normal",   sbox_normal)
+	btn.add_theme_stylebox_override("pressed",  sbox_pressed)
+	btn.add_theme_stylebox_override("hover",    sbox_hover)
+	btn.add_theme_stylebox_override("focus",    sbox_normal)
+	btn.add_theme_color_override("font_color",          Color(1, 1, 1))
+	btn.add_theme_color_override("font_pressed_color",  Color(0.85, 0.85, 0.85))
+	btn.add_theme_color_override("font_hover_color",    Color(1, 1, 1))
+
 	vbox.add_child(btn)
 
 
@@ -187,40 +228,11 @@ func _make_label(text: String, font_size: int, color: Color, _bold: bool = false
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return lbl
 
-func _make_panel(color: Color) -> ColorRect:
-	var rect := ColorRect.new()
-	rect.color = color
-	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	return rect
-
 func _make_separator() -> HSeparator:
 	var sep := HSeparator.new()
 	sep.add_theme_color_override("color", Color(1.0, 0.82, 0.1, 0.35))
 	sep.add_theme_constant_override("separation", 6)
 	return sep
-
-func _add_border(parent: Control, color: Color, thickness: int) -> void:
-	# Utilise 'thickness' directement (int → float : conversion automatique GDScript)
-	var top := ColorRect.new()
-	top.color = color;  top.anchor_left = 0;  top.anchor_right  = 1
-	top.anchor_top = 0; top.anchor_bottom = 0; top.offset_bottom = thickness
-	parent.add_child(top)
-
-	var bot := ColorRect.new()
-	bot.color = color;  bot.anchor_left = 0;  bot.anchor_right  = 1
-	bot.anchor_top = 1; bot.anchor_bottom = 1; bot.offset_top   = -thickness
-	parent.add_child(bot)
-
-	var lft := ColorRect.new()
-	lft.color = color;  lft.anchor_left = 0; lft.anchor_right   = 0
-	lft.anchor_top = 0; lft.anchor_bottom = 1; lft.offset_right = thickness
-	parent.add_child(lft)
-
-	var rgt := ColorRect.new()
-	rgt.color = color;  rgt.anchor_left = 1; rgt.anchor_right   = 1
-	rgt.anchor_top = 0; rgt.anchor_bottom = 1; rgt.offset_left  = -thickness
-	parent.add_child(rgt)
-
 
 # ═════════════════════════════════════════════════════════════════════════════
 func _get_username(client_id: int) -> String:
