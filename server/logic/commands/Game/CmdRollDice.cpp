@@ -151,9 +151,11 @@ namespace Monopoly::Game {
             match->triggerPassStartAbility(clientID);
         }
 
-        for (const auto& otherPlayer : match->getPlayers()) {
-            if (otherPlayer->getId() != clientID && !otherPlayer->getIsEliminated() && otherPlayer->getPosition() == newPos) {
-                match->triggerSameTileAbility(clientID, otherPlayer->getId());
+        if (newPos != 10) {
+            for (const auto& otherPlayer : match->getPlayers()) {
+                if (otherPlayer->getId() != clientID && !otherPlayer->getIsEliminated() && otherPlayer->getPosition() == newPos) {
+                    match->triggerSameTileAbility(clientID, otherPlayer->getId());
+                }
             }
         }
 
