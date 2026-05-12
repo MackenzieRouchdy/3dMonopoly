@@ -9,6 +9,7 @@ namespace Monopoly::EndGame {
         try {
             //pass
             match->removePlayer(msg.clientID);
+            MatchManager::getInstance()->removeClient(msg.clientID);
 
             // There zero players left, remove the match
             if (match->getPlayers().size() == 0) {

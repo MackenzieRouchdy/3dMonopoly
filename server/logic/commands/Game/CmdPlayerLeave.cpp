@@ -3,6 +3,7 @@
 #include "Code.hpp"
 #include "Message.hpp"
 #include "json.hpp"
+#include "MatchManager.hpp"
 
 using json = nlohmann::json;
 
@@ -17,6 +18,7 @@ namespace Monopoly::Game {
             RefreshResult refresh = match->refreshMatchState(wasCurrentPlayer);
             std::vector<int> eliminated = refresh.newlyEliminated;
             std::vector<int> allPlayers = match->getAllClientID();
+            MatchManager::getInstance()->removeClient(msg.clientID);
 
             for (IObserver* o : obs) {
                 // Notify elimination
