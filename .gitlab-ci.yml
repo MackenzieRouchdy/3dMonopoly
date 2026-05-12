@@ -1,0 +1,31 @@
+stages:
+  - test
+
+variables:
+  DB_NAME: monopoly3d
+  DB_USER: monopoly
+  DB_PASSWORD: monopoly_l3S6
+  DB_HOST: postgres
+  DB_PORT: "5432"
+
+  POSTGRES_DB: monopoly3d
+  POSTGRES_USER: monopoly
+  POSTGRES_PASSWORD: monopoly_l3S6
+
+test_all_project:
+  stage: test
+  image: gcc:latest
+
+  services:
+    - name: postgres:16
+      alias: postgres
+
+  before_script:
+    - apt-get update
+    - apt-get install -y cmake make g++ libpq-dev postgresql-client
+    - until pg_isready -h postgres -p 5432 -U monopoly; do sleep 1; done
+
+  script:
+    - cmake -S . -B build
+    - cmake --build build
+    - ./build/MonopolyTests
