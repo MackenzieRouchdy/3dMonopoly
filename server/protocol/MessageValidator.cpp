@@ -3,7 +3,7 @@
 
 bool MessageValidator::validate(const Message& msg) {
     // mainID must be between 1 and 3
-    if (msg.mainID < 1 || 5 < msg.mainID || msg.mainID != 4) {
+    if (msg.mainID < 1 || 5 < msg.mainID || msg.mainID == 4) {
         std::cerr << "[MessageValidator] Invalid mainID: " << msg.mainID << "\n";
         return false;
     }
