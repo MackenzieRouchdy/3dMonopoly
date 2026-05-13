@@ -1,0 +1,239 @@
+@startuml
+
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+' ==========================================
+' CLIENT
+' ==========================================
+package "Client" {
+  class NetworkClient {
+    + connect()
+    + sendPacket(p : JSON)
+  }
+}
+
+' ==========================================
+' SERVER
+' ==========================================
+package "Server" {
+
+  class Main {
+    + main() : void
+  }
+
+  ' --- ThreadSafeQueue ---
+  class ThreadSafeQueue <<Singleton>> {
+    - queue : std::queue<Message>
+    - mutex : std::mutex
+    - cv : std::condition_variable
+    + push(msg : Message) : void
+    + pop() : Message
+  }
+
+  ' --- Couche Réseau ---
+  package "Network Layer (Producer)" {
+    class NetworkServer {
+      - port : int
+      - queueRef : ThreadSafeQueue&
+      + listen() : void
+      + handleNewConnection(socket : TCPSocket) : void
+      + update(data : JSON, recipients : List<int>)
+    }
+
+    class SessionManager {
+      - sessions : Map<int, Session>
+      + getOrCreateSession(socket : TCPSocket) : Session
+      + removeSession(clientID : int)
+      + broadcast(data : JSON, recipients : List<int>)
+    }
+
+    class Session {
+      - socket : TCPSocket
+      - clientID : int
+      + start(queue : ThreadSafeQueue&) : void
+      + handleRead(rawData : string, queue : ThreadSafeQueue&) : void
+      + send(data : JSON) : void
+    }
+    
+    NetworkServer --> SessionManager : "Use"
+    SessionManager --> Session : "Manage"
+  }
+
+  ' --- Couche Logique ---
+  package "Logic Layer (Consumer)" {
+
+    struct RefreshResult {
+      + newlyEliminated : List<int>
+      + turnChanged : bool
+    }
+    
+    class LogicDispatcher {
+      + run() : void 
+      - dispatch(msg : Message) : void
+    }
+
+    interface IObserver {
+      + update(data : JSON, recipients : List<int>)
+    }
+    
+    package Controller {
+      interface IController {
+        + handler(msg : Message) : void
+      }
+
+      class AuthController
+      class LobbyController
+      class GameController
+      class EndGameController
+  
+      IController <|.. AuthController
+      IController <|.. LobbyController
+      IController <|.. GameController
+      IController <|.. EndGameController
+    }
+    
+    package "Commands (Examples)" {
+      interface ICommand {
+        + execute(match : Match*, msg : Message, obs : List<IObserver*>) : void
+      }
+
+      class CmdJoinLobby
+      class CmdRollDice
+      class CmdPlayerLeave
+    }
+    CmdJoinLobby ..|> ICommand
+    CmdRollDice ..|> ICommand
+    CmdPlayerLeave ..|> ICommand
+
+    class MatchManager <<Singleton>> {
+      - matches : Map<int, Match*>
+      + {static} getInstance() : MatchManager*
+      + getMatch(matchId : int) : Match*
+      + createMatch(...) : int
+      + removeMatch(matchId : int) : void
+    }
+
+    class Match {
+      + id : int
+      - state : IMatchState
+      - gameState : GameState
+      - pendingLeavers : List<int>
+      
+      + refreshMatchState(processLeavers : bool) : RefreshResult
+      + getActivePlayerIDs() : List<int>
+      + setPlayerLeft(clientID : int) : void
+      + getLeaderboard() : JSON
+    }
+  
+    package MatchState {
+      interface IMatchState {
+        + onEnter() : void
+        + handleCommand(...) : void
+      }
+  
+      class EndGame
+      class Lobby
+      class Game
+  
+      EndGame ..|> IMatchState
+      Lobby ..|> IMatchState
+      Game ..|> IMatchState
+    }
+
+    ' --- GAME MODELS ---
+    package "Game Models (Data)" {
+      class GameState {
+        - players : List<IPlayer>
+        - board : List<ITile>
+        + getPlayers() : List<IPlayer>&
+        + getBoard() : List<ITile>&
+      }
+      
+      package Player {
+
+        class IPlayer {
+          + id : int
+          + money : int
+          + isEliminated : bool
+          - abilityState : IPlayerAbility
+          + setEliminated(state : bool)
+          + onRollDouble() : void
+        }
+  
+        interface IPlayerAbility {
+          + getClassType() : PlayerClass
+          + onPassStart(p : IPlayer) : void
+          + onRollDouble(p : IPlayer) : void
+        }
+        
+        IPlayerAbility <|-- StandardAbility
+        IPlayerAbility <|-- ThiefAbility
+        IPlayerAbility <|-- LuckyAbility
+        IPlayerAbility <|-- GreedyAbility
+      }
+      
+      package "Tile (Board)" {
+        interface ITile {
+          + getName() : string
+          + getType() : ETileType
+        }
+  
+        interface IBaseTile {
+          # name : string
+          # type : ETileType
+        }
+  
+        interface IOwnableTile {
+          + getOwnerId() : int
+          + getPrice() : int
+          + getCurrentRent(game : GameState) : int
+        }
+  
+        class StreetTile {
+          - ownerId : int
+          - houseCount : int
+          + resetHouseCount() : void
+        }
+
+        IBaseTile <|-- StandardTile
+        IBaseTile <|-- TaxTile
+        IOwnableTile <|-- StationTile
+        IOwnableTile <|-- UtilityTile
+      }
+
+      ITile <|-- IBaseTile
+      ITile <|-- IOwnableTile
+      IOwnableTile <|-- StreetTile
+
+      IPlayer *-- IPlayerAbility : "Composition"
+      GameState *-- IPlayer
+      GameState *-- ITile
+    }
+  }
+}
+
+' ==========================================
+' RELATIONS GLOBALES
+' ==========================================
+
+NetworkClient --> NetworkServer : "TCP"
+Main --> NetworkServer : "Thread Network"
+Main --> LogicDispatcher : "Thread Logic"
+
+Session --> ThreadSafeQueue : "push(Message)"
+LogicDispatcher --> ThreadSafeQueue : "pop() Message"
+
+LogicDispatcher --> IController : "dispatch"
+MatchManager o-- Match : "Manage"
+MatchManager o-- ICommand : "use"
+IController <|.. ICommand : "execute"
+ICommand ..> Match : "modify"
+Match ..> RefreshResult : "Return"
+ICommand ..> RefreshResult : "Use"
+Match *-- GameState
+Match o-- IMatchState
+Match --> IObserver : "notify"
+NetworkServer <-- IObserver
+
+@enduml
