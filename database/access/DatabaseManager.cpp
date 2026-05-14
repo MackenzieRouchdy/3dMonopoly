@@ -53,7 +53,7 @@ pqxx::connection &DatabaseManager::getConnection() {
   std::string port = env_port ? env_port : "5432";
 
   std::string conn_str =
-      "dbname=monopoly3d user=monopoly password=monopoly_l3S6 host=" + host +
+      "dbname=monopoly3d user=monopoly password=motdepassesecret host=" + host +
       " port=" + port;
   std::cout << "[DB] Connecting with: " << conn_str << std::endl;
 
@@ -346,7 +346,7 @@ bool DatabaseManager::isGameJoinable(int gameId) {
 
     return !result.empty();
 
-  } catch (const std::exception &e) {
+ } catch (const std::exception &e) {
     std::cerr << "[isGameJoinable] " << e.what() << std::endl;
     return false;
   }

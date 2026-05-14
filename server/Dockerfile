@@ -19,7 +19,7 @@ RUN openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 \
     -subj "/C=FR/ST=GrandEst/L=Strasbourg/O=Monopoly/CN=localhost" \
     -keyout server.key -out server.crt
 
-ARG CACHEBUST=1778581679
+ARG CACHEBUST=1778762112
 
 COPY . .
 

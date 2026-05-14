@@ -11,7 +11,7 @@ pqxx::connection& Database::getConnection() {
     std::string conn_str = 
         "dbname=monopoly3d "
         "user=monopoly "
-        "password=monopoly_l3S6 "
+        "password=motdepassesecret "
         "host=" + host + " "
         "port=5432";
 
