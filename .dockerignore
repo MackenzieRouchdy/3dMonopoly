@@ -1,0 +1,17 @@
+build/
+server/build/
+
+server/MonopolyServer
+server/MonopolyTests
+server/libmonopoly_lib.a
+
+.git/
+
+*.o
+*.a
+*.so
+*.log
+*.tmp
+
+client/.godot/
+client/.import/
