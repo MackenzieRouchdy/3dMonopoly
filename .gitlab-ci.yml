@@ -1,72 +1,70 @@
+image: ubuntu:22.04
+
 stages:
   - test
 
+variables:
+  # Configuration PostgreSQL utilisée par le service GitLab CI
+  POSTGRES_USER: monopoly
+  POSTGRES_PASSWORD: motdepassesecret
+  POSTGRES_DB: monopoly3d
+
+  # Configuration utilisée par le serveur C++ pendant les tests
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_USER: monopoly
+  DB_PASSWORD: motdepassesecret
+  DB_NAME: monopoly3d
+
+  # Pour éviter les questions interactives pendant apt-get install
+  DEBIAN_FRONTEND: noninteractive
+
 server_tests:
   stage: test
-  image: ubuntu:22.04
 
   services:
     - name: postgres:16
       alias: db
 
-  variables:
-    DEBIAN_FRONTEND: noninteractive
-
-    # Configuration PostgreSQL utilisée par le conteneur postgres
-    POSTGRES_USER: monopoly
-    POSTGRES_PASSWORD: motdepassesecret
-    POSTGRES_DB: monopoly3d
-
-    # Configuration utilisée par le serveur C++ / tests
-    DB_HOST: db
-    DB_PORT: "5432"
-    DB_USER: monopoly
-    DB_PASSWORD: motdepassesecret
-    DB_NAME: monopoly3d
-
-    # Port du serveur de test
-    PORT: "10000"
-
   before_script:
     - apt-get update
-    - apt-get install -y
-      g++
-      cmake
-      make
-      pkg-config
-      libssl-dev
-      openssl
-      libpq-dev
-      libpqxx-dev
-      libunittest++-dev
-      postgresql-client
+    - apt-get install -y g++ cmake make pkg-config libssl-dev openssl libpq-dev libpqxx-dev libunittest++-dev postgresql-client
 
-    # Attendre que PostgreSQL soit prêt
+  script:
+    # 1. Attendre que PostgreSQL soit prêt
     - echo "Attente du démarrage de PostgreSQL..."
     - until pg_isready -h "$DB_HOST" -p "$DB_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB"; do sleep 2; done
 
-    # Initialiser la base avec les scripts SQL du projet
+    # 2. Initialiser la base de données avec les scripts SQL du projet
     - echo "Initialisation de la base de données..."
     - export PGPASSWORD="$POSTGRES_PASSWORD"
     - psql -h "$DB_HOST" -p "$DB_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f database/scripts/00_schema.sql
     - psql -h "$DB_HOST" -p "$DB_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f database/scripts/01_indexes.sql
 
-  script:
-    # Configuration CMake
+    # 3. Générer les certificats TLS nécessaires au serveur WSS
+    - echo "Génération des certificats TLS pour les tests..."
+    - openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -subj "/C=FR/ST=GrandEst/L=Strasbourg/O=Monopoly/CN=localhost" -keyout server.key -out server.crt
+    - ls -l server.crt server.key
+
+    # 4. Configurer CMake en mode test
+    - echo "Configuration CMake..."
     - cmake -S . -B build -DUSE_ASAN=OFF -DUSE_TEST_MODE=ON
 
-    # Compilation du serveur
+    # 5. Compiler le serveur
+    - echo "Compilation du serveur..."
     - cmake --build build --target MonopolyServer -j"$(nproc)"
 
-    # Compilation des tests
+    # 6. Compiler les tests
+    - echo "Compilation des tests..."
     - cmake --build build --target MonopolyTests -j"$(nproc)"
 
-    # Exécution des tests
+    # 7. Lancer les tests
+    - echo "Lancement des tests serveur..."
     - ./build/MonopolyTests 2>&1
 
   artifacts:
     when: always
-    expire_in: 1 week
     paths:
       - build/MonopolyTests
       - build/MonopolyServer
+    expire_in: 1 week
