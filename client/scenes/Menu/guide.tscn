@@ -2,14 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="1_4t01k"]
 [ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_7sexd"]
-[ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_7rq0y"]
 [ext_resource type="FontFile" uid="uid://qmpo1m57xo05" path="res://design_raw/font/minecraft-bold-basic.otf" id="3_qw1rm"]
-[ext_resource type="Texture2D" uid="uid://3agufpaf5br0" path="res://ressource/logo/ready_button.png" id="4_5kshn"]
 [ext_resource type="StyleBox" uid="uid://i3wv8ffd343" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_normal.tres" id="4_tvtuk"]
 [ext_resource type="StyleBox" uid="uid://djx64k2pflpki" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_press.tres" id="5_2cwk0"]
 [ext_resource type="StyleBox" uid="uid://8r0loxx2io3" path="res://design_raw/ui_ux/styleBoxTexture/btn_normal/btn_hover.tres" id="6_apfnb"]
 [ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="6_qmtm5"]
 [ext_resource type="Texture2D" uid="uid://d1b44xn5sik47" path="res://design_raw/ui_ux/login_screen/btn.png" id="7_4t01k"]
+[ext_resource type="Script" uid="uid://cych2entrt6da" path="res://scripts/Buttons/scroll_guide.gd" id="7_tvtuk"]
 [ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="8_qw1rm"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="9_tvtuk"]
 [ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="11_2cwk0"]
@@ -22,9 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://wep18p1vsy2w" path="res://design_raw/ui_ux/double_classe.png" id="15_o2mdy"]
 [ext_resource type="Texture2D" uid="uid://byjfs7er0surj" path="res://design_raw/ui_ux/case_depart_classe.png" id="16_uny65"]
 [ext_resource type="Texture2D" uid="uid://b2yjne6o7itbo" path="res://design_raw/ui_ux/PopUp/HUD/frame_classe_containers.png" id="17_2cwk0"]
-[ext_resource type="Texture2D" uid="uid://f2a85jan7qax" path="res://ressource/logo/rolldice_button.png" id="18_2ss4k"]
-[ext_resource type="Texture2D" uid="uid://454y5w1lxtua" path="res://ressource/logo/player_container.png" id="18_o2mdy"]
-[ext_resource type="Texture2D" uid="uid://b2u3tuveeghc0" path="res://ressource/logo/camera_button.png" id="20_uny65"]
+[ext_resource type="Texture2D" uid="uid://dhk1p7njtrs07" path="res://design_raw/ui_ux/PopUp/HUD/roll_dice_button.png" id="22_2cwk0"]
+[ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="23_2cwk0"]
+[ext_resource type="Texture2D" uid="uid://d02ltbnu4nwpp" path="res://design_raw/ui_ux/PopUp/HUD/endtime_button.png" id="23_apfnb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
 
@@ -269,6 +268,38 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2cwk0"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ltkda"]
+load_path = "res://.godot/imported/btn.png-fa445319dea40236f5d1a2965a282dba.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tvtuk"]
+texture = SubResource("CompressedTexture2D_ltkda")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6mjyx"]
+load_path = "res://.godot/imported/btn_press.png-b41d0ffec869b3e3d4151bba369ec8a2.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wq333"]
+texture = SubResource("CompressedTexture2D_6mjyx")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2xw17"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g1oda"]
+texture = SubResource("CompressedTexture2D_2xw17")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hv24w"]
+load_path = "res://.godot/imported/btn_select.png-6dea804daaa42e3e5d8f9681121c2296.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jbfib"]
+texture = SubResource("CompressedTexture2D_hv24w")
+expand_margin_left = 30.0
+expand_margin_right = 30.0
+
 [node name="Guide" type="Control" unique_id=112582406]
 layout_mode = 3
 anchors_preset = 15
@@ -344,7 +375,7 @@ custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="btn_create_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=35849070]
+[node name="btn_create_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=35849070 node_paths=PackedStringArray("scroll_container", "target_label")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -356,8 +387,11 @@ theme_override_styles/normal = ExtResource("4_tvtuk")
 theme_override_styles/pressed = ExtResource("5_2cwk0")
 theme_override_styles/hover = ExtResource("6_apfnb")
 text = "CREER UNE PARTIE"
+script = ExtResource("7_tvtuk")
+scroll_container = NodePath("../../..")
+target_label = NodePath("../../Creer_une_partie")
 
-[node name="btn_join_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=963095227]
+[node name="btn_join_game" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=963095227 node_paths=PackedStringArray("scroll_container", "target_label")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -369,8 +403,11 @@ theme_override_styles/normal = ExtResource("4_tvtuk")
 theme_override_styles/pressed = ExtResource("5_2cwk0")
 theme_override_styles/hover = ExtResource("6_apfnb")
 text = "REJOINDRE UNE PARTIE"
+script = ExtResource("7_tvtuk")
+scroll_container = NodePath("../../..")
+target_label = NodePath("../../Rejoindre_une_partie")
 
-[node name="btn_join_game2" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1101403004]
+[node name="btn_join_game2" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content/boutons_raccourcis" unique_id=1101403004 node_paths=PackedStringArray("scroll_container", "target_label")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -382,6 +419,9 @@ theme_override_styles/normal = ExtResource("4_tvtuk")
 theme_override_styles/pressed = ExtResource("5_2cwk0")
 theme_override_styles/hover = ExtResource("6_apfnb")
 text = "DEBUT DE LA PARTIE"
+script = ExtResource("7_tvtuk")
+scroll_container = NodePath("../../..")
+target_label = NodePath("../../Debut_de_la_partie")
 
 [node name="Rejoindre_une_partie" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=304207337]
 layout_mode = 2
@@ -1106,21 +1146,22 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Player1" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=361914099]
-custom_minimum_size = Vector2(272, 128)
+[node name="Player" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1454929591]
+custom_minimum_size = Vector2(316, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Frame" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1" unique_id=350216827]
-custom_minimum_size = Vector2(0, 128)
-layout_mode = 0
-offset_right = 272.0
-offset_bottom = 128.0
-texture = ExtResource("18_o2mdy")
-stretch_mode = 2
+[node name="Background" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player" unique_id=346000963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_2cwk0")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1" unique_id=900731388]
+[node name="MarginContainer" type="MarginContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player" unique_id=1507917207]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1132,31 +1173,31 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer" unique_id=435740932]
+[node name="ElementsPlayer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player/MarginContainer" unique_id=995916057]
 layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
+theme_override_constants/separation = 32
 
-[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer" unique_id=1330184181]
-custom_minimum_size = Vector2(96, 96)
+[node name="Avatar" type="TextureRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player/MarginContainer/ElementsPlayer" unique_id=985225275]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+size_flags_horizontal = 4
 texture = ExtResource("12_vcrrh")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer" unique_id=1207005868]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player/MarginContainer/ElementsPlayer" unique_id=1810461522]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="P1_Name" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1155842578]
+[node name="pseudo" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=475890651]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "Player 1"
 
-[node name="P1_Money" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player1/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=440790408]
+[node name="readystatus" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/Player/MarginContainer/ElementsPlayer/VBoxContainer" unique_id=1611608159]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 24
 text = "$1500"
 
 [node name="historique" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1619426615]
@@ -1178,64 +1219,97 @@ text = "En bas de l’écran, les boutons d’action permettent de jouer son tou
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1796178161]
+[node name="BoutonsBasEcran" type="HBoxContainer" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=139605783]
 layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="ROLLDICE" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer" unique_id=203411312]
-custom_minimum_size = Vector2(320, 190)
+[node name="ROLLDICE" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran" unique_id=822134488]
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="BoutonRollDice" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ROLLDICE" unique_id=2027910050]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("18_2ss4k")
-stretch_mode = 0
-
-[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ROLLDICE" unique_id=188130232]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ROLLDICE" unique_id=591208048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 38.0
+offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 28
-text = "ROLL DICE"
+color = Color(0, 0, 0, 0.5882353)
 
-[node name="ENDTURN" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer" unique_id=446840239]
-custom_minimum_size = Vector2(320, 190)
+[node name="BoutonRollDice" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ROLLDICE" unique_id=2146081803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("22_2cwk0")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ROLLDICE" unique_id=1749971904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -14.5
+offset_right = 129.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 28
+text = "LANCER LES DES"
+
+[node name="ENDTURN" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran" unique_id=1013706634]
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="BoutonEndTurn" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ENDTURN" unique_id=531651092]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("18_2ss4k")
-stretch_mode = 0
-
-[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/HBoxContainer/ENDTURN" unique_id=168522070]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ENDTURN" unique_id=1038466890]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="BoutonEndTurn" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ENDTURN" unique_id=594953836]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("23_apfnb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextRolldice" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/BoutonsBasEcran/ENDTURN" unique_id=1108224903]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -14.5
+offset_right = 80.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_apfnb")
 theme_override_font_sizes/font_size = 28
-text = "END TURN"
+text = "FIN TOUR"
 
 [node name="bouton_camera" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1067984656]
 custom_minimum_size = Vector2(1, 1)
@@ -1246,13 +1320,22 @@ text = "Le bouton en bas à droite permet de changer la vue de la partie. Il est
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="CameraControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1924075472]
+[node name="CameraControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=996795886]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Camera" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/CameraControl" unique_id=1841594012]
+[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/CameraControl" unique_id=498454486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Camera" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/CameraControl" unique_id=1865354388]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
@@ -1260,7 +1343,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("20_uny65")
+texture_normal = ExtResource("23_2cwk0")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="ensemble_hud_ingame" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=797704099]
@@ -1272,44 +1356,16 @@ text = "Pendant la partie, le plateau est affiché au centre de l’écran, tand
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="BackControl" type="Control" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=481200194]
-custom_minimum_size = Vector2(550, 80)
+[node name="btn_create" type="Button" parent="MainPanel/MarginContainer/ScrollContainer/Content" unique_id=1744075739]
+custom_minimum_size = Vector2(290, 100)
 layout_mode = 2
-script = ExtResource("3_7rq0y")
-
-[node name="ColorRect" type="ColorRect" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=1577518472]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
-
-[node name="BackButton" type="TextureButton" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=207482829]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 4
-texture_normal = ExtResource("4_5kshn")
-stretch_mode = 0
-
-[node name="Back" type="Label" parent="MainPanel/MarginContainer/ScrollContainer/Content/BackControl" unique_id=1119748818]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -16.0
-offset_right = 40.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("2_7sexd")
-theme_override_font_sizes/font_size = 32
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_apfnb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_tvtuk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wq333")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g1oda")
+theme_override_styles/focus = SubResource("StyleBoxTexture_jbfib")
 text = "QUITTER"

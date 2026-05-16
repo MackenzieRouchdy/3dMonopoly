@@ -1,4 +1,4 @@
-extends TextureButton
+extends Button
 
 @export var scroll_container: ScrollContainer
 @export var target_label: Control
@@ -7,8 +7,10 @@ extends TextureButton
 var tween: Tween
 var highlight_tween: Tween
 
+
 func _ready() -> void:
 	pressed.connect(_on_pressed)
+
 
 func _on_pressed() -> void:
 	if scroll_container == null:
@@ -36,6 +38,7 @@ func _on_pressed() -> void:
 
 	tween.finished.connect(_highlight_target)
 
+
 func _highlight_target() -> void:
 	if target_label == null:
 		return
@@ -50,6 +53,6 @@ func _highlight_target() -> void:
 	var original_color: Color = label.modulate
 
 	highlight_tween = create_tween()
-	highlight_tween.tween_property(label, "modulate", Color(0.267, 0.702, 0.275, 1.0), 0.25)
+	highlight_tween.tween_property(label, "modulate", Color(0.762, 0.0, 0.026, 1.0), 0.25)
 	highlight_tween.tween_interval(0.35)
 	highlight_tween.tween_property(label, "modulate", original_color, 0.35)
