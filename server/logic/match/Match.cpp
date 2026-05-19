@@ -623,7 +623,6 @@ RefreshResult Match::refreshMatchState(bool processLeavers) {
 
     if (result.turnChanged && !isGameFinishedCondition()) {
         setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
-        result.turnChanged = false; // Turn hasn't changed to the next player yet, we are waiting for ready
     } else {
         result.turnChanged = false;
     }

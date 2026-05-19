@@ -88,6 +88,7 @@ target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/database/access
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Auth
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Game
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Lobby
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/EndGame

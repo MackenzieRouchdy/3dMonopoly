@@ -33,6 +33,13 @@ namespace Monopoly::Game {
                     json endMsg = MessageBuilder::buildServerPush(Codes::EventType::END_TURN, {{"clientID", msg.clientID}});
                     o->update(endMsg, allPlayers);
                 }
+
+                if (refresh.turnChanged) {
+                    match->nextTurn();
+                    match->beginTurn();
+                    json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {{"currentClientID", match->getCurrentPlayerID()}});
+                    o->update(turnMsg, allPlayers);
+                }
             }
 
             // Check if game has ended or next turn needs to be started

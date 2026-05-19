@@ -3,11 +3,14 @@
 #include "IController.hpp"
 #include "Message.hpp"
 #include "IObserver.hpp"
+#include "Match.hpp"
 
 class AuthController : public IController {
+public:
+    using commandFunc = void(*)(Match*, const Message&, std::vector<IObserver*>);
+
 private:
-    void login(const Message& msg);
-    void registerUser(const Message& msg);
+    std::vector<commandFunc> handlers;
 
 public:
     AuthController(std::vector<IObserver*>);

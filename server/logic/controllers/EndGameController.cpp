@@ -56,5 +56,4 @@ void EndGameController::handler(const Message& msg) {
             o->update(errorResponse, asker);
         }
     }
-
 }
