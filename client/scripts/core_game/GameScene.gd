@@ -28,6 +28,7 @@ var vient_de_sortir_prison : bool = false
 var des_en_cours : bool = false        # verrou animation/achat
 var _movement_active : bool = false    # true pendant que le pion se déplace physiquement
 var pending_prison_clear : bool = false
+var doubles_consecutifs : int = 0
 var intro_en_cours : bool = true       # true tant que l'animation d'intro n'est pas terminée
 @onready var  elimination = 0
 func _ready():
@@ -141,6 +142,7 @@ func _on_tour_change(new_id: int):
 	des_deja_lances = false
 	vient_de_sortir_prison = false
 	des_en_cours = false
+	doubles_consecutifs = 0       
 	var username = get_username(new_id)
 
 	Global.number_turn -= 1
@@ -165,7 +167,25 @@ func _on_des_lances(payload: Dictionary):
 	var d2 = int(payload.get("dice2", 0))
 	var card_id = int(payload.get("card", -1))
 	var a_fait_double = (d1 == d2)
+	var prison_data_check = Global.etat_prison.get(current_player_id, {"in_prison": false})
 
+	if not prison_data_check.in_prison and a_fait_double:
+		doubles_consecutifs += 1
+		print("Double consécutif n°", doubles_consecutifs, "pour le joueur", current_player_id)
+		
+		if doubles_consecutifs >= 3:
+			print("🚨 3 DOUBLES CONSÉCUTIFS → Envoi en prison !")
+			des_deja_lances = true
+			des_en_cours = false
+			_movement_active = false
+			doubles_consecutifs = 0
+			
+			await _teleport_jail()
+			_refresh_ui_state()
+			return   # ← Important : on sort de la fonction, pas de déplacement
+	else:
+		doubles_consecutifs = 0
+# =============================================================================
 	# Animation des dés
 	if ui.dice_ui:
 		ui.dice_ui.show()
