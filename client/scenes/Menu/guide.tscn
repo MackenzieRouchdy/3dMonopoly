@@ -25,6 +25,22 @@
 [ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="23_2cwk0"]
 [ext_resource type="Texture2D" uid="uid://d02ltbnu4nwpp" path="res://design_raw/ui_ux/PopUp/HUD/endtime_button.png" id="23_apfnb"]
 
+[sub_resource type="GDScript" id="GDScript_tvtuk"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+
+func _on_btn_create_pressed() -> void:
+	hide()
+"
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wg128"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4t01k"]
@@ -307,6 +323,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = SubResource("GDScript_tvtuk")
 
 [node name="MainPanel" type="Panel" parent="." unique_id=756840392]
 clip_children = 1
@@ -1369,3 +1386,5 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_wq333")
 theme_override_styles/hover = SubResource("StyleBoxTexture_g1oda")
 theme_override_styles/focus = SubResource("StyleBoxTexture_jbfib")
 text = "QUITTER"
+
+[connection signal="pressed" from="MainPanel/MarginContainer/ScrollContainer/Content/btn_create" to="." method="_on_btn_create_pressed"]

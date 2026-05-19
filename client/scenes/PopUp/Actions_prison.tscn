@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ckcfvsqxwo5gg"]
 
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="1_unnkp"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_unnkp"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_unnkp"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="3_unnkp"]
 [ext_resource type="Texture2D" uid="uid://mb8anckjr8ip" path="res://design_raw/ui_ux/menu/btn_press.png" id="4_4mue6"]
 
@@ -84,7 +84,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84313726, 0.011764706, 1)
 theme_override_fonts/font = ExtResource("2_unnkp")
 theme_override_font_sizes/font_size = 24
-text = "Vous avez 3 choix possible :"
+text = "Vous avez plusieurs choix possible :"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1682746737]
