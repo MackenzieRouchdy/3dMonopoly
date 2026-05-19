@@ -167,24 +167,7 @@ func _on_des_lances(payload: Dictionary):
 	var d2 = int(payload.get("dice2", 0))
 	var card_id = int(payload.get("card", -1))
 	var a_fait_double = (d1 == d2)
-	var prison_data_check = Global.etat_prison.get(current_player_id, {"in_prison": false})
 
-	if not prison_data_check.in_prison and a_fait_double:
-		doubles_consecutifs += 1
-		print("Double consécutif n°", doubles_consecutifs, "pour le joueur", current_player_id)
-		
-		if doubles_consecutifs >= 3:
-			print("🚨 3 DOUBLES CONSÉCUTIFS → Envoi en prison !")
-			des_deja_lances = true
-			des_en_cours = false
-			_movement_active = false
-			doubles_consecutifs = 0
-			
-			await _teleport_jail()
-			_refresh_ui_state()
-			return   # ← Important : on sort de la fonction, pas de déplacement
-	else:
-		doubles_consecutifs = 0
 # =============================================================================
 	# Animation des dés
 	if ui.dice_ui:
@@ -220,6 +203,25 @@ func _on_des_lances(payload: Dictionary):
 		# Hors prison : un double permet de rejouer
 		des_deja_lances = !a_fait_double
 	
+	
+		var prison_data_check = Global.etat_prison.get(current_player_id, {"in_prison": false})
+
+		if not prison_data_check.in_prison and a_fait_double:
+			doubles_consecutifs += 1
+			print("Double consécutif n°", doubles_consecutifs, "pour le joueur", current_player_id)
+			
+			if doubles_consecutifs >= 3:
+				print("🚨 3 DOUBLES CONSÉCUTIFS → Envoi en prison !")
+				des_deja_lances = true
+				des_en_cours = false
+				_movement_active = false
+				doubles_consecutifs = 0
+				
+				await _teleport_jail()
+				_refresh_ui_state()
+				return   # ← Important : on sort de la fonction, pas de déplacement
+		else:
+			doubles_consecutifs = 0
 	# Déplacement
 	var current_pos = Global.positions_joueurs.get(current_player_id, 0)
 	var move = MonopolyLogic.calculate_move(current_pos, d1 + d2)
