@@ -243,6 +243,8 @@ func _handle_event(event_type: int, payload: Dictionary):
 		#"TURN_CHANGED"
 		4:
 			tour_change.emit(payload.get("currentClientID", -1))
+			Global.number_turn = int(payload.get("nb_turn",0))
+			
 			
 		#"END_TURN"
 		10:

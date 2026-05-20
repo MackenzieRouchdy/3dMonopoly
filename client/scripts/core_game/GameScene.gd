@@ -168,7 +168,7 @@ func _on_tour_change(new_id: int):
 	doubles_consecutifs = 0       
 	var username = get_username(new_id)
 
-	Global.number_turn -= 1
+	#Global.number_turn -= 1
 	_update_tour_label()
 	if not intro_en_cours:
 		ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
@@ -204,6 +204,7 @@ func _on_des_lances(payload: Dictionary):
 			await ui.update_money(current_player_id, 25)
 			log.log_effet_classe(get_username(current_player_id), "Élite : +25 M bonus double !", current_player_id)
 			print("Double fait")
+			_refresh_all_patrimoines()
 	
 	var prison_data = Global.etat_prison.get(current_player_id, {"in_prison": false})
 	
@@ -273,10 +274,11 @@ func _on_des_lances(payload: Dictionary):
 						await ui.update_money(current_player_id, 200)
 						await ui.update_money(other_id, -200)
 						log.log_effet_classe(get_username(current_player_id), "Voleur : vole 200 M à " + get_username(other_id) + " !", current_player_id)
+						_refresh_all_patrimoines()
 						if ui.has_negative_balance():
 							_movement_active = false
 							des_en_cours = false
-							
+		
 	# Passage par la case Départ
 	if move.passed_start:
 		var go_amount : int = Global.loyer_go + (75 if Global.classe3.has(current_player_id) else 0)
