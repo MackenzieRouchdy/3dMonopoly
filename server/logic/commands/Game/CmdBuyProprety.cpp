@@ -41,7 +41,12 @@ namespace Monopoly::Game {
             if (refresh.turnChanged) {
                 match->nextTurn();
                 match->beginTurn();
-                json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {{"currentClientID", match->getCurrentPlayerID()}});
+                json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED,
+                    {
+                        {"currentClientID", match->getCurrentPlayerID()},
+                        {"nb_turn", match->getTurnNumber()}
+                    }
+                );
                 o->update(turnMsg, allPlayers);
             }
         }

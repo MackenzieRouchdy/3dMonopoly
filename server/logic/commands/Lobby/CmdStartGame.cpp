@@ -24,7 +24,8 @@ namespace Monopoly::Lobby {
 
                 // Build the broadcast message (Server Push)
                 json payload = {
-                    {"currentClientID", match->getCurrentPlayerID()}
+                    {"currentClientID", match->getCurrentPlayerID()},
+                    {"nb_turn", match->getTurnNumber()}
                 };
                 // Get all players in the match
                 responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, payload);

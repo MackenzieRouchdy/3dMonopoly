@@ -138,6 +138,7 @@ public:
     GameState::TurnPhase getTurnPhase() const;
     const std::vector<std::unique_ptr<IPlayer>>& getPlayers() const;
     const std::vector<std::shared_ptr<ITile>>& getBoard() const;
+    int getTurnNumber() const;
 
     // Setters
     void setState(std::unique_ptr<IMatchState> newState);

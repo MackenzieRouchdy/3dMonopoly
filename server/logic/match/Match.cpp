@@ -6,6 +6,7 @@
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
 #include <algorithm>
+#include <climits>
 
 #ifdef TEST_MODE
 int  Match::forcedCardID  = -1;
@@ -152,6 +153,8 @@ void Match::start() {
     if (dynamic_cast<StateWaiting*>(state.get()) == nullptr) {
         return;
     }
+
+    gameState.mixPlayers();
 
     setState(std::make_unique<StatePlaying>());
 }
@@ -709,4 +712,14 @@ bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
 
 bool Match::getPlayerHasRolledDouble(int clientID) const {
     return getDoubleCount(clientID) > 0;
+}
+
+int Match::getTurnNumber() const {
+    int min = INT_MAX;
+
+    for (const auto& p : gameState.getPlayers())
+        if (p->getTurnCount() < min)
+            min = p->getTurnCount();
+    
+    return (min == INT_MAX) ? 0 : min;
 }
