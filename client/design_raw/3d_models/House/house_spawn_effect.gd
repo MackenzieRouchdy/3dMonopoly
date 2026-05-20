@@ -22,7 +22,7 @@ func spawn_with_bounce() -> void:
 	var overshoot := Vector3(fs.x * 1.15, fs.y * 0.85, fs.z * 1.15)
 
 	var tween = create_tween()
-
+	SoundManager.house_build()
 	# 1. Apparition explosive
 	tween.tween_property(house_mesh, "scale", explode, 0.35)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

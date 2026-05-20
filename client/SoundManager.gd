@@ -77,7 +77,9 @@ const SOUNDS = {
 	
 	"electricite": preload("res://assets/sounds/game/electricity_us849kj.mp3"),
 	
-	"loyer": preload("res://assets/sounds/game/propriété.mp3")
+	"loyer": preload("res://assets/sounds/game/propriété.mp3"),
+	
+	"house_build": preload("res://assets/sounds/game/house_build.mp3")
 	
 	
 }
@@ -175,7 +177,10 @@ func play_step(steps: int) -> void:
 
 func play_carte_flip() -> void:
 	play("card_flip",lvl_fx_settings, 0.95 + randf() * 0.15)
-	
+
+func house_build() -> void:
+	play("house_build",lvl_fx_settings, 0.95 + randf() * 0.15)
+
 func play_loyer() -> void:
 	play("loyer",lvl_fx_settings, 0.95 + randf() * 0.15)
 
