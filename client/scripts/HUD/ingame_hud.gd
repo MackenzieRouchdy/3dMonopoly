@@ -38,19 +38,22 @@ var _slot_labels      : Array
 var _slot_avatars     : Array
 var _slot_backgrounds : Array
 var _slot_moneys      : Array
+var _slot_patrimoines : Array[Label]  # Label "Net : xxx M" sous chaque argent
 
 func _ready() -> void:
 	_slot_labels      = [player1_name,       player2_name,       player3_name,       player4_name      ]
 	_slot_avatars     = [player1_avatar,      player2_avatar,     player3_avatar,     player4_avatar    ]
 	_slot_backgrounds = [player1_background,  player2_background, player3_background, player4_background]
 	_slot_moneys      = [player1_money,       player2_money,      player3_money,      player4_money     ]
-	
+
 	# On commence par tout cacher (au cas où il y a moins de 4 joueurs)
 	for slot in _slot_backgrounds:
 		slot.get_parent().hide()
 
 	# Icônes carte prison (ajoutées avant la boucle joueurs pour que les VBox soient prêtes)
 	_setup_prison_icons()
+	# Labels patrimoine (ajoutés sous les labels argent)
+	_setup_patrimoine_labels()
 
 	# Initialisation des joueurs présents
 	for i in range(Global.lobby_players.size()):
@@ -226,6 +229,35 @@ func _add_log_entry(bbcode_text: String) -> RichTextLabel:
 
 # ══════════════════════════════════════════════════════════════════
 # ── Icône carte sortie de prison ──────────────────────────────────
+
+## Crée un label "Net : -- M" sous chaque label d'argent dans le VBoxContainer.
+func _setup_patrimoine_labels() -> void:
+	_slot_patrimoines.clear()
+	for i in range(4):
+		if i >= _slot_moneys.size():
+			break
+		var money_lbl : Label = _slot_moneys[i]
+		var vbox = money_lbl.get_parent()   # VBoxContainer (Name + Money + [Patrimoine])
+
+		var lbl := Label.new()
+		lbl.text = "Net : -- M"
+		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.1))
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vbox.add_child(lbl)
+
+		_slot_patrimoines.append(lbl)
+
+## Met à jour le label patrimoine du joueur identifié par client_id.
+func update_patrimoine(client_id: int, amount: int) -> void:
+	var idx : int = -1
+	for i in range(Global.lobby_players.size()):
+		if int(Global.lobby_players[i].get("clientID", -1)) == client_id:
+			idx = i
+			break
+	if idx >= 0 and idx < _slot_patrimoines.size():
+		_slot_patrimoines[idx].text = "Net : %d M" % amount
 
 ## Ajoute dynamiquement une petite étiquette "🗝" sous l'avatar de chaque joueur.
 ## On enveloppe l'Avatar dans un VBoxContainer [Avatar / icône] pour que l'icône

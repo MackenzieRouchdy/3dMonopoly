@@ -113,6 +113,7 @@ func _on_jeu_demarre():
 	
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
 	_refresh_ui_state()
+	_refresh_all_patrimoines()
 	var request = {
 			"mainID": 2,
 			"subID": 5,
@@ -127,7 +128,29 @@ func get_username(client_id: int) -> String:
 	for player in Global.lobby_players:
 		if player.get("clientID") == client_id:
 			return player.get("username", "Joueur inconnu")
-	return "Joueur " + str(client_id) 
+	return "Joueur " + str(client_id)
+
+# ── Calcul et affichage du patrimoine ─────────────────────────────────────────
+
+## Calcule le patrimoine total d'un joueur :
+## argent liquide + valeur des propriétés + valeur des maisons/hôtels construits.
+func calculate_patrimoine(client_id: int) -> int:
+	var cash : int = ui.player_money_values.get(client_id, 0)
+	var prop_value : int = 0
+	for prop_id in Global.proprietes_joueurs:
+		if Global.proprietes_joueurs[prop_id] == client_id:
+			var prop : Dictionary = GameData.PROPERTIES.get(prop_id, {})
+			prop_value += prop.get("price", 0)
+			var houses : int = Global.maisons_proprietes.get(prop_id, 0)
+			prop_value += houses * prop.get("house_cost", 0)
+	return cash + prop_value
+
+## Met à jour l'affichage patrimoine de tous les joueurs actifs.
+func _refresh_all_patrimoines() -> void:
+	for p in Global.lobby_players:
+		var cid : int = int(p.get("clientID", -1))
+		if cid != -1:
+			log.update_patrimoine(cid, calculate_patrimoine(cid))
 
 # --- Changement de tour ---
 func _on_tour_change(new_id: int):
@@ -149,6 +172,9 @@ func _on_tour_change(new_id: int):
 	_update_tour_label()
 	if not intro_en_cours:
 		ui.text_tour_change("C'est ton tour !" if my_turn else "Tour de " + str(username))
+		# Focus caméra sur le pion du joueur actif dès le début de son tour,
+		# avant même qu'il lance les dés (amélioration UX).
+		board.focus_camera_on_player(new_id)
 	_refresh_ui_state()
 
 # --- Lancer de dés (reçu du serveur) ---
@@ -274,6 +300,7 @@ func _on_des_lances(payload: Dictionary):
 	# → on libère le verrou AVANT de déverrouiller l'UI
 	_movement_active = false
 	des_en_cours = false
+	_refresh_all_patrimoines()
 	_refresh_ui_state()
 
 # --- Analyse de la case après déplacement ---
@@ -371,6 +398,7 @@ func _on_propriete_achetee(client_id: int, prop_id: int):
 	log.log_achat_propriete(get_username(client_id), prop.get("name", "?"), client_id, prop_id)
 	ui.hide_all_popups()
 	_refresh_ui_state()
+	_refresh_all_patrimoines()
 
 # --- Construction de maison / hôtel (Confirmé par le serveur) ---
 func _on_maison_construite(payload: Dictionary):
@@ -396,6 +424,7 @@ func _on_maison_construite(payload: Dictionary):
 	var prop_name = GameData.PROPERTIES.get(prop_id, {}).get("name", "?")
 	log.log_construction(get_username(client_id), prop_name, nb_ajoutees, total, client_id, prop_id)
 
+	_refresh_all_patrimoines()
 	if client_id == Global.my_client_id:
 		ui.hide_all_popups()
 		_refresh_ui_state()

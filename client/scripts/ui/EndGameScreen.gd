@@ -16,10 +16,10 @@ const BILL_COLORS : Array = [
 	Color(0.20, 0.50, 0.80),
 ]
 const BILL_COUNT   : int = 40
-const FONT_TITLE   : int = 52
-const FONT_SUB     : int = 30
-const FONT_BODY    : int = 22
-const FONT_SMALL   : int = 17
+const FONT_TITLE   : int = 34
+const FONT_SUB     : int = 22
+const FONT_BODY    : int = 19
+const FONT_SMALL   : int = 15
 
 # ── Assets UI ─────────────────────────────────────────────────────────────────
 const PATH_PANEL   : String = "res://design_raw/ui_ux/PopUp/Construction_Maison/fond achat.png"
@@ -63,11 +63,13 @@ func _ready() -> void:
 
 	_container = Control.new()
 	_container.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_container.custom_minimum_size = Vector2(720, 560)
-	_container.offset_left   = -360.0
-	_container.offset_right  =  360.0
-	_container.offset_top    = -280.0
-	_container.offset_bottom =  280.0
+	# Largeur 780 px, hauteur 600 px : assez grand pour toutes les données sans déborder.
+	_container.custom_minimum_size = Vector2(780, 600)
+	_container.offset_left   = -390.0
+	_container.offset_right  =  390.0
+	_container.offset_top    = -300.0
+	_container.offset_bottom =  300.0
+	_container.clip_children = CanvasItem.CLIP_CHILDREN_ONLY  # empêche tout débordement visuel
 	_container.modulate = Color(1, 1, 1, 0.0)
 	add_child(_container)
 
@@ -87,14 +89,22 @@ func _build_ui() -> void:
 	bg_tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_container.add_child(bg_tex)
 
+	# ScrollContainer : garantit que le contenu reste dans le panel même quand
+	# les noms de joueurs ou le titre sont très longs.
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left   =  20.0
+	scroll.offset_right  = -20.0
+	scroll.offset_top    =  16.0
+	scroll.offset_bottom = -16.0
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_AUTO
+	_container.add_child(scroll)
+
 	var vbox := VBoxContainer.new()
-	vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left   =  24.0
-	vbox.offset_right  = -24.0
-	vbox.offset_top    =  20.0
-	vbox.offset_bottom = -20.0
-	vbox.add_theme_constant_override("separation", 10)
-	_container.add_child(vbox)
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 8)
+	scroll.add_child(vbox)
 
 	# ── Titre ─────────────────────────────────────────────────────────────────
 	var winner_name    : String = _get_username(winner_id)
@@ -121,8 +131,9 @@ func _build_ui() -> void:
 
 	var stats_grid := GridContainer.new()
 	stats_grid.columns = 4
-	stats_grid.add_theme_constant_override("h_separation", 20)
-	stats_grid.add_theme_constant_override("v_separation", 6)
+	stats_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats_grid.add_theme_constant_override("h_separation", 12)
+	stats_grid.add_theme_constant_override("v_separation", 5)
 	vbox.add_child(stats_grid)
 
 	for header : String in ["#", "Joueur", "Argent", "Valeur nette"]:
