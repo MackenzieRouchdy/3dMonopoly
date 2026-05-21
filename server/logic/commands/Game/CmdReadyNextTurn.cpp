@@ -19,7 +19,8 @@ namespace Monopoly::Game {
                 std::vector<int> allPlayers = match->getActivePlayerIDs();
 
                 json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED, {
-                    {"currentClientID", match->getCurrentPlayerID()}
+                    {"currentClientID", match->getCurrentPlayerID()},
+                    {"nb_turn", match->getTurnNumber()}
                 });
 
                 for (IObserver* o : obs) {
