@@ -387,7 +387,8 @@ func _appliquer_effet_carte(data: Dictionary):
 			var current_pos = Global.positions_joueurs.get(current_player_id, 0)
 			await board.move_pion(current_player_id, current_pos, 0)
 			Global.positions_joueurs[current_player_id] = 0
-			ui.update_money(current_player_id, amount)  # 200 M
+			var go_amount_2 : int = Global.loyer_go + (75 if Global.classe3.has(current_player_id) else 0)
+			ui.update_money(current_player_id, go_amount_2)  # 200 M
 		"get_out_jail_free":
 			Global.cartes_prison[current_player_id] = data.get("card_id",-1)
 			log.update_prison_card_icon(current_player_id, true)
