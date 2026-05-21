@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dccofdv568qi8" path="res://scripts/lobby/lobby_create.gd" id="1_3wi6f"]
 [ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="2_3wi6f"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
-[ext_resource type="Texture2D" uid="uid://bkmxjbakq7i7r" path="res://assets/models/board/Map1.png" id="4_oumfr"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="2_jquy8"]
+[ext_resource type="Texture2D" uid="uid://b28voft8gcjyk" path="res://assets/models/board/Map1.png" id="4_oumfr"]
 [ext_resource type="Texture2D" uid="uid://cjm10wn0k5s25" path="res://design_raw/ui_ux/menu/create_lobby/arrow.png" id="5_n8t3k"]
 [ext_resource type="Texture2D" uid="uid://c0cpd84ur5ax3" path="res://design_raw/ui_ux/menu/create_lobby/border_select_map.png" id="6_n8t3k"]
 [ext_resource type="Texture2D" uid="uid://dj3262dqwn72t" path="res://design_raw/ui_ux/menu/create_lobby/arrow_right.png" id="8_16ws5"]
 [ext_resource type="Texture2D" uid="uid://doa852biixwcs" path="res://design_raw/ui_ux/menu/windows/btn_small.png" id="9_kt053"]
 [ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="9_n8t3k"]
+[ext_resource type="Texture2D" uid="uid://bepinc51q7xh6" path="res://design_raw/ui_ux/menu/create_lobby/btn_gold.jpg" id="10_16ws5"]
 [ext_resource type="FontFile" uid="uid://c4cse1ewgl82i" path="res://design_raw/font/Monocraft.ttf" id="10_n8t3k"]
 [ext_resource type="StyleBox" uid="uid://bndkfqj4pbf71" path="res://design_raw/ui_ux/styleBoxTexture/btn_small/btn_normal.tres" id="11_16ws5"]
 
@@ -50,11 +51,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16ws5"]
 texture = SubResource("CompressedTexture2D_kt053")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_16ws5"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fhj6f"]
-texture = SubResource("CompressedTexture2D_16ws5")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t4wfq"]
 texture = ExtResource("9_kt053")
@@ -63,17 +61,16 @@ expand_margin_top = 2.0
 expand_margin_right = 3.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_n8t3k"]
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kdq6n"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wwu2f"]
 texture = SubResource("CompressedTexture2D_kdq6n")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n8t3k"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8gpns"]
-texture = SubResource("CompressedTexture2D_n8t3k")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tgqwl"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -91,11 +88,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uh2cd"]
 texture = SubResource("CompressedTexture2D_i4l36")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o2i1p"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mjyx"]
-texture = SubResource("CompressedTexture2D_o2i1p")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mpq5w"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -113,11 +107,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ovnjn"]
 texture = SubResource("CompressedTexture2D_vw4d4")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fhj6f"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ova5w"]
-texture = SubResource("CompressedTexture2D_fhj6f")
+texture = ExtResource("10_16ws5")
 expand_margin_left = 3.0
 expand_margin_top = 2.0
 expand_margin_right = 3.0
@@ -129,11 +120,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tgqwl"]
 texture = SubResource("CompressedTexture2D_x6r6l")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ova5w"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2xw17"]
-texture = SubResource("CompressedTexture2D_ova5w")
+texture = ExtResource("10_16ws5")
 expand_margin_left = 3.0
 expand_margin_top = 2.0
 expand_margin_right = 3.0
@@ -155,11 +143,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n8t3k"]
 texture = SubResource("CompressedTexture2D_3wi6f")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t4wfq"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kdq6n"]
-texture = SubResource("CompressedTexture2D_t4wfq")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8gpns"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -171,17 +156,16 @@ expand_margin_top = 2.0
 expand_margin_right = 3.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_16ws5"]
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wwu2f"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o2i1p"]
 texture = SubResource("CompressedTexture2D_wwu2f")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8kl3o"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vw4d4"]
-texture = SubResource("CompressedTexture2D_8kl3o")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7p65h"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -199,11 +183,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mpq5w"]
 texture = SubResource("CompressedTexture2D_uh2cd")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vy43q"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qt465"]
-texture = SubResource("CompressedTexture2D_vy43q")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3fg5n"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -221,11 +202,8 @@ load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7p65h"]
 texture = SubResource("CompressedTexture2D_ovnjn")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vpcdf"]
-load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_feigd"]
-texture = SubResource("CompressedTexture2D_vpcdf")
+texture = ExtResource("10_16ws5")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0k1hf"]
 load_path = "res://.godot/imported/btn_small.png-21f75686425a51fb46e05ec86eca7c07.ctex"
@@ -416,6 +394,8 @@ theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxTexture_16ws5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_fhj6f")
 theme_override_styles/hover = SubResource("StyleBoxTexture_t4wfq")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n8t3k")
 text = "Ilimité"
 
 [node name="btn_20tours" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1653761180]
@@ -427,6 +407,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_wwu2f")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_8gpns")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vy43q")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n8t3k")
 text = "20 TOURS"
 
 [node name="btn_30tours" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=477920470]
@@ -438,6 +420,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_uh2cd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6mjyx")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8kl3o")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n8t3k")
 text = "30 TOURS"
 
 [node name="btn_40tours" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=1697343258]
@@ -449,6 +433,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_ovnjn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ova5w")
 theme_override_styles/hover = ExtResource("11_16ws5")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n8t3k")
 text = "40 TOURS"
 
 [node name="btn_50tours" type="Button" parent="MainPanel/Content/ToursSection/ToursContainer" unique_id=763965158]
@@ -460,6 +446,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_tgqwl")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_2xw17")
 theme_override_styles/hover = SubResource("StyleBoxTexture_3fg5n")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_n8t3k")
 text = "50 TOURS"
 
 [node name="ArgentSection" type="VBoxContainer" parent="MainPanel/Content" unique_id=858567840]
@@ -492,6 +480,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_n8t3k")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_kdq6n")
 theme_override_styles/hover = SubResource("StyleBoxTexture_i4l36")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_16ws5")
 text = "1000 M"
 
 [node name="btn_1500M" type="Button" parent="MainPanel/Content/ArgentSection/ArgentsContainer" unique_id=1974413093]
@@ -503,6 +493,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1p")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vw4d4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ltkda")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_16ws5")
 text = "1500 M"
 
 [node name="btn_2000M" type="Button" parent="MainPanel/Content/ArgentSection/ArgentsContainer" unique_id=10055952]
@@ -514,6 +506,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_mpq5w")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qt465")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hv24w")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_16ws5")
 text = "2000 M"
 
 [node name="btn_3000M" type="Button" parent="MainPanel/Content/ArgentSection/ArgentsContainer" unique_id=332063261]
@@ -525,6 +519,8 @@ theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxTexture_7p65h")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_feigd")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vwoor")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_16ws5")
 text = "3000 M"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/Content" unique_id=992795564]
