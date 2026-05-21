@@ -55,7 +55,6 @@ var is_launching: bool = false
 
 func _ready() -> void:
 	print("🚀 LobbyScreen chargée - Synchronisation avec Global")
-	cleaner()
 	# 1. On initialise le dictionnaire local ready_players à partir de Global
 	ready_players.clear()
 	for p in Global.lobby_players:
@@ -353,24 +352,3 @@ func _cleanup_lobby_data() -> void:
 	
 	
 # ====================== FONCTION CLEANER ======================
-func cleaner() -> void:
-	print("🧹 Nettoyage complet des données du lobby...")
-	
-	# === GLOBAL (données persistantes) ===
-	Global.current_match_id = -1
-	Global.lobby_players.clear()
-	Global.joueurs.clear()
-	Global.player_color_index.clear()
-	Global.classe1.clear()
-	Global.classe2.clear()
-	Global.classe3.clear()
-	Global.select_classe = 0                    # reset du choix de classe
-	
-	# === Variables locales de la scène ===
-	ready_players.clear()
-	is_launching = false
-	
-	# Optionnel : tu peux ajouter d'autres variables si tu en crées plus tard
-	# Exemple : Global.argent_depart = 1000  etc.
-	
-	print("✅ Lobby complètement nettoyé et prêt à recevoir les données serveur")
