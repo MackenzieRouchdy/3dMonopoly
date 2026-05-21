@@ -64,7 +64,7 @@ func _ready() -> void:
 	
 	# 2. Mise à jour des textes (Code, Tours, Argent)
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
-	turn_value.text = "Illimité" if Global.number_turn == 999 or Global.number_turn == -1 else str(Global.number_turn) + " tours"
+	turn_value.text = "Illimité" if Global.number_turn_max == 999 or Global.number_turn_max == -1 else str(Global.number_turn) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
 	# 3. Connexion des signaux pour les mises à jour EN DIRECT (pendant qu'on est sur l'écran)
@@ -310,6 +310,7 @@ func _launch_game() -> void:
 		var cid : int = int(Global.lobby_players[i].clientID)
 		Global.joueurs.append(cid)
 		Global.player_color_index[cid] = i  # couleur permanente, jamais modifiée
+	Global.number_turn = 0
 	
 	# Utilisation de deferred pour laisser le temps au réseau de finir ses calculs
 	

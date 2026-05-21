@@ -83,7 +83,7 @@ func _update_tour_label() -> void:
 	await get_tree().process_frame
 	tour_label.pivot_offset = tour_label.size / 2.0
 
-	if Global.number_turn <= 2:
+	if Global.number_turn_max - Global.number_turn <= 2:
 		# Urgence : rouge + clignotement rapide
 		tour_label.add_theme_color_override("font_color", Color(1.0, 0.15, 0.15))
 		var bounce = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
