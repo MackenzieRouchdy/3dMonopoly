@@ -10,7 +10,7 @@ extends Control
 
 
 func _ready() -> void:
-	#_reset()
+	_reset()
 	if Global.my_username != "":
 		pseudo_label.text = Global.my_username
 
