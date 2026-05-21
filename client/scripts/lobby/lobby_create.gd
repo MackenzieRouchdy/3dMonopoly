@@ -25,6 +25,7 @@ var selected_map_id: int = 0
 @onready var create_button: BaseButton = $MainPanel/Content/VBoxContainer/btn_create
 
 func _ready() -> void:
+	Global.lobby_players.clear()
 	update_tours_selection(-1)
 	update_money_selection(1500)
 	

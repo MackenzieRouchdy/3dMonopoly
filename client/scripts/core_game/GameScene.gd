@@ -32,6 +32,16 @@ var doubles_consecutifs : int = 0
 var intro_en_cours : bool = true       # true tant que l'animation d'intro n'est pas terminée
 @onready var  elimination = 0
 func _ready():
+	Global.positions_joueurs.clear()
+	Global.proprietes_joueurs.clear()
+	Global.maisons_proprietes.clear()
+	Global.etat_prison.clear()
+	Global.cartes_prison.clear()
+	Global.classement_final.clear()
+	Global.loyer_total_percu.clear()
+	Global.nb_passages_prison.clear()
+	Global.current_client_id = -1
+	current_player_id=-1
 	ui.setup_money_labels(Global.lobby_players, labels_argent)
 	
 	# Connexions UI -> Réseau

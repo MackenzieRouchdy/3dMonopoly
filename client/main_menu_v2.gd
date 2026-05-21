@@ -10,7 +10,7 @@ extends Control
 
 
 func _ready() -> void:
-	_reset()
+	Global._reset()
 	if Global.my_username != "":
 		pseudo_label.text = Global.my_username
 
@@ -21,23 +21,8 @@ func _ready() -> void:
 	join_game_btn.pressed.connect(_on_join_game_pressed)
 	confirm_btn.pressed.connect(_on_confirm_join_pressed)
 
-func _reset() -> void:
-	Global.joueurs.clear()
-	Global.lobby_players.clear()
-	Global.player_color_index.clear()
-	Global.select_classe = 0
-	Global.classe1.clear()
-	Global.classe2.clear()
-	Global.classe3.clear()
-	Global.is_host = false
-	Global.positions_joueurs.clear()
-	Global.proprietes_joueurs.clear()
-	Global.maisons_proprietes.clear()
-	Global.etat_prison.clear()
-	Global.cartes_prison.clear()
-	Global.classement_final.clear()
-	Global.loyer_total_percu.clear()
-	Global.nb_passages_prison.clear()
+
+	
 
 	return
 # --- CREER UNE PARTIE ---

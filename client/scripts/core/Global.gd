@@ -47,6 +47,25 @@ signal request_camera_global_view
 signal request_camera_pion_view
 var is_global_view: bool = true
 
+func _reset():
+	joueurs.clear()
+	lobby_players.clear()
+	player_color_index.clear()
+	select_classe = 0
+	classe1.clear()
+	classe2.clear()
+	classe3.clear()
+	is_host = false
+	positions_joueurs.clear()
+	proprietes_joueurs.clear()
+	maisons_proprietes.clear()
+	etat_prison.clear()
+	cartes_prison.clear()
+	classement_final.clear()
+	loyer_total_percu.clear()
+	nb_passages_prison.clear()
+	current_client_id = -1
+	
 # ── Statistiques de fin de partie ─────────────────────────────────────────────
 var loyer_total_percu  : Dictionary = {}   # { client_id: int }  loyer encaissé
 var nb_passages_prison : Dictionary = {}   # { client_id: int }  fois envoyé en prison
