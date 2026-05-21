@@ -63,13 +63,12 @@ func _ready() -> void:
 
 	_container = Control.new()
 	_container.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	# Largeur 780 px, hauteur 600 px : assez grand pour toutes les données sans déborder.
-	_container.custom_minimum_size = Vector2(780, 600)
-	_container.offset_left   = -390.0
-	_container.offset_right  =  390.0
-	_container.offset_top    = -300.0
-	_container.offset_bottom =  300.0
-	_container.clip_children = CanvasItem.CLIP_CHILDREN_ONLY  # empêche tout débordement visuel
+	_container.custom_minimum_size = Vector2(780, 650)   # hauteur optimisée
+	_container.offset_left = -390.0
+	_container.offset_right = 390.0
+	_container.offset_top = -240.0      # ← remonté pour mieux centrer
+	_container.offset_bottom = 340.0
+	_container.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	_container.modulate = Color(1, 1, 1, 0.0)
 	add_child(_container)
 
@@ -78,126 +77,129 @@ func _ready() -> void:
 	var panel_fade := _container.create_tween()
 	panel_fade.tween_property(_container, "modulate:a", 1.0, 0.5).set_trans(Tween.TRANS_QUAD)
 
-
-# ═════════════════════════════════════════════════════════════════════════════
 func _build_ui() -> void:
 	# ── Fond texturé ──────────────────────────────────────────────────────────
 	var bg_tex := TextureRect.new()
-	bg_tex.texture     = load(PATH_PANEL)
-	bg_tex.stretch_mode  = TextureRect.STRETCH_SCALE
-	bg_tex.expand_mode   = TextureRect.EXPAND_IGNORE_SIZE
+	bg_tex.texture = load(PATH_PANEL)
+	bg_tex.stretch_mode = TextureRect.STRETCH_SCALE
+	bg_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_container.add_child(bg_tex)
 
-	# ScrollContainer : garantit que le contenu reste dans le panel même quand
-	# les noms de joueurs ou le titre sont très longs.
+	# ScrollContainer
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left   =  20.0
-	scroll.offset_right  = -20.0
-	scroll.offset_top    =  16.0
+	scroll.offset_left = 20.0
+	scroll.offset_right = -20.0
+	scroll.offset_top = 16.0
 	scroll.offset_bottom = -16.0
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode   = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_container.add_child(scroll)
 
 	var vbox := VBoxContainer.new()
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 8)
+	vbox.add_theme_constant_override("separation", 12)   # un peu plus d'espace
 	scroll.add_child(vbox)
 
 	# ── Titre ─────────────────────────────────────────────────────────────────
-	var winner_name    : String = _get_username(winner_id)
-	var victory_margin : int    = _compute_victory_margin()
-
-	var title_text  : String
+	var title_spacer := Control.new()
+	title_spacer.custom_minimum_size = Vector2(0, 150)
+	vbox.add_child(title_spacer)
+	
+	var winner_name : String = _get_username(winner_id)
+	var victory_margin : int = _compute_victory_margin()
+	var title_text : String
 	var title_color : Color
 	if victory_margin > 1500:
-		title_text  = "NOUVEAU MAITRE DU MONDE"
+		title_text = "NOUVEAU MAITRE DU MONDE"
 		title_color = Color(1.0, 0.82, 0.1)
 	elif victory_margin > 500:
-		title_text  = "TYRAN DE LA RUE DE LA PAIX"
+		title_text = "TYRAN DE LA RUE DE LA PAIX"
 		title_color = Color(1.0, 0.75, 0.15)
 	else:
-		title_text  = "VICTOIRE SUR LE FIL !"
+		title_text = "VICTOIRE SUR LE FIL !"
 		title_color = Color(0.6, 0.95, 0.4)
 
 	vbox.add_child(_make_label(title_text, FONT_TITLE, title_color, true))
-	vbox.add_child(_make_label(winner_name + "  remporte la partie", FONT_SUB, Color(1, 1, 1), false))
+	vbox.add_child(_make_label(winner_name + " remporte la partie", FONT_SUB, Color(1, 1, 1), false))
 	vbox.add_child(_make_separator())
 
-	# ── Stats ─────────────────────────────────────────────────────────────────
+	# ── Classement (sans colonne Argent) ──────────────────────────────────────
 	vbox.add_child(_make_label("CLASSEMENT FINAL", FONT_BODY, Color(1.0, 0.82, 0.1), true))
-
+	
 	var stats_grid := GridContainer.new()
-	stats_grid.columns = 4
+	stats_grid.columns = 3                                      # ← 3 colonnes seulement
 	stats_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stats_grid.add_theme_constant_override("h_separation", 12)
-	stats_grid.add_theme_constant_override("v_separation", 5)
+	stats_grid.add_theme_constant_override("h_separation", 20)
+	stats_grid.add_theme_constant_override("v_separation", 8)
 	vbox.add_child(stats_grid)
 
-	for header : String in ["#", "Joueur", "Argent", "Valeur nette"]:
+	# En-têtes (sans "Argent")
+	for header : String in ["#", "Joueur", "Valeur nette"]:
 		stats_grid.add_child(_make_label(header, FONT_SMALL, Color(0.8, 0.8, 0.8), true))
 
-	# classement est un Array de Dictionary :
-	# { "rank": int, "clientID": int, "username": string, "money": int, "netWorth": int }
-	var entries : Array = classement if classement.size() > 0 else []
+	# Lignes du classement
+	for i in range(classement.size()):
+		var entry : Dictionary = classement[i]
+		var pid : int = int(entry.get("clientID", -1))
+		var name_str : String = _get_username(pid)
+		var worth_str : String = str(int(entry.get("netWorth", 0))) + " M"
 
-	for i in range(entries.size()):
-		var entry      : Dictionary = entries[i]
-		var pid        : int    = int(entry.get("clientID", -1))
-		var name_str   : String = _get_username(pid)
-		var money_str  : String = str(int(entry.get("money",    0))) + " M"
-		var worth_str  : String = str(int(entry.get("netWorth", 0))) + " M"
-		var name_color : Color  = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
-		var rank_color : Color  = RANK_COLORS[i] if i < RANK_COLORS.size() else Color(0.55, 0.55, 0.55)
-		var rank_lbl   : String = RANK_LABELS[i] if i < RANK_LABELS.size() else str(i + 1) + "."
+		var name_color : Color = Color(1.0, 0.82, 0.1) if pid == winner_id else Color(0.85, 0.85, 0.85)
+		var rank_color : Color = RANK_COLORS[i] if i < RANK_COLORS.size() else Color(0.55, 0.55, 0.55)
+		var rank_lbl : String = RANK_LABELS[i] if i < RANK_LABELS.size() else str(i + 1) + "."
 
-		stats_grid.add_child(_make_label(rank_lbl,   FONT_BODY, rank_color,  true))
-		stats_grid.add_child(_make_label(name_str,   FONT_BODY, name_color,  false))
-		stats_grid.add_child(_make_label(money_str,  FONT_BODY, name_color,  false))
-		stats_grid.add_child(_make_label(worth_str,  FONT_BODY, name_color,  false))
+		stats_grid.add_child(_make_label(rank_lbl, FONT_BODY, rank_color, true))
+		stats_grid.add_child(_make_label(name_str, FONT_BODY, name_color, false))
+		stats_grid.add_child(_make_label(worth_str, FONT_BODY, name_color, false))   # seulement Valeur nette
 
 	vbox.add_child(_make_separator())
 
-	if entries.size() > 1:
+	if classement.size() > 1:
 		var loser_msg : String = LOSER_MESSAGES[randi() % LOSER_MESSAGES.size()]
 		vbox.add_child(_make_label(loser_msg, FONT_SMALL, Color(0.55, 0.55, 0.55), false))
+		vbox.add_child(_make_separator())
 
-	vbox.add_child(_make_separator())
-
-	# ── Bouton texturé ────────────────────────────────────────────────────────
+		# ── Bouton texturé (corrigé : plus jamais rouge par défaut) ────────────────────────────────────────────────────────
 	var btn := Button.new()
-	btn.text                  = "Retour au menu principal"
-	btn.custom_minimum_size   = Vector2(300, 48)
+	btn.text = "Retour au menu principal"
+	btn.custom_minimum_size = Vector2(274, 100)
 	btn.add_theme_font_size_override("font_size", FONT_BODY)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn.pressed.connect(_on_return_pressed)
-
-	var sbox_normal  := StyleBoxTexture.new()
-	sbox_normal.texture  = load(PATH_BTN)
+	
+	# IMPORTANT : supprime le style Godot par défaut (focus + rouge)
+	btn.focus_mode = Control.FOCUS_NONE
+	
+	# Styles custom avec tes textures
+	var sbox_normal := StyleBoxTexture.new()
+	sbox_normal.texture = load(PATH_BTN)
 	sbox_normal.set_texture_margin_all(8.0)
-
+	
 	var sbox_pressed := StyleBoxTexture.new()
 	sbox_pressed.texture = load(PATH_BTN_PRE)
-	sbox_pressed.set_texture_margin_all(8.0)
-
+	sbox_pressed.set_texture_margin_all(8.0)	
 	var sbox_hover := StyleBoxTexture.new()
-	sbox_hover.texture   = load(PATH_BTN)
+	sbox_hover.texture = load(PATH_BTN)
 	sbox_hover.set_texture_margin_all(8.0)
 	sbox_hover.modulate_color = Color(1.15, 1.15, 1.15, 1.0)
-
-	btn.add_theme_stylebox_override("normal",   sbox_normal)
-	btn.add_theme_stylebox_override("pressed",  sbox_pressed)
-	btn.add_theme_stylebox_override("hover",    sbox_hover)
-	btn.add_theme_stylebox_override("focus",    sbox_normal)
-	btn.add_theme_color_override("font_color",          Color(1, 1, 1))
-	btn.add_theme_color_override("font_pressed_color",  Color(0.85, 0.85, 0.85))
-	btn.add_theme_color_override("font_hover_color",    Color(1, 1, 1))
-
+	
+	btn.add_theme_stylebox_override("normal", sbox_normal)
+	btn.add_theme_stylebox_override("pressed", sbox_pressed)
+	btn.add_theme_stylebox_override("hover", sbox_hover)
+	btn.add_theme_stylebox_override("focus", sbox_normal)   # même style que normal
+	
+	btn.add_theme_color_override("font_color", Color(1, 1, 1))
+	btn.add_theme_color_override("font_pressed_color", Color(0.85, 0.85, 0.85))
+	btn.add_theme_color_override("font_hover_color", Color(1, 1, 1))
+	
+	# === SPACER pour pousser le bouton en bas sans espace vide excessif ===
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vbox.add_child(spacer)
+	
 	vbox.add_child(btn)
-
-
 # ═════════════════════════════════════════════════════════════════════════════
 func _spawn_bill_rain() -> void:
 	var screen : Rect2 = get_viewport().get_visible_rect()
