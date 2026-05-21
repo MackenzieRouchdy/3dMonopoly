@@ -178,7 +178,7 @@ func play_slot_elimination(client_id: int) -> void:
 @onready var log_list = $"DroitPannel/DroitPannelChild/Historique Action"
 var custom_font = load("res://ressource/fonts/Minecraft 2.ttf")
 
-const MAX_SUMMARIES = 5
+const MAX_SUMMARIES = 8
 
 var current_turn_label : RichTextLabel = null
 var current_turn_text : String = ""
@@ -210,21 +210,29 @@ func _add_log_entry(bbcode_text: String) -> RichTextLabel:
 	margin_container.add_theme_constant_override("margin_right", 5)
 	margin_container.add_theme_constant_override("margin_top", 10)
 	margin_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
+	
 	var label = RichTextLabel.new()
 	label.bbcode_enabled = true
 	label.fit_content = true
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	
 	if custom_font:
 		label.add_theme_font_override("normal_font", custom_font)
 		label.add_theme_font_override("bold_font", custom_font)
 		label.add_theme_font_size_override("normal_font_size", 17)
+	
 	label.text = bbcode_text
-
 	margin_container.add_child(label)
-	if log_list.get_child_count() >= MAX_SUMMARIES:
-		log_list.get_child(0).queue_free()
-	log_list.add_child(margin_container)
+	
+	# === PARTIE CORRIGÉE ===
+	log_list.add_child(margin_container)           # On ajoute d'abord
+	
+	# On supprime les plus anciens tant qu'on dépasse la limite
+	while log_list.get_child_count() > MAX_SUMMARIES:
+		var oldest = log_list.get_child(0)
+		log_list.remove_child(oldest)
+		oldest.queue_free()
+	
 	return label
 
 # ══════════════════════════════════════════════════════════════════

@@ -64,7 +64,7 @@ func _ready() -> void:
 	
 	# 2. Mise à jour des textes (Code, Tours, Argent)
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
-	turn_value.text = "Illimité" if Global.number_turn_max == 999 or Global.number_turn_max == -1 else str(Global.number_turn) + " tours"
+	turn_value.text = "Illimité" if Global.number_turn_max == 999 or Global.number_turn_max == -1 else str(Global.number_turn_max) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
 	# 3. Connexion des signaux pour les mises à jour EN DIRECT (pendant qu'on est sur l'écran)

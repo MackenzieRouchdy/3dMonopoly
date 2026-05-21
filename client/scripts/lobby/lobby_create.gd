@@ -88,7 +88,6 @@ func _on_create_lobby_pressed() -> void:
 	print(selected_tours)
 	Global.argent_depart = selected_money
 	Global.number_turn_max = selected_tours
-	Global.number_turn = 0 
 	Global.is_host = true
 	
 	var request_data = {
