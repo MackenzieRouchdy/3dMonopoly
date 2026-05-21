@@ -34,7 +34,7 @@ func _ready():
 			button = get_parent()
 
 	if !button:
-		push_error("ERREUR : Aucun bouton trouvé pour le script sur : " + name)
+		#push_error("ERREUR : Aucun bouton trouvé pour le script sur : " + name)
 		return
 
 	# Très important pour l'effet d'échelle (Shadow/Scale)
