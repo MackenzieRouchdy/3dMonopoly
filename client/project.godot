@@ -41,4 +41,5 @@ theme/custom_font="uid://c4cse1ewgl82i"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/positional_shadow/atlas_size.mobile=256

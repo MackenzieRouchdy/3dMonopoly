@@ -38,6 +38,10 @@ var _followed_id   : int        = -1
 var _scroll_active : bool = false
 var _scroll_square : int  = 0
 
+#Mode scroll libre sur mobile
+var _touch_start_pos : Vector2 = Vector2.ZERO
+var _swipe_threshold : float = 35.0  # Distance en pixels pour valider un balayage
+
 # Verrou pendant les animations (déplacement, prison, GO, hurt) : bloque le
 # scroll molette/flèches ET les boutons "Vue globale" / "Vue pion" pour éviter
 # que le joueur déplace la caméra pendant qu'une animation se déroule.
@@ -713,16 +717,39 @@ func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
 	return s
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var cam = $Camera3D
-		var ray_origin = cam.project_ray_origin(event.position)
-		var ray_dir    = cam.project_ray_normal(event.position)
-		if ray_dir.y != 0:
-			var t = (3.936 - ray_origin.y) / ray_dir.y
-			if t > 0:
-				var hit = ray_origin + ray_dir * t
-				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
+	if _animations_running:
+		return
 
+	# ── GESTION PC ──
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_scroll_camera(+1)
+			return
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_camera(-1)
+			return
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_RIGHT:
+			_scroll_camera(-1)
+			return
+		elif event.keycode == KEY_LEFT:
+			_scroll_camera(+1)
+			return
+			
+	# ── GESTION MOBILE (Swipe inversé) ──
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touch_start_pos = event.position
+		else:
+			var touch_end_pos : Vector2 = event.position
+			var swipe_vector := touch_end_pos - _touch_start_pos
+			
+			if abs(swipe_vector.x) > abs(swipe_vector.y):
+				if abs(swipe_vector.x) > _swipe_threshold:
+					if swipe_vector.x > 0:
+						_scroll_camera(+1) # Inversé : Glisser vers la droite avance
+					else:
+						_scroll_camera(-1) # Inversé : Glisser vers la gauche recule
 
 # ══════════════════════════ Scroll caméra ═══════════════════════════════
 # Molette UP / flèche DROITE → caméra avance d'une case (case + 1)
@@ -744,7 +771,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			_scroll_camera(-1)
 		elif event.keycode == KEY_LEFT:
 			_scroll_camera(+1)
-
+			
+	#Gestion mobile (swipe horizontal)
+	if event is InputEventScreenTouch:
+		if event.pressed: #on enregistre la position de départ du doigt
+			_touch_start_pos = event.position
+		else:
+			#quand le joueur relève le doigt
+			var touch_end_pos = event.position
+			var swipe_vector = touch_end_pos - _touch_start_pos
+			
+			if abs(swipe_vector.x) >abs(swipe_vector.y):
+				if abs(swipe_vector.x) >  _swipe_threshold:
+					if swipe_vector.x > 0:
+						#swipe vers la droite -> on recule d'une case
+						_scroll_camera(-1)
+					else:
+						#swipe vers la gauche, on avance
+						_scroll_camera(+1)
+						
 func _scroll_camera(direction: int) -> void:
 	if square_positions.is_empty():
 		return
