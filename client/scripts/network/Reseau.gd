@@ -169,6 +169,7 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 		3: # JOIN_LOBBY
 			if not erreur:
 				var lobby_data = data
+				Global.number_turn_max = data.get("numberTurn",-1)
 				print("Lobby rejoint ! Joueurs : ", lobby_data)
 				print(data.get("mapID", 0))
 				var map_name = int(data.get("mapID", 0))

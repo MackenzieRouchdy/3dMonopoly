@@ -71,7 +71,10 @@ func _on_intro_animation_finished():
 func _update_tour_label() -> void:
 	if not tour_label:
 		return
-	tour_label.text = "Tours restants : %d" % Global.number_turn
+	if Global.number_turn_max == -1:
+		tour_label.text = "Tours restants : %d" % Global.number_turn
+	else:
+		tour_label.text = "Tours restants : %d / %d" % [Global.number_turn, Global.number_turn_max]
 
 	if intro_en_cours:
 		return  # pas d'animation pendant l'intro
