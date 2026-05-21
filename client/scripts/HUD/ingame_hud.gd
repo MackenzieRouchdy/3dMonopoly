@@ -249,7 +249,7 @@ func _setup_patrimoine_labels() -> void:
 
 		var lbl := Label.new()
 		lbl.text = "Net : -- M"
-		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_font_size_override("font_size", 16)
 		lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.1))
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
