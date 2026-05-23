@@ -132,6 +132,7 @@ func setup_money_labels(players: Array, labels: Array):
 			# On initialise la valeur réelle au départ
 			player_money_values[id] = Global.argent_depart 
 			labels[i].text = str(Global.argent_depart) + " M"
+
 func update_money(client_id: int, delta: int):
 	# 1. ATTENTE : Si déjà en cours, on attend la frame suivante
 	while _is_updating:
@@ -260,6 +261,8 @@ var _current_prop_house_price = 0
 func show_popup_maison(prop_id: int):
 	_maison_property_id = prop_id
 	_maisons_actuelles = Global.maisons_proprietes.get(prop_id, 0)
+	if _maisons_actuelles >= 5: #fix pour éviter de mettre le popup si on ne peut plus acheter de maisons du tout (hotel déjà présent)
+		return
 	_maison_compteur = 0
 	var prop = GameData.PROPERTIES.get(prop_id, {})
 	label_nom_maison.text = prop.get("name", "???")

@@ -22,7 +22,7 @@ var select_classe: int
 var classe1: Array = []
 var classe2: Array = []
 var classe3: Array = []
-#nom de la map à load
+
 var number_turn: int = 999
 var number_turn_max: int = 999
 var current_map_name: String = "Map1" # Valeur par défaut pour éviter les crashs
