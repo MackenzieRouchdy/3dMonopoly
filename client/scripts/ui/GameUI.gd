@@ -215,12 +215,13 @@ func set_controls(can_roll: bool, can_end: bool):
 	else:
 		_stop_timer()
 
-func show_popup(type: String, data = null):
+func show_popup(type: String, data = null,current_player_id = -1):
 	if not popups.has(type):
 		return
 
 	if type == "achat":
 		popups.achat.show_property(data)
+			
 	elif type  == "chance":
 		popups[type].show_card(data)
 	elif type == "community":
