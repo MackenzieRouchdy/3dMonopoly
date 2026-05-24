@@ -30,8 +30,7 @@ func play(go_pos: Vector3) -> void:
 	_spawn_floating_text(go_pos)
 	
 	await get_tree().create_timer(flash_duration + 0.5).timeout
-	SoundManager.play_depart()
-
+	
 	finished.emit()
 
 
@@ -101,6 +100,7 @@ func _spawn_particles(pos: Vector3) -> void:
 		)
 
 func _spawn_floating_text(pos: Vector3) -> void:
+	SoundManager.play_depart()
 	var label := Label3D.new()
 	label.text                 = "+200M"
 	if Global.classe3.has(Global.current_client_id):

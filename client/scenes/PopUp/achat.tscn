@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://11y5av0brdb1"]
 
 [ext_resource type="Script" uid="uid://bkbx4qhonbvcu" path="res://scripts/PopUp/achat.gd" id="2_pbboa"]
-[ext_resource type="Texture2D" uid="uid://bfpptpvd3hsu7" path="res://ressource/logo/greenbuy_popup.png" id="2_ychxe"]
+[ext_resource type="Texture2D" uid="uid://cq138xinkjmlr" path="res://design_raw/ui_ux/PopUp/Construction_Maison/fond achat.png" id="2_ychxe"]
 [ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="3_48iiv"]
 [ext_resource type="Texture2D" uid="uid://dk6grdk2tllfu" path="res://ressource/logo/renttable_popup.png" id="4_4g0al"]
-[ext_resource type="Texture2D" uid="uid://pf5avoyww7xy" path="res://ressource/panel-border-029.png" id="4_b0xyq"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="5_83o0t"]
-[ext_resource type="Texture2D" uid="uid://bk04jdjw1pow6" path="res://ressource/logo/buy_or_cancel_button.png" id="5_yorna"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="6_83o0t"]
 [ext_resource type="Texture2D" uid="uid://7gakf8rtfwu8" path="res://design_raw/textures_sources/output-onlinepngtools.png" id="6_pbboa"]
 [ext_resource type="Texture2D" uid="uid://kh814h2oo3s4" path="res://design_raw/textures_sources/output-onlinepngtools (1).png" id="7_48iiv"]
 [ext_resource type="Texture2D" uid="uid://b3xc1ri34a1rp" path="res://design_raw/textures_sources/output-onlinepngtools (3).png" id="8_b0xyq"]
@@ -27,12 +26,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pq5cr"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nvoje"]
-texture = ExtResource("4_b0xyq")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 20.0
-texture_margin_bottom = 20.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jgm05"]
 
 [node name="Pannel" type="Panel" unique_id=717188841]
 custom_minimum_size = Vector2(520, 450)
@@ -51,6 +45,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_83o0t")
 script = ExtResource("2_pbboa")
 
 [node name="Fond" type="ColorRect" parent="." unique_id=1651370261]
+visible = false
 custom_minimum_size = Vector2(520, 380)
 layout_mode = 0
 offset_right = 520.0
@@ -58,6 +53,7 @@ offset_bottom = 445.0
 color = Color(0.011764706, 0.011764706, 0.011764706, 0.627451)
 
 [node name="Banderole_color" type="ColorRect" parent="." unique_id=86701763]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 1
 anchors_preset = 10
@@ -90,6 +86,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ychxe")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="BuyPropertyPopup" unique_id=2003486648]
 layout_mode = 1
@@ -146,6 +143,7 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yorna")
 
 [node name="Frame" type="TextureRect" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable" unique_id=477689600]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,7 +278,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/AcheterControl" unique_id=1337057517]
 layout_mode = 1
@@ -312,7 +312,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyPropertyPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/PasserControl" unique_id=1088258896]
 layout_mode = 1
@@ -381,6 +383,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ychxe")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="BuyGarePopup" unique_id=1048144213]
 layout_mode = 1
@@ -443,6 +446,7 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_an7kn")
 
 [node name="Frame" type="TextureRect" parent="BuyGarePopup/MarginContainer/VBoxContainer/RentTable" unique_id=140804922]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -554,7 +558,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/AcheterControl" unique_id=205609101]
 layout_mode = 1
@@ -595,7 +601,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyGarePopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/PasserControl" unique_id=2118901707]
 layout_mode = 1
@@ -643,6 +651,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ychxe")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieEauPopup" unique_id=939789258]
 layout_mode = 1
@@ -706,6 +715,7 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jl4b0")
 
 [node name="Frame" type="TextureRect" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable" unique_id=1282038507]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -793,7 +803,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/AcheterControl" unique_id=1103313520]
 layout_mode = 1
@@ -834,7 +846,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyCompagnieEauPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/PasserControl" unique_id=1052792949]
 layout_mode = 1
@@ -882,6 +896,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ychxe")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="BuyCompagnieElecPopup" unique_id=819184394]
 layout_mode = 1
@@ -942,9 +957,10 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxTexture_nvoje")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jgm05")
 
 [node name="Frame" type="TextureRect" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable" unique_id=1966036114]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1031,7 +1047,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/AcheterControl" unique_id=892177977]
 layout_mode = 1
@@ -1072,7 +1090,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_yorna")
+texture_normal = ExtResource("6_83o0t")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="BuyCompagnieElecPopup/MarginContainer/VBoxContainer/RentTable/MarginContainer/Hbox/ButtonsRow/VBoxContainer/PasserControl" unique_id=549927925]
 layout_mode = 1

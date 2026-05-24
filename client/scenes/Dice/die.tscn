@@ -102,5 +102,5 @@ animations = [{
 
 [node name="Die" type="AnimatedSprite2D" unique_id=1537685010]
 sprite_frames = SubResource("SpriteFrames_85j3g")
-animation = &"rolling"
+animation = &"static"
 script = ExtResource("2_muu1c")

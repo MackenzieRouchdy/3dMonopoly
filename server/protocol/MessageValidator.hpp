@@ -13,4 +13,5 @@ private:
     static bool validateAuth(const Message& msg);    // mainID = 1
     static bool validateLobby(const Message& msg);   // mainID = 2
     static bool validateGame(const Message& msg);    // mainID = 3
+    static bool validateEndGame(const Message& msg); // mainID = 5
 };

@@ -4,13 +4,20 @@
 #include "IMatchState.hpp"
 #include "IObserver.hpp"
 #include "EColorGroup.hpp"
+#include "Message.hpp"
 #include "json.hpp"
 #include <memory>
 #include <vector>
 #include <string>
-#include <StateFinished.hpp>
+#include "StateFinished.hpp"
+#include <queue>
 
 using json = nlohmann::json;
+
+struct RefreshResult {
+    std::vector<int> newlyEliminated;
+    bool turnChanged = false;
+};
 
 class Match {
 private:
@@ -21,8 +28,8 @@ private:
     int clientOwnerId; 
     int mapID;
     int numberTurn;
-    int currentTurn = 0;
     int moneyStart;
+    std::vector<int> pendingLeavers;
 
     IOwnableTile& getProperty(int propertyID);
     const IOwnableTile& getProperty(int propertyID) const ;
@@ -48,6 +55,7 @@ public:
     // Lobby Actions
     void removePlayer(int clientID);
     std::vector<int> getAllClientID();
+    std::vector<int> getActivePlayerIDs();
     void removePlayerMoney(int clientID, int money);
     void setPlayerReady(int clientID);
     void setPlayerReadyToStartGame(int clinetID);
@@ -67,17 +75,22 @@ public:
     void nextTurn();
     void addHouseToProperty(int propertyID, int totalHouses);
     void resetAllPlayersReady();   
-    void giveGetOutOfJailCard(int clientID, int cardID);
+    void givePlayerCard(int clientID, int cardID);
     void incrementDoubleCount(int clientID);
     void removePlayerCard(int playerId, int cardId);
     void beginTurn();
-    void refreshMatchState();
+    void incrementPlayerTurn(int clientID);
+    RefreshResult refreshMatchState(bool processLeavers = false);
+    void queuePlayerLeaver(int clientID);
+    void setPlayerLeft(int clientID);
+    json getLeaderboard() const;
 
     // Validation & Helpers
     bool hasPlayer(int playerId) const;
     bool isCurrentPlayer(int playerId) const;
     bool isPlayerActive(int playerId) const;
     bool isPlaying() const;
+    bool isFinished() const;
     bool isValidPropertyId(int propertyId) const;
     bool playerOwnsProperty(int playerId, int propertyId) const;
     bool playerOwnsFullColorGroup(int playerId, int propertyId) const;
@@ -125,6 +138,7 @@ public:
     GameState::TurnPhase getTurnPhase() const;
     const std::vector<std::unique_ptr<IPlayer>>& getPlayers() const;
     const std::vector<std::shared_ptr<ITile>>& getBoard() const;
+    int getTurnNumber() const;
 
     // Setters
     void setState(std::unique_ptr<IMatchState> newState);

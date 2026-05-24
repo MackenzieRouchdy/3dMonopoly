@@ -6,6 +6,7 @@
 #include "StatePlaying.hpp"
 #include "GameState.hpp"
 #include <algorithm>
+#include <climits>
 
 #ifdef TEST_MODE
 int  Match::forcedCardID  = -1;
@@ -32,6 +33,17 @@ void Match::removePlayer(int clientID) {
         if (!players.empty()) {
             clientOwnerId = players.front()->getId();
         }
+    }
+}
+
+void Match::queuePlayerLeaver(int clientID) {
+    pendingLeavers.push_back(clientID);
+}
+
+void Match::setPlayerLeft(int clientID) {
+    if (hasPlayer(clientID)) {
+        gameState.getPlayer(clientID).setLeftGame(true);
+        gameState.getPlayer(clientID).setEliminated(true);
     }
 }
 
@@ -86,6 +98,19 @@ std::vector<int> Match::getAllClientID() {
     return result;
 }
 
+std::vector<int> Match::getActivePlayerIDs() {
+    std::vector<int> result;
+    const std::vector<std::unique_ptr<IPlayer>>& playerList = gameState.getPlayers();
+
+    for (const auto& p : playerList) {
+        if (!p->getHasLeftGame()) {
+            result.push_back(p->getId());
+        }
+    }
+
+    return result;
+}
+
 void Match::removePlayerMoney(int clientID, int money) {
     gameState.getPlayer(clientID).removeMoney(money);
 }
@@ -101,7 +126,7 @@ void Match::setPlayerReadyToStartGame(int clientID) {
 bool Match::areAllPlayersReady() const {
     const auto& playerList = gameState.getPlayers();
     for (const auto& p : playerList) {
-        if (!p->checkIsReady()) {
+        if (!p->getIsEliminated() && !p->checkIsReady()) {
             return false;
         }
     }
@@ -112,7 +137,7 @@ bool Match::areAllPlayersReady() const {
 bool Match::areAllPlayersReadyToPlay() const {
     const auto& playerList = gameState.getPlayers();
     for (const auto& p : playerList) {
-        if (!p->checkIsReadyToStartGame()) {
+        if (!p->getIsEliminated() && !p->checkIsReadyToStartGame()) {
             return false;
         }
     }
@@ -128,6 +153,8 @@ void Match::start() {
     if (dynamic_cast<StateWaiting*>(state.get()) == nullptr) {
         return;
     }
+
+    gameState.mixPlayers();
 
     setState(std::make_unique<StatePlaying>());
 }
@@ -235,8 +262,11 @@ void Match::incrementTurnsInJail(int clientID) {
     gameState.getPlayer(clientID).incrementTurnsInJail();
 }
 
+void Match::incrementPlayerTurn(int clientID) {
+    gameState.getPlayer(clientID).incrementTurnCount();
+}
+
 void Match::nextTurn() {
-    currentTurn++;
     gameState.nextTurn();
 }
 
@@ -331,7 +361,7 @@ void Match::incrementDoubleCount(int clientID) {
     gameState.getPlayer(clientID).incrementDoubleCount();
 }
 
-void Match::giveGetOutOfJailCard(int clientID, int cardID) {
+void Match::givePlayerCard(int clientID, int cardID) {
     gameState.getPlayer(clientID).getCards().push_back(cardID);
 }
 
@@ -376,6 +406,11 @@ bool Match::isPlayerActive(int playerId) const
 bool Match::isPlaying() const
 {
     return dynamic_cast<StatePlaying*>(state.get()) != nullptr;
+}
+
+bool Match::isFinished() const
+{
+    return dynamic_cast<StateFinished*>(state.get()) != nullptr;
 }
 
 bool Match::isValidPropertyId(int propertyId) const
@@ -477,8 +512,7 @@ bool Match::isPlayerOnProperty(int playerId, int propertyId) const {
 }
 
 bool Match::isValidCardId(int cardId) const {
-    const auto& cards = gameState.getCards();
-    return cardId >= 0 && cardId < static_cast<int>(cards.size());
+    return (100 <= cardId && cardId <= 104) || (200 <= cardId && cardId <= 204);
 }
 
 bool Match::isWaiting() const
@@ -537,30 +571,140 @@ bool Match::isGameFinishedCondition() const {
     return activePlayers <= 1;
 }
 
-void Match::refreshMatchState() {
+RefreshResult Match::refreshMatchState(bool processLeavers) {
+    RefreshResult result;
     const auto& players = gameState.getPlayers();
     const auto& board = gameState.getBoard();
+    int currentPlayerBefore = getCurrentPlayerID();
+
+    if (processLeavers) {
+        for (int leaverId : pendingLeavers) {
+            if (hasPlayer(leaverId)) {
+                IPlayer& p = gameState.getPlayer(leaverId);
+                p.setEliminated(true);
+                p.setLeftGame(true);
+            }
+        }
+        pendingLeavers.clear();
+    }
 
     for (const auto& player : players) {
-        if (player->isBankrupt()) {
+        if (player->isBankrupt() && !player->getIsEliminationHandled()) {
+            result.newlyEliminated.push_back(player->getId());
+            player->setEliminationHandled(true);
+
+            if (player->getId() == currentPlayerBefore) {
+                result.turnChanged = true;
+            }
+
+            // Calculate rank: number of players alive yet + 1
+            int aliveCount = 0;
+            for (const auto& p : players) {
+                if (!p->isBankrupt()) {
+                    aliveCount++;
+                }
+            }
+            player->setRank(aliveCount + 1);
+
             // Give properties back to the bank and remove houses
+            int finalNetWorth = player->getMoney();
             for (auto& tile : board) {
                 if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
                     if (ownable->getOwnerId() == player->getId()) {
+                        finalNetWorth += ownable->getPrice();
                         ownable->setOwnerId(-1);
                         if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            finalNetWorth += street->getHouseCount() * street->getHousePrice();
                             street->resetHouseCount();
                         }
                     }
                 }
             }
+            player->setNetWorth(finalNetWorth);
         }
     }
 
-    bool turnsFinished = (numberTurn > 0 && currentTurn >= numberTurn);
+    if (result.turnChanged && !isGameFinishedCondition()) {
+        setTurnPhase(GameState::TurnPhase::WAITING_NEXT_TURN_READY);
+    } else {
+        result.turnChanged = false;
+    }
+
+    bool turnsFinished = (numberTurn > 0);
+    if (turnsFinished) {
+        for (const auto& player : players) {
+            if (!player->getIsEliminated() && player->getTurnCount() < numberTurn) {
+                turnsFinished = false;
+                break;
+            }
+        }
+    }
+
     if (isGameFinishedCondition() || turnsFinished) {
         setState(std::make_unique<StateFinished>());
     }
+
+    return result;
+}
+
+json Match::getLeaderboard() const {
+    const auto& players = gameState.getPlayers();
+    const auto& board = gameState.getBoard();
+
+    struct PlayerScore {
+        int clientID;
+        std::string username;
+        int money;
+        int netWorth;
+        bool isBankrupt;
+    };
+
+    std::vector<PlayerScore> scores;
+    for (const auto& p : players) {
+        int nw = 0;
+        if (p->getIsEliminationHandled()) {
+            nw = p->getNetWorth();
+        } else {
+            nw = p->getMoney();
+            for (const auto& tile : board) {
+                if (auto ownable = std::dynamic_pointer_cast<IOwnableTile>(tile)) {
+                    if (ownable->getOwnerId() == p->getId()) {
+                        nw += ownable->getPrice();
+                        if (auto street = std::dynamic_pointer_cast<StreetTile>(ownable)) {
+                            nw += street->getHouseCount() * street->getHousePrice();
+                        }
+                    }
+                }
+            }
+        }
+        scores.push_back({p->getId(), p->getName(), p->getMoney(), nw, p->isBankrupt()});
+    }
+
+    std::sort(scores.begin(), scores.end(), [&](const PlayerScore& a, const PlayerScore& b) {
+        if (a.isBankrupt != b.isBankrupt) {
+            return !a.isBankrupt;
+        }
+        if (a.isBankrupt) {
+            int rankA = gameState.getPlayer(a.clientID).getRank();
+            int rankB = gameState.getPlayer(b.clientID).getRank();
+            if (rankA != rankB && rankA != 0 && rankB != 0) {
+                return rankA < rankB;
+            }
+        }
+        return a.netWorth > b.netWorth;
+    });
+
+    json classement = json::array();
+    for (size_t i = 0; i < scores.size(); ++i) {
+        classement.push_back({
+            {"rank", (int)(i + 1)},
+            {"clientID", scores[i].clientID},
+            {"username", scores[i].username},
+            {"netWorth", scores[i].netWorth}
+        });
+    }
+
+    return classement;
 }
 
 bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
@@ -569,4 +713,14 @@ bool Match::ownerHasAllPropertyColors(int playerId, EColorGroup color) const {
 
 bool Match::getPlayerHasRolledDouble(int clientID) const {
     return getDoubleCount(clientID) > 0;
+}
+
+int Match::getTurnNumber() const {
+    int min = INT_MAX;
+
+    for (const auto& p : gameState.getPlayers())
+        if (p->getTurnCount() < min && !p->getIsEliminationHandled())
+            min = p->getTurnCount();
+    
+    return (min == INT_MAX) ? 0 : min;
 }

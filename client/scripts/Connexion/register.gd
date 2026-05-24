@@ -1,7 +1,7 @@
 extends Control
 
-@onready var username_input = %PseudoEdit
-@onready var password_input = %PasswordEdit
+@onready var username_input = %inputPseudo
+@onready var password_input = %inputPassword
 @onready var error_label: Label = get_node_or_null("../../Error")
 
 func _ready():
@@ -48,3 +48,7 @@ func _on_btn_create_account_pressed():
 func _on_register_echec():
 	error_label.text= "NOM D UTILISATEUR DÉJÀ UTILISÉ"
 	SoundManager.play_clique_negatif()
+
+
+func _on_join_button_pressed() -> void:
+	pass # Replace with function body.

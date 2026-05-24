@@ -1,7 +1,7 @@
 extends Control
 
-@onready var username_input = %PseudoEdit
-@onready var password_input = %PasswordEdit
+@onready var username_input = %inputPseudo
+@onready var password_input = %inputPassword
 @onready var error_label: Label = get_node_or_null("../../Error")
 func _ready():
 	Reseau.login_reussi.connect(_on_login_confirme)
@@ -63,4 +63,8 @@ func _on_login_echec():
 
 
 func _on_btn_create_account_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_pressed() -> void:
 	pass # Replace with function body.

@@ -10,6 +10,7 @@ extends Control
 
 
 func _ready() -> void:
+	Global._reset()
 	if Global.my_username != "":
 		pseudo_label.text = Global.my_username
 
@@ -21,6 +22,9 @@ func _ready() -> void:
 	confirm_btn.pressed.connect(_on_confirm_join_pressed)
 
 
+	
+
+	return
 # --- CREER UNE PARTIE ---
 
 func _on_create_game_pressed() -> void:

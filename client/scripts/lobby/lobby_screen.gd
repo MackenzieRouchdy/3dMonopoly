@@ -1,9 +1,9 @@
 extends Control
 
 # ====================== RÉFÉRENCES UI ======================
-@onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameCodeSection/CodeValue
-@onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer/TurnValue
-@onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
+@onready var code_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameCodeSection/CodeValue
+@onready var turn_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameSettings/HBoxContainer/TurnValue
+@onready var money_value: Label = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/GameSettings/HBoxContainer2/MoneyValue
 
 const ICON_CLASSE_1 = preload("res://design_raw/ui_ux/voleur_classe.png")
 const ICON_CLASSE_2 = preload("res://design_raw/ui_ux/double_classe.png")
@@ -43,11 +43,11 @@ const ICON_CLASSE_3 = preload("res://design_raw/ui_ux/case_depart_classe.png")
 	$"MainPanel/MarginContainer/Content/PlayerClass/MarginContainer/VBoxContainer/Classe 3"
 ]
 
-@onready var rdy_button: TextureButton = $MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Rdy
+@onready var rdy_button: Button = $MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/rdy
 
 # ====================== VARIABLES DE GESTION ======================
 var ready_players: Dictionary = {} # clientID (int) -> bool
-var selected_color = Color(1.0, 0.9, 0.0, 0.9)
+var selected_color = Color(1.0, 0.9, 0.0, 0.55)
 var idle_color = Color(1.0, 0.9, 0.0, 0.0)
 var is_launching: bool = false
 # ====================== INITIALISATION ======================
@@ -55,7 +55,6 @@ var is_launching: bool = false
 
 func _ready() -> void:
 	print("🚀 LobbyScreen chargée - Synchronisation avec Global")
-	
 	# 1. On initialise le dictionnaire local ready_players à partir de Global
 	ready_players.clear()
 	for p in Global.lobby_players:
@@ -64,7 +63,7 @@ func _ready() -> void:
 	
 	# 2. Mise à jour des textes (Code, Tours, Argent)
 	code_value.text = str(Global.current_match_id) if Global.current_match_id != -1 else "-----"
-	turn_value.text = "Illimité" if Global.number_turn == 999 or Global.number_turn == -1 else str(Global.number_turn) + " tours"
+	turn_value.text = "Illimité" if Global.number_turn_max == 999 or Global.number_turn_max == -1 else str(Global.number_turn_max) + " tours"
 	money_value.text = str(Global.argent_depart) + " M"
 	
 	# 3. Connexion des signaux pour les mises à jour EN DIRECT (pendant qu'on est sur l'écran)
@@ -84,7 +83,7 @@ func _ready() -> void:
 	
 	# 5. On vérifie si par hasard tout le monde est déjà prêt
 	_check_launch_condition()
-	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
+	$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.hide()
 
 	
 func _setup_avatar_formats() -> void:
@@ -107,6 +106,9 @@ func setup_lobby_from_server(data: Dictionary) -> void:
 	Global.classe3.clear()
 	ready_players.clear()
 	
+	
+	
+
 	# 2. Récupération de la liste des joueurs (Structure : data -> players)
 	var players_list = []
 	if data.has("data") and data["data"].has("players"):
@@ -124,7 +126,7 @@ func setup_lobby_from_server(data: Dictionary) -> void:
 		var is_rdy = bool(p.get("ready", false))
 		var class_id = int(p.get("classID", 0))
 		var username = p.get("username", "Inconnu")
-		
+
 		# Ajout à la liste globale des joueurs
 		Global.lobby_players.append({
 			"clientID": c_id,
@@ -246,9 +248,11 @@ func _on_joueur_ready(c_id_float, class_id_float = 0) -> void:
 # ====================== ACTIONS ET LANCEMENT ======================
 func _on_rdy_button_pressed() -> void:
 	if Global.select_classe == 0:
-		$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.show()
+		SoundManager.play_clique_negatif()
+		$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.show()
 		return
-	$MainPanel/MarginContainer/Content/Info/InfoPanel/MarginContainer/Control/Erreur.hide()
+	$MainPanel/MarginContainer/Content/Info/MarginContainer/InfoPanel/MarginContainer/Erreur.hide()
+	SoundManager.play_clique()
 
 	var request = {
 		"mainID": 2,
@@ -298,10 +302,14 @@ func _launch_game() -> void:
 
 	is_launching = true
 	print("🚀 TOUS PRÊTS : LANCEMENT...")
-	await tree.create_timer(5.0).timeout
+	await tree.create_timer(3.0).timeout
 	Global.joueurs.clear()
-	for p in Global.lobby_players:
-		Global.joueurs.append(int(p.clientID))
+	Global.player_color_index.clear()
+	for i in range(Global.lobby_players.size()):
+		var cid : int = int(Global.lobby_players[i].clientID)
+		Global.joueurs.append(cid)
+		Global.player_color_index[cid] = i  # couleur permanente, jamais modifiée
+	Global.number_turn = 0
 	
 	# Utilisation de deferred pour laisser le temps au réseau de finir ses calculs
 	
@@ -341,3 +349,6 @@ func _cleanup_lobby_data() -> void:
 	Global.classe2.clear()
 	Global.classe3.clear()
 	ready_players.clear()
+	
+	
+# ====================== FONCTION CLEANER ======================

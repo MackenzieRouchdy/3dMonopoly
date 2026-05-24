@@ -5,6 +5,7 @@
 
 namespace Monopoly::Lobby {
     void CmdLeaveLobby::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdLeaveLobby] Client " << msg.clientID << " is leaving the lobby." << std::endl;
         json response;
         json responseServerPush;
         std::vector<int> otherPlayers;
@@ -24,8 +25,10 @@ namespace Monopoly::Lobby {
 
             // If the match is empty, delete it
             if (otherPlayers.empty()) {
+                std::cout << "[CmdLeaveLobby] Match is now empty, deleting match." << std::endl;
                 mm->deleteMatch(msg.data.at("matchID"));
             } else {
+                std::cout << "[CmdLeaveLobby] Notifying " << otherPlayers.size() << " other players." << std::endl;
                 json payload = {
                     {"clientID", msg.clientID}
                 };

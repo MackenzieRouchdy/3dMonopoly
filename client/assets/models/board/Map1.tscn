@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qujxncmpfu14"]
 
-[ext_resource type="PackedScene" uid="uid://c37lpfief23u" path="res://assets/models/board/classic_map.glb" id="1_rcs2m"]
+[ext_resource type="PackedScene" uid="uid://dfyku5du8381b" path="res://assets/models/board/classic_map.glb" id="1_rcs2m"]
 [ext_resource type="PackedScene" uid="uid://ddiiwpuvuwu3h" path="res://assets/models/board/plateau.tscn" id="2_yvngc"]
 [ext_resource type="Script" uid="uid://de8h0p41ok4xk" path="res://assets/models/board/map_dimensions.gd" id="3_gls3x"]
 
@@ -154,16 +154,17 @@ _data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.034, 0, -12.972)
 
 [node name="Camera3D2" type="Camera3D" parent="." index="0" unique_id=1957926931]
-transform = Transform3D(-1, 2.8028868e-08, -8.280773e-08, 0, 0.94721, 0.32061288, 8.742278e-08, 0.32061288, -0.94721, -8.5, 7.1, -17)
+transform = Transform3D(-1, 2.8028865e-08, -8.280772e-08, 0, 0.9472099, 0.32061285, 8.742278e-08, 0.32061285, -0.9472099, -8.5, 7.1, -17)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1170038219]
 libraries/ = SubResource("AnimationLibrary_ek1l5")
 
-[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=348361845]
+[node name="Lobby_modern__-311_57_-1266_to_-257_255_-1212" parent="." index="2" unique_id=1634265379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.052399, 0.41571283, 5.994647)
 
 [node name="Boardlight" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="0" unique_id=1631535247]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.06448269, 10.344795, 0.5922549)
+visible = false
 light_color = Color(0.69411767, 0.9019608, 0.15294118, 1)
 light_energy = 11.692
 light_volumetric_fog_energy = 0.0
@@ -173,21 +174,25 @@ spot_angle = 78.56
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="1" unique_id=1477915076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.302618, 5.3230176, 0.16899252)
+visible = false
 light_color = Color(0.8277133, 0.7586503, 0.023385385, 1)
 light_energy = 5.744
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="2" unique_id=658342226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.890467, 5.3230176, 0.16899252)
+visible = false
 light_color = Color(0.09803922, 0.7882353, 0.5137255, 1)
 light_energy = 5.74
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="3" unique_id=1888201485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309381, 5.3230176, -20.493818)
+visible = false
 light_color = Color(0.28627452, 1, 1, 1)
 light_energy = 2.868
 
 [node name="SpotVert" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="4" unique_id=242753873]
 transform = Transform3D(-4.371139e-08, 0.94608533, -0.32391748, 0, -0.32391748, -0.94608533, -1, -4.1354703e-08, 1.4158883e-08, 14.139747, 4.7831717, 0.88311887)
+visible = false
 light_color = Color(0.09803922, 0.7882353, 0.5137255, 1)
 light_energy = 10.0
 light_indirect_energy = 0.0
@@ -197,6 +202,7 @@ spot_range = 19.423212
 
 [node name="Spot jaune" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="5" unique_id=2137932167]
 transform = Transform3D(0.07323816, -0.9435447, 0.3230475, -2.8317759e-08, -0.32391742, -0.9460854, 0.9973145, 0.06928954, -0.023723137, -14.033367, 4.7831717, 0.5647285)
+visible = false
 light_color = Color(0.827451, 0.75686276, 0.023529412, 1)
 light_energy = 10.0
 light_indirect_energy = 0.0
@@ -206,6 +212,7 @@ spot_range = 24.966623
 
 [node name="Spot bleu" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="6" unique_id=485761537]
 transform = Transform3D(-1, -8.742278e-08, 0, 2.8317757e-08, -0.3239174, -0.9460854, 8.270941e-08, -0.9460854, 0.3239174, 0.74975514, 4.7831717, -13.702765)
+visible = false
 light_color = Color(0.28627452, 1, 1, 1)
 light_energy = 10.0
 light_indirect_energy = 0.0
@@ -215,6 +222,7 @@ spot_range = 24.966623
 
 [node name="Spot bleu2" type="SpotLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="7" unique_id=1585548945]
 transform = Transform3D(0.98325497, -0.17241028, 0.059029255, 2.8317759e-08, -0.3239174, -0.9460854, 0.18223546, 0.93024313, -0.31849334, 0.9985554, 4.2044864, 13.446683)
+visible = false
 light_energy = 10.0
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
@@ -223,6 +231,7 @@ spot_range = 24.966623
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="Lobby_modern__-311_57_-1266_to_-257_255_-1212" index="8" unique_id=1277915064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.309381, 5.3230176, 20.261553)
+visible = false
 light_energy = 5.74
 
 [node name="plateau_gen" parent="." index="3" unique_id=306472077 instance=ExtResource("2_yvngc")]

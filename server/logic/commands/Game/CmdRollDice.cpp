@@ -11,6 +11,7 @@ namespace Monopoly::Game {
 #endif
 
     void CmdRollDice::execute(Match* match, const Message& msg, std::vector<IObserver*> obs) {
+        std::cout << "[CmdRollDice] Executing for Client: " << msg.clientID << std::endl;
         try {
             // Initialize Random Number Generator
             std::srand(std::time(nullptr));
@@ -42,25 +43,48 @@ namespace Monopoly::Game {
                 applyConsequences(match, msg.clientID, d1, d2, &cardID);
 
             match->setTurnPhase(nextPhase);
-            match->refreshMatchState();
+            RefreshResult refresh = match->refreshMatchState();
+            std::vector<int> eliminated = refresh.newlyEliminated;
 
-            json payload = {
+            std::vector<int> allPlayers = match->getActivePlayerIDs();
+            json responseServerPush = MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, {
                 {"clientID", msg.clientID},
                 {"dice1", d1},
                 {"dice2", d2},
                 {"card", cardID}
-            };
-
-            std::cout << "[SERVER DEBUG] Player money " << match->getPlayerMoney(msg.clientID) << std::endl;
-
-            json responseServerPush =
-                MessageBuilder::buildServerPush(Codes::EventType::DICE_ROLLED, payload);
-
-            std::vector<int> asker = {msg.clientID};
-            std::vector<int> allPlayers = match->getAllClientID();
+            });
 
             for (IObserver* o : obs) {
                 o->update(responseServerPush, allPlayers);
+
+                if (!eliminated.empty()) {
+                    json elimMsg = MessageBuilder::buildServerPush(Codes::EventType::PLAYER_ELIMINATED, {{"clientID", eliminated}});
+                    o->update(elimMsg, allPlayers);
+                }
+
+                if (refresh.turnChanged) {
+                    match->nextTurn();
+                    match->beginTurn();
+                    json turnMsg = MessageBuilder::buildServerPush(Codes::EventType::TURN_CHANGED,
+                        {
+                            {"currentClientID", match->getCurrentPlayerID()},
+                            {"nb_turn", match->getTurnNumber()}
+                        }
+                    );
+                    o->update(turnMsg, allPlayers);
+                }
+            }
+
+            if (match->isFinished()) {
+                json leaderboard = match->getLeaderboard();
+                json endPayload = {
+                    {"winnerID", leaderboard[0]["clientID"]},
+                    {"classement", leaderboard}
+                };
+                json endMsg = MessageBuilder::buildServerPush(Codes::EventType::GAME_ENDED, endPayload);
+                for (IObserver* o : obs) {
+                    o->update(endMsg, allPlayers);
+                }
             }
 
         } catch (const std::exception& e) {
@@ -123,6 +147,9 @@ namespace Monopoly::Game {
         int oldPos = match->getPlayerPosition(clientID);
         int newPos = (oldPos + d1 + d2) % 40;
 
+        std::cout << "[CmdRollDice] Client " << clientID << " rolled " << d1 << "+" << d2 
+                  << ". Moving from " << oldPos << " to " << newPos << std::endl;
+
         match->setLastDiceRoll(d1 + d2);
         match->setPlayerPosition(clientID, newPos);
 
@@ -131,16 +158,20 @@ namespace Monopoly::Game {
             match->triggerPassStartAbility(clientID);
         }
 
-        for (const auto& otherPlayer : match->getPlayers()) {
-            if (otherPlayer->getId() != clientID && !otherPlayer->getIsEliminated() && otherPlayer->getPosition() == newPos) {
-                match->triggerSameTileAbility(clientID, otherPlayer->getId());
+        if (newPos != 10) {
+            for (const auto& otherPlayer : match->getPlayers()) {
+                if (otherPlayer->getId() != clientID && !otherPlayer->getIsEliminated() && otherPlayer->getPosition() == newPos) {
+                    match->triggerSameTileAbility(clientID, otherPlayer->getId());
+                }
             }
         }
 
         ETileType tileType = match->getETileType(newPos);
+        std::cout << "[CmdRollDice] Tile type at position " << newPos << " is: " << (int)tileType << std::endl;
 
         if (tileType == ETileType::CHANCE || tileType == ETileType::COMMUNITY_CHEST) {
             *outCardID = match->randomCard(tileType);
+            std::cout << "[CmdRollDice] Drew card: " << *outCardID << std::endl;
             applyCardEffect(match, clientID, *outCardID);
             if (isDouble) {
                 return GameState::TurnPhase::BEFORE_ROLL;
@@ -215,7 +246,7 @@ namespace Monopoly::Game {
             match->removePlayerMoney(clientID, 150);
             break;
         case 103:
-            match->giveGetOutOfJailCard(clientID, cardID);
+            match->givePlayerCard(clientID, cardID);
             break;
         case 104:
             match->sendPlayerToJail(clientID);
@@ -231,7 +262,7 @@ namespace Monopoly::Game {
             match->removePlayerMoney(clientID, 50);
             break;
         case 203:
-            match->giveGetOutOfJailCard(clientID, cardID);
+            match->givePlayerCard(clientID, cardID);
             break;
         case 204:
             match->removePlayerMoney(clientID, 15);

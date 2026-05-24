@@ -1,6 +1,8 @@
 # sandbox_board.gd
 extends Node3D
 
+signal intro_animation_finished
+
 @onready var _camera           = $Camera3D
 @onready var _building_manager = $BuildingManager
 
@@ -15,6 +17,13 @@ const HIGHLIGHTER_SCRIPT        = preload("res://scripts/board/property_highligh
 const DAY_NIGHT_SCRIPT          = preload("res://scripts/board/day_night_cycle.gd")
 const RENT_HURT_SCRIPT          = preload("res://scripts/board/rent_hurt_effect.gd")
 
+const PLAYER_COLORS : Array = [
+	Color(0.95, 0.20, 0.20),   # Rouge
+	Color(0.20, 0.45, 0.95),   # Bleu
+	Color(0.20, 0.80, 0.30),   # Vert
+	Color(0.98, 0.82, 0.15),   # Jaune
+]
+
 var square_positions : Array[Vector3] = []
 var height_cases     : float = 1.66
 var width_cases      : float = 1.007
@@ -23,6 +32,20 @@ var _pawns         : Dictionary = {}
 var _pawn_indices  : Dictionary = {}
 var _pawn_cam_mode : bool       = false
 var _followed_id   : int        = -1
+
+# Mode "scroll libre" via la molette : on parcourt les cases sans bouger le pion.
+# Reset automatiquement dès qu'on lance les dés ou qu'on clique sur un bouton vue.
+var _scroll_active : bool = false
+var _scroll_square : int  = 0
+
+#Mode scroll libre sur mobile
+var _touch_start_pos : Vector2 = Vector2.ZERO
+var _swipe_threshold : float = 35.0  # Distance en pixels pour valider un balayage
+
+# Verrou pendant les animations (déplacement, prison, GO, hurt) : bloque le
+# scroll molette/flèches ET les boutons "Vue globale" / "Vue pion" pour éviter
+# que le joueur déplace la caméra pendant qu'une animation se déroule.
+var _animations_running : bool = false
 
 var _prison_effect = null
 var _go_effect     = null
@@ -46,6 +69,8 @@ func _ready() -> void:
 
 	setup_square_positions()
 	_building_manager.init(square_positions, width_cases, height_cases, height_land)
+	# Centre la vue globale dès maintenant (avant la cinématique).
+	_camera.set_global_view(compute_board_center())
 	#Global.joueurs = [0, 1, 2, 3]  # ← ligne à commenter pour Ethan
 	_spawn_all_pawns()
 	_spawn_prison_effect()
@@ -71,20 +96,22 @@ func _ready() -> void:
 		push_error("❌ Impossible de trouver AnimationPlayer ou Camera3D2 dans Map1")
 		_camera.make_current()
 
+	intro_animation_finished.emit()
+
 	_camera.make_current()
 	#_build_debug_ui()
 
 
 func load_map(map_name: String) -> void:
-	if int(Global.current_map_name) == 0:
-		map_name = "Map1"
-	var path     := "res://assets/models/board/" + map_name + ".tscn"
+	var path : String = "res://assets/models/board/" + Global.current_map_name + ".tscn"
 	var resource := load(path) as PackedScene
 	if resource:
 		add_child(resource.instantiate())
 	else:
 		push_warning("sandbox_board : carte introuvable : " + path)
-
+		
+		
+		
 func setup_square_positions() -> void:
 	square_positions.clear()
 	var cases_node = find_child("Cases", true, false)
@@ -112,6 +139,16 @@ func get_square_side(square_id: int) -> int:
 	if square_id <= 19: return 1
 	if square_id <= 30: return 2
 	return 3
+
+# Centre du plateau (moyenne de toutes les positions de cases) — utilisé
+# pour centrer la vue globale même si le plateau n'est pas à l'origine.
+func compute_board_center() -> Vector3:
+	if square_positions.is_empty():
+		return Vector3(-5, 0, -5)   # fallback raisonnable
+	var sum := Vector3.ZERO
+	for p in square_positions:
+		sum += p
+	return sum / square_positions.size()
 
 
 func _spawn_all_pawns() -> void:
@@ -161,6 +198,14 @@ func _spawn_pawn_for(client_id: int, player_index: int) -> void:
 
 	pawn.step_reached.connect(func(sq, cid=client_id): _on_pion_step(sq, cid))
 	pawn.movement_finished.connect(func(sq, cid=client_id): _on_pion_finished(sq, cid))
+
+	# Pseudo flottant au-dessus du pion
+	var username := "Joueur " + str(client_id)
+	for p in Global.lobby_players:
+		if int(p.get("clientID", -1)) == client_id:
+			username = p.get("username", username)
+			break
+	pawn.set_player_name(username, PLAYER_COLORS[player_index % PLAYER_COLORS.size()])
 
 	_pawns[client_id]        = pawn
 	_pawn_indices[client_id] = player_index
@@ -223,17 +268,47 @@ func on_turn_end() -> void:
 	if _day_night:
 		await _day_night.on_turn_end()
 
+## Illumine la case `sq_id` avec la couleur du joueur `client_id` pendant 1.2s.
+## Fire-and-forget : ne pas attendre le retour.
+func flash_destination(sq_id: int, client_id: int, duration: float = 1.2) -> void:
+	if _highlighter == null:
+		return
+	var idx   : int   = Global.player_color_index.get(client_id, 0)
+	var color : Color = PLAYER_COLORS[idx % PLAYER_COLORS.size()]
+	_highlighter.flash_square_temp(sq_id, color, duration)
+
 
 func camera_vue_globale() -> void:
+	if _animations_running:
+		return
 	_pawn_cam_mode = false
-	_camera.set_global_view()
+	_scroll_active = false   # casse le mode scroll molette si actif
+	_camera.set_global_view(compute_board_center())
 
 func camera_vue_pion() -> void:
-	_pawn_cam_mode = true
-	if _followed_id in _pawns:
-		var pawn = _pawns[_followed_id]
-		var sq : int = pawn.current_square
+	if _animations_running:
+		return
+	_pawn_cam_mode = true          # on garde le flag pour les futurs déplacements
+	_scroll_active = false
+
+	var target_id : int = Global.current_client_id if _pawns.has(Global.current_client_id) else _followed_id
+	if target_id in _pawns:
+		_followed_id = target_id
+		var sq = _pawns[target_id].current_square
+		_camera.focus_on_square(square_positions[sq], get_square_side(sq))   # ← utilise focus_on_square
+
+# Recadre la caméra sur le joueur indiqué (utilisé avant le lancer de dés
+# notamment, et comme retour à la normale après un scroll molette).
+func focus_camera_on_player(client_id: int) -> void:
+	if not _pawns.has(client_id):
+		return
+	_followed_id = client_id
+	_scroll_active = false
+	var sq : int = _pawns[client_id].current_square
+	if _pawn_cam_mode:
 		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+	else:
+		_camera.focus_on_square(square_positions[sq], get_square_side(sq))
 
 func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 	if not _pawns.has(client_id):
@@ -241,10 +316,16 @@ func move_pion(client_id: int, from_sq: int, to_sq: int) -> void:
 		return
 	var pawn = _pawns[client_id]
 	_followed_id = client_id
+	# Tout déplacement annule un éventuel scroll libre et recadre sur le pion.
+	_scroll_active = false
+	_animations_running = true
 	if not _pawn_cam_mode:
 		_camera.focus_on_square(square_positions[from_sq], get_square_side(from_sq))
+	else:
+		_camera.set_pawn_view(square_positions[from_sq], get_square_side(from_sq))
 	print("🎲 Joueur %d : case %d → case %d" % [client_id, from_sq, to_sq])
 	await pawn.move_to(from_sq, to_sq)
+	_animations_running = false
 
 func move_pion_debug(from_sq: int, to_sq: int) -> void:
 	if _pawns.is_empty():
@@ -257,9 +338,19 @@ func play_prison_animation(client_id: int = -1) -> void:
 	if pawn == null:
 		return
 	var prison_pos : Vector3 = square_positions[10]
+	_animations_running = true
+	_scroll_active = false
+	# Recadre la caméra sur la prison pendant la sirène : grâce au lerp,
+	# la caméra arrive avant que le pion soit téléporté visuellement.
+	_followed_id = client_id if client_id != -1 else _followed_id
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(prison_pos, get_square_side(10))
+	else:
+		_camera.focus_on_square(prison_pos, get_square_side(10))
 	_prison_effect.play(pawn, prison_pos)
 	await _prison_effect.finished
 	pawn.current_square = 10
+	_animations_running = false
 
 func remove_prison_cage() -> void:
 	_prison_effect.remove_cage()
@@ -267,11 +358,17 @@ func remove_prison_cage() -> void:
 func play_go_animation(is_my_turn: bool = true) -> void:
 	if not is_my_turn:
 		return
+	_animations_running = true
 	_go_effect.play(square_positions[0])
 	await _go_effect.finished
+	_animations_running = false
 
 func highlight_property(property_id: int, owner_client_id: int) -> void:
-	_highlighter.highlight_property(property_id, owner_client_id)
+	var nb_houses : int = Global.maisons_proprietes.get(property_id, 0)
+	_highlighter.highlight_property(property_id, owner_client_id, nb_houses)
+	# Une nouvelle gare/compagnie achetée modifie le loyer des autres
+	# gares/compagnies du même groupe → on rafraîchit tous les labels.
+	_highlighter.refresh_all_labels()
 
 func clear_property_highlight(property_id: int) -> void:
 	_highlighter.clear_property(property_id)
@@ -281,9 +378,102 @@ func clear_all_highlights() -> void:
 
 func place_buildings(property_id: int, nb_houses: int, has_hotel: bool, owner_client_id: int) -> void:
 	_building_manager.update_buildings(property_id, nb_houses, has_hotel, owner_client_id)
+	# Le loyer dépend du nombre de maisons → on met à jour juste le label
+	# (le quad de surbrillance existe déjà, pas la peine de le redessiner).
+	_highlighter.update_label(property_id, owner_client_id, nb_houses)
 
 func clear_buildings(property_id: int) -> void:
 	_building_manager.clear_property(property_id)
+
+# ── Animation de faillite : pion tourne, s'enfonce, disparaît ────────────────
+func play_bankruptcy_animation(client_id: int) -> void:
+	var pawn = _get_pawn(client_id)
+	if pawn == null:
+		return
+
+	_animations_running = true
+
+	# 1. Caméra sur le pion condamné
+	focus_camera_on_player(client_id)
+
+	# 2. Flash écran noir
+	# mouse_filter IGNORE → le rect ne bloque jamais les clics (même transparent).
+	# tween_callback pour queue_free → le canvas se nettoie même si la scène
+	# change avant la fin de l'animation (sinon il reste sur root et bloque le menu).
+	var canvas := CanvasLayer.new()
+	var rect   := ColorRect.new()
+	rect.color        = Color(0.0, 0.0, 0.0, 0.0)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(rect)
+	get_tree().root.add_child(canvas)
+	var flash_tw := canvas.create_tween()
+	flash_tw.tween_property(rect, "color:a", 0.6,  0.3).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_property(rect, "color:a", 0.0,  1.2).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_callback(canvas.queue_free)  # nettoyage garanti même après changement de scène
+
+	# 3. Pion : spin rapide + enfoncement simultanés (parallel tween)
+	var sink_target : Vector3 = pawn.global_position + Vector3(0, -2.5, 0)
+
+	var motion_tw : Tween = pawn.create_tween()
+	motion_tw.set_parallel(true)
+	# rotation Y × 4 tours en 1.5 s
+	motion_tw.tween_property(pawn, "rotation:y",
+		pawn.rotation.y + TAU * 4.0, 1.5) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	# enfoncement progressif
+	motion_tw.tween_property(pawn, "global_position", sink_target, 1.8) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	await motion_tw.finished
+
+	_animations_running = false
+
+# ── Séquence de victoire : lumières dorées + bâtiments glorifiés ─────────────
+func play_victory_sequence(winner_id: int) -> void:
+	_animations_running = true
+
+	# 1. Shake de caméra
+	if _camera.has_method("shake"):
+		_camera.shake(1.2, 0.5)
+
+	# 2. Flash doré bref
+	var canvas := CanvasLayer.new()
+	var rect   := ColorRect.new()
+	rect.color = Color(1.0, 0.85, 0.0, 0.0)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(rect)
+	get_tree().root.add_child(canvas)
+	var flash_tw := canvas.create_tween()
+	flash_tw.tween_property(rect, "color:a", 0.45, 0.25).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_property(rect, "color:a", 0.0,  0.8).set_trans(Tween.TRANS_QUAD)
+	flash_tw.tween_callback(canvas.queue_free)
+
+	# 3. Surbrillance dorée de toutes les propriétés du gagnant
+	for prop_id in Global.proprietes_joueurs.keys():
+		if Global.proprietes_joueurs[prop_id] == winner_id:
+			var nb_h : int = Global.maisons_proprietes.get(prop_id, 0)
+			_highlighter.highlight_property(prop_id, winner_id, nb_h)
+
+	# 4. Scale-up des bâtiments du gagnant (effet "empire")
+	_building_manager.glorify_player_buildings(winner_id)
+
+	# 5. Zoom caméra sur le pion gagnant
+	await get_tree().create_timer(0.5).timeout
+	focus_camera_on_player(winner_id)
+
+	# 6. Rebond de victoire du pion gagnant
+	var pawn : Node3D = _get_pawn(winner_id)
+	if pawn != null:
+		var base_y : float = pawn.global_position.y
+		for _i in range(3):
+			var bounce_tw : Tween = pawn.create_tween()
+			bounce_tw.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			bounce_tw.tween_property(pawn, "global_position:y", base_y + 0.6, 0.25)
+			bounce_tw.tween_property(pawn, "global_position:y", base_y,       0.35)
+			await bounce_tw.finished
+
+	_animations_running = false
 
 func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
 	var pawn = _get_pawn(victim_id)
@@ -292,7 +482,9 @@ func play_rent_hurt(victim_id: int, owner_id: int = -1) -> void:
 	var owner_pos : Vector3 = pawn.global_position + Vector3(1, 0, 0)
 	if owner_id != -1 and _pawns.has(owner_id):
 		owner_pos = _pawns[owner_id].global_position
+	_animations_running = true
 	await _rent_hurt.play(pawn, owner_pos)
+	_animations_running = false
 
 
 func _on_pion_step(sq: int, client_id: int) -> void:
@@ -522,12 +714,92 @@ func _make_spinbox(mn: int, mx: int, val: int) -> SpinBox:
 	return s
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var cam = $Camera3D
-		var ray_origin = cam.project_ray_origin(event.position)
-		var ray_dir    = cam.project_ray_normal(event.position)
-		if ray_dir.y != 0:
-			var t = (3.936 - ray_origin.y) / ray_dir.y
-			if t > 0:
-				var hit = ray_origin + ray_dir * t
-				print("📍 X=%.3f  Z=%.3f" % [hit.x, hit.z])
+	if _animations_running:
+		return
+
+	# ── GESTION PC ──
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_scroll_camera(+1)
+			return
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_camera(-1)
+			return
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_RIGHT:
+			_scroll_camera(-1)
+			return
+		elif event.keycode == KEY_LEFT:
+			_scroll_camera(+1)
+			return
+			
+	# ── GESTION MOBILE (Swipe inversé) ──
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touch_start_pos = event.position
+		else:
+			var touch_end_pos : Vector2 = event.position
+			var swipe_vector := touch_end_pos - _touch_start_pos
+			
+			if abs(swipe_vector.x) > abs(swipe_vector.y):
+				if abs(swipe_vector.x) > _swipe_threshold:
+					if swipe_vector.x > 0:
+						_scroll_camera(+1) # Inversé : Glisser vers la droite avance
+					else:
+						_scroll_camera(-1) # Inversé : Glisser vers la gauche recule
+
+# ══════════════════════════ Scroll caméra ═══════════════════════════════
+# Molette UP / flèche DROITE → caméra avance d'une case (case + 1)
+# Molette DOWN / flèche GAUCHE → caméra recule d'une case (case - 1)
+# Le retour automatique se fait dans move_pion() / focus_camera_on_player()
+# / camera_vue_globale() / camera_vue_pion().
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Bloque toute navigation caméra pendant qu'une animation est en cours.
+	if _animations_running:
+		return
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_scroll_camera(+1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_scroll_camera(-1)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_RIGHT:
+			_scroll_camera(-1)
+		elif event.keycode == KEY_LEFT:
+			_scroll_camera(+1)
+			
+	#Gestion mobile (swipe horizontal)
+	if event is InputEventScreenTouch:
+		if event.pressed: #on enregistre la position de départ du doigt
+			_touch_start_pos = event.position
+		else:
+			#quand le joueur relève le doigt
+			var touch_end_pos = event.position
+			var swipe_vector = touch_end_pos - _touch_start_pos
+			
+			if abs(swipe_vector.x) >abs(swipe_vector.y):
+				if abs(swipe_vector.x) >  _swipe_threshold:
+					if swipe_vector.x > 0:
+						#swipe vers la droite -> on recule d'une case
+						_scroll_camera(-1)
+					else:
+						#swipe vers la gauche, on avance
+						_scroll_camera(+1)
+						
+func _scroll_camera(direction: int) -> void:
+	if square_positions.is_empty():
+		return
+	# Initialise la position de scroll sur le pion suivi à la première molette.
+	if not _scroll_active:
+		var followed_pawn = _pawns.get(_followed_id)
+		_scroll_square = followed_pawn.current_square if followed_pawn else 0
+		_scroll_active = true
+	_scroll_square = (_scroll_square + direction + 40) % 40
+	var pos  : Vector3 = square_positions[_scroll_square]
+	var side : int     = get_square_side(_scroll_square)
+	print("🖱️ Scroll molette → case ", _scroll_square, " (côté ", side, ")")
+	if _pawn_cam_mode:
+		_camera.set_pawn_view(pos, side)
+	else:
+		_camera.focus_on_square(pos, side)

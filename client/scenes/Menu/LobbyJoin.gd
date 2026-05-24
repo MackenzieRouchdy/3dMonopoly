@@ -1,14 +1,12 @@
 # LobbyJoin.gd
 extends Control
 
-@onready var code_line_edit: LineEdit = $MainPanel/MarginContainer/Content/CodeSection/CodeLineEdit
+@onready var code_line_edit: LineEdit = $Panel/Content/CodeSection/CodeLineEdit
 
 func _ready() -> void:
 	# Connexion au signal (qui envoie maintenant tout le dictionnaire "data")
 	if not Reseau.lobby_rejoint.is_connected(_on_lobby_rejoint):
 		Reseau.lobby_rejoint.connect(_on_lobby_rejoint)
-	
-	code_line_edit.grab_focus()
 
 # ==================== BOUTON REJOINDRE ====================
 func _on_join_button_pressed() -> void:
@@ -52,7 +50,6 @@ func _on_lobby_rejoint(lobby_data: Dictionary) -> void:
 	Global.classe3.clear()
 	
 	# 2. Remplissage des paramètres (Conversion int pour éviter le bug des floats)
-	Global.current_map_name = str(int(lobby_data.get("mapID", 0)))
 	Global.number_turn      = int(lobby_data.get("numberTurn", 999))
 	Global.argent_depart    = int(lobby_data.get("moneyStart", 1500))
 	Global.lobby_players    = lobby_data.get("players", [])

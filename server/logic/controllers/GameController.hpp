@@ -6,9 +6,10 @@
 #include "Message.hpp"
 #include "IObserver.hpp"
 
-using commandFunc = void(*)(Match*, const Message&, std::vector<IObserver*>);
-
 class GameController : public IController {
+public:
+    using commandFunc = void(*)(Match*, const Message&, std::vector<IObserver*>);
+
 private:
     std::vector<commandFunc> handlers;
     

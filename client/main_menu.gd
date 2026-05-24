@@ -1,5 +1,5 @@
 extends Control
-@onready var profile_pseudo: Label = $MainLayout/ColorRect/LeftPanel/MarginContainer/VBoxContainer/Profile/pseudo
+@onready var profile_pseudo: Label = $MainLayout/LeftPanel/MarginContainer/VBoxContainer/HBoxContainer/Profile/pseudo
 var animation_player: AnimationPlayer = null
 var cinematic_camera: Camera3D = null
 # Called when the node enters the scene tree for the first time.
@@ -41,9 +41,22 @@ func _on_join_button_pressed() -> void:
 
 func _on_leave_pressed()-> void:
 	SoundManager.play_clique()
+	$MainLayout/CenterContent/Guide.hide()
+	$MainLayout/CenterContent/Settings.hide()
 	$MainLayout/CenterContent/QuitterPannel.show()
 
 
 func _on_settings_pressed()-> void:
 	SoundManager.play_clique()
+	$MainLayout/CenterContent/Guide.hide()
+	$MainLayout/CenterContent/QuitterPannel.hide()
 	$MainLayout/CenterContent/Settings.show()
+
+
+func on_info_pressed()->void:
+	SoundManager.play_clique()
+	$MainLayout/CenterContent/Settings.hide()
+	$MainLayout/CenterContent/QuitterPannel.hide()
+
+	$MainLayout/CenterContent/Guide.show()
+	

@@ -5,6 +5,7 @@
 #include "GameController.hpp"
 #include "LobbyController.hpp"
 #include "AuthController.hpp"
+#include "EndGameController.hpp"
 #include "Message.hpp"
 #include <vector>
 
@@ -16,6 +17,7 @@ private:
     GameController game;
     LobbyController lobby;
     AuthController auth;
+    EndGameController endGame;
     
     void dispatch(Message msg);
 

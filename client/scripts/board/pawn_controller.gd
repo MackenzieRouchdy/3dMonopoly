@@ -13,10 +13,32 @@ var pawn_index   : int   = 0
 var _size_small  : float = 1.0
 var _size_big    : float = 1.0
 
+var _name_label : Label3D = null
+
 func init(square_positions: Array[Vector3], small_size: float, big_size: float) -> void:
 	_square_positions = square_positions
 	_size_small = small_size
 	_size_big = big_size
+
+# Affiche le pseudo du joueur au-dessus du pion (Label3D billboard).
+func set_player_name(player_name: String, color: Color = Color.WHITE) -> void:
+	if _name_label == null:
+		_name_label = Label3D.new()
+		_name_label.billboard            = BaseMaterial3D.BILLBOARD_ENABLED
+		_name_label.no_depth_test        = true     # toujours visible par-dessus la 3D
+		_name_label.fixed_size           = true     # taille indépendante du zoom
+		_name_label.pixel_size           = 0.0012   # taille à l'écran (ex 0.005 = énorme)
+		_name_label.font_size            = 28
+		_name_label.outline_size         = 4
+		_name_label.modulate             = color
+		_name_label.outline_modulate     = Color(0, 0, 0, 0.85)
+		_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# Décalage vertical par index → quand 4 pions sont sur la même case,
+		# les labels s'empilent au lieu de se superposer.
+		var y_offset : float = 0.9 + float(pawn_index) * 0.25
+		_name_label.position = Vector3(0, y_offset, 0)
+		add_child(_name_label)
+	_name_label.text = player_name
 
 func _get_side(sq: int) -> int:
 	if sq < 10: return 0
@@ -43,6 +65,7 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 	if not _valid(from_sq) or not _valid(to_sq):
 		push_error("PawnController.move_to : indices invalides (%d → %d)" % [from_sq, to_sq])
 		return
+	Global.pion_animation = 0
 	if is_moving:
 		await movement_finished
 
@@ -56,12 +79,11 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		var dynamic_offset = _get_dynamic_offset(next_sq)
 		var dest : Vector3 = _square_positions[next_sq] + dynamic_offset
 
-		# Rotation vers la prochaine case
+		# Rotation vers la prochaine case (look_at pointe -Z vers la dest ; pas de PI flip)
 		var dir := dest - global_position
 		dir.y = 0.0
 		if not dir.is_zero_approx():
 			look_at(global_position + dir, Vector3.UP)
-			rotation.y += PI
 
 		# Animation rebond
 		var mid_pos : Vector3 = global_position.lerp(dest, 0.5) + Vector3(0, 0.4, 0)
@@ -74,7 +96,21 @@ func move_to(from_sq: int, to_sq: int, step_duration: float = 0.28) -> void:
 		current_square = next_sq
 		step_reached.emit(current_square)
 
+	# Normalise rotation.y dans [-PI, PI] pour que le tween de retour prenne
+	# toujours le chemin le plus court (évite le tour complet dans le mauvais sens).
+	rotation.y = fmod(rotation.y, TAU)
+	if rotation.y > PI:
+		rotation.y -= TAU
+	elif rotation.y < -PI:
+		rotation.y += TAU
+
+	# Retour à l'orientation neutre (face "avant") après le déplacement
+	var return_tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return_tw.tween_property(self, "rotation:y", 0.0, 0.3)
+	await return_tw.finished
+
 	is_moving = false
+	Global.pion_animation = 1
 	movement_finished.emit(current_square)
 
 func _valid(sq: int) -> bool:

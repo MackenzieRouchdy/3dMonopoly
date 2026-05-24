@@ -21,14 +21,15 @@ LobbyController::LobbyController(std::vector<IObserver*> obs) : IController(obs)
 }
 
 void LobbyController::handler(const Message& msg) {
+    std::cout << "[LobbyController] Handling message SubID: " << msg.subID << " from Client: " << msg.clientID << std::endl;
     if (msg.subID < 0 || msg.subID >= (int)handlers.size()) {
-        std::cerr << "LobbyController: SubID hors limites (" << msg.subID << ")\n";
+        std::cerr << "[LobbyController] Error: SubID hors limites (" << msg.subID << ")\n";
         return;
     }
 
     commandFunc func = handlers[msg.subID];
     if (func == nullptr) {
-        std::cerr << "LobbyController: no handler for subID " << msg.subID << "\n";
+        std::cerr << "[LobbyController] Error: no handler for subID " << msg.subID << "\n";
         return;
     }
 
@@ -37,6 +38,7 @@ void LobbyController::handler(const Message& msg) {
     if (msg.subID == Codes::SubID::Lobby::CREATE_LOBBY) {
         auto check = canCreateLobby(msg);
         if (!check.ok) {
+            std::cerr << "[LobbyController] canCreateLobby failed: " << check.error << std::endl;
             json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, check.error);
             std::vector<int> asker = {msg.clientID};
             for (IObserver* o : obs) {
@@ -45,6 +47,7 @@ void LobbyController::handler(const Message& msg) {
             return;
         }
 
+        std::cout << "[LobbyController] Executing CreateLobby command" << std::endl;
         func(nullptr, msg, obs);
         return;
     }
@@ -69,6 +72,7 @@ void LobbyController::handler(const Message& msg) {
     }
 
     if (targetMatch == nullptr) {
+        std::cerr << "[LobbyController] Match not found for client " << msg.clientID << std::endl;
         Codes::ErrorCode err =
             (msg.subID == Codes::SubID::Lobby::JOIN_LOBBY)
                 ? Codes::ErrorCode::IMPOSSIBLE_TO_JOIN
@@ -85,8 +89,10 @@ void LobbyController::handler(const Message& msg) {
     returnExecute result = targetMatch->getState().canExecute(*targetMatch, msg);
 
     if (result.ok) {
+        std::cout << "[LobbyController] Command execution OK for SubID: " << msg.subID << std::endl;
         func(targetMatch, msg, obs);
     } else {
+        std::cerr << "[LobbyController] Command execution FAILED for SubID: " << msg.subID << " - Error: " << result.error << std::endl;
         json errorResponse = MessageBuilder::buildError(msg.mainID, msg.subID, result.error);
         std::vector<int> asker = {msg.clientID};
         for (IObserver* o : obs) {
