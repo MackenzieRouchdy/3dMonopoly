@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://bwu7s2k6wgdmt"]
 
 [ext_resource type="Theme" uid="uid://bayyv3mdeb7uh" path="res://FantasyMonopolyTheme.tres" id="1_2u6q4"]
-[ext_resource type="Texture2D" uid="uid://brxvx5yphqg8e" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
-[ext_resource type="Texture2D" uid="uid://lwauwgpkuhkp" path="res://ressource/logo/exit_normal.png" id="3_j6qxb"]
-[ext_resource type="Texture2D" uid="uid://b37720xyn62fn" path="res://ressource/logo/info_normal.png" id="5_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://v74bnib1nie5" path="res://ressource/logo/settings_normal.png" id="7_6cqqc"]
-[ext_resource type="Texture2D" uid="uid://2org0233udwh" path="res://design_raw/ui_ux/280x400.png" id="9_6cqqc"]
+[ext_resource type="Texture2D" uid="uid://cdbflx0bw4xrc" path="res://ressource/logo/test_avatar.png" id="2_74h0g"]
+[ext_resource type="Texture2D" uid="uid://bllw25g5mfjss" path="res://design_raw/ui_ux/menu/leave_button (1).png" id="3_6cqqc"]
+[ext_resource type="Texture2D" uid="uid://cmlvkar6j283l" path="res://design_raw/ui_ux/menu/information_button (1).png" id="4_qfqqa"]
+[ext_resource type="Texture2D" uid="uid://qifj4mqc4wpx" path="res://design_raw/ui_ux/menu/settings_button (1).png" id="5_yhlje"]
+[ext_resource type="Texture2D" uid="uid://dbk8hoxrdeufp" path="res://design_raw/ui_ux/PopUp/HUD/frame_players_adaptable.png" id="6_yhlje"]
+[ext_resource type="Texture2D" uid="uid://co7cc3fig2e4w" path="res://design_raw/ui_ux/menu/create_lobby/border_background.png" id="9_6cqqc"]
 [ext_resource type="Script" uid="uid://d058hmfnhqyo" path="res://money_start.gd" id="9_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://vduy1qy2dunw" path="res://ressource/logo/player_container.png" id="10_6cqqc"]
-[ext_resource type="Texture2D" uid="uid://bvg6pxemb4yh4" path="res://design_raw/ui_ux/272x16.png" id="10_qfqqa"]
-[ext_resource type="Texture2D" uid="uid://d3n6uif8sr5uo" path="res://design_raw/ui_ux/900x232.png" id="11_j6qxb"]
+[ext_resource type="Texture2D" uid="uid://dhk1p7njtrs07" path="res://design_raw/ui_ux/PopUp/HUD/roll_dice_button.png" id="10_qfqqa"]
+[ext_resource type="FontFile" uid="uid://wcg3fbs7mqr0" path="res://design_raw/font/MinecraftBold.otf" id="11_4b3jo"]
+[ext_resource type="Texture2D" uid="uid://6xwowtuivslu" path="res://design_raw/ui_ux/menu/cameraButton.png" id="11_e20ic"]
 [ext_resource type="Script" uid="uid://c07qyln7ossg6" path="res://scripts/Buttons/controlbutton_animation.gd" id="12_7dkb5"]
-[ext_resource type="Texture2D" uid="uid://brh8aib0ylom0" path="res://design_raw/ui_ux/272x96.png" id="12_wmuuj"]
+[ext_resource type="Texture2D" uid="uid://d02ltbnu4nwpp" path="res://design_raw/ui_ux/PopUp/HUD/endtime_button.png" id="12_qfqqa"]
 [ext_resource type="Script" uid="uid://dold03lo0iwod" path="res://leave_game.gd" id="12_wxyp2"]
-[ext_resource type="Texture2D" uid="uid://bjwwkowa68nly" path="res://ressource/logo/camera_normal.png" id="12_yhlje"]
-[ext_resource type="Texture2D" uid="uid://brfmlbjg05ma4" path="res://ressource/logo/rolldice_button.png" id="13_7dkb5"]
-[ext_resource type="FontFile" uid="uid://bk0jn58jrpa0p" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
+[ext_resource type="FontFile" uid="uid://mfwhpwxq8htj" path="res://ressource/fonts/Minecraft 2.ttf" id="13_wmuuj"]
+[ext_resource type="Texture2D" uid="uid://ckoauxjwqadmg" path="res://design_raw/ui_ux/menu/create_lobby/fond quitter.png" id="14_qfqqa"]
 [ext_resource type="PackedScene" uid="uid://ccmsiftcldpgc" path="res://scenes/Menu/Settings.tscn" id="15_7dkb5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2u6q4"]
@@ -23,12 +23,14 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qfqqa"]
 texture = ExtResource("9_6cqqc")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfqqa"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6dun"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxyp2"]
-texture = ExtResource("11_j6qxb")
+texture = ExtResource("14_qfqqa")
 
-[node name="Control" type="Control" unique_id=678458745]
+[node name="Control2" type="Control" unique_id=678458745]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,8 +55,8 @@ anchor_right = 1.0
 offset_bottom = 96.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
@@ -65,8 +67,10 @@ theme_override_constants/separation = 24
 alignment = 2
 
 [node name="ExitControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1334976793]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=1516543136]
@@ -79,19 +83,21 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Exit" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/ExitControl" unique_id=20458933]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("3_j6qxb")
+texture_normal = ExtResource("3_6cqqc")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="InfoControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=1595435057]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1871543029]
@@ -104,19 +110,21 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Info" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/InfoControl" unique_id=1636485945]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_wxyp2")
+texture_normal = ExtResource("4_qfqqa")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="SettingsControl" type="Control" parent="TopBar/MarginContainer/3Buttons" unique_id=601349184]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=877095916]
@@ -129,14 +137,15 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Settings" type="TextureButton" parent="TopBar/MarginContainer/3Buttons/SettingsControl" unique_id=1099076050]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("7_6cqqc")
+texture_normal = ExtResource("5_yhlje")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="LeftPanel" type="Panel" parent="." unique_id=734306031]
@@ -191,8 +200,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
-stretch_mode = 2
+texture = ExtResource("6_yhlje")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player1" unique_id=1280976119]
 layout_mode = 1
@@ -258,8 +267,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
-stretch_mode = 2
+texture = ExtResource("6_yhlje")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player2" unique_id=1149546489]
 layout_mode = 1
@@ -325,7 +334,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
+texture = ExtResource("6_yhlje")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player3" unique_id=330608850]
 layout_mode = 1
@@ -391,7 +401,8 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 0
 offset_right = 272.0
 offset_bottom = 128.0
-texture = ExtResource("10_6cqqc")
+texture = ExtResource("6_yhlje")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="LeftPanel/Margin/PlayersContainer/Player4" unique_id=908148789]
 layout_mode = 1
@@ -431,20 +442,8 @@ layout_mode = 2
 text = "$1500"
 script = ExtResource("9_7dkb5")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2005923587]
-custom_minimum_size = Vector2(320, 540)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-grow_horizontal = 0
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7058824)
-
-[node name="DroitPannel" type="Panel" parent="." unique_id=919161698]
-custom_minimum_size = Vector2(320, 540)
+[node name="DroitPannel" type="Panel" parent="." unique_id=1226355765]
+custom_minimum_size = Vector2(355, 570)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -458,7 +457,40 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_qfqqa")
 
-[node name="Historique Action" type="VBoxContainer" parent="DroitPannel" unique_id=608736197]
+[node name="VBoxContainer" type="VBoxContainer" parent="DroitPannel" unique_id=898805359]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 28.0
+grow_horizontal = 2
+
+[node name="Control" type="Control" parent="DroitPannel/VBoxContainer" unique_id=1151391405]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="DroitPannel/VBoxContainer" unique_id=594102217]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Historique action"
+horizontal_alignment = 1
+
+[node name="DroitPannelChild" type="Panel" parent="DroitPannel" unique_id=919161698]
+custom_minimum_size = Vector2(291, 432)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -212.0
+offset_right = 155.5
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qfqqa")
+
+[node name="Historique Action" type="VBoxContainer" parent="DroitPannel/DroitPannelChild" unique_id=608736197]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -466,99 +498,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
-
-[node name="Control" type="Control" parent="DroitPannel/Historique Action" unique_id=2120892124]
-custom_minimum_size = Vector2(0, 25)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="DroitPannel/Historique Action" unique_id=416767574]
-custom_minimum_size = Vector2(272, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "HISTORIQUE ACTION"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=166352837]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control2" type="Control" parent="DroitPannel/Historique Action" unique_id=1920926800]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="DroitPannel/Historique Action/Control2" unique_id=173569364]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect2" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=184485247]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control3" type="Control" parent="DroitPannel/Historique Action" unique_id=692367039]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect3" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=265242452]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control4" type="Control" parent="DroitPannel/Historique Action" unique_id=592267653]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect4" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=1502039914]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control5" type="Control" parent="DroitPannel/Historique Action" unique_id=1294460968]
-custom_minimum_size = Vector2(284, 78)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="TextureRect5" type="TextureRect" parent="DroitPannel/Historique Action" unique_id=1370446199]
-custom_minimum_size = Vector2(310, 17)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = ExtResource("10_qfqqa")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="Control6" type="Control" parent="DroitPannel/Historique Action" unique_id=546316182]
-custom_minimum_size = Vector2(284, 76)
-layout_mode = 2
-size_flags_horizontal = 4
 
 [node name="BottomPanel" type="Panel" parent="." unique_id=2680471]
 custom_minimum_size = Vector2(0, 220)
@@ -590,8 +529,10 @@ theme_override_constants/separation = 32
 alignment = 1
 
 [node name="ROLLDICE" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=2042562868]
-custom_minimum_size = Vector2(320, 190)
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=358000059]
@@ -599,32 +540,43 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 38.0
+offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="BoutonRollDice" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=1520899459]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("13_7dkb5")
-stretch_mode = 0
-
-[node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "ROLL DICE"
+texture_normal = ExtResource("10_qfqqa")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ROLLDICE" unique_id=208047897]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -14.5
+offset_right = 129.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_4b3jo")
+text = "LANCER LES DES"
 
 [node name="ENDTURN" type="Control" parent="BottomPanel/Marge/BoutonsBasEcran" unique_id=288153502]
-custom_minimum_size = Vector2(320, 190)
+custom_minimum_size = Vector2(320, 120)
 layout_mode = 2
+size_flags_vertical = 4
 script = ExtResource("12_7dkb5")
 
 [node name="ColorRect" type="ColorRect" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1894629263]
@@ -637,23 +589,31 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="BoutonEndTurn" type="TextureButton" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=945752802]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 0
-texture_normal = ExtResource("13_7dkb5")
-stretch_mode = 0
-
-[node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1197094052]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 81.0
-offset_right = 240.0
-offset_bottom = 109.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "END TURN"
+texture_normal = ExtResource("12_qfqqa")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TextRolldice" type="Label" parent="BottomPanel/Marge/BoutonsBasEcran/ENDTURN" unique_id=1197094052]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -14.5
+offset_right = 80.0
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_4b3jo")
+text = "FIN TOUR"
 
 [node name="MargeBasDroite" type="MarginContainer" parent="BottomPanel" unique_id=280883704]
 layout_mode = 1
@@ -669,10 +629,10 @@ grow_vertical = 0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 24
 
 [node name="CameraControl" type="Control" parent="BottomPanel/MargeBasDroite" unique_id=1783695058]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 script = ExtResource("12_7dkb5")
 
@@ -686,14 +646,15 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
 [node name="Camera" type="TextureButton" parent="BottomPanel/MargeBasDroite/CameraControl" unique_id=1857796979]
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("12_yhlje")
+texture_normal = ExtResource("11_e20ic")
+ignore_texture_size = true
 stretch_mode = 0
 
 [node name="Text_change_turn" type="Label" parent="." unique_id=1913098287]
@@ -718,7 +679,7 @@ vertical_alignment = 1
 
 [node name="QuitterPannel" type="Panel" parent="." unique_id=1928757830]
 visible = false
-custom_minimum_size = Vector2(900, 232)
+custom_minimum_size = Vector2(900, 300)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -735,6 +696,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_wxyp2")
 script = ExtResource("12_wxyp2")
 
 [node name="ColorRect" type="ColorRect" parent="QuitterPannel" unique_id=740804196]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -755,9 +717,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
+theme_override_constants/margin_top = 56
 theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_bottom = 40
 
 [node name="Label" type="Label" parent="QuitterPannel/MarginContainer" unique_id=1169730145]
 layout_mode = 2
@@ -804,8 +766,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture_normal = ExtResource("12_wmuuj")
-stretch_mode = 4
+texture_normal = ExtResource("6_yhlje")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="QuitterPannel/MarginContainer/HBoxContainer/Quitter" unique_id=876993767]
 layout_mode = 1
@@ -855,8 +818,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture_normal = ExtResource("12_wmuuj")
-stretch_mode = 4
+texture_normal = ExtResource("6_yhlje")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Label" type="Label" parent="QuitterPannel/MarginContainer/HBoxContainer/Rester" unique_id=1259919279]
 layout_mode = 1

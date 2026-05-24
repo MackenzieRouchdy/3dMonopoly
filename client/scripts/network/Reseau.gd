@@ -32,7 +32,7 @@ signal maison_construite(data: Dictionary)
 signal hotel_construit(data: Dictionary)
 signal sorti_de_prison(client_id: int)
 signal joueur_en_faillite(client_id: int)
-signal jeu_termine(winner_id: int)
+signal jeu_termine(winner_id: int, classement:Array)
 signal carte_utilisee(client_id: int, card_id: int)
 
 # --- Signaux Server Push (Snapshot) ---
@@ -169,8 +169,19 @@ func _handle_lobby(subID: int, erreur: bool, data: Dictionary):
 		3: # JOIN_LOBBY
 			if not erreur:
 				var lobby_data = data
+				Global.number_turn_max = data.get("numberTurn",-1)
 				print("Lobby rejoint ! Joueurs : ", lobby_data)
+				print(data.get("mapID", 0))
+				var map_name = int(data.get("mapID", 0))
+				if map_name == 0:
+					Global.current_map_name = "Map1"
+					print(Global.current_map_name)
+				else:
+					Global.current_map_name = "Map2"
+					print(Global.current_map_name)
+
 				lobby_rejoint.emit(lobby_data)
+
 			else:
 				print("Erreur rejoindre lobby : ", data.get("messageErreur", "Inconnue"))
 		
@@ -226,12 +237,15 @@ func _handle_event(event_type: int, payload: Dictionary):
 		#"GAME_STARTED"
 		3:
 			jeu_demarre.emit(payload)
+			Global.number_turn = int(payload.get("nombre_tour",999))
 			print("La partie commence")
 
 		# --- Tour ---
 		#"TURN_CHANGED"
 		4:
 			tour_change.emit(payload.get("currentClientID", -1))
+			Global.number_turn = int(payload.get("nb_turn",0))
+			
 			
 		#"END_TURN"
 		10:
@@ -265,13 +279,22 @@ func _handle_event(event_type: int, payload: Dictionary):
 			carte_utilisee.emit(payload.get("clientID", -1), payload.get("cardID", -1))
 
 		# --- Fin de partie ---
-		#"PLAYER_BANKRUPT" # a implementer coté serveur
-		"PLAYER_BANKRUPT":
-			joueur_en_faillite.emit(payload.get("clientID", -1))
-
+		13: # PLAYER_ELIMINATED
+					var eliminated_ids = payload.get("clientID", [])
+					
+					# Puisque c'est toujours un tableau, on boucle directement
+					for id in eliminated_ids:
+						# On force la conversion en int au cas où le JSON envoie un float
+						var cid = int(id)
+						joueur_en_faillite.emit(cid)
+						print("🔧 Signal Faillite émis pour le joueur : ", cid)
 		#"GAME_ENDED"
 		11:
-			jeu_termine.emit(payload.get("winnerID", -1))
+			jeu_termine.emit(
+				payload.get("winnerID",-1),
+				payload.get("classement",[])
+			)
+			print("GameEnded")
 
 		_:
 			print("eventType inconnu : ", event_type)

@@ -27,7 +27,7 @@ func setup_popup(player_name: String, case_id: int, montant: int) -> void:
 
 	# --- NOUVEAU : Attente de 3 secondes puis fermeture ---
 	# On crée un timer one-shot via l'arbre de scène
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	
 	# On cache le popup automatiquement
 	self.hide()

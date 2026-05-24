@@ -2,9 +2,8 @@ extends Control
 
 @onready var slider_musique: HSlider = $MainPanel/MarginContainer/Content/SliderMusique
 @onready var slider_effets: HSlider = $MainPanel/MarginContainer/Content/SliderEffets
-@onready var btn_sauvegarder: TextureButton = $MainPanel/MarginContainer/Content/Sauvegarder/Sauvegarder
-@onready var btn_quitter: TextureButton = $MainPanel/MarginContainer/Content/Quitter/Quitter
-
+@onready var btn_sauvegarder: Button = $MainPanel/MarginContainer/Content/HBoxContainer/Sauvegarder
+@onready var btn_quitter: Button =$MainPanel/MarginContainer/Content/HBoxContainer/Quitter
 func _ready() -> void:
 	# Initialisation
 	slider_musique.value = SoundManager.lvl_music_settings

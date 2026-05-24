@@ -28,6 +28,7 @@ var _dir_light        : DirectionalLight3D = null
 var _environment      : WorldEnvironment   = null
 var _turn_counter     : int   = 0
 var _is_night         : bool  = false
+var _progress         : float = 0.0   # 0.0 = plein jour, 1.0 = pleine nuit
 var _house_lights     : Array = []   # OmniLight3D dans les maisons
 
 
@@ -38,15 +39,27 @@ func init(dir_light: DirectionalLight3D, env: WorldEnvironment) -> void:
 	_environment = env
 	_apply_day_instant()
 
-## Appelé à chaque fin de tour (depuis GameScene ou sandbox_board)
+## Appelé à chaque fin de tour (depuis GameScene ou sandbox_board).
+## La transition s'étale sur `turns_per_cycle` tours : chaque tour applique
+## 1/N de la variation totale, donc la scène change progressivement.
 func on_turn_end() -> void:
 	_turn_counter += 1
+	var step : float = 1.0 / float(turns_per_cycle)
+
+	# Avancer le progrès vers la prochaine cible (nuit ou jour)
+	var target : float
+	if not _is_night:
+		target = clampf(float(_turn_counter) * step, 0.0, 1.0)
+	else:
+		target = clampf(1.0 - float(_turn_counter) * step, 0.0, 1.0)
+
+	await _apply_progress(target)
+
 	if _turn_counter >= turns_per_cycle:
 		_turn_counter = 0
-		if _is_night:
-			await _transition_to_day()
-		else:
-			await _transition_to_night()
+		_is_night = !_is_night
+		cycle_changed.emit(_is_night)
+		_set_house_lights(_is_night)
 
 ## Enregistre une lumière de maison pour l'activer la nuit
 func register_house_light(light: OmniLight3D) -> void:
@@ -60,65 +73,44 @@ func unregister_house_light(light: OmniLight3D) -> void:
 
 # ════════════════════════════ Transitions ════════════════════════════════════
 
-func _transition_to_night() -> void:
-	_is_night = true
-	cycle_changed.emit(true)
-
+## Applique un état intermédiaire t ∈ [0,1] (0 = jour, 1 = nuit) avec un
+## court tween correspondant à un seul tour.  La couleur passe par le coucher
+## de soleil (orange) au milieu de la transition.
+func _apply_progress(t: float) -> void:
 	if _dir_light == null:
+		_progress = t
 		return
 
-	# Phase 1 : coucher de soleil (couleur orange)
-	var tw1 := create_tween().set_parallel(true)
-	tw1.tween_property(_dir_light, "light_color",
-		SUNSET_COLOR, transition_dur * 0.4)\
-		.set_trans(Tween.TRANS_SINE)
-	await tw1.finished
+	_progress = t
 
-	# Phase 2 : nuit complète + rotation de la lumière
-	var tw2 := create_tween().set_parallel(true)
-	tw2.tween_property(_dir_light, "light_color",
-		NIGHT_COLOR, transition_dur * 0.6)\
-		.set_trans(Tween.TRANS_SINE)
-	tw2.tween_property(_dir_light, "light_energy",
-		night_energy, transition_dur * 0.6)\
-		.set_trans(Tween.TRANS_SINE)
-	tw2.tween_property(_dir_light, "rotation_degrees:x",
-		night_angle, transition_dur * 0.6)\
-		.set_trans(Tween.TRANS_SINE)
-	await tw2.finished
+	# Couleur : DAY → SUNSET (première moitié) puis SUNSET → NIGHT (deuxième moitié)
+	var target_color : Color
+	if t <= 0.5:
+		target_color = DAY_COLOR.lerp(SUNSET_COLOR, t * 2.0)
+	else:
+		target_color = SUNSET_COLOR.lerp(NIGHT_COLOR, (t - 0.5) * 2.0)
 
-	# Allumer les lumières des maisons
-	_set_house_lights(true)
+	var target_energy : float = lerpf(day_energy,  night_energy, t)
+	var target_angle  : float = lerpf(day_angle,   night_angle,  t)
 
-func _transition_to_day() -> void:
-	_is_night = false
-	cycle_changed.emit(false)
+	# Durée d'un seul pas = durée totale divisée par le nombre de tours
+	var step_dur : float = transition_dur / float(turns_per_cycle)
 
-	if _dir_light == null:
-		return
-
-	# Éteindre les lumières des maisons
-	_set_house_lights(false)
-
-	# Lever du soleil
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(_dir_light, "light_color",
-		DAY_COLOR, transition_dur)\
-		.set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_dir_light, "light_energy",
-		day_energy, transition_dur)\
-		.set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_dir_light, "rotation_degrees:x",
-		day_angle, transition_dur)\
-		.set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_dir_light, "light_color",        target_color,  step_dur).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_dir_light, "light_energy",       target_energy, step_dur).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_dir_light, "rotation_degrees:x", target_angle,  step_dur).set_trans(Tween.TRANS_SINE)
 	await tw.finished
 
 func _apply_day_instant() -> void:
+	_progress = 0.0
+	_turn_counter = 0
+	_is_night = false
 	if _dir_light == null:
 		return
-	_dir_light.light_color           = DAY_COLOR
-	_dir_light.light_energy          = day_energy
-	_dir_light.rotation_degrees.x    = day_angle
+	_dir_light.light_color        = DAY_COLOR
+	_dir_light.light_energy       = day_energy
+	_dir_light.rotation_degrees.x = day_angle
 
 func _set_house_lights(on: bool) -> void:
 	for light in _house_lights:

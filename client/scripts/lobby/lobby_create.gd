@@ -7,24 +7,25 @@ var selected_money: int = 1500
 var selected_map_id: int = 0
 
 # Références aux TextureButtons (tes chemins exacts)
-@onready var tours_buttons: Array[TextureButton] = [
-	$MainPanel/Content/ToursSection/ToursContainer/ilimite/ilimite_button,
-	$"MainPanel/Content/ToursSection/ToursContainer/20tours/20tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/30tours/30tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/40tours/40tours_button",
-	$"MainPanel/Content/ToursSection/ToursContainer/50tours/50tours_button"
+@onready var tours_buttons: Array[BaseButton] = [
+	$MainPanel/Content/ToursSection/ToursContainer/btn_ilimite,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_20tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_30tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_40tours,
+	$MainPanel/Content/ToursSection/ToursContainer/btn_50tours
 ]
 
-@onready var money_buttons: Array[TextureButton] = [
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent1000/1000_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent1500/1500_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent200/2000_button",
-	$"MainPanel/Content/ArgentSection/ArgentContainer/argent3000/3000_button"
+@onready var money_buttons: Array[BaseButton] = [
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_1000M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_1500M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_2000M,
+	$MainPanel/Content/ArgentSection/ArgentsContainer/btn_3000M
 ]
 
-@onready var create_button: TextureButton = $MainPanel/Content/CreateButton/Create
+@onready var create_button: BaseButton = $MainPanel/Content/VBoxContainer/btn_create
 
 func _ready() -> void:
+	Global.lobby_players.clear()
 	update_tours_selection(-1)
 	update_money_selection(1500)
 	
@@ -87,7 +88,7 @@ func _on_create_lobby_pressed() -> void:
 	print(selected_money)
 	print(selected_tours)
 	Global.argent_depart = selected_money
-	Global.number_turn = 999 if selected_tours == -1 else selected_tours
+	Global.number_turn_max = selected_tours
 	Global.is_host = true
 	
 	var request_data = {
@@ -95,7 +96,7 @@ func _on_create_lobby_pressed() -> void:
 		"subID": 1,
 		"clientID": Global.my_client_id,
 		"data": {
-			"mapID": selected_map_id,
+			"mapID": id_map,
 			"numberTurn": number_turn,
 			"moneyStart": selected_money,
 			"username": Global.my_username,
@@ -123,3 +124,43 @@ func _on_lobby_cree(match_id: int) -> void:
 	var err = get_tree().change_scene_to_file("res://scenes/Menu/LobbyScreen.tscn")
 	if err != OK:
 		push_error("❌ Erreur changement de scène : " + str(err))
+
+
+func _on_btn_30_tours_pressed(extra_arg_0: int) -> void:
+	pass # Replace with function body.
+
+var id_map: int = 0
+
+@onready var map_preview: TextureRect = $MainPanel/Content/MapSection/mapchoice/TextureRect/MapPreview
+
+# Dictionnaire avec les infos des maps (facile à étendre plus tard)
+var maps = {
+	0: {
+		"name": "Map1",
+		"texture": preload("res://assets/models/board/Map1.png")
+	},
+	1: {
+		"name": "Map2",
+		"texture": preload("res://assets/models/board/Map2.png")
+	}
+}
+
+func _on_fleche_pressed() -> void:
+	id_map = (id_map + 1) % maps.size()   # Cycle automatique entre 0 et 1
+	map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	map_preview.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+	map_preview.ignore_texture_size = true
+	var current = maps[id_map]
+	
+	# Mise à jour de l'image
+	map_preview.texture = current.texture
+	
+	# Mise à jour de la variable globale
+	Global.current_map_name = current.name
+	
+	# Optionnel : petit feedback visuel
+	map_preview.scale = Vector2(1.05, 1.05)
+	var tween = create_tween()
+	tween.tween_property(map_preview, "scale", Vector2(1, 1), 0.2)
+	
+	print("Map sélectionnée : ", current.name)
