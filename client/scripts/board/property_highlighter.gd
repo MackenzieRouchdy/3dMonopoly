@@ -64,7 +64,7 @@ func highlight_property(property_id: int, owner_client_id: int, nb_houses: int =
 	var mesh := PlaneMesh.new()
 
 	# Identifier si la case est spéciale (Gares et Compagnies)
-	var is_special = property_id in [5, 12, 15, 25, 28, 35]
+	var is_special = property_id in [2,4,5,7, 12, 15,17,22, 25, 28,33, 35,36,38]
 
 	# Dimensions et décalages
 	var current_height = _height_cases if is_special else (_height_cases - _height_land)
@@ -154,7 +154,7 @@ func flash_square_temp(sq_id: int, player_color: Color, duration: float = 1.2) -
 	var pos  : Vector3 = _actual_positions[sq_id]
 	var side : int     = _get_side(sq_id)
 
-	var is_special    : bool  = sq_id in [5, 12, 15, 25, 28, 35]
+	var is_special    : bool  = sq_id in [2,4,5,7, 12, 15,17,22, 25, 28,33, 35,36,38]
 	var current_height: float = _height_cases if is_special else (_height_cases - _height_land)
 	var offset_h      : float = _height_cases if is_special else (_height_cases + _height_land)
 

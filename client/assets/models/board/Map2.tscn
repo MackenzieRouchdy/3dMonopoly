@@ -181,7 +181,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5137033, 1.1341133, -6.490
 
 [node name="Cases" type="Node3D" parent="." index="4" unique_id=243240508]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0402257, 1.1492825, -8.052656)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0402257, 1.0854732, -8.052656)
 script = ExtResource("3_x7dkp")
 
 [node name="Case00" type="Marker3D" parent="Cases" index="0" unique_id=2017824664]
