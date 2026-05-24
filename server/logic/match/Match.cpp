@@ -718,7 +718,7 @@ int Match::getTurnNumber() const {
     int min = INT_MAX;
 
     for (const auto& p : gameState.getPlayers())
-        if (p->getTurnCount() < min)
+        if (p->getTurnCount() < min && !p->getIsEliminationHandled())
             min = p->getTurnCount();
     
     return (min == INT_MAX) ? 0 : min;
