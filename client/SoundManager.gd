@@ -61,6 +61,7 @@ const SOUNDS = {
 	
 	"explosion" : preload("res://assets/sounds/game/Explosion3.ogg.mp3"),
 	
+	"siren" : preload(("res://assets/sounds/game/siren.mp3")),
 	
 	"voleur": preload("res://assets/sounds/game/voleur.ogg.mp3"),
 	## MENU X MUSIQUE
@@ -177,6 +178,9 @@ func play_step(steps: int) -> void:
 
 func play_carte_flip() -> void:
 	play("card_flip",lvl_fx_settings, 0.95 + randf() * 0.15)
+	
+func play_siren() -> void:
+	play("siren",lvl_fx_settings, 0.95 + randf() * 0.15)
 
 func house_build() -> void:
 	play("house_build",lvl_fx_settings, 0.95 + randf() * 0.15)

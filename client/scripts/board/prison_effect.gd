@@ -119,44 +119,41 @@ func _dim_lights(dim: bool) -> void:
 
 func _start_siren(pos: Vector3) -> void:
 	_light_blue = OmniLight3D.new()
-	_light_blue.light_color     = Color(0.1, 0.3, 1.0)
-	_light_blue.light_energy    = 8.0
-	_light_blue.omni_range      = 5.0
+	_light_blue.light_color = Color(0.1, 0.3, 1.0)
+	_light_blue.light_energy = 8.0
+	_light_blue.omni_range = 5.0
 	_light_blue.global_position = pos + Vector3(-0.5, 1.5, 0)
 	add_child(_light_blue)
 
 	_light_red = OmniLight3D.new()
-	_light_red.light_color     = Color(1.0, 0.1, 0.1)
-	_light_red.light_energy    = 8.0
-	_light_red.omni_range      = 5.0
+	_light_red.light_color = Color(1.0, 0.1, 0.1)
+	_light_red.light_energy = 8.0
+	_light_red.omni_range = 5.0
 	_light_red.global_position = pos + Vector3(0.5, 1.5, 0)
-	_light_red.visible         = false
+	_light_red.visible = false
 	add_child(_light_red)
 
-	if ResourceLoader.exists("res://assets/sounds/game/siren.mp3"):
-		var audio := AudioStreamPlayer3D.new()
-		audio.stream    = load("res://assets/sounds/game/siren.mp3")
-		audio.autoplay  = true
-		audio.max_db    = 6.0
-		audio.unit_size = 5.0
-		add_child(audio)
+	# === Son géré par SoundManager ===
+	SoundManager.play_siren()
 
-	_siren_timer  = siren_duration
-	_flash_timer  = siren_flash_rate
+	_siren_timer = siren_duration
+	_flash_timer = siren_flash_rate
 	_siren_active = true
-	_blue_on      = true
-
+	_blue_on = true
+	
+	
 func _stop_siren() -> void:
 	_siren_active = false
+
 	if _light_blue:
 		_light_blue.queue_free()
 		_light_blue = null
 	if _light_red:
 		_light_red.queue_free()
 		_light_red = null
-	for child in get_children():
-		if child is AudioStreamPlayer3D:
-			child.queue_free()
+
+	# Plus de gestion manuelle du son ici
+	# SoundManager s’occupe de la sirène
 
 func _spawn_cage(pos: Vector3) -> void:
 	_cage_node = JAIL_SCENE.instantiate()
