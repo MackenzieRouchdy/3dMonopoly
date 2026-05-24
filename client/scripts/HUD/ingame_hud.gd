@@ -60,14 +60,12 @@ func _ready() -> void:
 		var player_data = Global.lobby_players[i]
 		var c_id = int(player_data["clientID"])
 		
-		# Afficher le slot
+		player_data["slot_idx"] = i          # ← AJOUTER CETTE LIGNE
+		
 		_slot_backgrounds[i].get_parent().show()
-		
-		# 1. Texte du pseudo
 		_slot_labels[i].text = player_data["username"]
-		
-		# 2. Couleur du Background
 		_slot_backgrounds[i].color = _get_player_color(c_id)
+ 
 		
 		# 3. Configuration et attribution de l'Avatar
 		var avatar_node = _slot_avatars[i]
@@ -111,66 +109,65 @@ func _assign_avatar_texture(node: TextureRect, client_id: int) -> void:
 ## Lance l'animation de mort sur le slot HUD du joueur éliminé (fire-and-forget).
 ## Séquence : flashs rouges → skull "💀 ÉLIMINÉ" → fond noir → fondu sortant → hide.
 func play_slot_elimination(client_id: int) -> void:
-	# ── Trouver le slot ───────────────────────────────────────────────────────
+	# Recherche via slot_idx (stable)
 	var idx := -1
-	for i in range(Global.lobby_players.size()):
-		if int(Global.lobby_players[i].get("clientID", -1)) == client_id:
-			idx = i
+	for p in Global.lobby_players:
+		if int(p.get("clientID", -1)) == client_id:
+			idx = int(p.get("slot_idx", -1))
 			break
+	
 	if idx < 0 or idx >= _slot_backgrounds.size():
+		push_warning("play_slot_elimination: slot introuvable pour client_id=" + str(client_id))
 		return
-
-	var slot      : Control  = _slot_backgrounds[idx].get_parent()   # nœud PlayerX
-	var bg        : ColorRect = _slot_backgrounds[idx]
-	var money_lbl : Label    = _slot_moneys[idx]
+	
+	var slot : Control = _slot_backgrounds[idx].get_parent()
+	var bg : ColorRect = _slot_backgrounds[idx]
+	var money_lbl : Label = _slot_moneys[idx]
+	
 	if not is_instance_valid(slot) or not slot.visible:
 		return
-
+	
 	var base_color : Color = bg.color
-
-	# ── 1. Trois flashs rouges rapides ───────────────────────────────────────
+	
+	# 1. Trois flashs rouges
 	for _i in range(3):
 		var tw := bg.create_tween()
 		tw.tween_property(bg, "color", Color(0.85, 0.05, 0.05), 0.08)
-		tw.tween_property(bg, "color", base_color,               0.13)
+		tw.tween_property(bg, "color", base_color, 0.13)
 		await tw.finished
-
-	# ── 2. Label "💀 ÉLIMINÉ" en fade-in, centré sur le slot ─────────────────
+	
+	# 2. Skull + fond noir + argent qui disparaît
 	var skull := Label.new()
-	skull.text                = "💀  ÉLIMINÉ"
+	skull.text = "💀 ÉLIMINÉ"
 	skull.add_theme_font_size_override("font_size", 17)
 	skull.add_theme_color_override("font_color", Color(1.0, 0.22, 0.22))
 	skull.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	skull.vertical_alignment   = VERTICAL_ALIGNMENT_CENTER
+	skull.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	skull.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	skull.mouse_filter         = Control.MOUSE_FILTER_IGNORE
-	skull.modulate.a           = 0.0
+	skull.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	skull.modulate.a = 0.0
 	slot.add_child(skull)
-
-	# Phase 2 : fond qui noircit + skull qui apparaît + argent qui s'efface
-	# (les trois tweens partent en même temps, chacun sur son nœud)
+	
 	var tw_bg := bg.create_tween()
 	tw_bg.tween_property(bg, "color", Color(0.07, 0.05, 0.05), 0.35)
-
+	
 	var tw_sk := skull.create_tween()
 	tw_sk.tween_property(skull, "modulate:a", 1.0, 0.30).set_trans(Tween.TRANS_QUAD)
-
+	
 	var tw_mn := money_lbl.create_tween()
 	tw_mn.tween_property(money_lbl, "modulate:a", 0.0, 0.35)
-
-	await tw_sk.finished   # le plus court : ~0.30 s
-
-	# ── 3. Pause lisibilité ───────────────────────────────────────────────────
+	
+	await tw_sk.finished
+	
+	# 3. Pause
 	await get_tree().create_timer(0.75).timeout
-
-	# ── 4. Fondu sortant du slot entier ──────────────────────────────────────
+	
+	# 4. Fondu du slot
 	var tw_fade := slot.create_tween()
 	tw_fade.tween_property(slot, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_QUAD)
 	await tw_fade.finished
-	# On NE cache PAS le slot (pas de hide()) : dans un VBoxContainer, hide() retire
-	# le nœud du layout et les slots en-dessous remontent, volant la couleur du mort.
-	# modulate.a = 0 le rend invisible tout en gardant sa place dans le layout.
-	money_lbl.modulate.a = 1.0  # reset interne au cas où le slot serait réaffiché
+	
+	money_lbl.modulate.a = 1.0
 
 
 ############## LOG CODE########################
@@ -259,11 +256,12 @@ func _setup_patrimoine_labels() -> void:
 
 ## Met à jour le label patrimoine du joueur identifié par client_id.
 func update_patrimoine(client_id: int, amount: int) -> void:
-	var idx : int = -1
-	for i in range(Global.lobby_players.size()):
-		if int(Global.lobby_players[i].get("clientID", -1)) == client_id:
-			idx = i
+	var idx := -1
+	for p in Global.lobby_players:
+		if int(p.get("clientID", -1)) == client_id:
+			idx = int(p.get("slot_idx", -1))
 			break
+	
 	if idx >= 0 and idx < _slot_patrimoines.size():
 		_slot_patrimoines[idx].text = "Net : %d M" % amount
 
@@ -303,11 +301,12 @@ func _setup_prison_icons() -> void:
 
 ## Affiche ou cache l'icône pour le joueur donné.
 func update_prison_card_icon(client_id: int, has_card: bool) -> void:
-	var idx : int = -1
-	for i in range(Global.lobby_players.size()):
-		if int(Global.lobby_players[i].get("clientID", -1)) == client_id:
-			idx = i
+	var idx := -1
+	for p in Global.lobby_players:
+		if int(p.get("clientID", -1)) == client_id:
+			idx = int(p.get("slot_idx", -1))
 			break
+	
 	if idx >= 0 and idx < _prison_icons.size():
 		_prison_icons[idx].visible = has_card
 
