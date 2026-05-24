@@ -366,7 +366,8 @@ The client does **not** send a request for this. The server immediately assigns 
   "data": {
     "eventType": TURN_CHANGED,
     "payload": {
-      "currentClientID": int
+      "currentClientID": int,
+      "nb_turn": int
     }
   }
 }</code></pre>
@@ -380,6 +381,7 @@ The client does **not** send a request for this. The server immediately assigns 
     "eventType": TURN_CHANGED,
     "payload": {
       "currentClientID": int
+      "nb_turn": int
     }
   }
 }</code></pre>
@@ -599,7 +601,8 @@ The client does **not** send a request for this. The server immediately assigns 
   "data": {
     "eventType": TURN_CHANGED,
     "payload": {
-      "currentClientID": int
+      "currentClientID": int,
+      "nb_turn": int
     }
   }
 }</code></pre>
@@ -857,7 +860,8 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
   "data": {
     "eventType": TURN_CHANGED,
     "payload": {
-      "currentClientID": int
+      "currentClientID": int,
+      "nb_turn": int
     }
   }
 }</code></pre>
@@ -1093,6 +1097,7 @@ A "full picture" of the game state (used when starting the game, reconnecting, o
         {
           "rank": int,
           "clientID": int,
+          "username": string,
           "netWorth": int
         }
       ]

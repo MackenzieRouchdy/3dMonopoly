@@ -67,11 +67,10 @@ set(PCH_HEADERS
 
 # --- 3) LIBRAIRIE INTERNE (monopoly_lib) ---
 file(GLOB_RECURSE LIB_SOURCES 
-    "server/core/*.cpp" 
-    "server/logic/*.cpp" 
-    "server/models/*.cpp" 
-    "server/network/*.cpp" 
-    "server/protocol/*.cpp" 
+    "server/core/*.cpp"
+    "server/logic/*.cpp"
+    "server/network/*.cpp"
+    "server/protocol/*.cpp"
     "database/access/*.cpp"
 )
 
@@ -80,20 +79,21 @@ target_precompile_headers(monopoly_lib PRIVATE ${PCH_HEADERS})
 
 target_include_directories(monopoly_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/server/core
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/models
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/models/player
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/models/tile
     ${CMAKE_CURRENT_SOURCE_DIR}/server/network
     ${CMAKE_CURRENT_SOURCE_DIR}/server/protocol
     ${CMAKE_CURRENT_SOURCE_DIR}/database/access
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Auth
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Game
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/Lobby
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/commands/EndGame
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/controllers
-    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs
     ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match/models
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match/models/player
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/logic/match/models/tile
+    ${CMAKE_CURRENT_SOURCE_DIR}/server/libs
     ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/asio
     ${CMAKE_CURRENT_SOURCE_DIR}/server/libs/json
 )

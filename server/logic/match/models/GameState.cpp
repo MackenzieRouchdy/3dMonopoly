@@ -7,6 +7,7 @@
 #include "TaxTile.hpp"
 #include "EColorGroup.hpp"
 #include <algorithm>
+#include <random>
 #include <stdexcept>
 
 GameState::GameState() : turnPhase(TurnPhase::TURN_START) {
@@ -194,4 +195,8 @@ std::vector<IOwnableTile*> GameState::getPropertiesByColor(EColorGroup color) co
         }
     }
     return result;
+}
+
+void GameState::mixPlayers() {
+    std::shuffle(players.begin(), players.end(), std::mt19937(std::random_device{}()));
 }
