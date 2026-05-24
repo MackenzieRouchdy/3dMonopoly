@@ -699,6 +699,7 @@ json Match::getLeaderboard() const {
         classement.push_back({
             {"rank", (int)(i + 1)},
             {"clientID", scores[i].clientID},
+            {"username", scores[i].username},
             {"netWorth", scores[i].netWorth}
         });
     }
