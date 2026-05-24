@@ -288,17 +288,14 @@ func camera_vue_globale() -> void:
 func camera_vue_pion() -> void:
 	if _animations_running:
 		return
-	_pawn_cam_mode = true
-	_scroll_active = false   # casse le mode scroll molette si actif
-	# Priorité au joueur dont c'est le tour : cohérence avec la caméra de déplacement.
-	# Si current_client_id n'a pas encore de pion (début de partie), on replie sur _followed_id.
-	var target_id : int = Global.current_client_id \
-		if _pawns.has(Global.current_client_id) else _followed_id
-	_followed_id = target_id
+	_pawn_cam_mode = true          # on garde le flag pour les futurs déplacements
+	_scroll_active = false
+
+	var target_id : int = Global.current_client_id if _pawns.has(Global.current_client_id) else _followed_id
 	if target_id in _pawns:
-		var pawn = _pawns[target_id]
-		var sq : int = pawn.current_square
-		_camera.set_pawn_view(square_positions[sq], get_square_side(sq))
+		_followed_id = target_id
+		var sq = _pawns[target_id].current_square
+		_camera.focus_on_square(square_positions[sq], get_square_side(sq))   # ← utilise focus_on_square
 
 # Recadre la caméra sur le joueur indiqué (utilisé avant le lancer de dés
 # notamment, et comme retour à la normale après un scroll molette).

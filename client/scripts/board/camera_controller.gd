@@ -6,8 +6,8 @@ extends Camera3D
 
 # Vue pion (set_pawn_view) : un peu plus dézoomée que focus_on_square,
 # mais plus que ce qui était hardcodé avant.
-@export var pawn_view_dist   : float = 4.5
-@export var pawn_view_height : float = 1.5
+@export var pawn_view_dist   : float = 5.5
+@export var pawn_view_height : float = 3.8
 
 # Vitesses d'interpolation : normale en mode classique, plus lente quand on
 # change de côté du plateau (transition coin) pour éviter l'effet violent.
@@ -91,8 +91,10 @@ func set_pawn_view(pawn_pos: Vector3, side: int) -> void:
 		2: back = Vector3( 0.0, 0.0, -pawn_view_dist)
 		3: back = Vector3( pawn_view_dist, 0.0, 0.0)
 		_: back = Vector3( 0.0, 0.0,  pawn_view_dist)
+
 	_target_pos = pawn_pos + back + Vector3(0, pawn_view_height, 0)
-	_target_rot = _look_at_rot(_target_pos, pawn_pos + Vector3(0, 0.5, 0))
+	# === Changement important ===
+	_target_rot = _look_at_rot(_target_pos, pawn_pos + Vector3(0, 1.8, 0))  # on regarde plus haut
 
 ## Déclenche un screen shake
 ## [param duration]  : durée en secondes
