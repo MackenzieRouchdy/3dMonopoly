@@ -1,5 +1,10 @@
-#pragma once
+#ifndef GAME_PLAYER_1_TEST_HPP
+#define GAME_PLAYER_1_TEST_HPP
+
 #include <atomic>
-#include "MatchManager.hpp"
+
+class MatchManager;
 
 void runPlayer1GameSequence(std::atomic<int>& sharedMatchID, MatchManager* mm);
+
+#endif

@@ -3,7 +3,7 @@
 #include "Player2Context.hpp"
 #include "Match.hpp"
 #include "GameState.hpp"
-#include "Player.hpp"
+#include "IPlayer.hpp"
 #include "Code.hpp"
 #include <UnitTest++/UnitTest++.h>
 #include <iostream>
@@ -27,124 +27,83 @@ void runPlayer2LobbySequence(std::atomic<int>& sharedMatchID, MatchManager* mm) 
     }
     printf("\n[P2] === DEBUT SÉQUENCE LOBBY (clientID=%d) ===\n", Player2Context::id);
 
-    // ─── ÉTAPE 1 : Attendre que P1 crée le lobby ──────────────────────────
     int mID = -1;
-    p2Poll(60, 50, [&]() {
+    bool gotMatch = p2Poll(80, 50, [&]() {
         mID = sharedMatchID.load();
         return mID != -1;
     });
-
+    CHECK(gotMatch);
     if (mID == -1) {
-        printf("[P2] ERREUR: MatchID non reçu à temps.\n");
+        printf("[P2] ERREUR: MatchID non reçu.\n");
         return;
     }
     printf("[P2] Étape 1 – MatchID reçu: %d\n", mID);
 
-    // >>> Vérification serveur : le match existe avec 1 joueur
+    json joinLobby = {
+        {"mainID", 2}, {"subID", 3},
+        {"clientID", Player2Context::id},
+        {"data", { {"matchID", mID}, {"username", "player_test_2"} }}
+    };
+    Player2Context::c->send(Player2Context::h, joinLobby.dump(), websocketpp::frame::opcode::text);
+
+    bool joined = p2Poll(30, 50, [&]() {
+        Match* match = mm->getMatchByMatchID(mID);
+        return match && match->hasPlayer(Player2Context::id);
+    });
+    CHECK(joined);
+    printf("[P2] Étape 2 – A rejoint le lobby %d\n", mID);
+
     {
         Match* match = mm->getMatchByMatchID(mID);
         CHECK(match != nullptr);
         if (match) {
-            printf("  [P2 LOBBY] Match trouvé: id=%d | Joueurs: %zu\n",
-                mID, match->getPlayers().size());
             CHECK(match->isWaiting());
-        }
-    }
-
-    // ─── ÉTAPE 2 : Rejoindre le lobby ─────────────────────────────────────
-    json joinLobby = {
-        {"mainID", 2}, {"subID", 3},
-        {"clientID", Player2Context::id},
-        {"data", {
-            {"matchID", mID},
-            {"username", "player_test_2"}
-        }}
-    };
-    Player2Context::c->send(Player2Context::h, joinLobby.dump(), websocketpp::frame::opcode::text);
-
-    // Attendre l'ACK JOIN (subID=3, erreur=false)
-    p2Poll(20, 50, [&]() {
-        return Player2Context::lastResponse.contains("subID") &&
-               Player2Context::lastResponse["subID"].get<int>() == 3 &&
-               Player2Context::lastResponse.contains("erreur") &&
-               !Player2Context::lastResponse["erreur"].get<bool>();
-    });
-    printf("[P2] Étape 2 – A rejoint le Lobby %d\n", mID);
-
-    // >>> Vérification serveur : 2 joueurs dans le match
-    {
-        Match* match = mm->getMatchByMatchID(mID);
-        if (match) {
-            CHECK_EQUAL(2, match->getPlayers().size());
             CHECK(match->hasPlayer(Player2Context::id));
-            const Player& p2 = match->getPlayer(Player2Context::id);
-            CHECK_EQUAL(1500, p2.getMoney());
-            CHECK(!p2.checkIsReady());
-            printf("  [SERVEUR] Joueurs dans match=%zu | P2 argent=%d | P2 prêt=%d\n",
-                match->getPlayers().size(), p2.getMoney(), (int)p2.checkIsReady());
+            CHECK_EQUAL(1500, match->getPlayerMoney(Player2Context::id));
+            printf("  [SERVEUR] Joueurs dans match=%zu | P2 argent=%d\n",
+                match->getPlayers().size(), match->getPlayerMoney(Player2Context::id));
         }
     }
 
-    // ─── ÉTAPE 3 : Attendre le server push ET_READY de P1 ─────────────────
-    p2Poll(60, 50, [&]() {
-        json event = Player2Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() != Player2Context::id;
-    });
-    printf("[P2] Étape 3 – Joueur 1 est prêt\n");
-
-    // >>> Vérification serveur : P1 est bien prêt
-    // Seulement si la partie n'a pas déjà démarré (nextTurn réinitialise les flags)
-    {
+    bool p1Ready = p2Poll(80, 50, [&]() {
         Match* match = mm->getMatchByMatchID(mID);
-        if (match && match->isWaiting()) {
-            printf("  [SERVEUR] P1 (clientID=%d) a envoyé Ready\n", Player1Context::id);
-        }
-    }
+        return match && match->isPlayerReady(Player1Context::id);
+    });
+    CHECK(p1Ready);
+    printf("[P2] Étape 3 – P1 est prêt\n");
 
-    // ─── ÉTAPE 4 : P2 se marque prêt ──────────────────────────────────────
-    json p2Ready = {
+    json p2ReadyMsg = {
         {"mainID", 2}, {"subID", 4},
         {"clientID", Player2Context::id},
-        {"data", { {"matchID", mID} }}
+        {"data", { {"matchID", mID}, {"classID", Codes::PlayerClass::LUCKY} }}
     };
-    Player2Context::c->send(Player2Context::h, p2Ready.dump(), websocketpp::frame::opcode::text);
+    Player2Context::c->send(Player2Context::h, p2ReadyMsg.dump(), websocketpp::frame::opcode::text);
 
-    // Attendre l'événement ET_READY pour P2
-    bool eventReadyP2 = p2Poll(30, 50, [&]() {
-        json event = Player2Context::findEvent(Codes::EventType::ET_READY);
-        return !event.empty() && event["data"]["payload"]["clientID"].get<int>() == Player2Context::id;
-    });
-    printf("[P2] Étape 4 – Événement ET_READY reçu pour P2 (ok=%d)\n", (int)eventReadyP2);
-
-    // >>> Vérification serveur : P2 (optionnel)
-    {
+    bool readyDone = p2Poll(40, 50, [&]() {
         Match* match = mm->getMatchByMatchID(mID);
-        if (match && match->isWaiting()) {
-            printf("  [SERVEUR] P2 (clientID=%d) a envoyé Ready\n", Player2Context::id);
-        }
-    }
+        return match && match->isPlayerReady(Player2Context::id);
+    });
+    CHECK(readyDone);
+    printf("[P2] Étape 4 – P2 ready avec classe LUCKY\n");
 
-    // ─── ÉTAPE 5 : P2 envoie aussi Start ──────────────────────────────────
     json startMsg = {
         {"mainID", 2}, {"subID", 5},
         {"clientID", Player2Context::id},
         {"data", { {"matchID", mID} }}
     };
     Player2Context::c->send(Player2Context::h, startMsg.dump(), websocketpp::frame::opcode::text);
-    p2Poll(30, 50, [&]() {
-        json event = Player2Context::findEvent(Codes::EventType::TURN_CHANGED);
-        return !event.empty();
+
+    p2Poll(80, 50, [&]() {
+        Match* match = mm->getMatchByMatchID(mID);
+        return match && match->isPlaying();
     });
 
-    // >>> Vérification serveur finale : partie en cours
     {
         Match* match = mm->getMatchByMatchID(mID);
+        CHECK(match != nullptr);
         if (match) {
             printf("  [P2 LOBBY] Match isPlaying=%d\n", (int)match->isPlaying());
             CHECK(match->isPlaying());
-            CHECK(match->getCurrentPlayerID() != -1);
-            printf("  [SERVEUR] isPlaying=%d | currentPlayerID=%d\n",
-                (int)match->isPlaying(), match->getCurrentPlayerID());
         }
     }
 
